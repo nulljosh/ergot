@@ -109,3 +109,5 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 ## Ingested 2026-12-07
 - [ ] (Note "Oeis") "Interface app etc" (Q: an app for handling OEIS drafts?)
 
+## Ingested 2026-12-13
+- [ ] (Note "Ergot") Add cancer research: a lane for it.
