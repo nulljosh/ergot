@@ -98,7 +98,7 @@ struct TalkRow: View {
     let on: Bool
     var body: some View {
         let last = t.last.map { "\($0.user), \($0.date.formatted(.dateTime.month(.abbreviated).day()))" } ?? t.status.label
-        Row(title: t.title, note: t.waiting ? "Needs a reply \u{00B7} " + last : last, color: t.waiting ? Theme.orange : Theme.color(t.status), on: on)
+        Row(title: t.title, note: t.seq + " \u{00B7} " + (t.waiting ? "Needs a reply \u{00B7} " : "") + last, color: t.waiting ? Theme.orange : Theme.color(t.status), on: on)
     }
 }
 

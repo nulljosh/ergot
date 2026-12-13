@@ -90,6 +90,60 @@ final class ErgotTests: XCTestCase {
         XCTAssertEqual(order("platypus nothing", false), [])
     }
 
+    func testLab() throws {
+        XCTAssertEqual(Lab.orbit(27).count, 112); XCTAssertEqual(Lab.orbit(27).max(), 9232)
+        XCTAssertEqual(Lab.orbit(837_799).count - 1, 524)
+        XCTAssertEqual(Lab.orbit(1), [1]); XCTAssertEqual(Lab.orbit(0), [])
+        XCTAssertFalse(Lab.orbit(Int.max).isEmpty, "a start too big to triple stops instead of crashing")
+        let slow = { (n: Int) in n > 1 && !(2..<n).contains { n % $0 == 0 } }  // plain division, to check the sieve
+        for n in stride(from: 4, through: 300, by: 2) { XCTAssertEqual(Lab.pairs(n).map(\.0), (2...n / 2).filter { slow($0) && slow(n - $0) }, "\(n)") }
+        XCTAssertTrue(Lab.pairs(7).isEmpty)
+        for x in [true, false] { for y in [true, false] { XCTAssertEqual(Lab.rules(x, y).filter(\.1).count, 3) } }
+        XCTAssertEqual(Lab.number("6,171", in: CollatzLab.range), 6171); XCTAssertNil(Lab.number("0", in: CollatzLab.range)); XCTAssertNil(Lab.number("99999999999999999999", in: CollatzLab.range))
+    }
+
+    static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../..")
+
+    // The app shows the same gene numbers and proofs as the site.
+    func testSiteData() throws {
+        let read = { (p: String) in try Data(contentsOf: Self.root.appendingPathComponent(p)) }
+        let gene = try XCTUnwrap(Gene(read("biology/landing/results.json"), read("biology/landing/study.json")))
+        XCTAssertTrue(gene.variants.allSatisfy { v in gene.study.variants.contains { $0.variant == v.variant } })
+        let proofs = try XCTUnwrap(JSONDecoder().decode(Ledger.self, from: read("ledger/ledger.json")).proofs)
+        let page = String(decoding: try read("landing/proofs/index.html"), as: UTF8.self)
+        XCTAssertEqual(proofs.count, page.components(separatedBy: "<article class=\"proof\">").count - 1)
+        XCTAssertTrue(proofs.allSatisfy { !$0.links.isEmpty && $0.links.allSatisfy { Link.safe($0.url) != nil } })
+    }
+
+    func testEntries() throws {
+        XCTAssertEqual(try OEIS.sequences(Data("null".utf8)), [])
+        XCTAssertThrowsError(try OEIS.sequences(Data("<html>".utf8)))
+        let s = try XCTUnwrap(OEIS.sequences(Data(#"[{"number":45,"name":"Fib","data":"0,1,-1,2","offset":"0,4","xref":["Cf. A000045, A001622, A001622."]}]"#.utf8)).first)
+        XCTAssertEqual(s.seq, "A000045"); XCTAssertEqual(s.terms.count, 4); XCTAssertEqual(s.related, ["A001622"])
+        XCTAssertEqual(OEIS.search("a000045")?.absoluteString, "https://oeis.org/search?q=id:A000045&fmt=json")
+        XCTAssertTrue(OEIS.search("1+1 & x")!.absoluteString.contains("q=1%2B1%20%26%20x&fmt")); XCTAssertNil(OEIS.search("  "))
+        XCTAssertEqual(OEIS.link("_A. Bee_, <a href=\"/A000045/b.txt\">Table</a>").0, "A. Bee, Table")
+        XCTAssertEqual(OEIS.link("<a href=\"/A000045/b.txt\">T</a>").1?.absoluteString, "https://oeis.org/A000045/b.txt")
+        XCTAssertNil(OEIS.link("<a href=\"javascript:alert(1)\">T</a>").1)
+        if let saved = ProcessInfo.processInfo.environment["ENTRY"] { XCTAssertGreaterThan(try OEIS.sequences(Data(contentsOf: URL(fileURLWithPath: saved))).first!.terms.count, 10) }
+    }
+
+    // Search, paging, new entries and cross-links against the real OEIS, run only when asked: TEST_RUNNER_LIVEOEIS=1
+    @MainActor func testLiveSearch() async throws {
+        guard ProcessInfo.processInfo.environment["LIVEOEIS"] != nil else { throw XCTSkip("set TEST_RUNNER_LIVEOEIS") }
+        let f = Finder()
+        func settle() async throws { for _ in 0..<100 where f.busy { try await Task.sleep(nanoseconds: 200_000_000) }; XCTAssertFalse(f.busy) }
+        f.look("1,1,2"); f.look("1,1,2,5,14,42"); try await settle()
+        XCTAssertEqual(f.found.first?.seq, "A000108"); XCTAssertEqual(f.found.count, 10); XCTAssertTrue(f.more)
+        f.next(); try await settle(); XCTAssertGreaterThan(f.found.count, 10)
+        await f.open("A000045"); XCTAssertEqual(f.trail.last?.seq, "A000045")
+        let late = Task { await f.open("A000010") }; await Task.yield(); f.leave(); await late.value
+        XCTAssertTrue(f.trail.isEmpty, "an entry that arrives after the reader moved on stays closed")
+        f.look("a000040"); XCTAssertTrue(f.trail.isEmpty); try await settle(); XCTAssertEqual(f.found.map(\.seq), ["A000040"])
+        f.look("987654,3,77777,1"); try await settle(); XCTAssertTrue(f.found.isEmpty); XCTAssertFalse(f.failed)
+        await f.latest(); XCTAssertFalse(f.recent.isEmpty)
+    }
+
     // Renders every screen to PNG without launching the app, for a look before anyone sees it.
     // TEST_RUNNER_SHOT=<folder> TEST_RUNNER_CATALOG=<discoveries.json> TEST_RUNNER_LEDGER=<ledger.json>
     @MainActor func testShot() async throws {
@@ -107,6 +161,10 @@ final class ErgotTests: XCTestCase {
         if env["FILM"] != nil { _ = await store.refresh() }  // the film shows live statuses and comments, never made-up ones
         if let saved = env["OEIS"], let html = try? String(contentsOfFile: saved) { store.notes["A399346"] = OEIS.notes(html) }
         store.profile = Profile(name: OEIS.author, bio: "Independent developer in Vancouver running a small open math and physics lab that checks results by computation")
+        store.gene = Gene(try? Data(contentsOf: Self.root.appendingPathComponent("biology/landing/results.json")), try? Data(contentsOf: Self.root.appendingPathComponent("biology/landing/study.json")))
+        store.proofs = try JSONDecoder().decode(Ledger.self, from: Data(contentsOf: URL(fileURLWithPath: env["LEDGER"]!))).proofs ?? []
+        let finder = Finder()
+        if let saved = env["ENTRY"] { finder.found = try OEIS.sequences(Data(contentsOf: URL(fileURLWithPath: saved))) }
         let sample = "Sample text, only for this picture. It shows where the plain-English version of a result sits on the page."
         let shots: [(String, CGFloat, CGFloat, Bool, AnyView)] = [
             ("wide", 1120, 740, false, AnyView(ContentView())),
@@ -117,6 +175,13 @@ final class ErgotTests: XCTestCase {
             ("small-list", 430, 700, false, AnyView(ContentView())),
             ("small-page", 430, 700, true, AnyView(ContentView(reading: true))),
             ("explain", 680, 740, false, AnyView(FindingDetail(f: rows[0], sample: sample).background(Theme.bg).foregroundStyle(Theme.text))),
+            ("collatz", 1120, 820, false, AnyView(ContentView(scope: .lab))),
+            ("goldbach", 1120, 740, true, AnyView(ContentView(scope: .lab, picked: "try/goldbach"))),
+            ("sat", 430, 740, false, AnyView(ContentView(scope: .lab, picked: "try/sat", reading: true))),
+            ("gene", 1120, 820, false, AnyView(ContentView(scope: .lab, picked: "try/gene"))),
+            ("proofs", 1120, 740, true, AnyView(ContentView(scope: .proved))),
+            ("tools", 1120, 740, false, AnyView(ContentView(scope: .oeis, picked: "oeis/more"))),
+            ("entry", 1120, 820, false, AnyView(ContentView(scope: .oeis, query: "1,1,2,5,14,42", finder: finder))),
             ("splash", 700, 500, true, AnyView(Splash(step: 1))),
             ("splash-end", 700, 500, true, AnyView(Splash(step: 5))),
             ("welcome0", 960, 640, true, AnyView(Welcome(page: 0) {})),

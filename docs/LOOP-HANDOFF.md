@@ -90,8 +90,8 @@ Continue Ergot across every lane. Read CLAUDE.md and roadmap.md. Build the claim
 A separate loop works Joshua's OEIS submissions, hourly when it runs. It was stopped on 2026-12-07 with nothing left to answer; restart it when an editor writes. It is not the research loop above. It handles OEIS mail only: never touch, file or archive any other mail. State lives in `ledger/ledger.md` and `roadmap.md`. A332718 got the EXTENSIONS line an editor asked for and was proposed again (rev 10). A399346 (rev 41) and A402754 (rev 8) are proposed too, so all three slots are full and nothing new is submitted until one clears. 
 Next, in order:
 
-1. When a slot opens, upload `cs/b332717.txt` to A332717 with the text in `docs/oeis/A332718.md`. All 195 terms matched a fresh run on 2026-12-07, and a second program matched rows 1 to 24.
-2. After that, the triangular antiferromagnet sequence, ready in `docs/oeis/triangular-antiferromagnet.md`. Joshua got the summary on 2026-12-07, no reading left for him.
+1. Done 2026-12-13: `cs/b332717.txt` is on A332717, in review. All 195 terms matched a fresh run on 2026-12-07, and a second program matched rows 1 to 24.
+2. Done 2026-12-13: the triangular antiferromagnet sequence is A400776, in review. All 3 slots are in use (with A399346).
 3. PP(182) needs a new lever. Depth 3 on its 10 straddle seeds (about 12 minutes a seed) is the last unexplored space near it.
 
 Restart prompt:

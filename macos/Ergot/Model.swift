@@ -91,7 +91,7 @@ enum Rank {
     }
 }
 
-struct Ledger: Decodable { let rows: [Finding] }
+struct Ledger: Decodable { let rows: [Finding]; var proofs: [Proof]? }
 
 /// Something we sent to an outside service, and what to look for there to tell whether it landed.
 struct Watch: Decodable, Hashable {
@@ -195,6 +195,8 @@ final class Store: ObservableObject {
     @Published var checked: Date?
     @Published var notes: [String: [Note]] = [:]    // OEIS comments by sequence
     @Published var profile: Profile?
+    @Published var proofs: [Proof] = []
+    var gene = Gene.bundled
     private var busy = false
     private var listKey = "", listed: [Finding] = []
 
@@ -209,7 +211,7 @@ final class Store: ObservableObject {
         }
         if let url = Bundle.main.url(forResource: "ledger", withExtension: "json"),
            let data = try? Data(contentsOf: url), let l = try? JSONDecoder().decode(Ledger.self, from: data) {
-            self.findings = l.rows
+            self.findings = l.rows; proofs = l.proofs ?? []
         }
     }
 
@@ -246,9 +248,9 @@ final class Store: ObservableObject {
         if let data = try? await Self.get(Self.remote), let c = try? JSONDecoder().decode(Catalog.self, from: data), !c.discoveries.isEmpty, c.discoveries != discoveries {
             discoveries = c.discoveries
         }
-        if let data = try? await Self.get(Self.remoteLedger), let l = try? JSONDecoder().decode(Ledger.self, from: data), !l.rows.isEmpty, l.rows != findings {
-            listKey = ""
-            findings = l.rows
+        if let data = try? await Self.get(Self.remoteLedger), let l = try? JSONDecoder().decode(Ledger.self, from: data), !l.rows.isEmpty {
+            if l.rows != findings { listKey = ""; findings = l.rows }
+            if let p = l.proofs, !p.isEmpty, p != proofs { proofs = p }
         }
         let drafts = (try? await Self.get(URL(string: "https://oeis.org/draft?user=Joshua%20Trommel")!)).map { String(decoding: $0, as: UTF8.self) }
         var watches = discoveries.flatMap { d in d.watch.enumerated().map { ("\(d.id)/\($0.offset)", $0.element) } }[...]
@@ -299,7 +301,7 @@ final class Store: ObservableObject {
         let c = URLSessionConfiguration.ephemeral
         c.timeoutIntervalForRequest = 30
         c.httpCookieStorage = nil
-        c.httpAdditionalHeaders = ["User-Agent": "Ergot/2.1 (+https://ergot.jaybulb.com)"]  // OEIS refuses blank agents
+        c.httpAdditionalHeaders = ["User-Agent": "Ergot/2.2 (+https://ergot.jaybulb.com)"]  // OEIS refuses blank agents
         return URLSession(configuration: c)
     }()
 

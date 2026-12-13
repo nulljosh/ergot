@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "2.1.1"
-    CURRENT_PROJECT_VERSION: "6"
+    MARKETING_VERSION: "2.2.0"
+    CURRENT_PROJECT_VERSION: "7"
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
 targets:
@@ -20,6 +20,10 @@ targets:
       - path: ../ledger/discoveries.json
         buildPhase: resources
       - path: ../ledger/ledger.json
+        buildPhase: resources
+      - path: ../biology/landing/results.json
+        buildPhase: resources
+      - path: ../biology/landing/study.json
         buildPhase: resources
     settings:
       base:
@@ -44,6 +48,10 @@ targets:
         buildPhase: resources
       - path: ../ledger/ledger.json
         buildPhase: resources
+      - path: ../biology/landing/results.json
+        buildPhase: resources
+      - path: ../biology/landing/study.json
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.ergot.ios
@@ -63,6 +71,8 @@ targets:
       - path: Ergot/Views.swift
       - path: Ergot/Welcome.swift
       - path: Ergot/OEIS.swift
+      - path: Ergot/Lab.swift
+      - path: Ergot/Sequences.swift
       - path: Ergot/Assets.xcassets
     settings:
       base:

@@ -78,6 +78,27 @@
      "kind": "oeis",
      "seq": "A332718",
      "sent": "34 terms"
+    },
+    {
+     "kind": "oeis",
+     "seq": "A332717",
+     "sent": "195-term b-file"
+    }
+   ]
+  },
+  {
+   "id": "triangular",
+   "lane": "physics",
+   "title": "Frustrated magnets on a donut, counted",
+   "plain": "How many ways magnets on a triangle grid that wraps around can settle when no arrangement pleases every triangle. The formula is Jiang and Hou’s, published first; the lab proved it on its own, counted the first 14 terms directly, and sent the numbers to OEIS.",
+   "level": "written",
+   "date": "2026-12-13",
+   "source": "physics/TRIANGULAR.md",
+   "watch": [
+    {
+     "kind": "oeis",
+     "seq": "A400776",
+     "sent": "new sequence, 15 terms"
     }
    ]
   },

@@ -93,15 +93,16 @@ extension Color {
 
 /// What the middle column lists.
 enum Scope: Hashable {
-    case all, reported, oeis, proved, candidates, lane(String)
+    case all, reported, oeis, proved, candidates, lab, lane(String)
 
     var title: String {
         switch self {
         case .all: return "Everything"
         case .reported: return "Reported"
         case .oeis: return "OEIS"
-        case .proved: return "Proved"
+        case .proved: return "Proofs"
         case .candidates: return "Candidates"
+        case .lab: return "Try it"
         case let .lane(l): return Theme.laneName(l)
         }
     }
@@ -109,6 +110,7 @@ enum Scope: Hashable {
     func holds(_ f: Finding) -> Bool {
         switch self {
         case .all, .reported, .oeis: return true
+        case .lab: return false
         case .proved: return f.kind == "machine-checked" || f.kind == "written"
         case .candidates: return f.kind == "candidate"
         case let .lane(l): return f.lane == l
@@ -123,13 +125,15 @@ extension EnvironmentValues { var narrow: Bool { get { self[NarrowKey.self] } se
 @MainActor
 struct ContentView: View {
     @EnvironmentObject var store: Store
+    @StateObject var finder: Finder
     @State var scope: Scope
     @State var picked: String?
     @State var query: String
     let sample: String?  // an explanation to show in pictures
     @State var reading: Bool   // one-column windows show the list or the page, never both
 
-    init(scope: Scope = .all, picked: String? = nil, query: String = "", reading: Bool = false, sample: String? = nil) {
+    init(scope: Scope = .all, picked: String? = nil, query: String = "", reading: Bool = false, sample: String? = nil, finder: Finder? = nil) {
+        _finder = StateObject(wrappedValue: finder ?? Finder())
         self.sample = sample
         _scope = State(initialValue: scope)
         _picked = State(initialValue: picked)
@@ -195,12 +199,18 @@ struct ContentView: View {
 
     func listColumn(menu: Bool) -> some View {
         VStack(spacing: 0) {
-            ListHeader(title: scope.title, note: note, scope: menu ? $scope : nil, newest: scope == .reported || scope == .oeis ? nil : $newest, query: $query)
+            ListHeader(title: scope.title, note: note, scope: menu ? $scope : nil, newest: [.reported, .oeis, .lab].contains(scope) ? nil : $newest, query: $query, prompt: scope == .oeis ? "Search all of OEIS" : "Search")
             rows
         }
+        .onChange(of: query) { q in if scope == .oeis { picked = nil; finder.look(q) } }
+        .onChange(of: picked) { _ in finder.leave() }
+        .onChange(of: scope) { s in finder.look(s == .oeis ? query : "") }
+        .task(id: scope) { if scope == .oeis { await finder.latest() } }
     }
 
     var note: String {
+        if scope == .lab { return "\(labs.count)" }
+        if scope == .proved { return "\(proofs.count + findings.count)" }
         guard scope == .reported || scope == .oeis else { return "\(findings.count)" }
         return store.checked.map { "Checked \($0.formatted(date: .omitted, time: .shortened))" } ?? "Checking"
     }
@@ -225,7 +235,10 @@ struct ContentView: View {
                     }
                 } else if scope == .oeis {
                     oeisRows
+                } else if scope == .lab {
+                    labRows
                 } else {
+                    if scope == .proved { proofRows }
                     let days = days, current = currentFinding?.id
                     ForEach(days, id: \.0) { date, group in
                         if !date.isEmpty {
@@ -233,12 +246,12 @@ struct ContentView: View {
                                 .padding(.horizontal, 12).padding(.top, date == days.first?.0 ? 0 : 20).padding(.bottom, 6)
                         }
                         ForEach(group) { f in
-                            FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: f.id == current)
+                            FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: proof == nil && f.id == current)
                                 .onTapGesture { picked = f.id; reading = true }
                         }
                     }
                 }
-                if (scope == .reported ? reports.count : scope == .oeis ? 1 : findings.count) == 0 {
+                if shown == 0 {
                     Text(query.isEmpty ? "Nothing here yet." : "Nothing matches \u{201C}\(query)\u{201D}.")
                         .font(.body).foregroundStyle(Theme.sub).padding(.top, 32)
                 }
@@ -253,12 +266,15 @@ struct ContentView: View {
                 }
             } else if scope == .oeis {
                 oeisRows
+            } else if scope == .lab {
+                labRows
             } else {
+                if scope == .proved { proofRows }
                 ForEach(findings) { f in
-                    FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: f.id == currentFinding?.id).tag(f.id)
+                    FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: proof == nil && f.id == currentFinding?.id).tag(f.id)
                 }
             }
-            if (scope == .reported ? reports.count : scope == .oeis ? 1 : findings.count) == 0 {
+            if shown == 0 {
                 Text(query.isEmpty ? "Nothing here yet." : "Nothing matches \u{201C}\(query)\u{201D}.")
                     .font(.body).foregroundStyle(Theme.sub).padding(.top, 32)
             }
@@ -270,13 +286,71 @@ struct ContentView: View {
         #endif
     }
 
+    var shown: Int {
+        switch scope {
+        case .reported: return reports.count
+        case .oeis: return 1
+        case .lab: return labs.count
+        case .proved: return proofs.count + findings.count
+        default: return findings.count
+        }
+    }
+
+    func has(_ parts: [String]) -> Bool { query.isEmpty || parts.contains { $0.localizedCaseInsensitiveContains(query) } }
+    var labs: [Lab] { Lab.allCases.filter { has([$0.title, $0.note]) } }
+    var proofs: [Proof] { scope == .proved ? store.proofs.filter { has([$0.title, $0.text, $0.level]) } : [] }
+    var lab: Lab? { labs.first { $0.id == picked } ?? labs.first }
+    var proof: Proof? { scope == .proved ? proofs.first { $0.id == picked } ?? (picked == nil || !findings.contains { $0.id == picked } ? proofs.first : nil) : nil }
+
+    func heading(_ s: String, top: CGFloat = 20) -> some View {
+        Text(s).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub).padding(.horizontal, 12).padding(.top, top).padding(.bottom, 6)
+    }
+
+    @ViewBuilder var labRows: some View {
+        ForEach(labs) { l in
+            Row(title: l.title, note: l.note, color: l.open ? Theme.orange : Theme.link, on: l == lab).tag(l.id).onTapGesture { picked = l.id; reading = true }
+        }
+    }
+
+    @ViewBuilder var proofRows: some View {
+        ForEach(["Proved", "Checked against known results"], id: \.self) { g in
+            let group = proofs.filter { $0.group == g }
+            if !group.isEmpty {
+                heading(g, top: g == proofs.first?.group ? 0 : 20)
+                ForEach(group) { p in Row(title: p.title, note: p.level, color: p.color, on: p.id == proof?.id).tag(p.id).onTapGesture { picked = p.id; reading = true } }
+            }
+        }
+        if !findings.isEmpty { heading("In the ledger", top: proofs.isEmpty ? 0 : 20) }
+    }
+
+    /// A search asks OEIS itself; with no search, your threads come first, then what is new there.
     @ViewBuilder var oeisRows: some View {
+        if query.isEmpty { mineRows } else {
+            ForEach(finder.found) { s in SequenceRow(s: s, on: s.id == sequence?.id).tag(s.id).onTapGesture { finder.leave(); picked = s.id; reading = true } }
+            if finder.busy { HStack(spacing: 10) { if !Scroll<EmptyView>.flat { ProgressView().controlSize(.small) }; Text("Asking OEIS").font(.system(size: 13)).foregroundStyle(Theme.sub) }.padding(12) }
+            else if finder.more { Button("Show more") { finder.next() }.buttonStyle(.plain).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.link).padding(12) }
+            else if finder.failed { Button("OEIS didn\u{2019}t answer. Try again") { finder.look(query) }.buttonStyle(.plain).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.link).padding(12) }
+            else if finder.found.isEmpty { Text("OEIS has nothing for that.").font(.system(size: 14)).foregroundStyle(Theme.sub).padding(12) }
+        }
+    }
+
+    var sequence: Entry? {
+        finder.trail.last ?? (query.isEmpty ? finder.recent.first { $0.id == picked } : finder.found.first { $0.id == picked } ?? finder.found.first)
+    }
+
+    @ViewBuilder var mineRows: some View {
         let talks = talks
         ForEach(talks) { t in
-            TalkRow(t: t, on: t.id == (picked ?? talks.first?.id)).tag(t.id).onTapGesture { picked = t.id; reading = true }
+            TalkRow(t: t, on: t.id == (picked ?? talks.first?.id)).tag(t.id).onTapGesture { finder.leave(); picked = t.id; reading = true }
         }
         Row(title: OEIS.author, note: "Your profile", color: Theme.link, on: picked == "oeis/profile" || (picked == nil && talks.isEmpty))
-            .tag("oeis/profile").onTapGesture { picked = "oeis/profile"; reading = true }
+            .tag("oeis/profile").onTapGesture { finder.leave(); picked = "oeis/profile"; reading = true }
+        Row(title: "More on OEIS", note: "Send one in, plots, music, index", color: Theme.link, on: picked == "oeis/more")
+            .tag("oeis/more").onTapGesture { finder.leave(); picked = "oeis/more"; reading = true }
+        if !finder.recent.isEmpty {
+            heading("New on OEIS")
+            ForEach(finder.recent) { s in SequenceRow(s: s, on: s.id == picked).tag(s.id).onTapGesture { finder.leave(); picked = s.id; reading = true } }
+        }
     }
 
     var talks: [Talk] {
@@ -285,7 +359,17 @@ struct ContentView: View {
 
     var detailColumn: some View {
         Group {
-            if scope == .oeis {
+            if scope == .lab {
+                if let lab { LabDetail(lab: lab, gene: store.gene).id(lab.id) } else { Spacer() }
+            } else if let p = proof {
+                ProofDetail(p: p).id(p.id)
+            } else if scope == .oeis, let s = sequence {
+                SequenceDetail(s: s, finder: finder).id(s.id)
+            } else if scope == .oeis, !query.isEmpty {
+                Spacer()
+            } else if scope == .oeis, picked == "oeis/more" {
+                ToolsDetail()
+            } else if scope == .oeis {
                 if let t = picked == "oeis/profile" ? nil : talks.first(where: { $0.id == picked }) ?? talks.first { TalkDetail(t: t).id(t.id) } else { ProfileDetail() }
             } else
             if scope == .reported {
@@ -303,7 +387,7 @@ struct ContentView: View {
 }
 
 extension Scope {
-    static let library: [Scope] = [.all, .reported, .oeis, .proved, .candidates]
+    static let library: [Scope] = [.all, .reported, .oeis, .proved, .candidates, .lab]
     var icon: String {
         switch self {
         case .all: return "tray.full"
@@ -311,6 +395,7 @@ extension Scope {
         case .oeis: return "bubble.left.and.bubble.right"
         case .proved: return "checkmark.seal"
         case .candidates: return "sparkles"
+        case .lab: return "slider.horizontal.3"
         case let .lane(l): return Theme.glyph(l)
         }
     }
@@ -323,6 +408,7 @@ struct ListHeader: View {
     let scope: Binding<Scope>?   // set when the sidebar is hidden: the title becomes the menu
     let newest: Binding<Bool>?   // nil where the order is fixed
     @Binding var query: String
+    var prompt = "Search"
     @EnvironmentObject var store: Store
     @FocusState private var typing: Bool
 
@@ -355,10 +441,10 @@ struct ListHeader: View {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").font(.system(size: 13)).foregroundStyle(Theme.sub)
                 if Scroll<EmptyView>.flat {
-                    Text(query.isEmpty ? "Search" : query).font(.system(size: 14)).foregroundStyle(query.isEmpty ? Theme.sub : Theme.text)
+                    Text(query.isEmpty ? prompt : query).font(.system(size: 14)).foregroundStyle(query.isEmpty ? Theme.sub : Theme.text)
                     Spacer()
                 } else {
-                    TextField("Search", text: $query).textFieldStyle(.plain).font(.system(size: 14)).focused($typing)
+                    TextField(prompt, text: $query).textFieldStyle(.plain).font(.system(size: 14)).focused($typing)
                         .onAppear {  // a window gives its first text field the keyboard; leave it alone until someone asks
                             DispatchQueue.main.async { typing = false }
                         }

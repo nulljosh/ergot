@@ -4,7 +4,7 @@
 
 ## Next steps, in order
 
-1. **Submit the two ready OEIS entries.** Two slots are open. The A332717 b-file goes first (`cs/b332717.txt`), then the triangular antiferromagnet sequence (`docs/oeis/triangular-antiferromagnet.md`).
+1. **Watch the three OEIS reviews.** A399346, A332717 (b-file) and A400776 (the triangular antiferromagnet) were all in review on 2026-12-13. Answer editors when they write.
 2. **Send the 15 trial notes.** ClinicalTrials.gov said to write to each trial's own contact. Draft them from `medicine/docs/SDSE-NOTE.md`; Joshua sends.
 3. **Write one result up for outside readers.** The best candidate is the 5-state running times (A402754), as a short arXiv note with the code and both counts.
 4. **Get the app to TestFlight** under the new name and icon.
@@ -70,7 +70,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 - [ ] **CS:** machine-check R(4) = 79 and A004147(4) in Lean. BB(4) = 107 is not yet proved in Lean here, and the 4-state tree is far larger, so it needs the symmetry weights proved sound first.
 - [ ] **CS:** an independent count of the 5-state halters past step 2000 that does not use halters.c deciders (now only argued complete by A004147(5) minus the two-program count to 2000).
 - [ ] **Biology:** after the held-out benchmark, predict the effect class of every HBB substitution and score it only against held-out ClinVar records.
-- [ ] **Physics:** the triangular antiferromagnet sequence (6, 42, 42, 3630, ...) is written up for OEIS in `docs/oeis/triangular-antiferromagnet.md`. Joshua got the summary on 2026-12-07, no reading left for him. It goes ahead of the square-lattice 3x3 and 4x4 rows, which are two finite rows and a weaker entry.
+- [x] **Physics:** the triangular antiferromagnet sequence (6, 42, 42, 3630, ...) was submitted as A400776 on 2026-12-13 from `docs/oeis/triangular-antiferromagnet.md`. Joshua got the summary on 2026-12-07, no reading left for him. It goes ahead of the square-lattice 3x3 and 4x4 rows, which are two finite rows and a weaker entry.
 - [ ] **Physics (Joshua or a browser):** read Wei, Lu and Ke, J. Math. 2022, DOI 10.1155/2022/4120166 (hexagon torus matchings by Pfaffians), the 2006 CPC triangular enumeration paper, and Fee and Granville 1991 / Ford and Jha 1993 on Wendt. All block scripts. They decide whether the triangular formula and the 2n+1 bound are new (the OEIS and arXiv pass of 2026-10-27 found neither).
 - [x] **Physics** (2026-12-13, `torus_check.py matrices`): an independent Pfaffian (four-determinant) count of the honeycomb torus matchings by parity class for n up to 8, as a check on step 4 of TRIANGULAR.md that does not use the closed form.
 - [ ] **Chemistry:** extend the A000628 check past its 38 published terms with a brute force of steric unrooted trees, since the formula has only the b-file behind it there.

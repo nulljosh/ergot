@@ -14,6 +14,8 @@
 - **Keeps a ledger.** Every result is listed with how strong its evidence is, including the ones that failed.
 - **Explains itself.** Press "Explain it simply" on any result and pick a reader's age from 5 to 80.
 - **Follows up.** The app shows whether OEIS and ClinicalTrials.gov have acted on what the lab reported, and which OEIS editors are waiting for a reply.
+- **Searches OEIS.** The app looks up any sequence by its terms, words or number, with its plot, formulas and programs.
+- **Lets you try it.** Collatz, Goldbach, a logic puzzle and a real gene, on the [site](https://ergot.jaybulb.com/math/) and in the app.
 
 ## What it has found
 

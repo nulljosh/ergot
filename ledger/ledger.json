@@ -2319,5 +2319,107 @@
    "file": "ledger/part-3.md",
    "id": "2026-10-26-medicine-16"
   }
+ ],
+ "proofs": [
+  {
+   "group": "Proved",
+   "level": "Written proof · candidate",
+   "title": "Frustrated magnets, counted exactly",
+   "text": "Put magnets on a triangle grid that wraps around like a donut, each wanting to point opposite its neighbours. No arrangement can please every triangle, so there are huge numbers of equally good ones. An exact formula gives how many, for any grid size. We proved it on our own, then found Jiang and Hou had published it in November 2026. It runs in milliseconds where counting by hand takes hours. Its pieces turn out to be Wendt's determinant, a number studied for over a century in work on Fermat's Last Theorem. That link is the candidate: we have not found it anywhere else.",
+   "links": [
+    {
+     "name": "Proof and checks",
+     "url": "https://github.com/nulljosh/ergot/blob/main/physics/TRIANGULAR.md"
+    },
+    {
+     "name": "Referee report",
+     "url": "https://github.com/nulljosh/ergot/blob/main/physics/REVIEW.md"
+    }
+   ]
+  },
+  {
+   "group": "Proved",
+   "level": "Written proof · likely known",
+   "title": "A prime hidden in the count",
+   "text": "When 2n+1 is a prime number, that prime divides the n by n magnet count again and again, at least ceil(n/2) - 1 times. Checked for every case up to n = 120 and proved for all n. It probably follows from classical results about Wendt's determinant, so we treat it as a corollary, not a discovery.",
+   "links": [
+    {
+     "name": "The argument",
+     "url": "https://github.com/nulljosh/ergot/blob/main/physics/TRIANGULAR.md#divisibility-theorem-with-written-proof"
+    }
+   ]
+  },
+  {
+   "group": "Proved",
+   "level": "Decided by code · reproduces 1965 and 1983",
+   "title": "The 3- and 4-state Busy Beavers are 21 and 107 steps",
+   "text": "Among all tiny computers with three states, the longest-running one that still stops runs 21 steps and writes 6 ones. Our program settles every machine: each one either stops within 21 steps or is proved to run forever by a decider that cannot be fooled. This matches Lin and Rado's 1965 result. Four states works the same way: the record is 107 steps and 13 ones, matching Brady's 1983 result. The last 27 four-state machines fell to small automata that describe every tape the machine can ever reach.",
+   "links": [
+    {
+     "name": "Code and tests",
+     "url": "https://github.com/nulljosh/ergot/tree/main/cs"
+    }
+   ]
+  },
+  {
+   "group": "Proved",
+   "level": "Machine-checked in Lean",
+   "title": "Some Collatz starts always drop",
+   "text": "Collatz: halve even numbers, triple odd ones and add one. For every start above 1 of the form 4k+1, and every start of the form 32k+11 or 32k+23, the sequence falls below where it began. Lean, a proof checker, verified all three for every k, with no assumptions beyond the standard ones. This says nothing about the full Collatz problem, which stays open.",
+   "links": [
+    {
+     "name": "Lean file",
+     "url": "https://github.com/nulljosh/ergot/blob/main/math/proofs/Noema.lean"
+    }
+   ]
+  },
+  {
+   "group": "Checked against known results",
+   "level": "Exact counts",
+   "title": "Magnets on a square grid",
+   "text": "Every arrangement of grids up to 10 by 10 counted exactly, matching Kaufman's 1949 formula to 16 digits.",
+   "links": [
+    {
+     "name": "Physics lane",
+     "url": "https://github.com/nulljosh/ergot/tree/main/physics"
+    }
+   ]
+  },
+  {
+   "group": "Checked against known results",
+   "level": "Exact counts",
+   "title": "Molecules from carbon",
+   "text": "How many alkanes you can build from 1 to 100 carbon atoms, two ways, matching the published list exactly.",
+   "links": [
+    {
+     "name": "Chemistry lane",
+     "url": "https://github.com/nulljosh/ergot/tree/main/chemistry"
+    }
+   ]
+  },
+  {
+   "group": "Checked against known results",
+   "level": "Exact counts",
+   "title": "The Collatz residue tree",
+   "text": "Which starting remainders are still unsettled after m doubling steps, to m = 24, matching two published sequences.",
+   "links": [
+    {
+     "name": "Math lane",
+     "url": "https://github.com/nulljosh/ergot/tree/main/math"
+    }
+   ]
+  },
+  {
+   "group": "Checked against known results",
+   "level": "Recomputed",
+   "title": "Aspirin after a heart attack",
+   "text": "The ISIS-2 trial's headline numbers redone from its own raw counts. They match, apart from one uncertainty figure the paper's own range does not support.",
+   "links": [
+    {
+     "name": "Medicine lane",
+     "url": "https://github.com/nulljosh/ergot/tree/main/medicine"
+    }
+   ]
+  }
  ]
 }
