@@ -43,6 +43,20 @@ final class ErgotTests: XCTestCase {
         XCTAssertFalse(rows[0].matches("zzzz-not-in-any-row"))
     }
 
+    // The app's own path to the explain service, run only when asked: TEST_RUNNER_LIVE=1 TEST_RUNNER_LEDGER=<ledger.json>
+    @MainActor func testLiveExplain() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["LIVE"] != nil else { throw XCTSkip("set TEST_RUNNER_LIVE") }
+        let f = try JSONDecoder().decode(Ledger.self, from: Data(contentsOf: URL(fileURLWithPath: env["LEDGER"]!))).rows.first { $0.title.hasPrefix("Ages posted") }!
+        let text = try await Store.explain(f, age: 10)
+        XCTAssertGreaterThan(text.count, 100)
+        do { _ = try await Store.explain(f, age: 3); XCTFail("age 3 was accepted") } catch let e as Store.Refusal { XCTAssertTrue(e.message.contains("5 to 99"), e.message) }
+        let store = Store(preview: [], findings: [f])
+        let through = await store.refresh()
+        XCTAssertTrue(through); XCTAssertGreaterThan(store.findings.count, 100)
+        XCTAssertFalse(store.talks.isEmpty); XCTAssertFalse(store.profile?.bio.isEmpty ?? true)
+    }
+
     func testOEISNotes() throws {
         func note(_ d: String, _ t: String, _ u: String, _ x: String) -> String { "<div class=discussnote>\n<div class=date>\(d)</div>\n <div class=time>\(t)</div>\n<pre class=note><span class=user>\(u)</span>: \(x)</pre></div>" }
         let now = ISO8601DateFormatter().date(from: "2026-12-13T12:00:00Z")!

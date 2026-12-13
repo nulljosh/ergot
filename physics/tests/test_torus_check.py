@@ -39,5 +39,20 @@ class TorusCheckTest(unittest.TestCase):
             self.assertEqual(positive, [(n % 2, n % 2)], n)
 
 
+    def test_row_count_equals_the_full_list(self):
+        """The row-by-row count gives the same four classes as listing every matching."""
+        for n in (2, 3, 4, 5):
+            self.assertEqual({k: v for k, v in torus_check.by_rows(n).items() if v}, torus_check.classes(n), n)
+
+    def test_the_matrices_themselves_to_8(self):
+        """det K(s, t) from the bond list, with no closed form, against the row count and the transfer matrix."""
+        for n in range(2, 9):
+            det, rows = torus_check.from_matrices(n), torus_check.by_rows(n)
+            self.assertEqual({k: abs(v) for k, v in det.items()}, rows, n)
+            sign = (-1) ** n
+            self.assertEqual([k for k, v in det.items() if sign * v > 0], [(n % 2, n % 2)], n)
+            self.assertEqual(2 * rows[(n % 2, n % 2)], torus_check.no_mono_triangle_count(n), n)
+
+
 if __name__ == '__main__':
     unittest.main()
