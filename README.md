@@ -51,6 +51,10 @@ python3 -m unittest discover -s tests
 
 The rest of the repo: [`ledger/`](ledger) holds the results, [`landing/`](landing) the website, [`macos/`](macos) the app, [`brand/`](brand/BRAND.md) the mark and colours, [`docs/`](docs) the notes, and [`roadmap.md`](roadmap.md) what comes next.
 
+## Use it from Claude
+
+Open this repo in Claude Code and it offers the `ergot` MCP server ([`mcp/`](mcp)). It searches the ledger and reads OEIS comments, so you can ask "who is waiting on me?" and get a draft reply. It never posts: you send the reply yourself.
+
 ## Why the name
 
 Ergot is the dark spur a fungus leaves where a grain of rye should be. Miss it and the bread makes you sick. Find it and it makes medicine. This lab looks for the odd grain in published data.

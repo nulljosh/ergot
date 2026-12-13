@@ -73,7 +73,7 @@ struct Talk: Identifiable {
     let notes: [Note]
     let status: Status
     var id: String { "oeis/" + seq }
-    var waiting: Bool { OEIS.waiting(notes) }
+    var waiting: Bool { status != .accepted && OEIS.waiting(notes) }  // once accepted, nobody is waiting
     var last: Note? { notes.last { $0.user != OEIS.robot } }
 }
 

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ergot": {
+      "command": "python3",
+      "args": [
+        "mcp/ergot_mcp.py"
+      ]
+    }
+  }
+}
