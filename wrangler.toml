@@ -12,3 +12,6 @@ routes = [
 directory = "dist"
 binding = "ASSETS"
 run_worker_first = true
+
+[ai]
+binding = "AI"

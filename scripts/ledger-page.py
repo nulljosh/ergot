@@ -8,6 +8,7 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,16 +24,23 @@ def rich(text):
 
 
 def row(r):
+    """One result. data-id and data-len are what the explain service needs to find the same row."""
     parts = [('Claim', r['claim']), ('Evidence', r['level']), ('How it was checked', r['check']), ('Literature', r['literature']), ('Status', r['status'])]
     body = ''.join('<dt>%s</dt><dd>%s</dd>' % (k, rich(v)) for k, v in parts if v)
     links = ''.join('<a href="%s">%s</a>' % (html.escape(i['url']), html.escape(i['id'])) for i in r['ids'])
-    return ('<details class="row" data-lane="%s" data-kind="%s"><summary><i class="lg" style="--g: url(../brand/glyphs/%s.svg)" aria-hidden="true"></i>'
+    return ('<details class="row" data-lane="%s" data-kind="%s" data-id="%s" data-len="%d"><summary><i class="lg" style="--g: url(../brand/glyphs/%s.svg)" aria-hidden="true"></i>'
             '<span class="rt">%s</span><span class="rk">%s</span></summary><dl>%s</dl>%s</details>'
-            % (r['lane'], r['kind'], r['lane'], rich(r['title'].replace('`', '')), KINDS[r['kind']], body, '<p class="src">%s</p>' % links if links else ''))
+            % (r['lane'], r['kind'], html.escape(r['id']), len(r['claim'].encode('utf-16-le')) // 2, r['lane'], rich(r['title'].replace('`', '')), KINDS[r['kind']], body, '<p class="src">%s</p>' % links if links else ''))
 
 
 def options(names, seen):
     return ''.join('<option value="%s">%s</option>' % (k, v) for k, v in names.items() if k in seen)
+
+
+def by_count(rows):
+    """Field names, the busiest field first."""
+    n = Counter(r['lane'] for r in rows)
+    return {k: LANES[k] for k in sorted(LANES, key=lambda k: (-n[k], k))}
 
 
 def page():
@@ -42,7 +50,7 @@ def page():
     foot = rest.split('</main>')[1]
     head = head.replace('<title>Ergot Proofs</title>', '<title>Ergot Ledger</title>').replace('href="./">Proofs', 'href="../proofs/">Proofs').replace('href="../ledger/"', 'href="./"')
     head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>Every claim the lab has made, with its evidence, its check and its status.', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="ledger.css?v=1">\n<script src="ledger.js?v=1" defer></script>\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="ledger.css?v=2">\n<script src="ledger.js?v=2" defer></script>\n</head>')
     foot = foot.replace('href="./">Proofs', 'href="../proofs/">Proofs').replace('href="../ledger/"', 'href="./"')
     main = '''<main id="top">
 <section class="hero"><div class="wrap center">
@@ -59,7 +67,7 @@ def page():
 %s
   </div>
 </div></section>
-</main>''' % (len(rows), options(LANES, {r['lane'] for r in rows}), options(KINDS, {r['kind'] for r in rows}), '\n'.join(row(r) for r in rows))
+</main>''' % (len(rows), options(by_count(rows), {r['lane'] for r in rows}), options(KINDS, {r['kind'] for r in rows}), '\n'.join(row(r) for r in rows))
     return head + main + foot
 
 

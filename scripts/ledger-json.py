@@ -41,11 +41,17 @@ def kind(level):
 
 
 def title(claim):
-    """The claim's first sentence, cut at a word near 110 characters."""
-    first = re.split(r'(?<=[a-z0-9)])\. (?=[A-Z])', claim, maxsplit=1)[0].rstrip('.')
+    """The claim's first sentence without its code, cut at a clause (or a word) before 110 characters. A short label gives way to the next sentence."""
+    plain = re.sub(r'\s*\([^()]*`[^()]*\)', '', claim).replace('`', '')
+    parts = re.split(r'(?<=[a-z0-9)])\. (?=[A-Z])', plain, maxsplit=2)
+    first = parts[1] if len(parts) > 1 and len(parts[0]) <= 40 and 'study' in parts[0] else parts[0]
+    first = first.strip().rstrip('.')
+    if len(first) > 110 and first[:110].rfind('. ') > 40:  # a sentence that starts with a symbol, such as zeta(s)
+        first = first[:first[:110].rfind('. ')]
     if len(first) <= 110:
         return first
-    return first[:110].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    cut = max((m.start() for m in re.finditer(r'[,;:] | \(', first[:110])), default=0)  # end on a clause, not mid-phrase
+    return (first[:cut] if cut >= 40 else first[:110].rsplit(' ', 1)[0].rstrip(',;:')) + '…'
 
 
 def ids(text):

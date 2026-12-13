@@ -58,6 +58,24 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 .cell .label { margin-bottom: var(--sp-2); }
 .cell p:not(.label) { margin-top: var(--sp-2); color: var(--sub); }
 .cell b { display: block; margin-top: auto; padding-top: var(--sp-4); font-size: var(--t13); line-height: var(--lh13); font-weight: 600; color: var(--blue); }
+/* the other fields, folded away: one dropdown of slim rows, each opening to its study */
+.more { margin-top: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); text-align: left; overflow: hidden; }
+.more summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px 20px; cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid var(--sub); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.more[open] > summary::after, .field[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.more > summary { font-weight: 600; }
+.more summary:hover { background: color-mix(in srgb, var(--blue) 6%, transparent); }
+.more summary:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; border-radius: var(--r-card); }
+.field { border-top: 1px solid var(--line); }
+.field .lg { flex: none; width: 24px; height: 24px; margin: 0; }
+.field summary span { min-width: 0; color: var(--sub); font-size: var(--t15); line-height: 1.35; }
+.field summary b { display: block; color: var(--text); font-weight: 600; }
+.fbody { max-width: 620px; padding: 0 20px 20px 60px; color: var(--sub); }
+.fbody .viz { max-width: 420px; }
+.go { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--sp-2); font-size: var(--t15); font-weight: 600; color: var(--link); text-decoration: none; }
+@media (max-width: 600px) { .fbody { padding-left: 20px; } }
+@media (prefers-reduced-motion: reduce) { .more summary::after { transition: none; } }
 .src { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-3); }
 .src a { font-size: var(--t11); line-height: var(--lh11); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--sub); text-decoration: none; }
 .src a:hover { color: var(--blue); border-color: var(--blue); }
