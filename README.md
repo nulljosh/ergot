@@ -2,66 +2,57 @@
 
 # Ergot
 
-**Every claim, checked.** One lab for every STEM field. Each lane asks one exact question, computes it inside a fixed bound, then checks the answer a second way. [Open the site](https://ergot.jaybulb.com).
+**Every claim, checked.** A small open lab that asks exact questions across eleven fields, computes the answers, then checks them a second way.
 
-Ergot is the dark spur a fungus leaves where a grain of rye should be. Miss it and the bread makes you sick. Find it and it makes medicine. This lab looks for the odd grain in published data.
+[Website](https://ergot.jaybulb.com) · [Ledger](https://ergot.jaybulb.com/ledger/) · [Proofs](https://ergot.jaybulb.com/proofs/) · [Mac app](https://github.com/nulljosh/ergot/releases/latest)
 
-![How a claim moves through the lab](docs/architecture.svg)
+![The Ergot Mac app showing the ledger and one result](docs/app.png)
+
+## What it does
+
+- **Checks claims.** Each study has one question, a fixed limit and a second method that shares no code with the first.
+- **Keeps a ledger.** Every result is listed with how strong its evidence is, including the ones that failed.
+- **Explains itself.** Press "Explain it simply" on any result and pick a reader's age from 5 to 80.
+- **Follows up.** The app shows whether OEIS and ClinicalTrials.gov have acted on what the lab reported, and which OEIS editors are waiting for a reply.
 
 ## What it has found
 
 | Result | Where it stands |
 |---|---|
-| Three integer sequences extended, one new one added ([A386859](https://oeis.org/A386859), [A394183](https://oeis.org/A394183), [A332718](https://oeis.org/A332718), [A402754](https://oeis.org/A402754)) | Published in OEIS |
+| Three integer sequences extended and one added: [A386859](https://oeis.org/A386859), [A394183](https://oeis.org/A394183), [A332718](https://oeis.org/A332718), [A402754](https://oeis.org/A402754) | Published in OEIS |
 | Busy Beaver for 2 and 3 states, and for 2 states with 3 symbols | Proved in Lean |
-| Robin's inequality to 10^30, and the first ten thousand zeta zeros on the line | Finite check, not a proof of the Riemann hypothesis |
-| 61 confidence intervals on ClinicalTrials.gov with a lost minus sign, 292 standard errors filed as standard deviations | Reported to the registry |
+| Robin's inequality up to 10^30 | Finite check, not a proof of the Riemann hypothesis |
+| 61 confidence intervals with a lost minus sign and 292 standard errors filed as standard deviations on ClinicalTrials.gov | Confirmed cases reported to the registry |
 
-Every result, including the failures, is one row in [the ledger](ledger/ledger.md).
+## The fields
 
-## The lanes
-
-| Lane | What it studies |
+| Field | What it studies |
 |---|---|
-| [math](math) | Collatz, Goldbach, small SAT, and finite checks around the Riemann hypothesis |
-| [cs](cs) | Busy Beaver, the Placid Platypus sequence and other Turing machine counts |
-| [physics](physics) | Exact Ising energy counts on small grids, and nuclear data tables checked against each other |
-| [chemistry](chemistry) | Alkane and alcohol isomer counts |
-| [biology](biology) | Every one-base change in the human beta-globin gene |
-| [medicine](medicine) | Landmark trials recomputed, and registry results checked for contradictions |
-| [statistics](statistics) | Birthday problem and coupon collector, as exact fractions |
-| [astronomy](astronomy) | Kepler's third law on every planet in the NASA archive |
-| [earth](earth) | How often earthquakes of each size happen, from the USGS catalog |
-| [information](information) | The largest binary codes, by exhaustive search |
-| [ai](ai) | Published benchmark scores recounted from their own files |
+| [Computer science](cs) | Busy Beaver and other counts of small Turing machines |
+| [Medicine](medicine) | Landmark trials recomputed, and registry results that contradict themselves |
+| [Physics](physics) | Exact energy counts for small magnets, and nuclear data tables compared |
+| [Astronomy](astronomy) | Kepler's third law on every planet in the NASA archive |
+| [Math](math) | Collatz, Goldbach and finite checks around the Riemann hypothesis |
+| [Biology](biology) | Every one-base change in the human beta-globin gene |
+| [Chemistry](chemistry) | How many alkanes and alcohols can exist |
+| [Earth](earth) | How often earthquakes of each size happen |
+| [Information](information) | The largest binary codes, by exhaustive search |
+| [Statistics](statistics) | The birthday problem and coupon collector, as exact fractions |
+| [AI](ai) | Published benchmark scores recounted from their own files |
 
 ## Run it
 
-Plain Python, standard library only. Biology also needs Biopython, so use `uv`.
+Plain Python with no packages to install. Biology needs [uv](https://docs.astral.sh/uv/).
 
 ```sh
-git clone https://github.com/nulljosh/ergot && cd ergot
-cd math && python3 -m unittest discover -s tests
-cd ../biology && uv run python -m unittest discover -s tests
+git clone https://github.com/nulljosh/ergot && cd ergot/math
+python3 -m unittest discover -s tests
 ```
 
-## Find your way around
+The rest of the repo: [`ledger/`](ledger) holds the results, [`landing/`](landing) the website, [`macos/`](macos) the app, [`brand/`](brand/BRAND.md) the mark and colours, [`docs/`](docs) the notes, and [`roadmap.md`](roadmap.md) what comes next.
 
-| Folder | What is in it |
-|---|---|
-| `math/` to `ai/` | One folder per lane: code, data, tests and a README |
-| [`ledger/`](ledger) | Every result and its claim level, plus the JSON the site and app read |
-| [`docs/`](docs) | OEIS drafts, research notes and the loop handoff |
-| [`landing/`](landing) | The site. `deploy.sh` tests every lane, then builds and deploys it |
-| [`macos/`](macos) | The Mac and iPhone app, in SwiftUI |
-| [`brand/`](brand/BRAND.md) | The mark, colours, type and diagrams |
-| [`roadmap.md`](roadmap.md) | What is next |
+## Why the name
 
-## The rules
+Ergot is the dark spur a fungus leaves where a grain of rye should be. Miss it and the bread makes you sick. Find it and it makes medicine. This lab looks for the odd grain in published data.
 
-1. Say how far a check went. A finite check is never a proof.
-2. Two methods that share no code must agree.
-3. Search the literature before calling anything new.
-4. Keep the failures.
-
-Apache 2.0 licensed. Independent, not affiliated with Anthropic or Apple.
+Apache 2.0.

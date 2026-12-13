@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ergot Privacy</title>
-<meta name="description" content="Ergot collects nothing. The Mac app reads public pages and stores nothing.">
+<meta name="description" content="Ergot collects nothing. The Mac app reads public pages and stores nothing of yours.">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -34,10 +34,11 @@
   <p>The app reads public pages and keeps nothing:</p>
   <ul>
     <li>The lab's ledger and list of reported results, from github.com.</li>
-    <li>The status of the lab's sequence edits, from oeis.org.</li>
+    <li>The status of the lab's sequence edits, its public profile and the comments on them, from oeis.org.</li>
     <li>The results tables the lab reported, from clinicaltrials.gov.</li>
   </ul>
-  <p>Those requests carry no identifier of yours. They are made when the app opens and every half hour while it stays open. Nothing is written to disk beyond what macOS caches for any network request.</p>
+  <p>Those requests carry no identifier of yours. They are made when the app opens and every half hour while it stays open. The app keeps no copy of them.</p>
+  <p>You can sign in to OEIS inside the app to answer an editor. You do that on OEIS's own page, and the app never sees your password. The sign-in stays on your Mac until you press Sign out.</p>
 
   <h2>This website</h2>
   <p>The site is served by Cloudflare, which counts page views without cookies. No form on the site collects personal information.</p>

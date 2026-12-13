@@ -1,13 +1,33 @@
 // Old domains move to ergot.jaybulb.com for good; /api/plain explains one ledger row in plain English; the rest is the static site in dist/.
 const HOME = 'https://ergot.jaybulb.com';
-const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-const VERSION = 1; // raise it when the prompt changes, so old answers stop being served
+const MODEL = '@cf/openai/gpt-oss-120b';
+const VERSION = 3; // raise it when the prompt changes, so old answers stop being served
 
-const RULES = `You explain one research result from a lab's ledger in plain English.
-Write at most 110 words of plain text: no markdown, no lists, no greeting, and do not mention the reader or their age.
-Use only what the record says. Add no facts, names, numbers or uses that are not in it.
-Never make the result sound stronger than its evidence level. If it is a finite check or a computation, say it was checked that far, and never call it a proof.
-If it reproduces known work, say so. Use short sentences and everyday words, and explain any technical word you must keep.`;
+const RULES = `You explain one research result from a lab's ledger in plain English, for a reader of the age given.
+
+First work out the outcome: what was asked, and was the answer yes, no, or only so far? Say that outcome in the first sentence or two. Then say how it was checked and how sure the lab is.
+
+Accuracy comes before everything else:
+- Use only what the record says. Add no facts, causes, names or uses that are not in it.
+- A negative result must read as negative. If an idea was tested and did not hold up, say it did not hold up, and do not present the suspicion as a finding.
+- If it was checked over a range or a set of cases, say it held there, and that this does not settle the rest. Never call that a proof.
+- If the evidence level says machine-checked or a written proof, say it is proved, for exactly what the record covers.
+- If it repeats known work, say so. If it may be new, say nobody outside the lab has confirmed it yet.
+- Leave out any detail you cannot explain correctly.
+
+Style: at most 110 words, plain text, no markdown, no lists, no greeting. Do not mention the reader or their age. Use short sentences. For a young child use everyday words and one simple comparison. For an adult use normal adult prose. Do not define a word by repeating it.`;
+
+const CHECK = `You check a plain-English explanation of a research result against the lab's record. Be strict.
+Go through it sentence by sentence. Each fact, number, unit and cause must be stated in the record. These are failures:
+- the main outcome is missing, or a mostly negative result reads as a positive one, or a suspicion reads as a finding;
+- a number is attached to the wrong thing (396 means, not 396 days);
+- a check over a range or some cases is called a proof, or a proof is called only a partial check;
+- a reason, name, use or comparison is presented as fact but is not in the record.
+A simple comparison offered as a comparison is fine. Leaving details out is fine.
+Reply with the single word PASS if nothing fails. Otherwise reply with FAIL and then, in one or two sentences, what is wrong.`;
+
+/** The answer's text, without the model's own reasoning. */
+const said = (out) => (out.output || []).filter((o) => o.type === 'message').flatMap((o) => o.content || []).map((c) => c.text || '').join('').trim();
 
 const reply = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=2592000' : 'no-store' },
@@ -33,11 +53,16 @@ async function plain(request, env, ctx, url) {
   let text = '';
   try {
     const record = { claim: row.claim, evidence_level: row.level, how_it_was_checked: row.check, literature: row.literature, status: row.status };
-    const out = await env.AI.run(MODEL, {
-      messages: [{ role: 'system', content: RULES }, { role: 'user', content: `Reader's age: ${years}\nRecord:\n${JSON.stringify(record)}` }],
-      max_tokens: 300, temperature: 0.2,
-    });
-    text = String(out.response || '').trim();
+    const about = `Record:\n${JSON.stringify(record)}`, ask = `Reader's age: ${years}\n${about}`;
+    const run = async (instructions, input, effort) => said(await env.AI.run(MODEL, { instructions, input, reasoning: { effort }, max_output_tokens: 2500 }));
+    let wrong = '';
+    for (let go = 0; go < 3 && !text; go++) { // written once, checked separately, rewritten if the check finds a fault
+      const draft = await run(RULES, wrong ? `${ask}\n\nAn earlier version was rejected: ${wrong}\nWrite it again without that fault.` : ask, 'medium');
+      if (!draft) continue;
+      const verdict = await run(CHECK, `${about}\n\nExplanation:\n${draft}`, 'high');
+      if (/^PASS\b/.test(verdict)) text = draft; else wrong = verdict.replace(/^FAIL[:\s]*/, '').slice(0, 400);
+    }
+    if (!text) { console.log('explain rejected', id, years, wrong); return reply(422, { error: 'No explanation passed our check for this one. Read the claim below.' }); }
   } catch (e) { console.log('explain failed', e.message); }
   if (!text) return reply(502, { error: 'The explanation could not be written. Try again in a minute.' });
   const done = reply(200, { text });

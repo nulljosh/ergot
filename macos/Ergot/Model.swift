@@ -1,5 +1,16 @@
 import Foundation
 
+/// Addresses come from a file on the internet, so a bad one must never crash the app or open anything but a web page.
+enum Link {
+    static func safe(_ s: String) -> URL? { URL(string: s).flatMap { $0.scheme == "https" && $0.host != nil ? $0 : nil } }
+    static func part(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-_./"))) ?? "" }
+    static func repo(_ file: String) -> URL { safe("https://github.com/nulljosh/ergot/blob/main/" + part(file)) ?? URL(string: "https://github.com/nulljosh/ergot")! }
+}
+
+enum Days {
+    static let iso: DateFormatter = { let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX"); return f }()
+}
+
 /// One row of ../ledger/discoveries.json: a result, its claim level, and where it went outside the lab.
 struct Discovery: Decodable, Identifiable, Hashable {
     let id, lane, title, plain, level, date, source: String
@@ -16,7 +27,8 @@ struct Finding: Decodable, Identifiable, Hashable {
     /// The six claim classes, strongest first; `kind` is one of them.
     static let kinds = ["machine-checked", "written", "candidate", "literature", "observed", "note"]
 
-    var source: URL { URL(string: "https://github.com/nulljosh/ergot/blob/main/\(file)")! }
+    var source: URL { Link.repo(file) }
+    var day: Date? { Days.iso.date(from: date) }
 
     func matches(_ q: String) -> Bool {
         q.isEmpty || [title, claim, lane, level, check, literature, status].contains { $0.localizedCaseInsensitiveContains(q) }
@@ -27,9 +39,55 @@ struct Finding: Decodable, Identifiable, Hashable {
 /// An identifier named in a ledger row (OEIS A-number, NCT, PMID, PMC, DOI, arXiv), with its public page.
 struct Ref: Decodable, Hashable {
     let kind, id, url: String
+    var page: URL? { Link.safe(url) }
     var name: String {
         ["oeis": "OEIS", "nct": "ClinicalTrials.gov", "pmid": "PubMed", "pmc": "PubMed Central", "doi": "DOI",
          "arxiv": "arXiv"][kind] ?? kind
+    }
+}
+
+/// Which findings to show first. Deterministic, and every term is something a reader would name.
+enum Rank {
+    static let weight = ["machine-checked": 5.0, "candidate": 4.5, "written": 4.0, "literature": 2.5, "observed": 2.0, "note": 0.5]
+
+    /// Strong or new evidence first, a lift for results that went outside the lab, and up to two points for being recent.
+    static func score(_ f: Finding, reported: Set<String>, now: Date = Date()) -> Double {
+        let age = f.day.map { max(0, now.timeIntervalSince($0) / 86_400) } ?? 365
+        let out = f.ids.contains { reported.contains($0.id) } ? 1.5 : 0
+        let chore = f.title.range(of: #"\b(chunks?|report (sent|drafted|readied)|re-?run)\b"#, options: [.regularExpression, .caseInsensitive]) != nil ? 3.0 : 0
+        return (weight[f.kind] ?? 1) + out + 2 * exp(-age / 45) - chore
+    }
+
+    /// Every word must appear somewhere; an exact id counts most, then the title, then the claim. Nil when a word is missing.
+    static func match(_ f: Finding, _ query: String) -> Double? {
+        var total = 0.0
+        for w in query.lowercased().split(separator: " ").map(String.init) {
+            if f.ids.contains(where: { $0.id.lowercased() == w }) { total += 12 }
+            else if f.title.lowercased().contains(w) { total += 6 }
+            else if f.claim.lowercased().contains(w) { total += 2 }
+            else if f.matches(w) || Theme.laneName(f.lane).lowercased().contains(w) { total += 1 }
+            else { return nil }
+        }
+        return total
+    }
+
+    /// Best first. With `mix`, a field that just had several turns waits, so one busy field can't fill the first screen.
+    static func sort(_ all: [Finding], query: String, reported: Set<String>, newest: Bool, mix: Bool = false, now: Date = Date()) -> [Finding] {
+        let hits = all.enumerated().compactMap { i, f in match(f, query).map { (i: i, f: f, s: newest ? 0 : $0 + score(f, reported: reported, now: now)) } }
+        if newest { return hits.sorted { $0.f.date != $1.f.date ? $0.f.date > $1.f.date : $0.i < $1.i }.map(\.f) }
+        var rest = hits.sorted { $0.s != $1.s ? $0.s > $1.s : $0.i < $1.i }
+        guard mix, query.isEmpty else { return rest.map(\.f) }
+        var out: [Finding] = []
+        while !rest.isEmpty {
+            let recent = out.suffix(4).map(\.lane)
+            var best = 0, top = -Double.infinity
+            for (k, h) in rest.enumerated() {
+                let s = h.s - 1.2 * Double(recent.filter { $0 == h.f.lane }.count)
+                if s > top { (best, top) = (k, s) }
+            }
+            out.append(rest.remove(at: best).f)
+        }
+        return out
     }
 }
 
@@ -49,13 +107,13 @@ struct Watch: Decodable, Hashable {
     var name: String { kind == "oeis" ? "OEIS \(seq ?? "")" : "ClinicalTrials.gov \(nct ?? "")" }
 
     var page: URL {
-        kind == "oeis" ? URL(string: "https://oeis.org/\(seq ?? "")")!
-                       : URL(string: "https://clinicaltrials.gov/study/\(nct ?? "")?tab=results")!
+        kind == "oeis" ? URL(string: "https://oeis.org/\(Link.part(seq ?? ""))")!
+                       : URL(string: "https://clinicaltrials.gov/study/\(Link.part(nct ?? ""))?tab=results")!
     }
 
     var api: URL {
-        kind == "oeis" ? URL(string: "https://oeis.org/search?q=id:\(seq ?? "")&fmt=json")!
-                       : URL(string: "https://clinicaltrials.gov/api/v2/studies/\(nct ?? "")?fields=OutcomeMeasuresModule")!
+        kind == "oeis" ? URL(string: "https://oeis.org/search?q=id:\(Link.part(seq ?? ""))&fmt=json")!
+                       : URL(string: "https://clinicaltrials.gov/api/v2/studies/\(Link.part(nct ?? ""))?fields=OutcomeMeasuresModule")!
     }
 
     /// One line on what was sent or what is wrong, in plain words.
@@ -135,6 +193,10 @@ final class Store: ObservableObject {
     @Published var findings: [Finding] = []
     @Published var status: [String: Status] = [:]   // keyed by "discovery id/watch index"
     @Published var checked: Date?
+    @Published var notes: [String: [Note]] = [:]    // OEIS comments by sequence
+    @Published var profile: Profile?
+    private var busy = false
+    private var listKey = "", listed: [Finding] = []
 
     static let remote = URL(string: "https://raw.githubusercontent.com/nulljosh/ergot/main/ledger/discoveries.json")!
     static let remoteLedger = URL(string: "https://raw.githubusercontent.com/nulljosh/ergot/main/ledger/ledger.json")!
@@ -151,37 +213,77 @@ final class Store: ObservableObject {
         }
     }
 
-    /// Fields in the order the lab lists them, then any new one.
+    /// Fields by how many findings they hold, most first; ties go by name.
     var lanes: [String] {
-        let order = ["math", "cs", "physics", "chemistry", "medicine", "statistics", "biology", "astronomy", "earth",
-                     "information", "ai"]
-        let present = Set(findings.map(\.lane) + discoveries.map(\.lane))
-        return order.filter(present.contains) + present.subtracting(order).sorted()
+        let n = Dictionary(grouping: findings, by: \.lane).mapValues(\.count)
+        return Set(findings.map(\.lane) + discoveries.map(\.lane)).sorted { (n[$0] ?? 0, $1) > (n[$1] ?? 0, $0) }
+    }
+
+    struct Refusal: Error { let message: String }
+
+    /// A finding in plain English for a reader of the given age. The length guards against an id that now names another row.
+    nonisolated static func explain(_ f: Finding, age: Int) async throws -> String {
+        var c = URLComponents(string: "https://ergot.jaybulb.com/api/plain")!
+        c.queryItems = [URLQueryItem(name: "id", value: f.id), URLQueryItem(name: "age", value: "\(age)"), URLQueryItem(name: "len", value: "\(f.claim.utf16.count)")]
+        struct Reply: Decodable { let text, error: String? }
+        var req = URLRequest(url: c.url!)
+        req.timeoutInterval = 120  // it is written, then checked against the record, and sometimes written again
+        let (data, _) = try await session.data(for: req)
+        let reply = try JSONDecoder().decode(Reply.self, from: data)
+        if let text = reply.text { return text }
+        throw Refusal(message: reply.error ?? "That didn\u{2019}t load.")
     }
 
     func statuses(_ d: Discovery) -> [Status] { d.watch.indices.map { status["\(d.id)/\($0)"] ?? .checking } }
     func summary(_ d: Discovery) -> Status? { Check.summary(d.watch, statuses(d)) }
 
-    /// Pull the newest list from GitHub (the bundled copy stays if that fails), then check every watch once.
-    func refresh() async {
-        if let data = try? await Self.get(Self.remote), let c = try? JSONDecoder().decode(Catalog.self, from: data) {
+    /// Pull the newest list from GitHub, then check every watch and read the OEIS comments. Anything that fails keeps
+    /// what was there before. Returns false when nothing at all got through, so the caller can try again soon.
+    @discardableResult func refresh() async -> Bool {
+        guard !busy else { return true }
+        busy = true
+        defer { busy = false }
+        if let data = try? await Self.get(Self.remote), let c = try? JSONDecoder().decode(Catalog.self, from: data), !c.discoveries.isEmpty, c.discoveries != discoveries {
             discoveries = c.discoveries
         }
-        if let data = try? await Self.get(Self.remoteLedger), let l = try? JSONDecoder().decode(Ledger.self, from: data) {
+        if let data = try? await Self.get(Self.remoteLedger), let l = try? JSONDecoder().decode(Ledger.self, from: data), !l.rows.isEmpty, l.rows != findings {
+            listKey = ""
             findings = l.rows
         }
-        for d in discoveries { for i in d.watch.indices { status["\(d.id)/\(i)"] = .checking } }
         let drafts = (try? await Self.get(URL(string: "https://oeis.org/draft?user=Joshua%20Trommel")!)).map { String(decoding: $0, as: UTF8.self) }
-        let watches = discoveries.flatMap { d in d.watch.enumerated().map { ("\(d.id)/\($0.offset)", $0.element) } }
-        let results = await withTaskGroup(of: (String, Status).self) { group -> [(String, Status)] in
-            for (k, w) in watches { group.addTask { (k, await Self.check(w, drafts: drafts)) } }
-            var out: [(String, Status)] = []
-            for await r in group { out.append(r) }
-            return out
+        var watches = discoveries.flatMap { d in d.watch.enumerated().map { ("\(d.id)/\($0.offset)", $0.element) } }[...]
+        var got: [String: Status] = [:]
+        await withTaskGroup(of: (String, Status).self) { group in  // four at a time, so a public registry never sees a burst
+            for _ in 0..<4 { if let (k, w) = watches.popFirst() { group.addTask { (k, await Self.check(w, drafts: drafts)) } } }
+            for await (k, s) in group {
+                got[k] = s
+                if let (k, w) = watches.popFirst() { group.addTask { (k, await Self.check(w, drafts: drafts)) } }
+            }
         }
-        for (k, s) in results { status[k] = s }
-        checked = Date()
+        var next = status
+        for (k, s) in got where s != .offline || next[k] == nil || next[k] == .checking { next[k] = s }
+        if next != status { status = next }
+        for seq in Set(discoveries.flatMap(\.watch).filter { $0.kind == "oeis" }.compactMap(\.seq)).sorted() where OEIS.valid(seq) {
+            if let data = try? await Self.get(OEIS.history(seq)) { notes[seq] = OEIS.notes(String(decoding: data, as: UTF8.self)) }
+        }
+        if let data = try? await Self.get(OEIS.profile) { profile = Profile(name: OEIS.author, bio: OEIS.bio(String(decoding: data, as: UTF8.self))) }
+        let through = got.isEmpty || got.values.contains { $0 != .offline }
+        if through { checked = Date() }
+        return through
     }
+
+    /// The list for one screen, kept until something it depends on changes: a redraw asks for it several times.
+    func list(_ scope: Scope, query: String, newest: Bool) -> [Finding] {
+        let key = "\(scope)|\(newest)|\(query)|\(findings.count)|\(findings.first?.id ?? "")|\(discoveries.count)"
+        if key != listKey {
+            listKey = key
+            listed = Rank.sort(findings.filter(scope.holds), query: query, reported: reported, newest: newest, mix: !scope.isLane)
+        }
+        return listed
+    }
+
+    /// Results that also went to OEIS or a registry.
+    var reported: Set<String> { Set(discoveries.flatMap(\.watch).compactMap { $0.seq ?? $0.nct }) }
 
     nonisolated static func check(_ w: Watch, drafts: String?) async -> Status {
         guard let data = try? await get(w.api) else { return .offline }
@@ -192,11 +294,19 @@ final class Store: ObservableObject {
         return Check.ctgov(data, outcomes: w.outcomes ?? [], key: w.key ?? "", bad: w.bad ?? "")
     }
 
+    /// No cookies and nothing kept on disk; only https; and a reply too big to be one of ours is refused.
+    nonisolated static let session: URLSession = {
+        let c = URLSessionConfiguration.ephemeral
+        c.timeoutIntervalForRequest = 30
+        c.httpCookieStorage = nil
+        c.httpAdditionalHeaders = ["User-Agent": "Ergot/2.1 (+https://ergot.jaybulb.com)"]  // OEIS refuses blank agents
+        return URLSession(configuration: c)
+    }()
+
     nonisolated static func get(_ url: URL) async throws -> Data {
-        var req = URLRequest(url: url, timeoutInterval: 30)
-        req.setValue("Ergot/1.0 (+https://ergot.jaybulb.com)", forHTTPHeaderField: "User-Agent")  // OEIS refuses blank agents
-        let (data, response) = try await URLSession.shared.data(for: req)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        guard url.scheme == "https" else { throw URLError(.unsupportedURL) }
+        let (data, response) = try await session.data(from: url)
+        guard (response as? HTTPURLResponse)?.statusCode == 200, data.count < 12_000_000 else { throw URLError(.badServerResponse) }
         return data
     }
 }

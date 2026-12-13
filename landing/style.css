@@ -131,3 +131,5 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 }
 @media (pointer: coarse) { .nav a, .foot-cols a { display: inline-flex; align-items: center; min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .cell { transition: none; } }
+
+.film { display: block; width: 100%; max-width: 1120px; height: auto; margin: var(--sp-5, 40px) auto var(--sp-3); border: 1px solid var(--line); border-radius: 16px; background: #000f1e; }

@@ -43,11 +43,42 @@ final class ErgotTests: XCTestCase {
         XCTAssertFalse(rows[0].matches("zzzz-not-in-any-row"))
     }
 
-    // Renders the window to PNG without launching the app, for a look before anyone sees it.
-    // TEST_RUNNER_SHOT=<png> TEST_RUNNER_CATALOG=<discoveries.json> TEST_RUNNER_LEDGER=<ledger.json>
-    // optional TEST_RUNNER_SCOPE=reported|proved|candidates|<lane>, TEST_RUNNER_PICK=<id>, TEST_RUNNER_LOOK=light|dark,
-    // TEST_RUNNER_QUERY=<text>.
-    @MainActor func testShot() throws {
+    func testOEISNotes() throws {
+        func note(_ d: String, _ t: String, _ u: String, _ x: String) -> String { "<div class=discussnote>\n<div class=date>\(d)</div>\n <div class=time>\(t)</div>\n<pre class=note><span class=user>\(u)</span>: \(x)</pre></div>" }
+        let now = ISO8601DateFormatter().date(from: "2026-12-13T12:00:00Z")!
+        let a = note("Mon Dec 07", "23:01", "An Editor", "Is &#34;a(n) &lt;= 5&#34; clear?"), b = note("Tue Dec 08", "00:28", OEIS.author, "Yes"), r = note("Wed Dec 09", "02:00", OEIS.robot, "Reminder")
+        XCTAssertEqual(OEIS.notes(a + a, now: now).map(\.text), ["Is \"a(n) <= 5\" clear?"])
+        XCTAssertTrue(OEIS.waiting(OEIS.notes(a + r, now: now)))
+        XCTAssertFalse(OEIS.waiting(OEIS.notes(b + a + r, now: now)))
+        XCTAssertEqual(OEIS.notes(note("Thu Dec 18", "10:00", "x", "y"), now: now).first.map { Calendar(identifier: .gregorian).component(.year, from: $0.date) }, 2025)
+        XCTAssertEqual(OEIS.notes("<html>changed</html>", now: now), [])
+        XCTAssertEqual(OEIS.bio("<div class=\"mw-content-ltr mw-parser-output\" lang=\"en\"><p>A &amp; B</p></div>"), "A & B")
+        XCTAssertFalse(OEIS.valid("A1/../x"))
+    }
+
+    func testLinksAndWebSheetStaySafe() {
+        XCTAssertNil(Link.safe("file:///etc/passwd")); XCTAssertNil(Link.safe("javascript:alert(1)")); XCTAssertNil(Link.safe(""))
+        XCTAssertEqual(Link.repo("ledger/a b?.md").absoluteString, "https://github.com/nulljosh/ergot/blob/main/ledger/a%20b%3F.md")
+        for bad in ["http://oeis.org/login", "https://oeis.org.evil.com/", "https://evil.com/oeis.org", "https://notgithub.com/"] { XCTAssertFalse(WebSheet.allowed(URL(string: bad)!), bad) }
+        for good in ["https://oeis.org/login", "https://github.com/login"] { XCTAssertTrue(WebSheet.allowed(URL(string: good)!), good) }
+    }
+
+    func testRank() {
+        func f(_ id: String, _ kind: String, _ date: String, _ title: String, ids: [Ref] = []) -> Finding {
+            Finding(id: id, date: date, lane: "cs", title: title, claim: "claim", level: "", kind: kind, check: "", literature: "", status: "", file: "", ids: ids)
+        }
+        let now = Days.iso.date(from: "2026-12-13")!, ref = Ref(kind: "oeis", id: "A399346", url: "")
+        let all = [f("note", "note", "2026-12-12", "A note"), f("old", "observed", "2026-09-01", "Old"), f("proof", "machine-checked", "2026-10-28", "Proof"), f("new", "candidate", "2026-10-28", "Platypus", ids: [ref])]
+        let order = { (q: String, newest: Bool) in Rank.sort(all, query: q, reported: ["A399346"], newest: newest, now: now).map(\.id) }
+        XCTAssertEqual(order("", false), ["new", "proof", "note", "old"])
+        XCTAssertEqual(order("", true).first, "note")
+        XCTAssertEqual(order("a399346", false), ["new"])
+        XCTAssertEqual(order("platypus nothing", false), [])
+    }
+
+    // Renders every screen to PNG without launching the app, for a look before anyone sees it.
+    // TEST_RUNNER_SHOT=<folder> TEST_RUNNER_CATALOG=<discoveries.json> TEST_RUNNER_LEDGER=<ledger.json>
+    @MainActor func testShot() async throws {
         let env = ProcessInfo.processInfo.environment
         guard let out = env["SHOT"] else { throw XCTSkip("set TEST_RUNNER_SHOT") }
         let all = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: URL(fileURLWithPath: env["CATALOG"]!))).discoveries
@@ -59,22 +90,59 @@ final class ErgotTests: XCTestCase {
             }
         }
         store.checked = Date()
-        let scope: Scope = switch env["SCOPE"] ?? "" {
-        case "": .all
-        case "reported": .reported
-        case "proved": .proved
-        case "candidates": .candidates
-        case let l: .lane(l)
+        if env["FILM"] != nil { _ = await store.refresh() }  // the film shows live statuses and comments, never made-up ones
+        if let saved = env["OEIS"], let html = try? String(contentsOfFile: saved) { store.notes["A399346"] = OEIS.notes(html) }
+        store.profile = Profile(name: OEIS.author, bio: "Independent developer in Vancouver running a small open math and physics lab that checks results by computation")
+        let sample = "Sample text, only for this picture. It shows where the plain-English version of a result sits on the page."
+        let shots: [(String, CGFloat, CGFloat, Bool, AnyView)] = [
+            ("wide", 1120, 740, false, AnyView(ContentView())),
+            ("dark", 1120, 740, true, AnyView(ContentView(scope: .lane("cs")))),
+            ("oeis", 1120, 740, false, AnyView(ContentView(scope: .oeis))),
+            ("profile", 1120, 740, true, AnyView(ContentView(scope: .oeis, picked: "oeis/profile"))),
+            ("medium", 820, 700, false, AnyView(ContentView(scope: .reported))),
+            ("small-list", 430, 700, false, AnyView(ContentView())),
+            ("small-page", 430, 700, true, AnyView(ContentView(reading: true))),
+            ("explain", 680, 740, false, AnyView(FindingDetail(f: rows[0], sample: sample).background(Theme.bg).foregroundStyle(Theme.text))),
+            ("splash", 700, 500, true, AnyView(Splash(step: 1))),
+            ("splash-end", 700, 500, true, AnyView(Splash(step: 5))),
+            ("welcome0", 960, 640, true, AnyView(Welcome(page: 0) {})),
+            ("welcome1", 420, 560, true, AnyView(Welcome(page: 1) {})),
+        ]
+        func save(_ name: String, _ w: CGFloat, _ h: CGFloat, _ dark: Bool, _ view: AnyView) throws {
+            let r = ImageRenderer(content: view.environmentObject(store).environment(\.colorScheme, dark ? .dark : .light).frame(width: w, height: h))
+            r.scale = 1.5
+            var image: CGImage?
+            NSAppearance(named: dark ? .darkAqua : .aqua)!.performAsCurrentDrawingAppearance { image = r.cgImage }
+            let rep = NSBitmapImageRep(cgImage: try XCTUnwrap(image))
+            try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: out + "/" + name + ".png"))
         }
-        let dark = env["LOOK"] != "light"
-        let view = ContentView(scope: scope, picked: env["PICK"], query: env["QUERY"] ?? "").environmentObject(store)
-            .environment(\.colorScheme, dark ? .dark : .light)
-            .frame(width: 1280, height: 800)
-        let r = ImageRenderer(content: view)
-        r.scale = 2
-        var image: CGImage?
-        NSAppearance(named: dark ? .darkAqua : .aqua)!.performAsCurrentDrawingAppearance { image = r.cgImage }
-        let rep = NSBitmapImageRep(cgImage: try XCTUnwrap(image))
-        try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: out))
+        for (name, w, h, dark, view) in shots { try save(name, w, h, dark, view) }
+
+        // Frames for the demo film: FILM is a folder; each name is "<order>-<milliseconds>".
+        guard let film = env["FILM"], let texts = env["TEXTS"], let said = try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: URL(fileURLWithPath: texts))) else { return }
+        let ages = rows.first { $0.title.hasPrefix("Ages posted") }!.id
+        var n = 0
+        func frame(_ ms: Int, _ dark: Bool, _ view: some View, w: CGFloat = 1120) throws {
+            n += 1
+            try save("../" + (film as NSString).lastPathComponent + "/" + String(format: "%03d-%d", n, ms), w, 740, dark, AnyView(view))
+        }
+        for i in 0..<5 { try frame(450, true, Splash(step: i)) }
+        try frame(900, true, Splash(step: 5))
+        for i in 0..<3 { try frame(1500, true, Welcome(page: i) {}) }
+        try frame(2200, false, ContentView())
+        try frame(1800, false, ContentView(scope: .lane("medicine"), picked: ages))
+        for a in [10, 40] {
+            UserDefaults.standard.set(Double(a), forKey: "age")
+            try frame(4200, false, ContentView(scope: .lane("medicine"), picked: ages, sample: said["\(a)"]))
+        }
+        UserDefaults.standard.removeObject(forKey: "age")
+        try frame(2000, false, ContentView(query: "platypus"))
+        try frame(3000, false, ContentView(scope: .oeis))
+        try frame(1800, false, ContentView(scope: .reported))
+        for w in stride(from: CGFloat(1120), through: 430, by: -30) { try frame(60, false, ContentView(), w: w) }
+        try frame(900, false, ContentView(), w: 430)
+        for w in stride(from: CGFloat(430), through: 1120, by: 30) { try frame(60, true, ContentView(), w: w) }
+        try frame(2200, true, ContentView())
+        try frame(1400, true, Splash(step: 5))
     }
 }

@@ -27,7 +27,7 @@ enum Theme {
 
     static func glyph(_ lane: String) -> String {
         ["cs": "cpu", "medicine": "stethoscope", "astronomy": "moon.stars", "math": "function", "physics": "atom",
-         "chemistry": "flask", "biology": "leaf", "statistics": "chart.bar", "earth": "globe.americas",
+         "chemistry": "testtube.2", "biology": "leaf", "statistics": "chart.bar", "earth": "globe.americas",
          "information": "antenna.radiowaves.left.and.right", "ai": "brain"][lane] ?? "circle"
     }
 
@@ -93,12 +93,13 @@ extension Color {
 
 /// What the middle column lists.
 enum Scope: Hashable {
-    case all, reported, proved, candidates, lane(String)
+    case all, reported, oeis, proved, candidates, lane(String)
 
     var title: String {
         switch self {
         case .all: return "Everything"
         case .reported: return "Reported"
+        case .oeis: return "OEIS"
         case .proved: return "Proved"
         case .candidates: return "Candidates"
         case let .lane(l): return Theme.laneName(l)
@@ -107,7 +108,7 @@ enum Scope: Hashable {
 
     func holds(_ f: Finding) -> Bool {
         switch self {
-        case .all, .reported: return true
+        case .all, .reported, .oeis: return true
         case .proved: return f.kind == "machine-checked" || f.kind == "written"
         case .candidates: return f.kind == "candidate"
         case let .lane(l): return f.lane == l
@@ -115,44 +116,73 @@ enum Scope: Hashable {
     }
 }
 
+/// True when the window is too narrow for more than one column.
+private struct NarrowKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues { var narrow: Bool { get { self[NarrowKey.self] } set { self[NarrowKey.self] = newValue } } }
+
 @MainActor
 struct ContentView: View {
     @EnvironmentObject var store: Store
     @State var scope: Scope
     @State var picked: String?
     @State var query: String
+    let sample: String?  // an explanation to show in pictures
+    @State var reading: Bool   // one-column windows show the list or the page, never both
 
-    init(scope: Scope = .all, picked: String? = nil, query: String = "") {
+    init(scope: Scope = .all, picked: String? = nil, query: String = "", reading: Bool = false, sample: String? = nil) {
+        self.sample = sample
         _scope = State(initialValue: scope)
         _picked = State(initialValue: picked)
         _query = State(initialValue: query)
+        _reading = State(initialValue: reading)
     }
 
-    var findings: [Finding] { store.findings.filter { scope.holds($0) && $0.matches(query) } }
+    @AppStorage("newest") private var newest = false
+
+    var findings: [Finding] { store.list(scope, query: query, newest: newest) }
     var reports: [Discovery] {
         store.discoveries.filter { query.isEmpty || $0.title.localizedCaseInsensitiveContains(query) || $0.plain.localizedCaseInsensitiveContains(query) }
     }
 
     var body: some View {
         #if os(macOS)
-        HStack(spacing: 0) {
-            Sidebar(scope: $scope).frame(width: 240)
-            Theme.line.frame(width: 1)
-            listColumn
-                .frame(width: 360)
-                .background(Theme.surface)
-            Theme.line.frame(width: 1)
-            detailColumn
+        GeometryReader { g in
+            let w = g.size.width, side = w >= 1000, two = w >= 680
+            HStack(spacing: 0) {
+                if side {
+                    Sidebar(scope: $scope).frame(width: 232)
+                    Theme.line.frame(width: 1)
+                }
+                if two || !reading {
+                    listColumn(menu: !side)
+                        .frame(width: two ? min(max(w * 0.3, 280), 380) : w)
+                        .background(Theme.surface)
+                }
+                if two { Theme.line.frame(width: 1) }
+                if two || reading {
+                    detailColumn.environment(\.narrow, !two)
+                        .overlay(alignment: .topLeading) {
+                            if !two {
+                                Button { reading = false } label: {
+                                    Label("Back", systemImage: "chevron.left").font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.link)
+                                        .frame(height: 32).contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain).keyboardShortcut("[").padding(.leading, 24).padding(.top, 40)
+                            }
+                        }
+                }
+            }
+            .frame(width: w, height: g.size.height)
         }
         .background(Theme.bg)
         .foregroundStyle(Theme.text)
         .ignoresSafeArea()
-        .onChange(of: scope) { _ in picked = nil }
+        .onChange(of: scope) { _ in picked = nil; reading = false }
         #else
         NavigationSplitView {
             Sidebar(scope: $scope)
         } content: {
-            listColumn
+            listColumn(menu: false)
                 .background(Theme.surface)
         } detail: {
             detailColumn
@@ -163,11 +193,23 @@ struct ContentView: View {
         #endif
     }
 
-    var listColumn: some View {
+    func listColumn(menu: Bool) -> some View {
         VStack(spacing: 0) {
-            ListHeader(title: scope.title, count: scope == .reported ? reports.count : findings.count,
-                       noun: scope == .reported ? "report" : "finding", query: $query)
+            ListHeader(title: scope.title, note: note, scope: menu ? $scope : nil, newest: scope == .reported || scope == .oeis ? nil : $newest, query: $query)
             rows
+        }
+    }
+
+    var note: String {
+        guard scope == .reported || scope == .oeis else { return "\(findings.count)" }
+        return store.checked.map { "Checked \($0.formatted(date: .omitted, time: .shortened))" } ?? "Checking"
+    }
+
+    /// Findings under their day, newest first, so no row has to repeat its date.
+    var days: [(String, [Finding])] {
+        guard newest else { return [("", findings)] }
+        return findings.reduce(into: []) { out, f in
+            if out.last?.0 == f.date { out[out.count - 1].1.append(f) } else { out.append((f.date, [f])) }
         }
     }
 
@@ -175,24 +217,33 @@ struct ContentView: View {
     var rows: some View {
         #if os(macOS)
         Scroll {
-            LazyVStack(spacing: 4) {
+            LazyVStack(alignment: .leading, spacing: 2) {
                 if scope == .reported {
                     ForEach(reports) { d in
                         ReportRow(d: d, on: d.id == (reports.first { $0.id == picked } ?? reports.first)?.id)
-                            .onTapGesture { picked = d.id }
+                            .onTapGesture { picked = d.id; reading = true }
                     }
+                } else if scope == .oeis {
+                    oeisRows
                 } else {
-                    ForEach(findings) { f in
-                        FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: f.id == currentFinding?.id)
-                            .onTapGesture { picked = f.id }
+                    let days = days, current = currentFinding?.id
+                    ForEach(days, id: \.0) { date, group in
+                        if !date.isEmpty {
+                            Text(day(date)).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub)
+                                .padding(.horizontal, 12).padding(.top, date == days.first?.0 ? 0 : 20).padding(.bottom, 6)
+                        }
+                        ForEach(group) { f in
+                            FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: f.id == current)
+                                .onTapGesture { picked = f.id; reading = true }
+                        }
                     }
                 }
-                if (scope == .reported ? reports.count : findings.count) == 0 {
+                if (scope == .reported ? reports.count : scope == .oeis ? 1 : findings.count) == 0 {
                     Text(query.isEmpty ? "Nothing here yet." : "Nothing matches \u{201C}\(query)\u{201D}.")
                         .font(.body).foregroundStyle(Theme.sub).padding(.top, 32)
                 }
             }
-            .padding(.horizontal, 12).padding(.bottom, 16)
+            .padding(.horizontal, 8).padding(.bottom, 24)
         }
         #else
         List(selection: $picked) {
@@ -200,12 +251,14 @@ struct ContentView: View {
                 ForEach(reports) { d in
                     ReportRow(d: d, on: d.id == (reports.first { $0.id == picked } ?? reports.first)?.id).tag(d.id)
                 }
+            } else if scope == .oeis {
+                oeisRows
             } else {
                 ForEach(findings) { f in
                     FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: f.id == currentFinding?.id).tag(f.id)
                 }
             }
-            if (scope == .reported ? reports.count : findings.count) == 0 {
+            if (scope == .reported ? reports.count : scope == .oeis ? 1 : findings.count) == 0 {
                 Text(query.isEmpty ? "Nothing here yet." : "Nothing matches \u{201C}\(query)\u{201D}.")
                     .font(.body).foregroundStyle(Theme.sub).padding(.top, 32)
             }
@@ -217,12 +270,28 @@ struct ContentView: View {
         #endif
     }
 
+    @ViewBuilder var oeisRows: some View {
+        let talks = talks
+        ForEach(talks) { t in
+            TalkRow(t: t, on: t.id == (picked ?? talks.first?.id)).tag(t.id).onTapGesture { picked = t.id; reading = true }
+        }
+        Row(title: OEIS.author, note: "Your profile", color: Theme.link, on: picked == "oeis/profile" || (picked == nil && talks.isEmpty))
+            .tag("oeis/profile").onTapGesture { picked = "oeis/profile"; reading = true }
+    }
+
+    var talks: [Talk] {
+        store.talks.filter { t in query.isEmpty || ([t.title, t.seq] + t.notes.map { $0.user + " " + $0.text }).contains { $0.localizedCaseInsensitiveContains(query) } }
+    }
+
     var detailColumn: some View {
         Group {
+            if scope == .oeis {
+                if let t = picked == "oeis/profile" ? nil : talks.first(where: { $0.id == picked }) ?? talks.first { TalkDetail(t: t).id(t.id) } else { ProfileDetail() }
+            } else
             if scope == .reported {
                 if let d = reports.first(where: { $0.id == picked }) ?? reports.first { ReportDetail(d: d).id(d.id) } else { Spacer() }
             } else if let f = currentFinding {
-                FindingDetail(f: f).id(f.id)
+                FindingDetail(f: f, sample: sample).id(f.id)
             } else {
                 Spacer()
             }
@@ -234,40 +303,76 @@ struct ContentView: View {
 }
 
 extension Scope {
+    static let library: [Scope] = [.all, .reported, .oeis, .proved, .candidates]
+    var icon: String {
+        switch self {
+        case .all: return "tray.full"
+        case .reported: return "paperplane"
+        case .oeis: return "bubble.left.and.bubble.right"
+        case .proved: return "checkmark.seal"
+        case .candidates: return "sparkles"
+        case let .lane(l): return Theme.glyph(l)
+        }
+    }
     var isLane: Bool { if case .lane = self { return true } else { return false } }
 }
 
 struct ListHeader: View {
     let title: String
-    let count: Int
-    let noun: String
+    let note: String
+    let scope: Binding<Scope>?   // set when the sidebar is hidden: the title becomes the menu
+    let newest: Binding<Bool>?   // nil where the order is fixed
     @Binding var query: String
+    @EnvironmentObject var store: Store
+    @FocusState private var typing: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 20, weight: .bold))
-                Text("\(count) \(noun)\(count == 1 ? "" : "s")").font(.system(size: 12).monospacedDigit()).foregroundStyle(Theme.sub)
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                if let scope, !Scroll<EmptyView>.flat {
+                    Menu {
+                        ForEach(Scope.library, id: \.self) { s in Button(s.title) { scope.wrappedValue = s } }
+                        Divider()
+                        ForEach(store.lanes, id: \.self) { l in Button(Theme.laneName(l)) { scope.wrappedValue = .lane(l) } }
+                    } label: { Text(title).font(.system(size: 20, weight: .bold)) }
+                        #if os(macOS)
+                        .menuStyle(.borderlessButton)
+                        #endif
+                        .fixedSize()
+                } else {
+                    Text(title).font(.system(size: 20, weight: .bold)).lineLimit(1)
+                    if scope != nil { Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.sub) }
+                }
+                Spacer(minLength: 8)
+                if let newest {
+                    Button { newest.wrappedValue.toggle() } label: {
+                        Label(newest.wrappedValue ? "Newest" : "Top", systemImage: "arrow.up.arrow.down").font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain).help(newest.wrappedValue ? "Newest first. Click for the strongest first." : "Strongest and newest evidence first. Click for newest first.")
+                }
+                Text(note).font(.system(size: 12).monospacedDigit()).foregroundStyle(Theme.sub).lineLimit(1)
             }
             HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass").font(.callout).foregroundStyle(Theme.sub)
+                Image(systemName: "magnifyingglass").font(.system(size: 13)).foregroundStyle(Theme.sub)
                 if Scroll<EmptyView>.flat {
-                    Text(query.isEmpty ? "Search claims, sequences, trials" : query).font(.body)
-                        .foregroundStyle(query.isEmpty ? Theme.sub : Theme.text)
+                    Text(query.isEmpty ? "Search" : query).font(.system(size: 14)).foregroundStyle(query.isEmpty ? Theme.sub : Theme.text)
                     Spacer()
                 } else {
-                    TextField("Search claims, sequences, trials", text: $query).textFieldStyle(.plain).font(.body)
+                    TextField("Search", text: $query).textFieldStyle(.plain).font(.system(size: 14)).focused($typing)
+                        .onAppear {  // a window gives its first text field the keyboard; leave it alone until someone asks
+                            DispatchQueue.main.async { typing = false }
+                        }
+                        .background(Button("") { typing = true }.keyboardShortcut("f").opacity(0).accessibilityHidden(true))
                     if !query.isEmpty {
                         Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.sub) }
-                            .buttonStyle(.plain).help("Clear the search")
+                            .buttonStyle(.plain).help("Clear the search").accessibilityLabel("Clear the search")
                     }
                 }
             }
-            .padding(.horizontal, 12).frame(height: 32)
-            .background(Theme.bg, in: RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.line))
+            .padding(.horizontal, 10).frame(height: 32)
+            .background(Theme.raised.opacity(0.6), in: RoundedRectangle(cornerRadius: 8))
         }
-        .padding(.horizontal, 24).padding(.bottom, 16)
+        .padding(.horizontal, 20).padding(.bottom, 20)
         #if os(macOS)
         .padding(.top, 48)
         #else
@@ -280,93 +385,60 @@ struct ListHeader: View {
 struct Sidebar: View {
     @EnvironmentObject var store: Store
     @Binding var scope: Scope
+    @AppStorage("allFields") private var all = false
+
+    /// The five busiest fields, plus the open one; the rest wait behind "All fields".
+    var lanes: [String] {
+        let top = Array(store.lanes.prefix(5))
+        if all { return store.lanes }
+        if case let .lane(l) = scope, !top.contains(l) { return top + [l] }
+        return top
+    }
 
     var body: some View {
         #if os(macOS)
-        VStack(alignment: .leading, spacing: 2) {
-            brand
-
-            section("Library")
-            item(.all, "Everything", "tray.full", store.findings.count)
-            item(.reported, "Reported", "paperplane", store.discoveries.count)
-            item(.proved, "Proved", "checkmark.seal", store.findings.filter { Scope.proved.holds($0) }.count)
-            item(.candidates, "Candidates", "sparkles", store.findings.filter { Scope.candidates.holds($0) }.count)
-
-            section("Fields").padding(.top, 16)
-            ForEach(store.lanes, id: \.self) { l in
-                item(.lane(l), Theme.laneName(l), Theme.glyph(l), store.findings.filter { $0.lane == l }.count)
-            }
-            Spacer(minLength: 16)
-            footer
-        }
-        .padding(.top, 52).padding(.horizontal, 8).padding(.bottom, 8)
+        Scroll { items.padding(.horizontal, 12).padding(.top, 52).padding(.bottom, 24) }
         #else
         let current = $scope
         let selection = Binding<Scope?>(get: { current.wrappedValue }, set: { if let s = $0 { current.wrappedValue = s } })
-        List(selection: selection) {
-            brand
-
-            section("Library")
-            item(.all, "Everything", "tray.full", store.findings.count)
-            item(.reported, "Reported", "paperplane", store.discoveries.count)
-            item(.proved, "Proved", "checkmark.seal", store.findings.filter { Scope.proved.holds($0) }.count)
-            item(.candidates, "Candidates", "sparkles", store.findings.filter { Scope.candidates.holds($0) }.count)
-
-            section("Fields").padding(.top, 16)
-            ForEach(store.lanes, id: \.self) { l in
-                item(.lane(l), Theme.laneName(l), Theme.glyph(l), store.findings.filter { $0.lane == l }.count)
-            }
-            footer
-        }
-        .listStyle(.sidebar)
+        List(selection: selection) { items }.listStyle(.sidebar)
         #endif
     }
 
-    var brand: some View {
+    var items: some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 8) {
-                Image("Mark", bundle: Bundle(for: Store.self)).resizable().frame(width: 20, height: 20).foregroundStyle(Theme.blue)
-                Text("Ergot").font(.system(.title2, weight: .bold))
+            ForEach(Scope.library, id: \.self) { s in
+                let waiting = s == .oeis ? store.talks.filter(\.waiting).count : 0
+                item(s, s.title, s.icon, waiting > 0 ? waiting : nil)
             }
-            .padding(.horizontal, 12).padding(.bottom, 2)
-            Text("Every claim, checked").font(.callout).foregroundStyle(Theme.sub)
-                .padding(.horizontal, 12).padding(.bottom, 20)
+            Text("Fields").font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub)
+                .padding(.horizontal, 10).padding(.top, 28).padding(.bottom, 6)
+            ForEach(lanes, id: \.self) { l in
+                item(.lane(l), Theme.laneName(l), Theme.glyph(l), store.findings.filter { $0.lane == l }.count)
+            }
+            if store.lanes.count > 5 {
+                Button { withAnimation(.easeInOut(duration: 0.2)) { all.toggle() } } label: {
+                    Text(all ? "Show fewer" : "All fields").font(.system(size: 13)).foregroundStyle(Theme.sub)
+                        .padding(.leading, 40).frame(maxWidth: .infinity, minHeight: 32, alignment: .leading).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 
-    var footer: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(store.checked.map { "Reports checked \($0.formatted(date: .omitted, time: .shortened))" } ?? "Checking reports live")
-                .font(.callout).foregroundStyle(Theme.sub)
-            Button { Task { await store.refresh() } } label: {
-                Label("Check now", systemImage: "arrow.clockwise")
-                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 36)
-                    .background(Theme.blue, in: Capsule())
-            }
-            .buttonStyle(.plain).help("Reload the ledger and check every report again (⌘R)")
-        }
-        .padding(12)
-    }
-
-    func section(_ s: String) -> some View {
-        Text(s.uppercased()).font(.system(.subheadline, weight: .semibold)).kerning(0.6).foregroundStyle(Theme.sub)
-            .padding(.horizontal, 12).padding(.bottom, 4)
-    }
-
-    func item(_ s: Scope, _ name: String, _ icon: String, _ n: Int) -> some View {
+    func item(_ s: Scope, _ name: String, _ icon: String, _ n: Int?) -> some View {
         let on = scope == s
         return HStack(spacing: 10) {
-            Image(systemName: icon).font(.body).frame(width: 18).foregroundStyle(on ? Theme.blue : Theme.sub)
-            Text(name).font(.system(.body, weight: on ? .semibold : .regular))
-            Spacer()
-            Text("\(n)").font(.system(size: 12).monospacedDigit()).foregroundStyle(Theme.sub)
+            Image(systemName: icon).font(.system(size: 14)).frame(width: 20).foregroundStyle(on ? Theme.link : Theme.sub)
+            Text(name).font(.system(size: 14, weight: on ? .semibold : .regular)).lineLimit(1)
+            Spacer(minLength: 4)
+            if let n { Text("\(n)").font(.system(size: 12).monospacedDigit()).foregroundStyle(Theme.sub.opacity(0.8)) }
         }
-        .padding(.horizontal, 12).frame(height: 30)
-        .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 6))
+        .padding(.horizontal, 10).frame(height: 32)
+        .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 8))
         .contentShape(Rectangle())
         .onTapGesture { scope = s }
-        .accessibilityAddTraits(.isButton)
+        .accessibilityElement(children: .combine).accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
         .tag(s)
     }
 }
@@ -384,34 +456,35 @@ struct Pill: View {
 
 /// Short dates, "Nov 24, 2026", from the ledger's ISO days.
 func day(_ iso: String) -> String {
-    let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX")
-    return f.date(from: iso).map { $0.formatted(.dateTime.month(.abbreviated).day().year()) } ?? iso
+    Days.iso.date(from: iso).map { $0.formatted(.dateTime.month(.abbreviated).day().year()) } ?? iso
+}
+
+/// A row is one title and one quiet line; the dot carries the evidence colour.
+struct Row: View {
+    let title: String, note: String, color: Color, on: Bool
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.system(size: 14, weight: .medium)).lineSpacing(1).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 6) {
+                Circle().fill(color).frame(width: 6, height: 6)
+                Text(note).font(.system(size: 12)).foregroundStyle(Theme.sub).lineLimit(1)
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 8))
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine).accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+    }
 }
 
 struct FindingRow: View {
     let f: Finding
     let lead: String?
     let on: Bool
-
     var body: some View {
         let (name, color) = Theme.kind(f.kind)
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                if let lead {
-                    Image(systemName: Theme.glyph(lead)).font(.subheadline).foregroundStyle(Theme.sub)
-                    Text(Theme.laneName(lead).uppercased()).font(.system(.caption, weight: .semibold)).kerning(0.6)
-                        .foregroundStyle(Theme.sub)
-                }
-                Spacer()
-                Text(day(f.date)).font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.sub)
-            }
-            Text(f.title).font(.system(size: 14, weight: .semibold)).lineLimit(3).fixedSize(horizontal: false, vertical: true)
-            Pill(text: name, color: color)
-        }
-        .padding(12)
-        .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 10))
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+        Row(title: f.title, note: [lead.map(Theme.laneName), name].compactMap { $0 }.joined(separator: " \u{00B7} "), color: color, on: on)
     }
 }
 
@@ -419,23 +492,44 @@ struct ReportRow: View {
     @EnvironmentObject var store: Store
     let d: Discovery
     let on: Bool
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                Image(systemName: Theme.glyph(d.lane)).font(.subheadline).foregroundStyle(Theme.sub)
-                Text(Theme.laneName(d.lane).uppercased()).font(.system(.caption, weight: .semibold)).kerning(0.6)
-                    .foregroundStyle(Theme.sub)
-                Spacer()
-                if let s = store.summary(d) { Pill(text: s.label, color: Theme.color(s)) }
+        let s = store.summary(d)
+        Row(title: d.title, note: s?.label ?? "Not reported yet", color: s.map(Theme.color) ?? Theme.sub, on: on)
+    }
+}
+
+/// A section that stays folded until asked for, and remembers the choice.
+struct Fold<Content: View>: View {
+    let title: String
+    @AppStorage private var open: Bool
+    let content: Content
+    init(_ title: String, key: String, @ViewBuilder content: () -> Content) {
+        self.title = title
+        _open = AppStorage(wrappedValue: false, "fold." + key)
+        self.content = content()
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Theme.line.frame(height: 1)
+            Button { withAnimation(.easeInOut(duration: 0.2)) { open.toggle() } } label: {
+                HStack {
+                    Text(title).font(.system(size: 15, weight: .semibold))
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.sub).rotationEffect(.degrees(open ? 90 : 0))
+                }
+                .frame(height: 48).contentShape(Rectangle())
             }
-            Text(d.title).font(.system(size: 14, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
-            Text(d.plain).font(.callout).foregroundStyle(Theme.sub).lineLimit(2)
+            .buttonStyle(.plain).accessibilityValue(open ? "Open" : "Closed")
+            if open { content.padding(.bottom, 20) }
         }
-        .padding(12)
-        .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 10))
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Ledger text with its `code` spans set in a monospaced face instead of showing the backticks.
+func rich(_ s: String) -> Text {
+    let s = s.last.map { $0.isLetter || $0.isNumber || $0 == ")" || $0 == "`" } == true ? s + "." : s  // ledger cells drop the last full stop
+    return s.components(separatedBy: "`").enumerated().reduce(Text("")) { out, p in
+        out + (p.offset % 2 == 1 ? Text(p.element).font(.system(size: 14, design: .monospaced)) : Text(p.element))
     }
 }
 
@@ -495,13 +589,104 @@ struct RefRow: View {
 }
 
 struct DetailFrame<Content: View>: View {
+    @Environment(\.narrow) private var narrow
     @ViewBuilder let content: Content
     var body: some View {
         Scroll {
-            VStack(alignment: .leading, spacing: 28) { content }
-                .frame(maxWidth: 640, alignment: .leading)
-                .padding(.horizontal, 40).padding(.top, 56).padding(.bottom, 40)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 24) { content }
+                .frame(maxWidth: 620, alignment: .leading)
+                .padding(.horizontal, narrow ? 24 : 40).padding(.top, narrow ? 88 : 56).padding(.bottom, 48)
+                .frame(maxWidth: .infinity)
+        }
+    }
+}
+
+/// The top of a page: where and when, the title, then how strong the evidence is.
+struct PageHead: View {
+    let lane: String, date: String, title: String, kind: String
+    var body: some View {
+        let (name, color) = Theme.kind(kind)
+        VStack(alignment: .leading, spacing: 10) {
+            Text("\(Theme.laneName(lane)) \u{00B7} \(day(date))").font(.system(size: 13)).foregroundStyle(Theme.sub)
+            Text(title).font(.system(size: 26, weight: .bold)).tracking(-0.4).lineSpacing(2).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            HStack(spacing: 6) {
+                Circle().fill(color).frame(width: 8, height: 8)
+                Text(name).font(.system(size: 13, weight: .semibold)).foregroundStyle(color)
+            }
+        }
+    }
+}
+
+/// The result in plain English for a reader of any age, written by the site's explain service when asked.
+struct Explain: View {
+    let f: Finding
+    @AppStorage("age") private var age = 12.0
+    @State private var open = false
+    @State private var text: String?
+    @State private var problem: String?
+    @State private var job: Task<Void, Never>?
+
+    init(f: Finding, sample: String? = nil) {
+        self.f = f
+        _open = State(initialValue: sample != nil)
+        _text = State(initialValue: sample)
+    }
+
+    var body: some View {
+        if open {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 12) {
+                    Text("For age \(Int(age))").font(.system(size: 14, weight: .semibold).monospacedDigit()).frame(width: 84, alignment: .leading)
+                    if Scroll<EmptyView>.flat {  // pictures can't draw a real slider
+                        GeometryReader { g in
+                            let x = g.size.width * (age - 5) / 75
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(Theme.line).frame(height: 4)
+                                Capsule().fill(Theme.link).frame(width: x, height: 4)
+                                Circle().fill(.white).shadow(radius: 1).frame(width: 18, height: 18).offset(x: x - 9)
+                            }.frame(maxHeight: .infinity)
+                        }.frame(height: 20)
+                    } else {
+                        Slider(value: $age, in: 5...80, onEditingChanged: { if !$0 { load() } }).accessibilityLabel("Reader\u{2019}s age").accessibilityValue("\(Int(age))")
+                    }
+                    Button { open = false; job?.cancel() } label: { Image(systemName: "xmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.sub).frame(width: 28, height: 28).contentShape(Rectangle()) }
+                        .buttonStyle(.plain).help("Close").accessibilityLabel("Close the explanation")
+                }
+                if let text {
+                    Text(text).font(.system(size: 16)).lineSpacing(6).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                    Text("Written by AI. The claim below is the record.").font(.system(size: 12)).foregroundStyle(Theme.sub)
+                } else if let problem {
+                    HStack(spacing: 12) {
+                        Text(problem).font(.system(size: 14)).foregroundStyle(Theme.sub)
+                        Button("Try again") { load() }
+                    }
+                } else {
+                    HStack(spacing: 10) { ProgressView().controlSize(.small); Text("Writing it, then checking it. This can take a minute.").font(.system(size: 14)).foregroundStyle(Theme.sub) }
+                }
+            }
+            .padding(16)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line))
+        } else {
+            Button { open = true; load() } label: {
+                Label("Explain it simply", systemImage: "text.bubble").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.link)
+                    .padding(.horizontal, 14).frame(height: 36).background(Theme.raised, in: Capsule()).contentShape(Capsule())
+            }
+            .buttonStyle(.plain).help("Read this in plain English, for any age")
+        }
+    }
+
+    func load() {
+        job?.cancel()
+        text = nil; problem = nil
+        let years = Int(age)
+        job = Task {
+            do {
+                let s = try await Store.explain(f, age: years)
+                if !Task.isCancelled { text = s }
+            } catch {
+                if !Task.isCancelled { problem = (error as? Store.Refusal)?.message ?? "That didn\u{2019}t load." }
+            }
         }
     }
 }
@@ -509,44 +694,37 @@ struct DetailFrame<Content: View>: View {
 struct FindingDetail: View {
     @Environment(\.openURL) var open
     let f: Finding
+    var sample: String?
 
     var body: some View {
-        let (name, color) = Theme.kind(f.kind)
         DetailFrame {
-            VStack(alignment: .leading, spacing: 12) {
-                Label(Theme.laneName(f.lane), systemImage: Theme.glyph(f.lane))
-                    .font(.system(.body, weight: .semibold)).foregroundStyle(Theme.sub)
-                Text(f.title).font(.system(.largeTitle, weight: .bold)).fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 8) { Pill(text: name, color: color); Pill(text: day(f.date), color: Theme.sub) }
-            }
-            Text(f.claim).font(.title3).lineSpacing(5).foregroundStyle(Theme.text.opacity(0.92))
-                .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            PageHead(lane: f.lane, date: f.date, title: f.title, kind: f.kind)
+            Explain(f: f, sample: sample)
+            rich(f.claim).font(.system(size: 16)).lineSpacing(7).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
 
-            let steps = [("Claim level", f.level), ("Second check", f.check), ("Literature", f.literature), ("Status", f.status)]
-                .filter { !$0.1.isEmpty }
-            Card(title: "How it was checked") {
-                ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
-                    if i > 0 { Hairline() }
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(s.0.uppercased()).font(.system(.caption, weight: .semibold)).kerning(0.6).foregroundStyle(Theme.sub)
-                        Text(s.1).font(.body).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
-                    }
-                    .padding(.horizontal, 16).padding(.vertical, 12).frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
-
-            if !f.ids.isEmpty {
-                Card(title: "Sources named, \(f.ids.count)") {
-                    ForEach(Array(f.ids.enumerated()), id: \.offset) { i, r in
-                        if i > 0 { Hairline() }
-                        RefRow(id: r.id, name: r.name, url: URL(string: r.url)!)
+            let steps = [("Evidence", f.level), ("Second check", f.check), ("Literature", f.literature), ("Status", f.status)].filter { !$0.1.isEmpty }
+            VStack(alignment: .leading, spacing: 0) {
+                Fold("How it was checked", key: "checked") {
+                    VStack(alignment: .leading, spacing: 18) {
+                        ForEach(steps, id: \.0) { s in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(s.0).font(.system(size: 13)).foregroundStyle(Theme.sub)
+                                rich(s.1).font(.system(size: 15)).lineSpacing(4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                            }
+                        }
                     }
                 }
+                if !f.ids.isEmpty {
+                    Fold(f.ids.count == 1 ? "1 source" : "\(f.ids.count) sources", key: "sources") {
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array(f.ids.enumerated()), id: \.offset) { _, r in if let page = r.page { RefRow(id: r.id, name: r.name, url: page).padding(.horizontal, -16) } }
+                        }
+                    }
+                }
+                Theme.line.frame(height: 1)
             }
-
             Button { open(f.source) } label: {
-                Label("Read it in the ledger", systemImage: "arrow.up.right")
-                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.link)
+                Label("Open in the ledger", systemImage: "arrow.up.right").font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.link)
             }
             .buttonStyle(.plain)
         }
@@ -560,17 +738,8 @@ struct ReportDetail: View {
 
     var body: some View {
         DetailFrame {
-            VStack(alignment: .leading, spacing: 12) {
-                Label(Theme.laneName(d.lane), systemImage: Theme.glyph(d.lane))
-                    .font(.system(.body, weight: .semibold)).foregroundStyle(Theme.sub)
-                Text(d.title).font(.system(.largeTitle, weight: .bold)).fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 8) {
-                    Pill(text: Theme.kind(d.level).0, color: Theme.kind(d.level).1)
-                    Pill(text: day(d.date), color: Theme.sub)
-                }
-            }
-            Text(d.plain).font(.title3).lineSpacing(5).foregroundStyle(Theme.text.opacity(0.92))
-                .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            PageHead(lane: d.lane, date: d.date, title: d.title, kind: d.level)
+            Text(d.plain).font(.system(size: 16)).lineSpacing(7).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
 
             if d.watch.isEmpty {
                 Card(title: "Not reported yet") {
@@ -590,7 +759,7 @@ struct ReportDetail: View {
                 }
             }
 
-            Button { open(URL(string: "https://github.com/nulljosh/ergot/blob/main/\(d.source)")!) } label: {
+            Button { open(Link.repo(d.source)) } label: {
                 Label("Read the work", systemImage: "arrow.up.right")
                     .font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.link)
             }
