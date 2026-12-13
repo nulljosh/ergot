@@ -2,8 +2,10 @@ name: ergot cs
 on:
   push:
     branches: [main]
+    paths: ['cs/**']
   pull_request:
     branches: [main]
+    paths: ['cs/**']
   workflow_dispatch:
 permissions:
   contents: read

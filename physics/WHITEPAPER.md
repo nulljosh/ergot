@@ -24,4 +24,4 @@ On the triangle grid with the rule flipped, 9x9 has 547,003,370,634 equally cold
 
 Finite grids only. No claim about the infinite limit beyond what is already known. The OEIS draft in `../docs/oeis/triangular-antiferromagnet.md` waits on Joshua.
 
-MIT License · Copyright 2026 Joshua Trommel.
+Apache License 2.0 · Copyright 2026 Joshua Trommel.

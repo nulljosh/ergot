@@ -1,0 +1,21 @@
+/* The ledger page: one grouped list. Colours and sizes come from ../style.css. */
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.tools input, .tools select { height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.tools input { flex: 1 1 240px; min-width: 0; }
+.count { margin: var(--sp-3) 0; color: var(--sub); font-size: var(--t15); }
+.rows { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.row + .row { border-top: 1px solid var(--line); }
+.row[hidden] { display: none; }
+.row summary { display: grid; grid-template-columns: 28px 1fr auto; gap: var(--sp-3); align-items: center; min-height: 56px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.row summary::-webkit-details-marker { display: none; }
+.row summary:hover, .row[open] summary { background: color-mix(in srgb, var(--blue) 7%, transparent); }
+.row summary:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+.row .lg { display: block; width: 24px; height: 24px; margin: 0; }
+.rt { font-size: var(--t15); line-height: 1.4; overflow-wrap: anywhere; }
+.rk { color: var(--sub); font-size: 13px; white-space: nowrap; }
+.row[data-kind="machine-checked"] .rk, .row[data-kind="written"] .rk, .row[data-kind="candidate"] .rk { color: var(--link); }
+.row dl { margin: 0; padding: 4px 16px 16px 60px; }
+.row dt { margin-top: var(--sp-3); color: var(--sub); font-size: 13px; }
+.row dd { margin: 2px 0 0; max-width: 72ch; font-size: var(--t15); line-height: 1.55; overflow-wrap: anywhere; }
+.row .src { padding: 0 16px 16px 60px; margin: 0; }
+@media (max-width: 600px) { .row summary { grid-template-columns: 24px 1fr; } .rk { grid-column: 2; } .row dl, .row .src { padding-left: 16px; } .tools select { flex: 1 1 40%; min-width: 0; } }

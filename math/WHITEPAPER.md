@@ -60,7 +60,7 @@ Unit propagation stalled on 9,824 satisfiable and 10 unsatisfiable formulas.
 This finite result measures one restricted algorithm, not P versus NP.
 <!-- research-loop:end -->
 
-MIT License · Copyright 2026 Joshua Trommel.
+Apache License 2.0 · Copyright 2026 Joshua Trommel.
 
 ## Living research record
 

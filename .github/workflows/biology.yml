@@ -2,8 +2,10 @@ name: ergot biology
 on:
   push:
     branches: [main]
+    paths: ['biology/**']
   pull_request:
     branches: [main]
+    paths: ['biology/**']
   workflow_dispatch:
 defaults:
   run:

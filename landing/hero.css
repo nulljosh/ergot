@@ -1,19 +1,21 @@
-/* Hero, after Joshua Tree's painted card: Ergot's navy with Duerer's Melencolia I cut into blue dots (art/band.png, an
-   alpha mask), the line in its sky with one aqua phrase, pill buttons, a terminal pill with the latest ledger row, and
+/* Hero, after Joshua Tree's painted card: Ergot's navy over a rye field cut from an 1813
+   plate of ergot (scripts/rye-art.py), the line in its sky with one aqua phrase, pill buttons, a terminal pill with the latest ledger row, and
    the live ledger card (hero.js) floating on frosted glass. Navy in both schemes, as Joshua Tree's dusk is. */
 .hero-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-hero); min-height: min(92svh, 880px);
   display: flex; flex-direction: column; align-items: center; padding: clamp(96px, 16vh, 168px) var(--sp-5) var(--sp-8);
   background: radial-gradient(ellipse 70% 55% at 50% 30%, var(--navy-2), var(--navy) 75%); color: #fff; text-align: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
 /* Scroll parallax (hero.js sets --p, 0 at the top to 1 when the card has left): the engraving hangs back and
    swells, the copy trails and fades, the ledger card keeps the page's own speed. Transforms only. */
-.hero-art { position: absolute; inset: 0; pointer-events: none; }
-.hero-art { z-index: -2; inset: -2% -2% -2%; background: var(--dots); opacity: .55; transform-origin: 50% 100%;
-  -webkit-mask: url(art/band.png) 50% 100% / cover no-repeat; mask: url(art/band.png) 50% 100% / cover no-repeat;
-  transform: translate3d(0, calc(var(--p, 0) * 34vh), 0) scale(calc(1 + var(--p, 0) * .12)); }
+.rye { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.rye i { position: absolute; bottom: -1%; background-position: 50% 100%; background-size: contain; background-repeat: no-repeat; transform-origin: 50% 100%; }
+.rye .rye-far { left: -3%; right: -3%; height: 74%; background-image: url(art/rye-far.webp); background-size: cover; transform: translate3d(0, calc(var(--p, 0) * 30vh), 0); }
+.rye-l, .rye-r { height: 96%; aspect-ratio: 760 / 1300; }
+.rye-l { left: -4%; background-image: url(art/rye-left.webp); transform: translate3d(calc(var(--p, 0) * -5vw), calc(var(--p, 0) * 9vh), 0); animation: sway 11s ease-in-out infinite alternate; }
+.rye-r { right: -3%; background-image: url(art/rye-right.webp); transform: translate3d(calc(var(--p, 0) * 5vw), calc(var(--p, 0) * 9vh), 0); animation: sway 13s -4s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -.5deg; } to { rotate: .6deg; } }
 .hero-copy { transform: translate3d(0, calc(var(--p, 0) * 10vh), 0); opacity: calc(1 - var(--p, 0) * 1.5); }
-.moving .hero-art, .moving .hero-copy { will-change: transform; }
-.hero-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(var(--navy) 36%, rgba(0, 15, 30, 0) 62%), radial-gradient(ellipse 60% 42% at 50% 30%, rgba(0, 15, 30, .55), transparent 75%); }
+.moving .rye i, .moving .hero-copy { will-change: transform; }
+.hero-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 52% at 50% 46%, rgba(0, 15, 30, .74) 24%, rgba(0, 15, 30, 0)); }
 .hero-copy { position: relative; max-width: 860px; }
 .hero-mark { display: block; width: 72px; height: 72px; margin: 0 auto var(--sp-5); }
 .hero-card h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; color: #fff; text-wrap: balance; }
@@ -49,3 +51,9 @@
   .nwall { margin-top: var(--sp-6); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-card { --p: 0 !important; } .nc-bar i { transition: none; } }
+/* phones: the ears stand lower, below the words, and lean in from the edges */
+@media (max-width: 900px) { .rye-l, .rye-r { height: 38%; } .rye-l { left: -24%; } .rye-r { right: -20%; } .rye .rye-far { height: 50%; } }
+@media (prefers-reduced-motion: reduce) { .rye i { animation: none; } }
+/* between phone and full width the ears step outward, so the spur clears the headline */
+@media (min-width: 901px) and (max-width: 1360px) { .rye-l { left: -9%; } .rye-r { right: -10%; } }
+@media (max-width: 600px) { .prompt-pill span { display: none; } .prompt-pill i { padding-left: 12px; } }

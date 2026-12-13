@@ -36,4 +36,4 @@ Observed means the rule flagged it and a person read it. Written means an argume
 
 No clinical advice. No claim about any drug or treatment. A mismatch says a number is wrong somewhere, not which one or why. Nothing here accuses an author. Every API is used at the rate it asks for, with no personal email sent.
 
-MIT License · Copyright 2026 Joshua Trommel.
+Apache License 2.0 · Copyright 2026 Joshua Trommel.

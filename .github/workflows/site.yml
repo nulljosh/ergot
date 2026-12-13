@@ -1,0 +1,17 @@
+name: ergot site
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/ledger-json.py --check
+      - run: python3 scripts/ledger-page.py --check
+      - run: for f in $(git ls-files 'landing/*.js'); do node --check "$f"; done

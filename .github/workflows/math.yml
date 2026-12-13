@@ -2,8 +2,10 @@ name: ergot math
 on:
   push:
     branches: [main]
+    paths: ['math/**', 'brand/**']
   pull_request:
     branches: [main]
+    paths: ['math/**', 'brand/**']
   workflow_dispatch:
 permissions:
   contents: read

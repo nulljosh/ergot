@@ -60,7 +60,7 @@ No structure model, autonomous discovery claim, or laboratory control is provide
 Future work begins with independent benchmarks and reviewed experiment records.
 Instrument support needs a specific device, a qualified lab partner, and authorization.
 
-MIT License · Copyright 2026 Joshua Trommel.
+Apache License 2.0 · Copyright 2026 Joshua Trommel.
 
 ## Active evidence cycle
 

@@ -2,8 +2,10 @@ name: ergot chemistry
 on:
   push:
     branches: [main]
+    paths: ['chemistry/**']
   pull_request:
     branches: [main]
+    paths: ['chemistry/**']
   workflow_dispatch:
 permissions:
   contents: read

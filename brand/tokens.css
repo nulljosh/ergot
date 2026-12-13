@@ -1,6 +1,6 @@
 /* Ergot design tokens, after Joshua Tree's landing (2026-12-10): one type family, a 4px grid, hairline rules, pill
    buttons and one painted hero card. Light and dark follow the system. White and cool greys, never warm paper; one
-   accent, Ergot blue. The navy and the Duerer dots live on in the hero card. */
+   accent, Ergot blue. The navy lives on in the hero card. */
 @font-face { font-family: "Tree Sans"; src: url("/fonts/TreeSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url("/fonts/TreeSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url("/fonts/TreeSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }

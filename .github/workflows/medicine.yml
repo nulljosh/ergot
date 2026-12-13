@@ -2,8 +2,10 @@ name: ergot medicine
 on:
   push:
     branches: [main]
+    paths: ['medicine/**']
   pull_request:
     branches: [main]
+    paths: ['medicine/**']
   workflow_dispatch:
 permissions:
   contents: read

@@ -51,7 +51,7 @@ One per lane on a 48 grid, one 2.5 stroke, round ends. Each is a picture of what
 
 ## Engraving and dots
 
-The hero art is Albrecht Duerer's Melencolia I (1514, public domain), cut into Floyd-Steinberg dots by `../scripts/dither-art.py`. The icon and the diagrams use a 4 by 4 ordered dot screen, so all three look like the same print.
+The hero art is a rye field cut from the plate in Oliver Prescott's 1813 dissertation on ergot (scan: Wellcome Collection, CC BY 4.0) by `../scripts/rye-art.py`. One spur is aqua; nothing else is. The icon and the diagrams use a 4 by 4 ordered dot screen, so the diagrams still look printed.
 
 ## Voice
 

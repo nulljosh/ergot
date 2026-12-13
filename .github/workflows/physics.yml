@@ -2,8 +2,10 @@ name: ergot physics
 on:
   push:
     branches: [main]
+    paths: ['physics/**']
   pull_request:
     branches: [main]
+    paths: ['physics/**']
   workflow_dispatch:
 permissions:
   contents: read

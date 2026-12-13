@@ -64,4 +64,4 @@ cd ../biology && uv run python -m unittest discover -s tests
 3. Search the literature before calling anything new.
 4. Keep the failures.
 
-MIT licensed. Independent, not affiliated with Anthropic or Apple.
+Apache 2.0 licensed. Independent, not affiliated with Anthropic or Apple.

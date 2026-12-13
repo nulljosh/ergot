@@ -2,8 +2,10 @@ name: ergot statistics
 on:
   push:
     branches: [main]
+    paths: ['statistics/**']
   pull_request:
     branches: [main]
+    paths: ['statistics/**']
   workflow_dispatch:
 permissions:
   contents: read

@@ -2,7 +2,7 @@
 
 # Ergot
 
-![Version](https://img.shields.io/badge/version-0.1.0-555) ![License](https://img.shields.io/badge/license-MIT-555)
+![Version](https://img.shields.io/badge/version-0.1.0-555) ![License](https://img.shields.io/badge/license-Apache_2.0-555)
 
 A mathematics research lab. Start small. Check carefully. Ask a harder question.
 

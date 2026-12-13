@@ -50,4 +50,4 @@ On a ring of n cells rule 110 is a map on 2^n configurations, so one walk finds 
 
 BB(5) was proved by the bbchallenge collaboration in Coq in 2024. This lane reads toward that, it does not claim it. Counts above 3 states are computed, not checked in Lean. No universal claim comes from a finite run.
 
-MIT License · Copyright 2026 Joshua Trommel.
+Apache License 2.0 · Copyright 2026 Joshua Trommel.

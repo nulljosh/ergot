@@ -25,6 +25,8 @@ IDS = [  # kind, pattern, link
 def kind(level):
     """One of six claim classes, from the ledger's own words. The full wording stays in 'level'."""
     l = level.lower()
+    if l.startswith(('computed', 'observed')) or 'floating point' in l:  # never stronger than the row says it is
+        return 'observed'
     if 'machine-checked' in l or 'lean' in l and 'proved' in l:
         return 'machine-checked'
     if l.startswith('written') or 'written proof' in l or 'proved' in l:
@@ -63,7 +65,7 @@ def rows():
         for line in (ROOT / name).read_text().splitlines():
             if not re.match(r'\| 20\d\d-\d\d-\d\d \|', line):
                 continue
-            cells = [c.strip() for c in line.strip().strip('|').split(' | ')]
+            cells = [c.strip().replace('\\|', '|') for c in line.strip().strip('|').split(' | ')]
             date, lane, claim, level, *mid = cells
             status = mid.pop() if mid else ''
             check, lit = (mid + ['', ''])[:2]

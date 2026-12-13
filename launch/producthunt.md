@@ -5,7 +5,7 @@ Tagline (<=60 chars):
 One lab for every STEM field. One rule: show your work.
 
 Description (<=260 chars):
-A small lab for every STEM field, one lane at a time. Each lane asks one exact question, computes inside a fixed bound, and checks the answer a second way. Failures stay visible. Mostly plain Python, no model calls, no background jobs. Free, MIT.
+A small lab for every STEM field, one lane at a time. Each lane asks one exact question, computes inside a fixed bound, and checks the answer a second way. Failures stay visible. Mostly plain Python, no model calls, no background jobs. Free, Apache 2.0.
 
 Topics (3):
 Science, Education, Open Source
@@ -21,7 +21,7 @@ Most rows in the ledger reproduce known work. That's on purpose. An engine has t
 
 There are no model calls, no background jobs and no automatic pushes. Most lanes use plain Python with the standard library. Biology needs Biopython.
 
-It's free and MIT licensed. Questions about a lane, or a claim that seems too big, are welcome in the comments.
+It's free and Apache 2.0 licensed. Questions about a lane, or a claim that seems too big, are welcome in the comments.
 
 Pricing line:
 Free.

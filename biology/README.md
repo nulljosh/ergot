@@ -2,7 +2,7 @@
 
 # Evidna
 
-![Version](https://img.shields.io/badge/version-0.1.0-9e4f36) ![License](https://img.shields.io/badge/license-MIT-53694b) ![Tests](https://github.com/nulljosh/ergot/actions/workflows/biology.yml/badge.svg)
+![Version](https://img.shields.io/badge/version-0.1.0-9e4f36) ![License](https://img.shields.io/badge/license-Apache_2.0-53694b) ![Tests](https://github.com/nulljosh/ergot/actions/workflows/biology.yml/badge.svg)
 
 [Explore the lab](https://ergot.jaybulb.com/biology/)
 
@@ -70,7 +70,7 @@ python3 -m http.server 8080 --directory landing --bind 127.0.0.1
 
 The browser workbench uses three precomputed variants from the Python engine. Switching variants and downloading reports run in the browser; the landing page does not execute Python or AI. It makes no paid model calls. Deployment uses your Cloudflare Wrangler login and the declared custom domain. Tests cover known biology, invalid variants, start/stop changes, evidence persistence, and revision boundaries. AI calls are mocked in unit tests; generated biology still requires human review.
 
-See [roadmap.md](roadmap.md), [WHITEPAPER.md](WHITEPAPER.md), and [SECURITY.md](../.github/SECURITY.md). Contributions welcome: include a reproducible example and a test for any changed biological calculation. Software is MIT; public source data remains subject to its provider's terms.
+See [roadmap.md](roadmap.md), [WHITEPAPER.md](WHITEPAPER.md), and [SECURITY.md](../.github/SECURITY.md). Contributions welcome: include a reproducible example and a test for any changed biological calculation. Software is Apache 2.0; public source data remains subject to its provider's terms.
 
 A [real first researcher and skeptic run](examples/hypothesis.json) is included for inspection. It is model output, not verified biology. The skeptic's criticism is part of the record, not a guarantee that every error was caught.
 

@@ -75,6 +75,7 @@
   function layer() { var c = document.createElement('canvas'); return { c: c, x: c.getContext('2d') }; }
   var glyphs = layer(), shade = layer(), rules = [layer(), layer(), layer()], work = layer(), W = 0, H = 0, dpr = 1, g, pitch;
   function setup() {
+    if (getComputedStyle(canvas).display !== 'block') return false;  // no stylesheet yet: sizing the canvas now would stretch it
     dpr = Math.min(window.devicePixelRatio || 1, 2); W = Math.round(canvas.clientWidth * dpr); H = Math.round(canvas.clientHeight * dpr);
     if (!W || !H) return false;
     canvas.width = W; canvas.height = H; [glyphs, shade, work].concat(rules).forEach(function (l) { l.c.width = W; l.c.height = H; });
@@ -105,6 +106,8 @@
   function reset() { if (setup()) { draw(still ? 1 : performance.now() / 1000); wake(); } }
   reset();
   new IntersectionObserver(function (e) { on = e[0].isIntersecting; wake(); }).observe(canvas);
-  addEventListener('resize', function () { if (Math.round(canvas.clientWidth * dpr) !== W) reset(); });
+  // Safari can run this before the stylesheet lands: redraw whenever the band's real size changes, and once all is loaded.
+  new ResizeObserver(function () { if (Math.round(canvas.clientWidth * dpr) !== W || Math.round(canvas.clientHeight * dpr) !== H) reset(); }).observe(canvas);
+  addEventListener('load', reset);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reset);
 })();
