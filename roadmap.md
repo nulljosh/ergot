@@ -85,7 +85,7 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 - [ ] ClinicalTrials.gov replied on the SD/SE note (CAS-1718303-N5C1S2, "posted results label standard errors as Standard Deviation, 15 trials"): they say accuracy concerns go to the responsible parties, so contact each trial's Results Point of Contact. Draft per-trial notes from medicine/docs/SDSE-NOTE.md for Joshua to send. Screenshot: ~/Documents/Code/notes/attachments/2026-10-30/new-note-1.png
 
 ## Ingested 2026-11-13
-- [ ] See if we need to reply to any of the websites we submitted to. Joshua got a few emails asking to update stale links, and thinks they may be addressed already. Nothing from them in Mail for 2026-11-09 to 11-13.
+- [x] (2026-12-13: every link on our five OEIS entries opens, and no editor is waiting; the app now shows this.) See if we need to reply to any of the websites we submitted to. Joshua got a few emails asking to update stale links, and thinks they may be addressed already. Nothing from them in Mail for 2026-11-09 to 11-13.
 
 ## State 2026-12-13
 
@@ -107,7 +107,7 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 | Share image per result (og card) | all | S | hub done 2026-11-24 |
 
 ## Ingested 2026-12-07
-- [ ] (Note "Oeis") "Interface app etc" (Q: an app for handling OEIS drafts?)
+- [x] (2026-12-13: the OEIS section in the Mac app, and the MCP server in `mcp/`.) (Note "Oeis") "Interface app etc" (Q: an app for handling OEIS drafts?)
 
 ## Ingested 2026-12-13
 - [ ] (Note "Ergot") Add cancer research: a lane for it.
