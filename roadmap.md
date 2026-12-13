@@ -115,4 +115,3 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 - [ ] (Note "Oeis") "Interface app etc" (Q: an app for handling OEIS drafts?)
 
 ## Ingested 2026-12-13
-- [x] **Math:** (Note "Noema") "Research risemen theorem". Read as the Riemann hypothesis: shipped as the Riemann track in 2.0.0 (2026-12-10), see `math/roadmap.md`.
