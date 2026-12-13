@@ -1,5 +1,5 @@
 Name (<=40 chars):
-Noema
+Ergot
 
 Tagline (<=60 chars):
 One lab for every STEM field. One rule: show your work.
@@ -11,7 +11,7 @@ Topics (3):
 Science, Education, Open Source
 
 First comment (maker story):
-Fieldbook is the map of science and math. Noema is the lab, one lane at a time, where each field gets an exact question and a check that can fail.
+Fieldbook is the map of science and math. Ergot is the lab, one lane at a time, where each field gets an exact question and a check that can fail.
 
 Two real examples from the repo. The math lane works through Collatz first descents and Goldbach. The physics lane counts exact 2D Ising energies and checks them against Kaufman's formula.
 
@@ -27,5 +27,5 @@ Pricing line:
 Free.
 
 Links:
-Web: https://noema.jaybulb.com
-GitHub: https://github.com/nulljosh/labs/tree/main/noema
+Web: https://ergot.jaybulb.com
+GitHub: https://github.com/nulljosh/ergot

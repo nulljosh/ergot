@@ -1,4 +1,4 @@
-# Noema earth science
+# Ergot earth science
 
 Python 3.9+, standard library only. `quakes.py` reads the USGS earthquake catalog and estimates the Gutenberg-Richter b-value by Aki's maximum-likelihood formula.
 

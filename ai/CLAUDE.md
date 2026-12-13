@@ -1,4 +1,4 @@
-# Noema AI
+# Ergot AI
 
 Python 3.9+, standard library only. `bench.py` checks a published benchmark score against the files the
 submission itself released.

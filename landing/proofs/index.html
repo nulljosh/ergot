@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Noema Proofs</title>
+<title>Ergot Proofs</title>
 <meta name="description" content="A small lab for every STEM field. Exact questions, fixed bounds, checks that can fail, and claims that stay as small as the evidence.">
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -19,9 +19,9 @@
   <nav class="nav" aria-label="Main">
     <a href="../#fields">Fields</a>
     <a href="./">Proofs</a>
-    <a href="../" aria-label="Noema home"><img class="mark" src="../logo.svg" alt="" width="36" height="36"></a>
+    <a href="../" aria-label="Ergot home"><img class="mark" src="../logo.svg" alt="" width="36" height="36"></a>
     <a href="../#method">Method</a>
-    <a href="https://github.com/nulljosh/noema">Source</a>
+    <a href="https://github.com/nulljosh/ergot">Source</a>
   </nav>
 </header>
 
@@ -38,18 +38,18 @@
   <div class="wrap">
     <p class="label">Proved</p>
     <div class="plist">
-      <article class="proof"><div><p class="lvl">Written proof &middot; candidate</p></div><div><h3>Frustrated magnets, counted exactly</h3><p>Put magnets on a triangle grid that wraps around like a donut, each wanting to point opposite its neighbours. No arrangement can please every triangle, so there are huge numbers of equally good ones. We proved an exact formula for how many, for any grid size. It runs in milliseconds where counting by hand takes hours. Its pieces turn out to be Wendt's determinant, a number studied for over a century in work on Fermat's Last Theorem. That link is the part we have not found anywhere else.</p><p><a href="https://github.com/nulljosh/noema/blob/main/physics/TRIANGULAR.md">Proof and checks</a> &middot; <a href="https://github.com/nulljosh/noema/blob/main/physics/REVIEW.md">Referee report</a></p></div></article>
-      <article class="proof"><div><p class="lvl">Written proof &middot; likely known</p></div><div><h3>A prime hidden in the count</h3><p>When 2n+1 is a prime number, that prime divides the n by n magnet count again and again, at least ceil(n/2) - 1 times. Checked for every case up to n = 120 and proved for all n. It probably follows from classical results about Wendt's determinant, so we treat it as a corollary, not a discovery.</p><p><a href="https://github.com/nulljosh/noema/blob/main/physics/TRIANGULAR.md#divisibility-theorem-with-written-proof">The argument</a></p></div></article>
-      <article class="proof"><div><p class="lvl">Decided by code &middot; reproduces 1965 and 1983</p></div><div><h3>The 3- and 4-state Busy Beavers are 21 and 107 steps</h3><p>Among all tiny computers with three states, the longest-running one that still stops runs 21 steps and writes 6 ones. Our program settles every machine: each one either stops within 21 steps or is proved to run forever by a decider that cannot be fooled. This matches Lin and Rado's 1965 result. Four states works the same way: the record is 107 steps and 13 ones, matching Brady's 1983 result. The last 27 four-state machines fell to small automata that describe every tape the machine can ever reach.</p><p><a href="https://github.com/nulljosh/noema/tree/main/cs">Code and tests</a></p></div></article>
-      <article class="proof"><div><p class="lvl">Machine-checked in Lean</p></div><div><h3>Some Collatz starts always drop</h3><p>Collatz: halve even numbers, triple odd ones and add one. For every start above 1 of the form 4k+1, and every start of the form 32k+11 or 32k+23, the sequence falls below where it began. Lean, a proof checker, verified all three for every k, with no assumptions beyond the standard ones. This says nothing about the full Collatz problem, which stays open.</p><p><a href="https://github.com/nulljosh/noema/blob/main/math/proofs/Noema.lean">Lean file</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Written proof &middot; candidate</p></div><div><h3>Frustrated magnets, counted exactly</h3><p>Put magnets on a triangle grid that wraps around like a donut, each wanting to point opposite its neighbours. No arrangement can please every triangle, so there are huge numbers of equally good ones. An exact formula gives how many, for any grid size. We proved it on our own, then found Jiang and Hou had published it in November 2026. It runs in milliseconds where counting by hand takes hours. Its pieces turn out to be Wendt's determinant, a number studied for over a century in work on Fermat's Last Theorem. That link is the candidate: we have not found it anywhere else.</p><p><a href="https://github.com/nulljosh/ergot/blob/main/physics/TRIANGULAR.md">Proof and checks</a> &middot; <a href="https://github.com/nulljosh/ergot/blob/main/physics/REVIEW.md">Referee report</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Written proof &middot; likely known</p></div><div><h3>A prime hidden in the count</h3><p>When 2n+1 is a prime number, that prime divides the n by n magnet count again and again, at least ceil(n/2) - 1 times. Checked for every case up to n = 120 and proved for all n. It probably follows from classical results about Wendt's determinant, so we treat it as a corollary, not a discovery.</p><p><a href="https://github.com/nulljosh/ergot/blob/main/physics/TRIANGULAR.md#divisibility-theorem-with-written-proof">The argument</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Decided by code &middot; reproduces 1965 and 1983</p></div><div><h3>The 3- and 4-state Busy Beavers are 21 and 107 steps</h3><p>Among all tiny computers with three states, the longest-running one that still stops runs 21 steps and writes 6 ones. Our program settles every machine: each one either stops within 21 steps or is proved to run forever by a decider that cannot be fooled. This matches Lin and Rado's 1965 result. Four states works the same way: the record is 107 steps and 13 ones, matching Brady's 1983 result. The last 27 four-state machines fell to small automata that describe every tape the machine can ever reach.</p><p><a href="https://github.com/nulljosh/ergot/tree/main/cs">Code and tests</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Machine-checked in Lean</p></div><div><h3>Some Collatz starts always drop</h3><p>Collatz: halve even numbers, triple odd ones and add one. For every start above 1 of the form 4k+1, and every start of the form 32k+11 or 32k+23, the sequence falls below where it began. Lean, a proof checker, verified all three for every k, with no assumptions beyond the standard ones. This says nothing about the full Collatz problem, which stays open.</p><p><a href="https://github.com/nulljosh/ergot/blob/main/math/proofs/Noema.lean">Lean file</a></p></div></article>
     </div>
 
     <p class="label" style="margin-top:var(--sp-8)">Checked against known results</p>
     <div class="plist">
-      <article class="proof"><div><p class="lvl">Exact counts</p></div><div><h3>Magnets on a square grid</h3><p>Every arrangement of grids up to 10 by 10 counted exactly, matching Kaufman's 1949 formula to 16 digits.</p><p><a href="https://github.com/nulljosh/noema/tree/main/physics">Physics lane</a></p></div></article>
-      <article class="proof"><div><p class="lvl">Exact counts</p></div><div><h3>Molecules from carbon</h3><p>How many alkanes you can build from 1 to 100 carbon atoms, two ways, matching the published list exactly.</p><p><a href="https://github.com/nulljosh/noema/tree/main/chemistry">Chemistry lane</a></p></div></article>
-      <article class="proof"><div><p class="lvl">Exact counts</p></div><div><h3>The Collatz residue tree</h3><p>Which starting remainders are still unsettled after m doubling steps, to m = 24, matching two published sequences.</p><p><a href="https://github.com/nulljosh/noema/tree/main/math">Math lane</a></p></div></article>
-      <article class="proof"><div><p class="lvl">Recomputed</p></div><div><h3>Aspirin after a heart attack</h3><p>The ISIS-2 trial's headline numbers redone from its own raw counts. They match, apart from one uncertainty figure the paper's own range does not support.</p><p><a href="https://github.com/nulljosh/noema/tree/main/medicine">Medicine lane</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Exact counts</p></div><div><h3>Magnets on a square grid</h3><p>Every arrangement of grids up to 10 by 10 counted exactly, matching Kaufman's 1949 formula to 16 digits.</p><p><a href="https://github.com/nulljosh/ergot/tree/main/physics">Physics lane</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Exact counts</p></div><div><h3>Molecules from carbon</h3><p>How many alkanes you can build from 1 to 100 carbon atoms, two ways, matching the published list exactly.</p><p><a href="https://github.com/nulljosh/ergot/tree/main/chemistry">Chemistry lane</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Exact counts</p></div><div><h3>The Collatz residue tree</h3><p>Which starting remainders are still unsettled after m doubling steps, to m = 24, matching two published sequences.</p><p><a href="https://github.com/nulljosh/ergot/tree/main/math">Math lane</a></p></div></article>
+      <article class="proof"><div><p class="lvl">Recomputed</p></div><div><h3>Aspirin after a heart attack</h3><p>The ISIS-2 trial's headline numbers redone from its own raw counts. They match, apart from one uncertainty figure the paper's own range does not support.</p><p><a href="https://github.com/nulljosh/ergot/tree/main/medicine">Medicine lane</a></p></div></article>
     </div>
   </div>
 </section>
@@ -57,11 +57,11 @@
 
 <footer class="foot">
   <div class="foot-top">
-    <div class="foot-brand"><img src="../logo.svg" alt="" width="40" height="40"><b>Noema</b><p>A thought, checked.</p></div>
+    <div class="foot-brand"><img src="../logo.svg" alt="" width="40" height="40"><b>Ergot</b><p>Every claim, checked.</p></div>
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="label">Lab</p><a href="./">Proofs</a><a href="../math/">Math</a><a href="../biology/">Biology</a><a href="../#fields">All fields</a></div>
-      <div><p class="label">Source</p><a href="https://github.com/nulljosh/noema">GitHub</a><a href="https://github.com/nulljosh/noema/blob/main/roadmap.md">Roadmap</a><a href="https://github.com/nulljosh/noema/blob/main/docs/LOOP-HANDOFF.md">The loop</a></div>
-      <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Noema">Feedback</a><a href="https://jaybulb.com">More projects</a><a href="#top">Back to top</a></div>
+      <div><p class="label">Source</p><a href="https://github.com/nulljosh/ergot">GitHub</a><a href="https://github.com/nulljosh/ergot/blob/main/roadmap.md">Roadmap</a><a href="https://github.com/nulljosh/ergot/blob/main/docs/LOOP-HANDOFF.md">The loop</a></div>
+      <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Ergot">Feedback</a><a href="https://jaybulb.com">More projects</a><a href="#top">Back to top</a></div>
     </nav>
   </div>
   <div class="glyphs" aria-hidden="true">

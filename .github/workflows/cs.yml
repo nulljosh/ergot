@@ -1,4 +1,4 @@
-name: noema cs
+name: ergot cs
 on:
   push:
     branches: [main]

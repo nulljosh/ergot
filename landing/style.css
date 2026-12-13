@@ -1,5 +1,5 @@
 @import url("brand/tokens.css");
-/* Noema hub, proofs and privacy. Dressed after Joshua Tree's landing: a painted hero card, pill buttons, tracked-caps
+/* Ergot hub, proofs and privacy. Dressed after Joshua Tree's landing: a painted hero card, pill buttons, tracked-caps
    labels over hairline rules, sentence-case display type, cards with a 14px radius. Tokens: brand/tokens.css. */
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; background: var(--bg); }
@@ -38,7 +38,7 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 .nav a:nth-child(2), .nav a:nth-child(4) { text-align: center; } .nav a:nth-child(5) { text-align: right; }
 .nav .mark { display: block; width: 32px; height: 32px; }
 
-/* the hero card: Noema's navy with Duerer's Melencolia I cut into dots, the line in its sky (see hero.css) */
+/* the hero card: Ergot's navy with Duerer's Melencolia I cut into dots, the line in its sky (see hero.css) */
 .hero { padding: 0 var(--sp-4); }
 .hero > .wrap { padding: var(--sp-8) 0 0; }
 

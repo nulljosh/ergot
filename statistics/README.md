@@ -1,4 +1,4 @@
-# Noema statistics
+# Ergot statistics
 
 Two classic puzzles about chance, worked out exactly and then checked by rolling the dice a few hundred thousand times.
 

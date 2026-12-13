@@ -1,4 +1,4 @@
-// Footer band: Noema's own things in a row (a check, the integral, an atom, the helix, an orbit, the sum), cut like a line engraving in plain 2D canvas. Faint rules
+// Footer band: Ergot's own things in a row (a check, the integral, an atom, the helix, an orbit, the sum), cut like a line engraving in plain 2D canvas. Faint rules
 // run across the band; inside the glyphs they thicken, and thicken again on the edge facing away from the light, so the
 // glyphs look cut into the page. Drawn once per size and theme. Same engine as the Hermes landing; only the glyphs differ.
 (function () {

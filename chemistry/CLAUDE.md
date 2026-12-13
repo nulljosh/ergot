@@ -1,4 +1,4 @@
-# Noema chemistry
+# Ergot chemistry
 
 Python 3.9+, standard library only. `alkanes.py` counts alkane isomers by a Pólya and centroid formula and by brute force, and checks both against the vendored OEIS A000602 b-file.
 

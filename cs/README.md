@@ -1,4 +1,4 @@
-# Noema computer science
+# Ergot computer science
 
 Busy Beaver: among all Turing machines with n states and two symbols that eventually stop, which runs longest, and which leaves the most ones on the tape?
 

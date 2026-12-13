@@ -1,4 +1,4 @@
-// Hero: Noema's own ledger, one result at a time under the buttons. Each result comes from discoveries.json (the file the Mac
+// Hero: Ergot's own ledger, one result at a time under the buttons. Each result comes from discoveries.json (the file the Mac
 // app reads): its field, claim level and claim, then its check reruns and passes. Live from GitHub, this snapshot until it lands.
 (function () {
   var wall = document.getElementById('nwall'); if (!wall) return;
@@ -29,7 +29,7 @@
     })(i);
   }
   build(ROWS);
-  fetch('https://raw.githubusercontent.com/nulljosh/noema/main/discoveries.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  fetch('https://raw.githubusercontent.com/nulljosh/ergot/main/ledger/discoveries.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     var rows = d && (d.discoveries || []).map(function (x) { return [x.lane, x.level, x.title, x.plain]; });
     if (rows && rows.length && JSON.stringify(rows) !== JSON.stringify(ROWS)) build(rows);
   }).catch(function () {});

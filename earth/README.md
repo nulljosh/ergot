@@ -1,4 +1,4 @@
-# Noema earth science
+# Ergot earth science
 
 How fast do earthquakes get rarer as they get bigger?
 

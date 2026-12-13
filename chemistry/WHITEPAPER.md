@@ -1,4 +1,4 @@
-# Noema Chemistry Technical Whitepaper
+# Ergot Chemistry Technical Whitepaper
 
 **v0.1.0** | October 2026
 

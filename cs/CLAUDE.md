@@ -1,4 +1,4 @@
-# Noema computer science
+# Ergot computer science
 
 Python 3.9+, standard library only. `busy.py` enumerates 2-symbol Turing machines as a tree, growing only transitions a run actually reaches.
 

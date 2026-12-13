@@ -1,4 +1,4 @@
-name: noema physics
+name: ergot physics
 on:
   push:
     branches: [main]

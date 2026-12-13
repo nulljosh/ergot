@@ -1,4 +1,4 @@
-name: noema medicine
+name: ergot medicine
 on:
   push:
     branches: [main]

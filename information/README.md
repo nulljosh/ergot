@@ -1,4 +1,4 @@
-# Noema information engineering
+# Ergot information engineering
 
 How many codewords of length n can you have if every pair differs in at least d places?
 

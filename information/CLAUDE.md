@@ -1,4 +1,4 @@
-# Noema information engineering
+# Ergot information engineering
 
 Python 3.9+, standard library only. `codes.py` finds A(n, d), the largest binary code of length n and minimum distance d, by an exhaustive maximum-clique search, and prints a code that attains it.
 

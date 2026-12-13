@@ -1,4 +1,4 @@
-name: noema statistics
+name: ergot statistics
 on:
   push:
     branches: [main]

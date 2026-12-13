@@ -1,4 +1,4 @@
-# Noema statistics
+# Ergot statistics
 
 Python 3.9+, standard library only. `chance.py` computes exact probabilities with `fractions.Fraction` and checks them with a seeded simulation.
 

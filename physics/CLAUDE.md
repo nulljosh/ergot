@@ -1,4 +1,4 @@
-# Noema physics
+# Ergot physics
 
 Python 3.9+, standard library only. `ising.py` counts exact 2D Ising energy levels on L x L tori with a row transfer matrix, polynomials packed into big ints. `nubase.py` cross-checks NUBASE2020 against ENSDF ground states (`docs/NUCLEAR.md`).
 

@@ -1,4 +1,4 @@
-# Noema Physics Technical Whitepaper
+# Ergot Physics Technical Whitepaper
 
 **v0.1.0** | October 2026
 
@@ -22,6 +22,6 @@ On the triangle grid with the rule flipped, 9x9 has 547,003,370,634 equally cold
 
 ## Limits
 
-Finite grids only. No claim about the infinite limit beyond what is already known. The OEIS draft in `OEIS-DRAFT.md` waits on Joshua.
+Finite grids only. No claim about the infinite limit beyond what is already known. The OEIS draft in `../docs/oeis/triangular-antiferromagnet.md` waits on Joshua.
 
 MIT License · Copyright 2026 Joshua Trommel.

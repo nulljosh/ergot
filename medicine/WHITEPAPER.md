@@ -1,4 +1,4 @@
-# Noema Medicine Technical Whitepaper
+# Ergot Medicine Technical Whitepaper
 
 **v0.3.0** | October 2026
 

@@ -1,4 +1,4 @@
-name: noema chemistry
+name: ergot chemistry
 on:
   push:
     branches: [main]

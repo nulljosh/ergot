@@ -1,4 +1,4 @@
-/* Hero, after Joshua Tree's painted card: Noema's navy with Duerer's Melencolia I cut into blue dots (art/band.png, an
+/* Hero, after Joshua Tree's painted card: Ergot's navy with Duerer's Melencolia I cut into blue dots (art/band.png, an
    alpha mask), the line in its sky with one aqua phrase, pill buttons, a terminal pill with the latest ledger row, and
    the live ledger card (hero.js) floating on frosted glass. Navy in both schemes, as Joshua Tree's dusk is. */
 .hero-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-hero); min-height: min(92svh, 880px);
@@ -9,10 +9,10 @@
 .hero-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(var(--navy) 36%, rgba(0, 15, 30, 0) 62%), radial-gradient(ellipse 60% 42% at 50% 30%, rgba(0, 15, 30, .55), transparent 75%); }
 .hero-copy { position: relative; max-width: 860px; }
-.hero-mark { display: block; width: 48px; height: 48px; margin: 0 auto var(--sp-5); }
+.hero-mark { display: block; width: 72px; height: 72px; margin: 0 auto var(--sp-5); }
 .hero-card h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; color: #fff; text-wrap: balance; }
 .hero-card h1 em { font-style: normal; color: var(--aqua); }
-.hero-card .def { color: rgba(255, 255, 255, .7); }
+.hero-card .def { color: rgba(255, 255, 255, .86); }
 .hero-card .lead { color: rgba(255, 255, 255, .86); max-width: 46ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; margin-top: 18px; }
 .hero-card .cta { margin-top: 30px; }
 .hero-card .btn-solid { background: #fff; color: var(--navy); }

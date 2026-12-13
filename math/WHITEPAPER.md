@@ -1,8 +1,8 @@
-# Noema Technical Whitepaper
+# Ergot Technical Whitepaper
 
 **v0.1.0** | October 2026
 
-Noema is a mathematics lab built around precise questions, bounded computations and honest records. It borrows Evidna's finite foreground evidence loop. The first studies cover SAT, Goldbach, Collatz and twin primes.
+Ergot is a mathematics lab built around precise questions, bounded computations and honest records. It borrows Evidna's finite foreground evidence loop. The first studies cover SAT, Goldbach, Collatz and twin primes.
 
 ## The core mechanic
 
@@ -66,7 +66,7 @@ MIT License · Copyright 2026 Joshua Trommel.
 
 The roadmap advances from known controls to bounded number theory, structured SAT and proof obligations. New sources enter a dated literature queue before an experiment is selected. The current watchlist includes Barina's 2025 Collatz verification methods and two 2025 preprints on stopping-time behavior and algebrization. See docs/RESEARCH.md for sources, publication status and unreproduced claims.
 
-The Noema identity uses a single-color N within a circle and an exact clrs.cc base palette. The public brand kit contains constrained SVG variants, CSS and JSON tokens, typography and accessibility rules. Browser examples remain separate from Python-generated research records.
+The Ergot identity uses a single-color E with a circle and an exact clrs.cc base palette. The public brand kit contains constrained SVG variants, CSS and JSON tokens, typography and accessibility rules. Browser examples remain separate from Python-generated research records.
 
 ## First-descent calculation, October 14, 2026
 

@@ -1,4 +1,4 @@
-# Noema AI
+# Ergot AI
 
 Does a published benchmark number match the files the submission released alongside it?
 

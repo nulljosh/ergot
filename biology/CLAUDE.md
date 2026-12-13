@@ -1,4 +1,4 @@
-# Noema biology
+# Ergot biology
 
 Python 3.13, Biopython, uv. `evidna.py` is analysis and the evidence notebook, `research.py` and `benchmarks.py` are the research queue, `heldout.py` is the held-out ClinVar benchmark.
 

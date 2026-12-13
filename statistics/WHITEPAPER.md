@@ -1,4 +1,4 @@
-# Noema Statistics Technical Whitepaper
+# Ergot Statistics Technical Whitepaper
 
 **v0.1.0** | October 2026
 

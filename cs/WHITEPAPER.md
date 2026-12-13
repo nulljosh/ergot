@@ -1,4 +1,4 @@
-# Noema Computer Science Technical Whitepaper
+# Ergot Computer Science Technical Whitepaper
 
 **v0.3.0** | October 2026
 

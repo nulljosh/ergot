@@ -1,4 +1,4 @@
-# Noema math
+# Ergot math
 
 Python 3.9+, standard library only. `mathlab.py` is small SAT, `conjectures.py` is bounded Goldbach, Collatz and twin primes, `descent.py` is first descent and the residue tree. `proofs/` is Lean 4.35.0, no Mathlib.
 

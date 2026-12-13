@@ -46,11 +46,11 @@ For Collatz starts two through 10,000, find the first ordinary step below the st
 
 ## Recent work watchlist
 
-Reviewed October 14, 2026. [Barina's 2025 peer-reviewed verification paper](https://link.springer.com/article/10.1007/s11227-025-07337-0) and [author's project](https://pcbarina.fit.vut.cz/) report a verification milestone below 2^71. This is finite computation, not a Collatz proof; Noema is not attempting to beat it. Read its sieve and congruence-class methods before considering larger verification runs.
+Reviewed October 14, 2026. [Barina's 2025 peer-reviewed verification paper](https://link.springer.com/article/10.1007/s11227-025-07337-0) and [author's project](https://pcbarina.fit.vut.cz/) report a verification milestone below 2^71. This is finite computation, not a Collatz proof; Ergot is not attempting to beat it. Read its sieve and congruence-class methods before considering larger verification runs.
 
-[Paradoxical behavior in Collatz sequences, 2025 preprint](https://arxiv.org/abs/2502.00948) concerns stopping-time behavior and trajectories exceeding their starting value. Review the paper's exact iteration convention before comparing counts: some Collatz maps combine an odd step with a halving, while Noema counts those separately. This is a literature lead, not an endorsed proof or a reproduced result.
+[Paradoxical behavior in Collatz sequences, 2025 preprint](https://arxiv.org/abs/2502.00948) concerns stopping-time behavior and trajectories exceeding their starting value. Review the paper's exact iteration convention before comparing counts: some Collatz maps combine an odd step with a halving, while Ergot counts those separately. This is a literature lead, not an endorsed proof or a reproduced result.
 
-[New Algebrization Barriers to Circuit Lower Bounds via Communication Complexity of Missing-String, 2025 preprint](https://arxiv.org/abs/2511.14038) is a later complexity-theory reading lead. Check its exact theorem statements and publication status before selecting an experiment. Noema has not verified its proofs.
+[New Algebrization Barriers to Circuit Lower Bounds via Communication Complexity of Missing-String, 2025 preprint](https://arxiv.org/abs/2511.14038) is a later complexity-theory reading lead. Check its exact theorem statements and publication status before selecting an experiment. Ergot has not verified its proofs.
 
 At each research session, refresh sources before adding a new direction. Add the date, primary source, claim, publication status, prerequisites and smallest testable question. A new preprint does not automatically become a priority or an accepted theorem.
 

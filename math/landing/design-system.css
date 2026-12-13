@@ -1,4 +1,4 @@
-/* Noema 1.0. Base palette from https://clrs.cc. Tints use alpha, never new hues. */
+/* Ergot 1.0. Base palette from https://clrs.cc. Tints use alpha, never new hues. */
 :root{
  --color-navy:#001F3F;--color-blue:#0074D9;--color-aqua:#7FDBFF;
  --color-black:#111111;--color-gray:#AAAAAA;--color-silver:#DDDDDD;--color-white:#FFFFFF;

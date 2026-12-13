@@ -1,4 +1,4 @@
-# Noema physics
+# Ergot physics
 
 The Ising model is a grid of tiny magnets that each point up or down and want to match their neighbours. Heat it and they scramble. Cool it and they line up. Onsager solved the infinite grid in 1944 and found the switch happens at temperature 2.269.
 

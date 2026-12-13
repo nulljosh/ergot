@@ -1,4 +1,4 @@
-name: noema math
+name: ergot math
 on:
   push:
     branches: [main]

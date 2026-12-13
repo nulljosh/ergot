@@ -9,7 +9,7 @@ import math
 import sys
 import urllib.request
 
-UA = {'User-Agent': 'Noema/1.0 (+https://noema.jaybulb.com)'}
+UA = {'User-Agent': 'Ergot/1.0 (+https://ergot.jaybulb.com)'}
 NUBASE = 'https://amdc.impcas.ac.cn/masstables/Ame2020/nubase_4.mas20'
 LIVECHART = 'https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=all'
 Y = 365.2422 * 86400

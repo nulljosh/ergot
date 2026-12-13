@@ -1,4 +1,4 @@
-# Noema medicine
+# Ergot medicine
 
 Python 3.9+, standard library only. `trials.py` recomputes landmark trial results from the counts the papers print.
 

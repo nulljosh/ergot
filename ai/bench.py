@@ -14,7 +14,7 @@ import sys
 import urllib.error
 import urllib.request
 
-UA = {'User-Agent': 'Noema/1.0 (+https://noema.jaybulb.com)'}
+UA = {'User-Agent': 'Ergot/1.0 (+https://ergot.jaybulb.com)'}
 RUN = '20240402_sweagent_gpt4'
 RESULTS = ('https://raw.githubusercontent.com/SWE-bench/experiments/main/evaluation/verified/'
            '%s/results/results.json' % RUN)

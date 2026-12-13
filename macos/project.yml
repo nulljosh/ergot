@@ -1,4 +1,4 @@
-name: Noema
+name: Ergot
 options:
   bundleIdPrefix: com.heyitsmejosh
   deploymentTarget:
@@ -12,66 +12,66 @@ settings:
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
 targets:
-  Noema:
+  Ergot:
     type: application
     platform: macOS
     sources:
-      - path: Noema
-      - path: ../discoveries.json
+      - path: Ergot
+      - path: ../ledger/discoveries.json
         buildPhase: resources
-      - path: ../ledger.json
+      - path: ../ledger/ledger.json
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.noema
+        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.ergot
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Noema
+        INFOPLIST_KEY_CFBundleDisplayName: Ergot
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        CODE_SIGN_ENTITLEMENTS: Noema/Noema.entitlements
+        CODE_SIGN_ENTITLEMENTS: Ergot/Ergot.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
-  NoemaiOS:
+  ErgotiOS:
     type: application
     platform: iOS
     sources:
-      - path: Noema
+      - path: Ergot
         excludes:
-          - Noema.entitlements
-      - path: ../discoveries.json
+          - Ergot.entitlements
+      - path: ../ledger/discoveries.json
         buildPhase: resources
-      - path: ../ledger.json
+      - path: ../ledger/ledger.json
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.noema.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.ergot.ios
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_NAME: Noema
-        INFOPLIST_KEY_CFBundleDisplayName: Noema
+        PRODUCT_NAME: Ergot
+        INFOPLIST_KEY_CFBundleDisplayName: Ergot
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
-  NoemaTests:
+  ErgotTests:
     type: bundle.unit-test
     platform: macOS
     sources:
       - path: Tests
-      - path: Noema/Model.swift
-      - path: Noema/Views.swift
-      - path: Noema/Assets.xcassets
+      - path: Ergot/Model.swift
+      - path: Ergot/Views.swift
+      - path: Ergot/Assets.xcassets
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.noema.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.ergot.tests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
-  Noema:
+  Ergot:
     build:
       targets:
-        Noema: all
-        NoemaTests: [test]
+        Ergot: all
+        ErgotTests: [test]
     test:
-      targets: [NoemaTests]
-  NoemaiOS:
+      targets: [ErgotTests]
+  ErgotiOS:
     build:
       targets:
-        NoemaiOS: all
+        ErgotiOS: all

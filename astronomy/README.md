@@ -1,4 +1,4 @@
-# Noema astronomy
+# Ergot astronomy
 
 Does every planet in the NASA Exoplanet Archive obey Kepler's third law?
 

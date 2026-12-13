@@ -1,10 +1,10 @@
-<img src="icon.svg" width="80" alt="Evidna icon">
+<img src="landing/icon.svg" width="80" alt="Evidna icon">
 
 # Evidna
 
-![Version](https://img.shields.io/badge/version-0.1.0-9e4f36) ![License](https://img.shields.io/badge/license-MIT-53694b) ![Tests](https://github.com/nulljosh/noema/actions/workflows/biology.yml/badge.svg)
+![Version](https://img.shields.io/badge/version-0.1.0-9e4f36) ![License](https://img.shields.io/badge/license-MIT-53694b) ![Tests](https://github.com/nulljosh/ergot/actions/workflows/biology.yml/badge.svg)
 
-[Explore the lab](https://noema.jaybulb.com/biology/)
+[Explore the lab](https://ergot.jaybulb.com/biology/)
 
 An open-source biology lab. Real DNA, reproducible analysis, and AI questions grounded in evidence.
 
@@ -23,8 +23,8 @@ A SQLite notebook keeps hypotheses, source-labelled observations, and revisions.
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git. The pinned public reference is already included, so analysis works without a model, account, or network after dependency installation.
 
 ```sh
-git clone https://github.com/nulljosh/noema
-cd noema/biology
+git clone https://github.com/nulljosh/ergot
+cd ergot/biology
 uv sync --locked
 uv run evidna.py analyze
 uv run evidna.py analyze --variant 'c.21G>A'
@@ -70,7 +70,7 @@ python3 -m http.server 8080 --directory landing --bind 127.0.0.1
 
 The browser workbench uses three precomputed variants from the Python engine. Switching variants and downloading reports run in the browser; the landing page does not execute Python or AI. It makes no paid model calls. Deployment uses your Cloudflare Wrangler login and the declared custom domain. Tests cover known biology, invalid variants, start/stop changes, evidence persistence, and revision boundaries. AI calls are mocked in unit tests; generated biology still requires human review.
 
-See [roadmap.md](roadmap.md), [WHITEPAPER.md](WHITEPAPER.md), and [SECURITY.md](SECURITY.md). Contributions welcome: include a reproducible example and a test for any changed biological calculation. Software is MIT; public source data remains subject to its provider's terms.
+See [roadmap.md](roadmap.md), [WHITEPAPER.md](WHITEPAPER.md), and [SECURITY.md](../.github/SECURITY.md). Contributions welcome: include a reproducible example and a test for any changed biological calculation. Software is MIT; public source data remains subject to its provider's terms.
 
 A [real first researcher and skeptic run](examples/hypothesis.json) is included for inspection. It is model output, not verified biology. The skeptic's criticism is part of the record, not a guarantee that every error was caught.
 
@@ -86,7 +86,7 @@ The calculation compares unprocessed chains, including initiator methionine. It 
 
 For c.20A>T, calculated mass falls by 29.983 Da and estimated charge rises by 0.997190. The synonymous c.21G>A control leaves the protein sequence and both estimates unchanged. These results are consistent with the first AI proposal's arithmetic. They do not establish protein function. The complete reproducible output is in [examples/hbb-study.json](examples/hbb-study.json).
 
-Landing typography uses self-hosted DM Sans and Newsreader under their included SIL Open Font Licenses. [Design review and remaining QA limits](design/README.md).
+Landing typography uses self-hosted DM Sans and Newsreader under their included SIL Open Font Licenses.
 
 ## Research loop and benchmarks
 

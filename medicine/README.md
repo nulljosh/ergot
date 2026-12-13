@@ -1,4 +1,4 @@
-# Noema medicine
+# Ergot medicine
 
 Big medical trials print their raw counts. This lane takes those counts and redoes the math, to see whether the headline number really follows from them.
 

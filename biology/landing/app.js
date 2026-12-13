@@ -7,13 +7,13 @@ for (let i = 0; i <= 56; i++) {
   strands[0].push(`${a},${y}`); strands[1].push(`${b},${y}`);
   if (i % 2 === 0) {
     const line = document.createElementNS(ns, 'line');
-    for (const [k, v] of Object.entries({x1:a, x2:b, y1:y, y2:y, stroke: i === 36 ? '#9e4f36' : '#9f9b90', 'stroke-width':i === 36 ? 5 : 2, opacity: i === 36 ? 1 : 0.48})) line.setAttribute(k,v);
+    for (const [k, v] of Object.entries({x1:a, x2:b, y1:y, y2:y, stroke: i === 36 ? '#0062cc' : '#8b95a1', 'stroke-width':i === 36 ? 5 : 2, opacity: i === 36 ? 1 : 0.48})) line.setAttribute(k,v);
     svg.append(line);
   }
 }
 strands.forEach((points, i) => {
   const path = document.createElementNS(ns, 'polyline');
-  path.setAttribute('points', points.join(' ')); path.setAttribute('fill', 'none'); path.setAttribute('stroke', i ? '#81738c' : '#b77a61'); path.setAttribute('stroke-width', '9'); path.setAttribute('stroke-linecap', 'round'); svg.append(path);
+  path.setAttribute('points', points.join(' ')); path.setAttribute('fill', 'none'); path.setAttribute('stroke', i ? '#5a6470' : '#4da3ff'); path.setAttribute('stroke-width', '9'); path.setAttribute('stroke-linecap', 'round'); svg.append(path);
 });
 let reports = [];
 let study = null;

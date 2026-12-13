@@ -1,4 +1,4 @@
-# Noema astronomy
+# Ergot astronomy
 
 Python 3.9+, standard library only. `kepler.py` tests Kepler's third law on every planet in the NASA Exoplanet Archive composite table and lists the planets whose posted orbit misses it by more than a factor of two.
 
