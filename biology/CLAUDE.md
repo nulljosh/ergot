@@ -6,4 +6,4 @@ Python 3.13, Biopython, uv. `evidna.py` is analysis and the evidence notebook, `
 - Pinned public data only; refresh with the explicit `fetch` commands, never from tests. Notebooks and secrets stay out of Git.
 - Positions are 1-based CDS coordinates, standard genetic code. Keep initiator-methionine numbering apart from mature beta-globin numbering.
 - Never present an AI proposal or a ClinVar assertion as measured evidence. Never change a declared predictor or split after seeing labels. No instrument code.
-- Current state and next steps: `../roadmap.md`, `roadmap.md`, `../docs/LOOP-HANDOFF.md`.
+- This lane also has its own `roadmap.md`.

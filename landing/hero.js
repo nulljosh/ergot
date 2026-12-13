@@ -35,17 +35,24 @@
   }).catch(function () {});
 })();
 
-// Hero parallax: each chip drifts at its own depth (--k), the copy lifts at 0.2 and fades. Off under reduced motion.
+// Hero scroll parallax: one number, --p, from 0 at the top to 1 when the card has scrolled away. hero.css turns it into
+// depth. It eases toward the scroll position, stops when it gets there, and stays off under reduced motion.
 (function () {
-  var bg = document.querySelector('.hero-bg'), copy = document.querySelector('.hero-copy');
-  if (!bg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var t = 0;
-  addEventListener('scroll', function () {
-    if (t) return;
-    t = requestAnimationFrame(function () {
-      t = 0; var y = scrollY, h = innerHeight; if (y > h * 1.2) return;
-      bg.style.setProperty('--py', y + 'px');
-      copy.style.transform = 'translate3d(0,' + (y * .2) + 'px,0)'; copy.style.opacity = Math.max(0, 1 - y / (h * .7));
-    });
-  }, { passive: true });
+  var card = document.querySelector('.hero-card');
+  if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var now = 0, raf = 0, end = 1;
+  function measure() { end = card.offsetTop + card.offsetHeight; }
+  function goal() { return Math.min(1, Math.max(0, scrollY / end)); }
+  function step() {
+    var d = goal() - now;
+    now = Math.abs(d) < .0005 ? goal() : now + d * .18;
+    card.style.setProperty('--p', now.toFixed(4));
+    raf = now === goal() ? 0 : requestAnimationFrame(step);
+    if (!raf) card.classList.remove('moving');
+  }
+  function wake() { if (!raf && now !== goal()) { card.classList.add('moving'); raf = requestAnimationFrame(step); } }
+  measure(); now = goal(); card.style.setProperty('--p', now.toFixed(4));
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', function () { measure(); wake(); });
+  addEventListener('load', measure);
 })();

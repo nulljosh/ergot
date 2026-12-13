@@ -1,17 +1,28 @@
 # Ergot
 
-Called Noema until 2026-12-13. The Lean file, its namespace and `verification.json` keep the old name because they record a checked hash. Never create a new `nulljosh/noema` repo: published OEIS links rely on the GitHub redirect.
+One lab for every STEM field. Every claim, checked. A lane is a folder at the root: `math`, `cs`, `physics`, `chemistry`, `biology`, `medicine`, `statistics`, `astronomy`, `earth`, `information`, `ai`. Each has its own CLAUDE.md; read the one you touch.
 
-One lab for all of STEM. Live lanes: `math/`, `cs/`, `physics/`, `chemistry/`, `medicine/`, `statistics/`, `biology/`, `astronomy/`, `earth/`, `information/`, `ai/`. New fields are listed in `roadmap.md` under Fields and get a folder only when a tick starts their first study. Each has its own short CLAUDE.md; read the side you touch.
+## Where things are
 
-- Claim levels, never blurred: observed, written, machine-checked, literature.
-- `./deploy.sh` tests every lane, builds `dist/` (hub, `/math`, `/biology`) and deploys with wrangler. `worker.js` sends the old noema and evidna domains here. CI is one workflow per lane (`<lane>.yml`) in this repo's own `.github/workflows` (moved out of labs 2026-10-29).
-- `macos/` is the Mac app over `ledger/discoveries.json` (see `macos/CLAUDE.md`); add a row there when a result is new or reported.
-- Commit and push only `ergot/` paths; other sessions share this repo. No daemons, no automatic model calls.
+- `roadmap.md`: what is next, across lanes. `docs/LOOP-HANDOFF.md`: current state, the tick protocol and the restart prompt.
+- `ledger/ledger.md`: one row per result (older rows in `part-1` to `part-5`). `scripts/ledger-json.py` turns them into `ledger.json`.
+- `ledger/discoveries.json`: results that are new or reported. The site hero and the app read it from GitHub, so add a row there too.
+- `landing/`: the site. `brand/`: mark, tokens, diagrams, all written by `scripts/brand.py` (see `brand/BRAND.md`). `macos/`: the app.
 
-## The loop
+## Rules
 
-This iMac has 8 GB and a Fusion drive. Run one compute job at a time under `nice -n 20`, check `memory_pressure` first, and never alongside Godot renders, Chrome automation or a second heavy session (the Mac froze twice on 2026-12-10).
+- Claim levels, never blurred: observed, written, machine-checked, literature. A finite check is never a proof.
+- Two methods that share no code must agree. Search the literature before calling anything new.
+- Lanes stay at the root and published files keep their paths: OEIS entries link straight to them, and GitHub does not redirect a moved file.
+- Called Noema until 2026-12-13. Never create a new `nulljosh/noema` repo, or the old links break. The Lean file keeps the old name because `verification.json` records its hash.
+- No daemons, no automatic model calls. Downloads go to the scratchpad, not Git.
 
+## Ship
 
-The live `/loop` is documented in `docs/LOOP-HANDOFF.md`: what it is, where things stand, what is next, and the restart prompt. Every tick follows its protocol and discovery gate and logs a row in `ledger/ledger.md`.
+- Push to `main`; CI runs one workflow per lane. Wait for green (`cs` takes about 10 minutes).
+- A push does not deploy. `./deploy.sh` tests every lane, builds `dist/` and deploys. `worker.js` redirects the old noema and evidna domains.
+- When a result changes, check the landing and proofs pages still say what the ledger says.
+
+## This iMac
+
+8 GB and a Fusion drive. One compute job at a time under `nice -n 20`. Check `memory_pressure` first, and never run one beside Godot, Chrome automation or another heavy session.

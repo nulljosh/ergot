@@ -43,7 +43,7 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 .hero > .wrap { padding: var(--sp-8) 0 0; }
 
 /* sections */
-.sec, #method { padding: var(--sp-9) 0 0; }
+.sec { padding: var(--sp-9) 0 0; }
 .sec .mark { display: block; width: 44px; height: 44px; margin: 0 auto var(--sp-5); }
 .cols { max-width: var(--col); margin: var(--sp-5) auto 0; display: grid; gap: var(--sp-3); color: var(--sub); font-size: var(--t17); line-height: var(--lh17); }
 
@@ -69,12 +69,6 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 .viz svg { display: block; width: 100%; height: 48px; }
 .vcap { font-size: 12px; line-height: 17px; color: var(--sub); }
 
-/* the method: four step cards with a blue top rule */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-top: var(--sp-7); text-align: left; }
-.steps article { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: var(--r-card); padding: var(--sp-5); }
-.steps .art { display: none; }
-.steps p:not(.label) { margin-top: var(--sp-2); color: var(--sub); }
-
 /* proofs page */
 .plist { display: grid; gap: var(--sp-3); margin-top: var(--sp-6); text-align: left; }
 .proof { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--sp-6); display: grid; grid-template-columns: 200px 1fr; gap: var(--sp-6); }
@@ -84,15 +78,10 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 .proof a { color: var(--blue); }
 @media (max-width: 760px) { .proof { grid-template-columns: 1fr; gap: var(--sp-3); padding: var(--sp-5); } }
 
-/* the band of things from the engraving, cut in scanlines (proofs footer) */
-.glyphs { position: relative; margin: var(--sp-7) calc(50% - 50vw) 0; height: clamp(120px, 18vw, 260px); color: var(--blue); overflow: hidden; }
-.glyphs::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 5px); opacity: .18; }
-.glyph-row { position: absolute; inset: 0; display: flex; justify-content: space-evenly; align-items: center; padding: 0 var(--sp-5); }
-.glyph-row svg { height: 76%; width: auto; aspect-ratio: 1; fill: currentColor; }
-.glyph-row.cut { -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 2px, transparent 2px 5px); mask-image: repeating-linear-gradient(to bottom, #000 0 2px, transparent 2px 5px); }
-.glyph-row.shade { transform: translate(3px, 3px); color: color-mix(in srgb, var(--blue) 55%, var(--text)); -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 3.2px, transparent 3.2px 5px); mask-image: repeating-linear-gradient(to bottom, #000 0 3.2px, transparent 3.2px 5px); }
-.glyphs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 70%, var(--bg)); pointer-events: none; }
-@media (max-width: 600px) { .glyph-row svg:nth-child(n+6) { display: none; } }
+/* the footer band (footer-band.js): the lane glyphs and the mark, engraved in moving lines, edge to edge */
+.word-band { margin: var(--sp-8) calc(50% - 50vw) 0; height: clamp(150px, 15vw, 240px); color: var(--blue); pointer-events: none; }
+.word-band canvas { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 86%, transparent); }
+@media (max-width: 900px) { .word-band { height: 260px; } }
 
 /* footer: a closing line, then a directory over a hairline, Joshua Tree's order */
 .foot { padding: var(--sp-9) var(--sp-5) var(--sp-6); margin-top: var(--sp-9); border-top: 1px solid var(--line); overflow: hidden; }
@@ -110,7 +99,6 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 
 @media (max-width: 900px) {
   .cells { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 var(--sp-4); }
@@ -119,8 +107,8 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
   .nav a:nth-child(5) { text-align: right; }
   h1.display { font-size: var(--t36); line-height: var(--lh36); }
   h2.display { font-size: var(--t36); line-height: var(--lh36); }
-  .cells, .steps { grid-template-columns: 1fr; }
-  .sec, #method { padding-top: var(--sp-8); }
+  .cells { grid-template-columns: 1fr; }
+  .sec { padding-top: var(--sp-8); }
   .btn { height: 44px; padding: 0 18px; font-size: var(--t15); }
 }
 @media (pointer: coarse) { .nav a, .foot-cols a { display: inline-flex; align-items: center; min-height: 44px; } }

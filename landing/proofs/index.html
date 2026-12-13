@@ -11,7 +11,8 @@
 <!-- Dressed after Joshua Tree's landing (2026-12-10): Tree Sans, cards, pill buttons, light and dark from the system.
      Art: Albrecht Duerer, Melencolia I (1514, public domain, via Wikimedia Commons). Tokens: brand/tokens.css. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=6">
+<script src="../footer-band.js?v=2" defer></script>
 </head>
 <body>
 
@@ -20,7 +21,7 @@
     <a href="../#fields">Fields</a>
     <a href="./">Proofs</a>
     <a href="../" aria-label="Ergot home"><img class="mark" src="../logo.svg" alt="" width="36" height="36"></a>
-    <a href="../#method">Method</a>
+    <a href="https://github.com/nulljosh/ergot/blob/main/ledger/ledger.md">Ledger</a>
     <a href="https://github.com/nulljosh/ergot">Source</a>
   </nav>
 </header>
@@ -64,20 +65,7 @@
       <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Ergot">Feedback</a><a href="https://jaybulb.com">More projects</a><a href="#top">Back to top</a></div>
     </nav>
   </div>
-  <div class="glyphs" aria-hidden="true">
-    <svg width="0" height="0" style="position:absolute"><defs>
-      <symbol id="g-square" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M10 10h80v80H10z M16 16v15h15V16z M35 16v15h14V16z M53 16v15h14V16z M71 16v15h13V16z M16 35v14h15V35z M35 35v14h14V35z M53 35v14h14V35z M71 35v14h13V35z M16 53v14h15V53z M35 53v14h14V53z M53 53v14h14V53z M71 53v14h13V53z M16 71v13h15V71z M35 71v13h14V71z M53 71v13h14V71z M71 71v13h13V71z"/></symbol>
-      <symbol id="g-solid" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M30 8 L74 14 L94 46 L72 90 L26 86 L6 52 Z M32 16 L12 50 L28 80 L50 56 Z M54 56 L30 82 L70 84 L88 46 Z"/></symbol>
-      <symbol id="g-hourglass" viewBox="0 0 100 100"><path d="M18 6h64v8h-4c0 18-12 26-20 36 8 10 20 18 20 36h4v8H18v-8h4c0-18 12-26 20-36-8-10-20-18-20-36h-4z M32 14c2 12 10 20 18 28 8-8 16-16 18-28z"/></symbol>
-      <symbol id="g-compass" viewBox="0 0 100 100"><path d="M46 4h8v10a10 10 0 1 1-8 0z M44 30l6 4-26 62-8-3z M56 30l-6 4 26 62 8-3z M30 64h40v6H30z"/></symbol>
-      <symbol id="g-scales" viewBox="0 0 100 100"><path d="M47 8h6v78h14v8H33v-8h14z M12 20h76v5H12z M16 24h4L8 54h36L32 24h4l12 30a16 8 0 0 1-40 0z M64 24h4l12 30a16 8 0 0 1-40 0l12-30h4L40 54h36z"/></symbol>
-      <symbol id="g-bell" viewBox="0 0 100 100"><path d="M44 6h12v8h-12z M50 14c-18 0-24 16-24 34 0 14-6 22-14 28v6h76v-6c-8-6-14-14-14-28 0-18-6-34-24-34z M40 86h20a10 10 0 0 1-20 0z"/></symbol>
-      <symbol id="g-sphere" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88z M34 22a14 10 -30 1 0 1 0z"/></symbol>
-      <symbol id="g-comet" viewBox="0 0 100 100"><path d="M70 30 l6 -22 2 22 20 -6 -18 12 16 14 -20 -6 -4 22 -6 -22 -60 40 52 -50 -50 -10 z"/></symbol>
-    </defs></svg>
-    <div class="glyph-row shade"><svg><use href="#g-square"/></svg><svg><use href="#g-solid"/></svg><svg><use href="#g-hourglass"/></svg><svg><use href="#g-compass"/></svg><svg><use href="#g-scales"/></svg><svg><use href="#g-bell"/></svg><svg><use href="#g-sphere"/></svg><svg><use href="#g-comet"/></svg></div>
-    <div class="glyph-row cut"><svg><use href="#g-square"/></svg><svg><use href="#g-solid"/></svg><svg><use href="#g-hourglass"/></svg><svg><use href="#g-compass"/></svg><svg><use href="#g-scales"/></svg><svg><use href="#g-bell"/></svg><svg><use href="#g-sphere"/></svg><svg><use href="#g-comet"/></svg></div>
-  </div>
+  <div class="word-band" aria-hidden="true"><canvas></canvas></div>
   <p class="legal">&copy; 2026 Joshua Trommel &middot; MIT License &middot; Art: D&uuml;rer, <i>Melencolia I</i>, 1514 &middot; Observations are not proofs.</p>
 </footer>
 </body>

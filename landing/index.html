@@ -14,10 +14,11 @@
      (1514, public domain, via Wikimedia Commons), cut into dot masks by scripts/dither-art.py. Tokens: brand/tokens.css. -->
 <link rel="preload" href="/fonts/TreeSansDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/TreeSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="hero.css?v=5">
-<script src="hero.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="hero.css?v=6">
+<script src="hero.js?v=4" defer></script>
 <script src="viz.js?v=1" defer></script>
+<script src="footer-band.js?v=2" defer></script>
 </head>
 <body>
 
@@ -26,7 +27,7 @@
     <a href="#fields">Fields</a>
     <a href="proofs/">Proofs</a>
     <a href="#top" aria-label="Ergot home"><img class="mark" src="logo.svg" alt="" width="36" height="36"></a>
-    <a href="#method">Method</a>
+    <a href="https://github.com/nulljosh/ergot/blob/main/ledger/ledger.md">Ledger</a>
     <a href="https://github.com/nulljosh/ergot">Source</a>
   </nav>
 </header>
@@ -34,6 +35,7 @@
 <main id="top">
 <section class="hero">
   <div class="hero-card">
+    <div class="hero-art" aria-hidden="true"></div>
     <div class="hero-copy">
       <img class="hero-mark" src="logo-on-navy.svg" alt="" width="48" height="48">
       <h1>Every claim, <em>checked.</em></h1>
@@ -76,19 +78,6 @@
   </div>
 </section>
 
-<section id="method">
-  <div class="wrap center">
-    <p class="label">The loop</p>
-    <h2 class="display">Show your work.</h2>
-    <div class="steps">
-      <article><p class="label">One</p><h3>Ask one exact question</h3><p>A fixed bound and a clear stop. No open-ended searching.</p></article>
-      <article><p class="label">Two</p><h3>Check it a second way</h3><p>Brute force, a closed formula or the primary source. Two methods must agree.</p></article>
-      <article><p class="label">Three</p><h3>Search before calling it new</h3><p>A match in the literature means reproduced, which still counts as a win.</p></article>
-      <article><p class="label">Four</p><h3>Write it in the ledger</h3><p>Claim, check and source in one row, so no page can say more than the ledger holds.</p></article>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot">
@@ -100,6 +89,7 @@
       <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Ergot">Feedback</a><a href="https://jaybulb.com">More projects</a><a href="#top">Back to top</a></div>
     </nav>
   </div>
+  <div class="word-band" aria-hidden="true"><canvas></canvas></div>
   <p class="legal">&copy; 2026 Joshua Trommel &middot; MIT License &middot; Art: D&uuml;rer, <i>Melencolia I</i>, 1514 &middot; Observations are not proofs.</p>
 </footer>
 </body>

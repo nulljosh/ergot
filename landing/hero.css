@@ -4,8 +4,14 @@
 .hero-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-hero); min-height: min(92svh, 880px);
   display: flex; flex-direction: column; align-items: center; padding: clamp(96px, 16vh, 168px) var(--sp-5) var(--sp-8);
   background: radial-gradient(ellipse 70% 55% at 50% 30%, var(--navy-2), var(--navy) 75%); color: #fff; text-align: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
-.hero-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--dots); opacity: .55;
-  -webkit-mask: url(art/band.png) 50% 100% / cover no-repeat; mask: url(art/band.png) 50% 100% / cover no-repeat; }
+/* Scroll parallax (hero.js sets --p, 0 at the top to 1 when the card has left): the engraving hangs back and
+   swells, the copy trails and fades, the ledger card keeps the page's own speed. Transforms only. */
+.hero-art { position: absolute; inset: 0; pointer-events: none; }
+.hero-art { z-index: -2; inset: -2% -2% -2%; background: var(--dots); opacity: .55; transform-origin: 50% 100%;
+  -webkit-mask: url(art/band.png) 50% 100% / cover no-repeat; mask: url(art/band.png) 50% 100% / cover no-repeat;
+  transform: translate3d(0, calc(var(--p, 0) * 34vh), 0) scale(calc(1 + var(--p, 0) * .12)); }
+.hero-copy { transform: translate3d(0, calc(var(--p, 0) * 10vh), 0); opacity: calc(1 - var(--p, 0) * 1.5); }
+.moving .hero-art, .moving .hero-copy { will-change: transform; }
 .hero-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(var(--navy) 36%, rgba(0, 15, 30, 0) 62%), radial-gradient(ellipse 60% 42% at 50% 30%, rgba(0, 15, 30, .55), transparent 75%); }
 .hero-copy { position: relative; max-width: 860px; }
@@ -42,4 +48,4 @@
   .prompt-pill { font-size: 12px; }
   .nwall { margin-top: var(--sp-6); }
 }
-@media (prefers-reduced-motion: reduce) { .nc-bar i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-card { --p: 0 !important; } .nc-bar i { transition: none; } }
