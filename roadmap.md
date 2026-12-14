@@ -89,6 +89,11 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 - **Name:** Noema became Ergot on 2026-12-13: repo, site, app, brand kit and folders. The old repo and domains redirect. The Lean file keeps its old name because its checked hash depends on it.
 - **OEIS:** A386859, A394183, A332718 and A402754 are published. A399346 (rev #44) is proposed.
 - **Apps:** `macos/` builds Mac and iPhone targets at 2.0.0 (build 4). There is no App Store record or TestFlight build.
+- [ ] **App:** "Explain it simply" is still too technical for a 12-year-old. Rewrite it in plain words.
+- [ ] **App:** 34 titles still end in an ellipsis. Show them in full or shorten them on purpose.
+- [ ] **App:** run it on a real iPhone; so far it has only run in the simulator.
+- [ ] **App:** the app is ad-hoc signed and not on the App Store; sign it properly and submit.
+- [ ] **Site:** redeploy the ergot site, which was not redeployed after 3a851c5.
 
 ## UI gaps (mobbin pass 2026-11-24)
 
