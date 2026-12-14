@@ -1,27 +1,25 @@
 # Ergot loop handoff (2026-12-07, small hours)
 
-## App loop (2026-12-14)
+## App loop (2026-12-14, stopped)
 
 ### What the loop is
 
-`/loop until a+ app.` It works the Mac app and the iPhone target in `macos/` until both grade A+. Each tick takes the next open item below, drives the real app, clicks every control, checks that VoiceOver names and presses each one, fixes the smallest thing that breaks, rebuilds, reruns the tests and grades again.
+`/loop until a+ app.` worked the Mac, iPad and iPhone apps in `macos/`, driving the real app, clicking every control, checking VoiceOver, fixing the smallest thing that broke, rebuilding and grading again. Joshua asked to wind it down, so it is STOPPED. Nothing is running and no tick re-arms.
 
-The terminal app (jmux) has no macOS Accessibility permission, so the Mac QA runs inside a test window in the app itself, not by driving it from outside. The iPhone QA runs in the simulator. Joshua decides nothing mid-loop. No background sleep or polling loops.
+The terminal app (jmux) has no macOS Accessibility permission, so Mac QA ran inside a test window in the app. iPhone QA ran in the simulator. No background sleep or polling loops.
 
 ### Where things stand
 
-- Mac app 2.2.0 pulled and QA'd. Every real button was clicked in a test window. Two fixes are pushed with CI green: rows are real buttons that VoiceOver can press, and a stale "130-term" b-file label now says 181.
-- Guided tour (`macos/Tests/Tour.swift`, plus the welcome screen): the app clicks through itself slowly on screen with a pointer and captions, and ran with 0 problems. The welcome screen was readable by VoiceOver under the splash; that is fixed. Both are committed in 6bf48ae.
-- Release build installed in /Applications and the Dock.
-- iPhone QA in the simulator: in progress, no grade yet. Two bugs are confirmed and not fixed. After going back to the menu, tapping the section you were just in opens nothing. VoiceOver always reads "Proofs" as selected.
-- No grade yet on either platform.
+- Commit 3a851c5 (pushed) fixed both known iPhone bugs, text size, 44-point buttons, iPad landscape and welcome VoiceOver, and the OEIS second-comment date. Mac suite: 22 tests, 0 failures, 2 skipped. The /Applications copy was rebuilt from 3a851c5.
+- Grades: Mac A, iPad A, iPhone A-. None is A+.
+- Open, all in roadmap.md and filed as issues: "Explain it simply" is too technical for a 12-year-old; 34 titles still end in an ellipsis; only the simulator has run the app, never a real iPhone; the app is ad-hoc signed and not on the App Store; the ergot site was not redeployed.
+- OEIS: A332717 is still proposed. Nobody has written since our reply.
 
-### Next, in order
+### Next, in order (only if Joshua restarts the loop)
 
-1. Fix the menu bug: tapping the section you were just in must open it.
-2. Fix the VoiceOver selection bug so "Proofs" is selected only when it is.
-3. Finish the iPhone pass: every tab and button in the simulator, with a VoiceOver check.
-4. Grade both apps. If either is below A+, fix the lowest item and grade again.
+1. Rewrite "Explain it simply" for a 12-year-old.
+2. Fix the 34 ellipsis titles.
+3. Run on a real iPhone, then sign and redeploy the site.
 
 ### Restart prompt
 
