@@ -45,7 +45,7 @@ struct Entrance<Content: View>: View {
     var body: some View {
         ZStack {
             content.accessibilityHidden(splash || !welcomed)
-            if !welcomed { Welcome { withAnimation(.easeInOut(duration: still ? 0 : 0.5)) { welcomed = true } }.transition(.opacity) }
+            if !welcomed { Welcome { withAnimation(.easeInOut(duration: still ? 0 : 0.5)) { welcomed = true } }.transition(.opacity).accessibilityHidden(splash) }
             if splash { Splash().transition(.opacity).onTapGesture { splash = false } }
         }
         .task {

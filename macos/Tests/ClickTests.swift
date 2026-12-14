@@ -14,13 +14,14 @@ import XCTest
     static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     var window: Panel!
     let caught = Caught()
+    var tour: Tour?
 
     override func setUp() async throws {
         for k in UserDefaults.standard.dictionaryRepresentation().keys where k.hasPrefix("fold.") || ["newest", "allFields", "age", "welcomed"].contains(k) {
             UserDefaults.standard.removeObject(forKey: k)
         }
     }
-    override func tearDown() async throws { window?.orderOut(nil); window = nil }
+    override func tearDown() async throws { tour?.close(); tour = nil; window?.orderOut(nil); window = nil }
 
     func store() throws -> Store {
         let at = { Self.root.appendingPathComponent($0) }
@@ -35,7 +36,8 @@ import XCTest
         _ = NSApplication.shared
         let caught = caught
         let root = view.environment(\.openURL, OpenURLAction { caught.urls.append($0); return .handled })
-        window = Panel(contentRect: NSRect(x: -6000, y: 0, width: w, height: h), styleMask: [.borderless], backing: .buffered, defer: false)
+        window = Panel(contentRect: tour?.frame ?? NSRect(x: -6000, y: 0, width: w, height: h), styleMask: [.borderless], backing: .buffered, defer: false)
+        if tour != nil { window.level = .floating; window.hasShadow = true }
         window.isReleasedWhenClosed = false
         window.contentView = NSHostingView(rootView: root)
         window.orderFrontRegardless()
@@ -70,13 +72,28 @@ import XCTest
         let w = window.attachedSheet ?? window!
         let hits = nodes().filter { $0.says.hasPrefix(s) }
         guard let n = hits.first(where: { $0.role == "AXButton" }) ?? hits.first else { return XCTFail("nothing reads \"\(s)\"", file: file, line: line) }
-        let f = w.convertFromScreen(n.frame), p = NSPoint(x: f.midX, y: f.midY)
+        var f = w.convertFromScreen(n.frame)
+        if tour != nil, f.midY < 24 || f.midY > w.contentView!.bounds.height - 24 { await scroll(w, f); f = w.convertFromScreen((nodes().first { $0.says == n.says && $0.role == n.role } ?? n).frame) }
+        let p = NSPoint(x: f.midX, y: f.midY)
+        if let tour, w.contentView!.bounds.contains(p) { await tour.point(at: w.convertPoint(toScreen: p)) }
         guard w.contentView!.bounds.contains(p) else { return XCTFail("\"\(s)\" is outside the window at \(p)", file: file, line: line) }
         for t in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
             w.sendEvent(NSEvent.mouseEvent(with: t, location: p, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: t == .leftMouseDown ? 1 : 0)!)
             await settle(0.05)
         }
-        await settle()
+        await settle(tour.map { max(0.45, $0.pace * 1.6) } ?? 0.45)
+    }
+
+    /// Brings something below the fold into view, by scrolling the column it is in.
+    func scroll(_ w: NSWindow, _ f: NSRect) async {
+        func views(_ v: NSView) -> [NSScrollView] { ((v as? NSScrollView).map { [$0] } ?? []) + v.subviews.flatMap(views) }
+        guard let v = views(w.contentView!).first(where: { let r = $0.convert($0.bounds, to: nil); return r.minX <= f.midX && f.midX <= r.maxX }) else { return }
+        let clip = v.contentView, by = w.contentView!.bounds.height / 2 - f.midY
+        for _ in 0..<20 {
+            clip.scroll(to: NSPoint(x: 0, y: max(0, clip.bounds.minY + by / 20))); v.reflectScrolledClipView(clip)
+            await settle(0.02)
+        }
+        await settle(0.3)
     }
 
     /// Types into the text field that says `s`, replacing what is there.
@@ -85,8 +102,11 @@ import XCTest
         guard let f = fields(window.contentView!).first(where: { $0.isEditable && ($0.placeholderString ?? "").contains(s) }) else { return XCTFail("no field \"\(s)\"", file: file, line: line) }
         window.makeFirstResponder(f)
         f.currentEditor()?.selectAll(nil)
-        (f.currentEditor() as? NSTextView)?.insertText(text, replacementRange: NSRange(location: NSNotFound, length: 0))
-        await settle()
+        for c in tour == nil ? [text] : text.map(String.init) {
+            (f.currentEditor() as? NSTextView)?.insertText(c, replacementRange: NSRange(location: NSNotFound, length: 0))
+            if let tour { await settle(tour.pace * 0.12) }
+        }
+        await settle(tour.map { max(0.45, $0.pace * 1.6) } ?? 0.45)
     }
 
     /// Runs something that copies, then puts the reader's own clipboard back.
