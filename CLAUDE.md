@@ -9,6 +9,10 @@ One lab for every STEM field. Every claim, checked. A lane is a folder at the ro
 - `ledger/discoveries.json`: results that are new or reported. The site hero and the app read it from GitHub, so add a row there too.
 - `landing/`: the site. `brand/`: mark, tokens, diagrams, all written by `scripts/brand.py` (see `brand/BRAND.md`). `macos/`: the app.
 
+## The loop
+
+Loop handoffs live in `docs/LOOP-HANDOFF.md`: the research loop and the app loop (`/loop until a+ app.`). Each has its restart prompt there.
+
 ## Rules
 
 - Claim levels, never blurred: observed, written, machine-checked, literature. A finite check is never a proof.

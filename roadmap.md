@@ -59,7 +59,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 - [ ] **Math:** binary patterns in the longest-surviving residues mod 2^20.
 - [ ] **Math:** Lean-check one whole level of the tree (every class mod 2^8 that closes does so in 13 steps), so the A100982 row becomes machine-checked rather than observed.
-- [ ] **CS:** OEIS. Submitted for review 2026-10-28 from Joshua's account: A386859 (a(5)), A399346 (to 130 terms), A394183 (to 27 terms). OEIS allows 3 pending edits per user; A332718 (`docs/oeis/A332718.md`) and A399346 (after its fix) were proposed 2026-11-26, and the runtime-spectrum sequence (`docs/oeis/A402754-runtime-spectrum.md`, now A402754) is in. Next up is the A332717 b-file: `cs/b332717.txt`, with the text to paste in `docs/oeis/A332718.md`.
+- [ ] **CS:** OEIS. Submitted for review 2026-10-28 from Joshua's account: A386859 (a(5)), A399346 (to 130 terms), A394183 (to 27 terms). OEIS allows 3 pending edits per user; A332718 (`docs/oeis/A332718.md`) and A399346 (after its fix) were proposed 2026-11-26, and the runtime-spectrum sequence (`docs/oeis/A402754-runtime-spectrum.md`, now A402754) is in. A332717 (`cs/b332717.txt`) and A400776 were proposed on 2026-12-13; all three slots are full, and the next step waits on an editor.
   - 2026-11-12 (mail): Sean A. Irvine **published** A394183 and A386859, so two slots are open for A332718 and the runtime-spectrum sequence. A399346 is still in draft with his comment: "'a(n) <= 5 exactly for the n in this list' is unclear. What list? Also, multiple consecutive comments need to be signed as a block. See the Style sheet." Fix at https://oeis.org/draft/A399346 (reply on the page, not by mail).
   - 2026-11-26: A399346 fixed and **proposed** (rev #36). Comment rewritten and signed as one block, b-file replaced with n = 1..181 (`b399346_2.txt`), reply posted to Irvine. DATA stays at 130 terms (OEIS 260-character limit). Now waiting on an editor (`oeis` skill).
   - 2026-11-26: A332718 extended to 34 terms and **proposed** (rev #7), checked against an independent Brent run for n = 20 to 22. Next free slot: the runtime-spectrum sequence (`docs/oeis/A402754-runtime-spectrum.md`), then the A332717 b-file.
@@ -70,9 +70,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 - [ ] **CS:** machine-check R(4) = 79 and A004147(4) in Lean. BB(4) = 107 is not yet proved in Lean here, and the 4-state tree is far larger, so it needs the symmetry weights proved sound first.
 - [ ] **CS:** an independent count of the 5-state halters past step 2000 that does not use halters.c deciders (now only argued complete by A004147(5) minus the two-program count to 2000).
 - [ ] **Biology:** after the held-out benchmark, predict the effect class of every HBB substitution and score it only against held-out ClinVar records.
-- [x] **Physics:** the triangular antiferromagnet sequence (6, 42, 42, 3630, ...) was submitted as A400776 on 2026-12-13 from `docs/oeis/triangular-antiferromagnet.md`. Joshua got the summary on 2026-12-07, no reading left for him. It goes ahead of the square-lattice 3x3 and 4x4 rows, which are two finite rows and a weaker entry.
 - [ ] **Physics (Joshua or a browser):** read Wei, Lu and Ke, J. Math. 2022, DOI 10.1155/2022/4120166 (hexagon torus matchings by Pfaffians), the 2006 CPC triangular enumeration paper, and Fee and Granville 1991 / Ford and Jha 1993 on Wendt. All block scripts. They decide whether the triangular formula and the 2n+1 bound are new (the OEIS and arXiv pass of 2026-10-27 found neither).
-- [x] **Physics** (2026-12-13, `torus_check.py matrices`): an independent Pfaffian (four-determinant) count of the honeycomb torus matchings by parity class for n up to 8, as a check on step 4 of TRIANGULAR.md that does not use the closed form.
 - [ ] **Chemistry:** extend the A000628 check past its 38 published terms with a brute force of steric unrooted trees, since the formula has only the b-file behind it there.
 - [ ] **Medicine:** seeded sample of the 61 sign slips against their papers (RESULT and DERIVED PMIDs, PMC full text). The Salk report (AJPH 1955, PMID 14361811) and ISIS-2 have no open copy; park them.
 
@@ -85,7 +83,6 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 - [ ] ClinicalTrials.gov replied on the SD/SE note (CAS-1718303-N5C1S2, "posted results label standard errors as Standard Deviation, 15 trials"): they say accuracy concerns go to the responsible parties, so contact each trial's Results Point of Contact. Draft per-trial notes from medicine/docs/SDSE-NOTE.md for Joshua to send. Screenshot: ~/Documents/Code/notes/attachments/2026-10-30/new-note-1.png
 
 ## Ingested 2026-11-13
-- [x] (2026-12-13: every link on our five OEIS entries opens, and no editor is waiting; the app now shows this.) See if we need to reply to any of the websites we submitted to. Joshua got a few emails asking to update stale links, and thinks they may be addressed already. Nothing from them in Mail for 2026-11-09 to 11-13.
 
 ## State 2026-12-13
 
@@ -107,7 +104,6 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 | Share image per result (og card) | all | S | hub done 2026-11-24 |
 
 ## Ingested 2026-12-07
-- [x] (2026-12-13: the OEIS section in the Mac app, and the MCP server in `mcp/`.) (Note "Oeis") "Interface app etc" (Q: an app for handling OEIS drafts?)
 
 ## Ingested 2026-12-13
 - [ ] (Note "Ergot") Add cancer research: a lane for it.

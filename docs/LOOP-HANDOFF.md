@@ -1,5 +1,34 @@
 # Ergot loop handoff (2026-12-07, small hours)
 
+## App loop (2026-12-14)
+
+### What the loop is
+
+`/loop until a+ app.` It works the Mac app and the iPhone target in `macos/` until both grade A+. Each tick takes the next open item below, drives the real app, clicks every control, checks that VoiceOver names and presses each one, fixes the smallest thing that breaks, rebuilds, reruns the tests and grades again.
+
+The terminal app (jmux) has no macOS Accessibility permission, so the Mac QA runs inside a test window in the app itself, not by driving it from outside. The iPhone QA runs in the simulator. Joshua decides nothing mid-loop. No background sleep or polling loops.
+
+### Where things stand
+
+- Mac app 2.2.0 pulled and QA'd. Every real button was clicked in a test window. Two fixes are pushed with CI green: rows are real buttons that VoiceOver can press, and a stale "130-term" b-file label now says 181.
+- Guided tour (`macos/Tests/Tour.swift`, plus the welcome screen): the app clicks through itself slowly on screen with a pointer and captions, and ran with 0 problems. The welcome screen was readable by VoiceOver under the splash; that is fixed. Both are committed in 6bf48ae.
+- Release build installed in /Applications and the Dock.
+- iPhone QA in the simulator: in progress, no grade yet. Two bugs are confirmed and not fixed. After going back to the menu, tapping the section you were just in opens nothing. VoiceOver always reads "Proofs" as selected.
+- No grade yet on either platform.
+
+### Next, in order
+
+1. Fix the menu bug: tapping the section you were just in must open it.
+2. Fix the VoiceOver selection bug so "Proofs" is selected only when it is.
+3. Finish the iPhone pass: every tab and button in the simulator, with a VoiceOver check.
+4. Grade both apps. If either is below A+, fix the lowest item and grade again.
+
+### Restart prompt
+
+```text
+/loop until a+ app.
+```
+
 ## What a loop is
 
 `/loop forever until we find a breakthrough discovery; don't tell me it's not possible.` Each tick is a bounded cycle: state one exact question, compute inside a fixed bound, check a second way, keep failures and baselines visible, separate what was observed from what was proved. Ticks re-arm themselves every 25 to 30 minutes and alternate CS and medicine unless another lane's ledger row is older. Long searches run as background shell jobs inside the session (never cron or daemons), each sized to finish in 15 to 20 minutes and flushing every result line; the next tick reads their output. Time a small sample first and assume the Mac is shared (load can sit near 90 from other sessions). Commits push automatically once tests are green. No paid models.
