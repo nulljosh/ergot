@@ -51,6 +51,9 @@ def title(claim):
         first = first[:first[:110].rfind('. ')]
     if len(first) <= 110:
         return first
+    for m in re.finditer(r'[:;] ', first[:110]):  # the part before a colon stands alone, so it needs no ellipsis
+        if m.start() >= 25 and first[:m.start()].count('(') == first[:m.start()].count(')'):
+            return first[:m.start()]
     cut = max((m.start() for m in re.finditer(r'[,;:] | \(', first[:110])), default=0)  # end on a clause, not mid-phrase
     return (first[:cut] if cut >= 40 else first[:110].rsplit(' ', 1)[0].rstrip(',;:')) + '…'
 

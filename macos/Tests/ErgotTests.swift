@@ -64,6 +64,7 @@ final class ErgotTests: XCTestCase {
         XCTAssertEqual(OEIS.notes(a + a, now: now).map(\.text), ["Is \"a(n) <= 5\" clear?"])
         XCTAssertTrue(OEIS.waiting(OEIS.notes(a + r, now: now)))
         XCTAssertFalse(OEIS.waiting(OEIS.notes(b + a + r, now: now)))
+        XCTAssertFalse(OEIS.waiting(OEIS.notes(a + note("", "23:40", OEIS.author, "Yes"), now: now)))  // the same day again: OEIS leaves the date blank
         XCTAssertEqual(OEIS.notes(note("Thu Dec 18", "10:00", "x", "y"), now: now).first.map { Calendar(identifier: .gregorian).component(.year, from: $0.date) }, 2025)
         XCTAssertEqual(OEIS.notes("<html>changed</html>", now: now), [])
         XCTAssertEqual(OEIS.bio("<div class=\"mw-content-ltr mw-parser-output\" lang=\"en\"><p>A &amp; B</p></div>"), "A & B")

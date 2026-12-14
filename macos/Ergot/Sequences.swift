@@ -130,7 +130,7 @@ struct SequenceDetail: View {
     var body: some View {
         DetailFrame {
             head
-            Text(s.terms.joined(separator: ", ")).font(.system(size: 15, design: .monospaced)).lineSpacing(5).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            Text(s.terms.joined(separator: ", ")).font(.system(size: pt(15), design: .monospaced)).lineSpacing(5).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
             buttons
             TermChart(values: s.terms.compactMap(Double.init), first: s.first).frame(height: 180)
             VStack(alignment: .leading, spacing: 0) {
@@ -153,9 +153,9 @@ struct SequenceDetail: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 12) {
                     if !finder.trail.isEmpty {
-                        Button { finder.trail.removeLast() } label: { Label("Back", systemImage: "chevron.left").font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.link).contentShape(Rectangle()) }.buttonStyle(.plain)
+                        Button { finder.trail.removeLast() } label: { Label("Back", systemImage: "chevron.left").font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.link).contentShape(Rectangle()) }.buttonStyle(.plain)
                     }
-                    Text("OEIS \(s.seq)").font(.system(size: 13)).foregroundStyle(Theme.sub).textSelection(.enabled)
+                    Text("OEIS \(s.seq)").font(.system(size: pt(13))).foregroundStyle(Theme.sub).textSelection(.enabled)
                 }
                 Text(s.name).font(.system(size: s.name.count > 120 ? 20 : 26, weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
             }
@@ -183,7 +183,7 @@ struct SequenceDetail: View {
                             ForEach(links.indices, id: \.self) { i in
                                 let (text, url) = OEIS.link(links[i])
                                 if let url {
-                                    Button { open(url) } label: { Text(text).font(.system(size: 14)).foregroundStyle(Theme.link).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true) }.buttonStyle(.plain).help(url.absoluteString)
+                                    Button { open(url) } label: { Text(text).font(.system(size: pt(14))).foregroundStyle(Theme.link).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true) }.buttonStyle(.plain).help(url.absoluteString)
                                 } else { Prose(text, quiet: true) }
                             }
                         }
@@ -196,7 +196,7 @@ struct SequenceDetail: View {
                     Fold("Related sequences, \(s.related.count)", key: "seq.related") {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 88), alignment: .leading)], alignment: .leading, spacing: 10) {
                             ForEach(s.related, id: \.self) { r in
-                                Button { Task { await finder.open(r) } } label: { Text(r).font(.system(size: 14, design: .monospaced)).foregroundStyle(Theme.link).contentShape(Rectangle()) }.buttonStyle(.plain)
+                                Button { Task { await finder.open(r) } } label: { Text(r).font(.system(size: pt(14), design: .monospaced)).foregroundStyle(Theme.link).contentShape(Rectangle()) }.buttonStyle(.plain)
                             }
                         }
                     }
@@ -235,7 +235,7 @@ struct TermChart: View {
                     }
                 }.fill(Theme.blue)
             }
-            Text("n = \(first) to \(first + max(0, values.count - 1))" + (big ? ", log scale" : "")).font(.system(size: 12)).foregroundStyle(Theme.sub)
+            Text("n = \(first) to \(first + max(0, values.count - 1))" + (big ? ", log scale" : "")).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
         }
         .accessibilityElement().accessibilityLabel("Plot of the first \(values.count) terms")
     }
@@ -247,14 +247,14 @@ struct ToolsDetail: View {
     var body: some View {
         DetailFrame {
             VStack(alignment: .leading, spacing: 10) {
-                Text("OEIS").font(.system(size: 13)).foregroundStyle(Theme.sub)
-                Text("More on OEIS").font(.system(size: 26, weight: .bold)).tracking(-0.4)
+                Text("OEIS").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                Text("More on OEIS").font(.system(size: pt(26), weight: .bold)).tracking(-0.4)
             }
             Prose("These open here, on OEIS\u{2019}s own pages.")
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
                 ForEach(OEIS.tools, id: \.2) { name, icon, path in
                     Button { sheet = WebPage(url: URL(string: "https://oeis.org/" + path)!) } label: {
-                        Label(name, systemImage: icon).font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.text).lineLimit(1)
+                        Label(name, systemImage: icon).font(.system(size: pt(14), weight: .medium)).foregroundStyle(Theme.text).lineLimit(1)
                             .padding(.horizontal, 14).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line)).contentShape(Rectangle())
                     }

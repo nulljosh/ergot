@@ -56,7 +56,10 @@ def when(day, clock, now=None):
 
 def notes(page, now=None):
     """Comments, oldest first. The page repeats them under each revision and isn't in date order."""
-    seen = {(when(d, t, now), plain(u), plain(x)) for d, t, u, x in NOTE.findall(page)}
+    seen, day = set(), ''
+    for d, t, u, x in NOTE.findall(page):
+        day = d or day  # a second comment on the same day leaves its date blank
+        seen.add((when(day, t, now), plain(u), plain(x)))
     return sorted(seen, key=lambda n: (n[0], n[2]))
 
 

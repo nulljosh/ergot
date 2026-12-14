@@ -44,7 +44,8 @@ struct Entrance<Content: View>: View {
 
     var body: some View {
         ZStack {
-            content.accessibilityHidden(splash || !welcomed)
+            // Not there at all until the welcome is done: on iOS a split view stays readable to VoiceOver even when hidden.
+            if welcomed { content.accessibilityHidden(splash).transition(.identity) }
             if !welcomed { Welcome { withAnimation(.easeInOut(duration: still ? 0 : 0.5)) { welcomed = true } }.transition(.opacity).accessibilityHidden(splash) }
             if splash { Splash().transition(.opacity).onTapGesture { splash = false } }
         }
@@ -73,7 +74,7 @@ struct Splash: View {
             } else {
                 VStack(spacing: 16) {
                     MarkView(size: 96)
-                    Text("Ergot").font(.system(size: 44, weight: .bold)).tracking(-1.4).foregroundStyle(.white)
+                    Text("Ergot").font(.system(size: pt(44), weight: .bold)).tracking(-1.4).foregroundStyle(.white)
                 }
             }
         }
@@ -123,11 +124,11 @@ struct Welcome: View {
                 .accessibilityElement(children: .ignore).accessibilityLabel("Page \(page + 1) of \(last + 1)")
                 .padding(.bottom, 24)
                 Button { if page == last { done() } else { withAnimation(.easeInOut(duration: still ? 0 : 0.35)) { page += 1 } } } label: {
-                    Text(page == last ? "Open the ledger" : "Continue").font(.system(size: 17, weight: .semibold)).foregroundStyle(Color(hex: 0x000F1E))
-                        .frame(width: 280, height: 48).background(Capsule().fill(.white)).contentShape(Capsule())
+                    Text(page == last ? "Open the ledger" : "Continue").font(.system(size: pt(17), weight: .semibold)).foregroundStyle(Color(hex: 0x000F1E))
+                        .frame(width: 280).frame(minHeight: 48).background(Capsule().fill(.white)).contentShape(Capsule())
                 }
                 .buttonStyle(.plain).keyboardShortcut(.defaultAction)
-                Button("Skip", action: done).buttonStyle(.plain).font(.system(size: 15)).foregroundStyle(soft).frame(height: 44)
+                Button(action: done) { Text("Skip").font(.system(size: pt(15))).foregroundStyle(soft).frame(minWidth: 88, minHeight: 44).contentShape(Rectangle()) }.buttonStyle(.plain)
                     .opacity(page == last ? 0 : 1).disabled(page == last).keyboardShortcut(.cancelAction)
             }
             .padding(.horizontal, 24).padding(.bottom, 24)
@@ -138,7 +139,7 @@ struct Welcome: View {
     var intro: some View {
         VStack(spacing: 20) {
             MarkView(size: 80)
-            (Text("Every claim, ").foregroundColor(.white) + Text("checked.").foregroundColor(aqua)).font(.system(size: 44, weight: .bold)).tracking(-1.2)
+            (Text("Every claim, ").foregroundColor(.white) + Text("checked.").foregroundColor(aqua)).font(.system(size: pt(44), weight: .bold)).tracking(-1.2)
             copy("Ergot is a lab that asks exact questions in eleven fields. This app is its ledger: every result, and how it was checked.")
         }
         .multilineTextAlignment(.center)
@@ -159,7 +160,7 @@ struct Welcome: View {
 
     var reports: some View {
         VStack(spacing: 20) {
-            Image(systemName: "checkmark.seal").font(.system(size: 56, weight: .light)).foregroundStyle(aqua).accessibilityHidden(true)
+            Image(systemName: "checkmark.seal").font(.system(size: pt(56), weight: .light)).foregroundStyle(aqua).accessibilityHidden(true)
             heading("Follow what we report")
             copy("When we find an error in a public record, we report it. The app checks whether it has been fixed each time you open it.")
             copy("It only reads public pages and collects nothing about you.")
@@ -167,14 +168,14 @@ struct Welcome: View {
         .multilineTextAlignment(.center)
     }
 
-    func heading(_ s: String) -> some View { Text(s).font(.system(size: 36, weight: .bold)).tracking(-1).foregroundStyle(.white).multilineTextAlignment(.center) }
-    func copy(_ s: String) -> some View { Text(s).font(.system(size: 17)).lineSpacing(4).foregroundStyle(soft).frame(maxWidth: 440).fixedSize(horizontal: false, vertical: true) }
+    func heading(_ s: String) -> some View { Text(s).font(.system(size: pt(36), weight: .bold)).tracking(-1).foregroundStyle(.white).multilineTextAlignment(.center) }
+    func copy(_ s: String) -> some View { Text(s).font(.system(size: pt(17))).lineSpacing(4).foregroundStyle(soft).frame(maxWidth: 440).fixedSize(horizontal: false, vertical: true) }
     func kind(_ name: String, _ c: Color, _ s: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Circle().fill(c).frame(width: 10, height: 10)
             VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
-                Text(s).font(.system(size: 15)).foregroundStyle(soft).fixedSize(horizontal: false, vertical: true)
+                Text(name).font(.system(size: pt(17), weight: .semibold)).foregroundStyle(.white)
+                Text(s).font(.system(size: pt(15))).foregroundStyle(soft).fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityElement(children: .combine)

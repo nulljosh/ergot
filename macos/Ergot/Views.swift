@@ -6,6 +6,24 @@ import UIKit
 #endif
 
 /// Colours from brand/tokens.css. Dark is the navy page; light is white with cool greys.
+/// Text and icon sizes. On iPhone and iPad they follow the reader's text size; the Mac has no such setting.
+func pt(_ n: CGFloat) -> CGFloat {
+    #if os(iOS)
+    UIFontMetrics(forTextStyle: n < 20 ? .body : .title1).scaledValue(for: n)
+    #else
+    n
+    #endif
+}
+
+/// The least height of something to press: a fingertip needs 44 points, a pointer does not.
+func hit(_ n: CGFloat) -> CGFloat {
+    #if os(iOS)
+    max(44, n)
+    #else
+    n
+    #endif
+}
+
 enum Theme {
     static let bg = dyn(0xFFFFFF, 0x000F1E), surface = dyn(0xF4F7FA, 0x04192E), raised = dyn(0xE6EEF6, 0x0A2440)
     static let line = dyn(0xDCE4EC, 0x12304D), text = dyn(0x0A1A2A, 0xF2F6FA), sub = dyn(0x56677A, 0x9DB0C4)
@@ -131,6 +149,11 @@ struct ContentView: View {
     @State var query: String
     let sample: String?  // an explanation to show in pictures
     @State var reading: Bool   // one-column windows show the list or the page, never both
+    #if os(iOS)
+    @State private var column = NavigationSplitViewColumn.content
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.horizontalSizeClass) private var width  // read here, because each iPad column calls itself compact
+    #endif
 
     init(scope: Scope = .all, picked: String? = nil, query: String = "", reading: Bool = false, sample: String? = nil, finder: Finder? = nil) {
         _finder = StateObject(wrappedValue: finder ?? Finder())
@@ -168,7 +191,7 @@ struct ContentView: View {
                         .overlay(alignment: .topLeading) {
                             if !two {
                                 Button { reading = false } label: {
-                                    Label("Back", systemImage: "chevron.left").font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.link)
+                                    Label("Back", systemImage: "chevron.left").font(.system(size: pt(14), weight: .medium)).foregroundStyle(Theme.link)
                                         .frame(height: 32).contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain).keyboardShortcut("[").padding(.leading, 24).padding(.top, 40)
@@ -183,17 +206,20 @@ struct ContentView: View {
         .ignoresSafeArea()
         .onChange(of: scope) { _ in picked = nil; reading = false }
         #else
-        NavigationSplitView {
-            Sidebar(scope: $scope)
+        NavigationSplitView(preferredCompactColumn: $column) {
+            // Every tap moves on, even on the section already open: a phone that went back to the menu must get in again.
+            Sidebar(scope: Binding(get: { scope }, set: { scope = $0; column = .content }))
         } content: {
             listColumn(menu: false)
                 .background(Theme.surface)
         } detail: {
-            detailColumn
+            detailColumn.background(Theme.bg)
         }
         .background(Theme.bg)
         .foregroundStyle(Theme.text)
-        .onChange(of: scope) { _ in picked = nil }
+        .onChange(of: scope) { _ in picked = nil; query = "" }  // a phone hides the search box on the way, so an old search would be a surprise
+        .environment(\.narrow, width == .compact)
+        .id(textSize)  // pt() is read once per draw, so a new text size draws everything again
         #endif
     }
 
@@ -242,7 +268,7 @@ struct ContentView: View {
                     let days = days, current = currentFinding?.id
                     ForEach(days, id: \.0) { date, group in
                         if !date.isEmpty {
-                            Text(day(date)).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub)
+                            Text(day(date)).font(.system(size: pt(12), weight: .medium)).foregroundStyle(Theme.sub)
                                 .padding(.horizontal, 12).padding(.top, date == days.first?.0 ? 0 : 20).padding(.bottom, 6)
                         }
                         ForEach(group) { f in
@@ -260,29 +286,30 @@ struct ContentView: View {
         }
         #else
         List(selection: $picked) {
-            if scope == .reported {
-                ForEach(reports) { d in
-                    ReportRow(d: d, on: d.id == (reports.first { $0.id == picked } ?? reports.first)?.id).tag(d.id)
+            Group {
+                if scope == .reported {
+                    ForEach(reports) { d in
+                        ReportRow(d: d, on: d.id == (reports.first { $0.id == picked } ?? reports.first)?.id).tag(d.id)
+                    }
+                } else if scope == .oeis {
+                    oeisRows
+                } else if scope == .lab {
+                    labRows
+                } else {
+                    if scope == .proved { proofRows }
+                    ForEach(findings) { f in
+                        FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: proof == nil && f.id == currentFinding?.id).tag(f.id)
+                    }
                 }
-            } else if scope == .oeis {
-                oeisRows
-            } else if scope == .lab {
-                labRows
-            } else {
-                if scope == .proved { proofRows }
-                ForEach(findings) { f in
-                    FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: proof == nil && f.id == currentFinding?.id).tag(f.id)
+                if shown == 0 {
+                    Text(query.isEmpty ? "Nothing here yet." : "Nothing matches \u{201C}\(query)\u{201D}.")
+                        .font(.body).foregroundStyle(Theme.sub).padding(.top, 32)
                 }
             }
-            if shown == 0 {
-                Text(query.isEmpty ? "Nothing here yet." : "Nothing matches \u{201C}\(query)\u{201D}.")
-                    .font(.body).foregroundStyle(Theme.sub).padding(.top, 32)
-            }
+            .listRowBackground(Color.clear).listRowSeparator(.hidden)  // these belong to the rows; on the List they do nothing
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
         #endif
     }
 
@@ -303,7 +330,7 @@ struct ContentView: View {
     var proof: Proof? { scope == .proved ? proofs.first { $0.id == picked } ?? (picked == nil || !findings.contains { $0.id == picked } ? proofs.first : nil) : nil }
 
     func heading(_ s: String, top: CGFloat = 20) -> some View {
-        Text(s).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub).padding(.horizontal, 12).padding(.top, top).padding(.bottom, 6)
+        Text(s).font(.system(size: pt(12), weight: .medium)).foregroundStyle(Theme.sub).padding(.horizontal, 12).padding(.top, top).padding(.bottom, 6)
     }
 
     @ViewBuilder var labRows: some View {
@@ -327,10 +354,10 @@ struct ContentView: View {
     @ViewBuilder var oeisRows: some View {
         if query.isEmpty { mineRows } else {
             ForEach(finder.found) { s in SequenceRow(s: s, on: s.id == sequence?.id).tag(s.id).press { finder.leave(); picked = s.id; reading = true } }
-            if finder.busy { HStack(spacing: 10) { if !Scroll<EmptyView>.flat { ProgressView().controlSize(.small) }; Text("Asking OEIS").font(.system(size: 13)).foregroundStyle(Theme.sub) }.padding(12) }
-            else if finder.more { Button("Show more") { finder.next() }.buttonStyle(.plain).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.link).padding(12) }
-            else if finder.failed { Button("OEIS didn\u{2019}t answer. Try again") { finder.look(query) }.buttonStyle(.plain).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.link).padding(12) }
-            else if finder.found.isEmpty { Text("OEIS has nothing for that.").font(.system(size: 14)).foregroundStyle(Theme.sub).padding(12) }
+            if finder.busy { HStack(spacing: 10) { if !Scroll<EmptyView>.flat { ProgressView().controlSize(.small) }; Text("Asking OEIS").font(.system(size: pt(13))).foregroundStyle(Theme.sub) }.padding(12) }
+            else if finder.more { Button("Show more") { finder.next() }.buttonStyle(.plain).font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.link).padding(12) }
+            else if finder.failed { Button("OEIS didn\u{2019}t answer. Try again") { finder.look(query) }.buttonStyle(.plain).font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.link).padding(12) }
+            else if finder.found.isEmpty { Text("OEIS has nothing for that.").font(.system(size: pt(14))).foregroundStyle(Theme.sub).padding(12) }
         }
     }
 
@@ -420,42 +447,42 @@ struct ListHeader: View {
                         ForEach(Scope.library, id: \.self) { s in Button(s.title) { scope.wrappedValue = s } }
                         Divider()
                         ForEach(store.lanes, id: \.self) { l in Button(Theme.laneName(l)) { scope.wrappedValue = .lane(l) } }
-                    } label: { Text(title).font(.system(size: 20, weight: .bold)) }
+                    } label: { Text(title).font(.system(size: pt(20), weight: .bold)) }
                         #if os(macOS)
                         .menuStyle(.borderlessButton)
                         #endif
                         .fixedSize()
                 } else {
-                    Text(title).font(.system(size: 20, weight: .bold)).lineLimit(1)
-                    if scope != nil { Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.sub) }
+                    Text(title).font(.system(size: pt(20), weight: .bold)).lineLimit(1)
+                    if scope != nil { Image(systemName: "chevron.down").font(.system(size: pt(11), weight: .semibold)).foregroundStyle(Theme.sub) }
                 }
                 Spacer(minLength: 8)
                 if let newest {
                     Button { newest.wrappedValue.toggle() } label: {
-                        Label(newest.wrappedValue ? "Newest" : "Top", systemImage: "arrow.up.arrow.down").font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub).contentShape(Rectangle())
+                        Label(newest.wrappedValue ? "Newest" : "Top", systemImage: "arrow.up.arrow.down").font(.system(size: pt(12), weight: .medium)).foregroundStyle(Theme.sub).frame(minHeight: hit(0)).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain).help(newest.wrappedValue ? "Newest first. Click for the strongest first." : "Strongest and newest evidence first. Click for newest first.")
                 }
-                Text(note).font(.system(size: 12).monospacedDigit()).foregroundStyle(Theme.sub).lineLimit(1)
+                Text(note).font(.system(size: pt(12)).monospacedDigit()).foregroundStyle(Theme.sub).lineLimit(1)
             }
             HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass").font(.system(size: 13)).foregroundStyle(Theme.sub)
+                Image(systemName: "magnifyingglass").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
                 if Scroll<EmptyView>.flat {
-                    Text(query.isEmpty ? prompt : query).font(.system(size: 14)).foregroundStyle(query.isEmpty ? Theme.sub : Theme.text)
+                    Text(query.isEmpty ? prompt : query).font(.system(size: pt(14))).foregroundStyle(query.isEmpty ? Theme.sub : Theme.text)
                     Spacer()
                 } else {
-                    TextField(prompt, text: $query).textFieldStyle(.plain).font(.system(size: 14)).focused($typing)
+                    TextField(prompt, text: $query).textFieldStyle(.plain).font(.system(size: pt(14))).focused($typing)
                         .onAppear {  // a window gives its first text field the keyboard; leave it alone until someone asks
                             DispatchQueue.main.async { typing = false }
                         }
                         .background(Button("") { typing = true }.keyboardShortcut("f").opacity(0).accessibilityHidden(true))
                     if !query.isEmpty {
-                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.sub) }
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.sub).frame(minWidth: hit(0), minHeight: hit(0)).contentShape(Rectangle()) }
                             .buttonStyle(.plain).help("Clear the search").accessibilityLabel("Clear the search")
                     }
                 }
             }
-            .padding(.horizontal, 10).frame(height: 32)
+            .padding(.horizontal, 10).frame(minHeight: hit(32))
             .background(Theme.raised.opacity(0.6), in: RoundedRectangle(cornerRadius: 8))
         }
         .padding(.horizontal, 20).padding(.bottom, 20)
@@ -487,7 +514,7 @@ struct Sidebar: View {
         #else
         let current = $scope
         let selection = Binding<Scope?>(get: { current.wrappedValue }, set: { if let s = $0 { current.wrappedValue = s } })
-        List(selection: selection) { items }.listStyle(.sidebar)
+        List(selection: selection) { items.listRowBackground(Theme.surface) }.listStyle(.sidebar).scrollContentBackground(.hidden).background(Theme.bg)
         #endif
     }
 
@@ -497,15 +524,15 @@ struct Sidebar: View {
                 let waiting = s == .oeis ? store.talks.filter(\.waiting).count : 0
                 item(s, s.title, s.icon, waiting > 0 ? waiting : nil)
             }
-            Text("Fields").font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.sub)
+            Text("Fields").font(.system(size: pt(12), weight: .medium)).foregroundStyle(Theme.sub)
                 .padding(.horizontal, 10).padding(.top, 28).padding(.bottom, 6)
             ForEach(lanes, id: \.self) { l in
                 item(.lane(l), Theme.laneName(l), Theme.glyph(l), store.findings.filter { $0.lane == l }.count)
             }
             if store.lanes.count > 5 {
                 Button { withAnimation(.easeInOut(duration: 0.2)) { all.toggle() } } label: {
-                    Text(all ? "Show fewer" : "All fields").font(.system(size: 13)).foregroundStyle(Theme.sub)
-                        .padding(.leading, 40).frame(maxWidth: .infinity, minHeight: 32, alignment: .leading).contentShape(Rectangle())
+                    Text(all ? "Show fewer" : "All fields").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                        .padding(.leading, pt(20) + 20).frame(maxWidth: .infinity, minHeight: hit(32), alignment: .leading).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
@@ -515,12 +542,12 @@ struct Sidebar: View {
     func item(_ s: Scope, _ name: String, _ icon: String, _ n: Int?) -> some View {
         let on = scope == s
         return HStack(spacing: 10) {
-            Image(systemName: icon).font(.system(size: 14)).frame(width: 20).foregroundStyle(on ? Theme.link : Theme.sub)
-            Text(name).font(.system(size: 14, weight: on ? .semibold : .regular)).lineLimit(1)
+            Image(systemName: icon).font(.system(size: pt(14))).frame(width: pt(20)).foregroundStyle(on ? Theme.link : Theme.sub).accessibilityHidden(true)
+            Text(name).font(.system(size: pt(14), weight: on ? .semibold : .regular)).lineLimit(1)
             Spacer(minLength: 4)
-            if let n { Text("\(n)").font(.system(size: 12).monospacedDigit()).foregroundStyle(Theme.sub.opacity(0.8)) }
+            if let n { Text("\(n)").font(.system(size: pt(12)).monospacedDigit()).foregroundStyle(Theme.sub.opacity(0.8)) }
         }
-        .padding(.horizontal, 10).frame(height: 32)
+        .padding(.horizontal, 10).frame(minHeight: hit(32))
         .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 8))
         .contentShape(Rectangle())
         .press { scope = s }
@@ -535,7 +562,7 @@ struct Pill: View {
     var body: some View {
         Text(text).font(.system(.subheadline, weight: .semibold))
             .foregroundStyle(color)
-            .padding(.horizontal, 8).frame(height: 22)
+            .padding(.horizontal, 8).frame(minHeight: 22)
             .background(color.opacity(0.14), in: Capsule())
     }
 }
@@ -560,19 +587,28 @@ extension View {
 /// A row is one title and one quiet line; the dot carries the evidence colour.
 struct Row: View {
     let title: String, note: String, color: Color, on: Bool
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var textSize
+    private var big: Bool { textSize.isAccessibilitySize }  // large text wraps instead of being cut off
+    #else
+    private let big = false
+    #endif
+    @Environment(\.narrow) private var narrow
+    private var lit: Bool { on && !narrow }  // a phone never shows the list beside the page, so no row is "open"
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.system(size: 14, weight: .medium)).lineSpacing(1).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            Text(title).font(.system(size: pt(14), weight: .medium)).lineSpacing(1).lineLimit(big ? nil : 2).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 6) {
                 Circle().fill(color).frame(width: 6, height: 6)
-                Text(note).font(.system(size: 12)).foregroundStyle(Theme.sub).lineLimit(1)
+                Text(note).font(.system(size: pt(12))).foregroundStyle(Theme.sub).lineLimit(big ? nil : 1)
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 8))
+        .background(lit ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 8))
         .contentShape(Rectangle())
-        .accessibilityElement(children: .combine).accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+        .accessibilityElement(children: .combine).accessibilityAddTraits(lit ? [.isButton, .isSelected] : .isButton)
     }
 }
 
@@ -611,9 +647,9 @@ struct Fold<Content: View>: View {
             Theme.line.frame(height: 1)
             Button { withAnimation(.easeInOut(duration: 0.2)) { open.toggle() } } label: {
                 HStack {
-                    Text(title).font(.system(size: 15, weight: .semibold))
+                    Text(title).font(.system(size: pt(15), weight: .semibold))
                     Spacer()
-                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.sub).rotationEffect(.degrees(open ? 90 : 0))
+                    Image(systemName: "chevron.right").font(.system(size: pt(12), weight: .semibold)).foregroundStyle(Theme.sub).rotationEffect(.degrees(open ? 90 : 0))
                 }
                 .frame(height: 48).contentShape(Rectangle())
             }
@@ -627,7 +663,7 @@ struct Fold<Content: View>: View {
 func rich(_ s: String) -> Text {
     let s = s.last.map { $0.isLetter || $0.isNumber || $0 == ")" || $0 == "`" } == true ? s + "." : s  // ledger cells drop the last full stop
     return s.components(separatedBy: "`").enumerated().reduce(Text("")) { out, p in
-        out + (p.offset % 2 == 1 ? Text(p.element).font(.system(size: 14, design: .monospaced)) : Text(p.element))
+        out + (p.offset % 2 == 1 ? Text(p.element).font(.system(size: pt(14), design: .monospaced)) : Text(p.element))
     }
 }
 
@@ -658,7 +694,7 @@ struct RefRow: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(id).font(.system(size: 14, weight: .semibold, design: .monospaced)).textSelection(.enabled)
+                Text(id).font(.system(size: pt(14), weight: .semibold, design: .monospaced)).textSelection(.enabled)
                 Text(name).font(.callout).foregroundStyle(Theme.sub)
             }
             Spacer(minLength: 12)
@@ -673,12 +709,12 @@ struct RefRow: View {
                 Task { try? await Task.sleep(nanoseconds: 1_400_000_000); copied = false }
             } label: {
                 Image(systemName: copied ? "checkmark" : "doc.on.doc").font(.body)
-                    .foregroundStyle(copied ? Theme.green : Theme.sub).frame(width: 28, height: 28).contentShape(Rectangle())
+                    .foregroundStyle(copied ? Theme.green : Theme.sub).frame(minWidth: hit(28), minHeight: hit(28)).contentShape(Rectangle())
             }
             .buttonStyle(.plain).help("Copy \(id)").accessibilityLabel("Copy \(id)")
             Button { open(url) } label: {
-                Image(systemName: "arrow.up.right.square").font(.system(size: 14)).foregroundStyle(Theme.sub)
-                    .frame(width: 28, height: 28).contentShape(Rectangle())
+                Image(systemName: "arrow.up.right.square").font(.system(size: pt(14))).foregroundStyle(Theme.sub)
+                    .frame(minWidth: hit(28), minHeight: hit(28)).contentShape(Rectangle())
             }
             .buttonStyle(.plain).help("Open on \(name)").accessibilityLabel("Open \(id) on \(name)")
         }
@@ -688,12 +724,19 @@ struct RefRow: View {
 
 struct DetailFrame<Content: View>: View {
     @Environment(\.narrow) private var narrow
+    #if os(iOS)
+    private var side: CGFloat { narrow ? 20 : 40 }
+    private let top: CGFloat = 12  // the navigation bar already makes room
+    #else
+    private var side: CGFloat { narrow ? 24 : 40 }
+    private var top: CGFloat { narrow ? 88 : 56 }
+    #endif
     @ViewBuilder let content: Content
     var body: some View {
         Scroll {
             VStack(alignment: .leading, spacing: 24) { content }
                 .frame(maxWidth: 620, alignment: .leading)
-                .padding(.horizontal, narrow ? 24 : 40).padding(.top, narrow ? 88 : 56).padding(.bottom, 48)
+                .padding(.horizontal, side).padding(.top, top).padding(.bottom, 48)
                 .frame(maxWidth: .infinity)
         }
     }
@@ -705,11 +748,11 @@ struct PageHead: View {
     var body: some View {
         let (name, color) = Theme.kind(kind)
         VStack(alignment: .leading, spacing: 10) {
-            Text("\(Theme.laneName(lane)) \u{00B7} \(day(date))").font(.system(size: 13)).foregroundStyle(Theme.sub)
-            Text(title).font(.system(size: 26, weight: .bold)).tracking(-0.4).lineSpacing(2).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            Text("\(Theme.laneName(lane)) \u{00B7} \(day(date))").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+            Text(title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).lineSpacing(2).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
             HStack(spacing: 6) {
                 Circle().fill(color).frame(width: 8, height: 8)
-                Text(name).font(.system(size: 13, weight: .semibold)).foregroundStyle(color)
+                Text(name).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(color)
             }
         }
     }
@@ -734,7 +777,7 @@ struct Explain: View {
         if open {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
-                    Text("For age \(Int(age))").font(.system(size: 14, weight: .semibold).monospacedDigit()).frame(width: 84, alignment: .leading)
+                    Text("For age \(Int(age))").font(.system(size: pt(14), weight: .semibold).monospacedDigit()).frame(minWidth: 84, alignment: .leading)
                     if Scroll<EmptyView>.flat {  // pictures can't draw a real slider
                         GeometryReader { g in
                             let x = g.size.width * (age - 5) / 75
@@ -747,19 +790,19 @@ struct Explain: View {
                     } else {
                         Slider(value: $age, in: 5...80, onEditingChanged: { if !$0 { load() } }).accessibilityLabel("Reader\u{2019}s age").accessibilityValue("\(Int(age))")
                     }
-                    Button { open = false; job?.cancel() } label: { Image(systemName: "xmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.sub).frame(width: 28, height: 28).contentShape(Rectangle()) }
+                    Button { open = false; job?.cancel() } label: { Image(systemName: "xmark").font(.system(size: pt(12), weight: .semibold)).foregroundStyle(Theme.sub).frame(minWidth: hit(28), minHeight: hit(28)).contentShape(Rectangle()) }
                         .buttonStyle(.plain).help("Close").accessibilityLabel("Close the explanation")
                 }
                 if let text {
-                    Text(text).font(.system(size: 16)).lineSpacing(6).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
-                    Text("Written by AI. The claim below is the record.").font(.system(size: 12)).foregroundStyle(Theme.sub)
+                    Text(text).font(.system(size: pt(16))).lineSpacing(6).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                    Text("Written by AI. The claim below is the record.").font(.system(size: pt(12))).foregroundStyle(Theme.sub)
                 } else if let problem {
                     HStack(spacing: 12) {
-                        Text(problem).font(.system(size: 14)).foregroundStyle(Theme.sub)
+                        Text(problem).font(.system(size: pt(14))).foregroundStyle(Theme.sub)
                         Button("Try again") { load() }
                     }
                 } else {
-                    HStack(spacing: 10) { ProgressView().controlSize(.small); Text("Writing it, then checking it. This can take a minute.").font(.system(size: 14)).foregroundStyle(Theme.sub) }
+                    HStack(spacing: 10) { ProgressView().controlSize(.small); Text("Writing it, then checking it. This can take a minute.").font(.system(size: pt(14))).foregroundStyle(Theme.sub) }
                 }
             }
             .padding(16)
@@ -767,8 +810,8 @@ struct Explain: View {
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line))
         } else {
             Button { open = true; load() } label: {
-                Label("Explain it simply", systemImage: "text.bubble").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.link)
-                    .padding(.horizontal, 14).frame(height: 36).background(Theme.raised, in: Capsule()).contentShape(Capsule())
+                Label("Explain it simply", systemImage: "text.bubble").font(.system(size: pt(14), weight: .semibold)).foregroundStyle(Theme.link)
+                    .padding(.horizontal, 14).frame(minHeight: hit(36)).background(Theme.raised, in: Capsule()).contentShape(Capsule())
             }
             .buttonStyle(.plain).help("Read this in plain English, for any age")
         }
@@ -798,7 +841,7 @@ struct FindingDetail: View {
         DetailFrame {
             PageHead(lane: f.lane, date: f.date, title: f.title, kind: f.kind)
             Explain(f: f, sample: sample)
-            rich(f.claim).font(.system(size: 16)).lineSpacing(7).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            rich(f.claim).font(.system(size: pt(16))).lineSpacing(7).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
 
             let steps = [("Evidence", f.level), ("Second check", f.check), ("Literature", f.literature), ("Status", f.status)].filter { !$0.1.isEmpty }
             VStack(alignment: .leading, spacing: 0) {
@@ -806,8 +849,8 @@ struct FindingDetail: View {
                     VStack(alignment: .leading, spacing: 18) {
                         ForEach(steps, id: \.0) { s in
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(s.0).font(.system(size: 13)).foregroundStyle(Theme.sub)
-                                rich(s.1).font(.system(size: 15)).lineSpacing(4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                                Text(s.0).font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                                rich(s.1).font(.system(size: pt(15))).lineSpacing(4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                             }
                         }
                     }
@@ -822,7 +865,8 @@ struct FindingDetail: View {
                 Theme.line.frame(height: 1)
             }
             Button { open(f.source) } label: {
-                Label("Open in the ledger", systemImage: "arrow.up.right").font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.link)
+                Label("Open in the ledger", systemImage: "arrow.up.right").font(.system(size: pt(14), weight: .medium)).foregroundStyle(Theme.link)
+                    .frame(minHeight: hit(0)).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }
@@ -837,7 +881,7 @@ struct ReportDetail: View {
     var body: some View {
         DetailFrame {
             PageHead(lane: d.lane, date: d.date, title: d.title, kind: d.level)
-            Text(d.plain).font(.system(size: 16)).lineSpacing(7).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            Text(d.plain).font(.system(size: pt(16))).lineSpacing(7).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
 
             if d.watch.isEmpty {
                 Card(title: "Not reported yet") {
@@ -859,7 +903,8 @@ struct ReportDetail: View {
 
             Button { open(Link.repo(d.source)) } label: {
                 Label("Read the work", systemImage: "arrow.up.right")
-                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.link)
+                    .font(.system(size: pt(14), weight: .semibold)).foregroundStyle(Theme.link)
+                    .frame(minHeight: hit(0)).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }

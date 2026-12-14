@@ -21,9 +21,10 @@ enum OEIS {
     /// Every comment on the page, oldest first. The page repeats them under each revision, so repeats are dropped.
     static func notes(_ html: String, now: Date = Date()) -> [Note] {
         let pattern = #"<div class=date>([^<]*)</div>\s*<div class=time>([^<]*)</div>\s*<pre class=note><span class=user>(.*?)</span>:?(.*?)</pre>"#
-        var seen = Set<Note>()
+        var seen = Set<Note>(), day = ""
         for m in groups(html, pattern) {
-            guard let date = when(m[0], m[1], now: now) else { continue }
+            if !m[0].isEmpty { day = m[0] }  // a second comment on the same day leaves its date blank
+            guard let date = when(day, m[1], now: now) else { continue }
             seen.insert(Note(date: date, user: plain(m[2]), text: plain(m[3])))
         }
         return seen.sorted { ($0.date, $0.text) < ($1.date, $1.text) }
@@ -110,28 +111,28 @@ struct TalkDetail: View {
         let people = Array(t.notes.filter { $0.user != OEIS.robot }.reversed())  // newest first
         DetailFrame {
             VStack(alignment: .leading, spacing: 10) {
-                Text("OEIS \(t.seq)").font(.system(size: 13)).foregroundStyle(Theme.sub).textSelection(.enabled)
-                Text(t.title).font(.system(size: 26, weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true)
+                Text("OEIS \(t.seq)").font(.system(size: pt(13))).foregroundStyle(Theme.sub).textSelection(.enabled)
+                Text(t.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 6) {
                     Circle().fill(t.waiting ? Theme.orange : Theme.color(t.status)).frame(width: 8, height: 8)
-                    Text(t.waiting ? "Needs a reply" : t.status.label).font(.system(size: 13, weight: .semibold)).foregroundStyle(t.waiting ? Theme.orange : Theme.color(t.status))
+                    Text(t.waiting ? "Needs a reply" : t.status.label).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(t.waiting ? Theme.orange : Theme.color(t.status))
                 }
             }
             SoftButton(title: t.status == .accepted ? "Open on OEIS" : "Reply on OEIS", icon: "arrowshape.turn.up.left") { sheet = WebPage(url: OEIS.draft(t.seq)) }
-            if people.isEmpty { Text("No comments on this one.").font(.system(size: 16)).foregroundStyle(Theme.sub) }
+            if people.isEmpty { Text("No comments on this one.").font(.system(size: pt(16))).foregroundStyle(Theme.sub) }
             ForEach(people, id: \.self) { n in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(n.user == OEIS.author ? "You" : n.user).font(.system(size: 14, weight: .semibold))
-                        Text(n.date.formatted(.dateTime.month(.abbreviated).day().year().hour().minute())).font(.system(size: 12)).foregroundStyle(Theme.sub)
+                        Text(n.user == OEIS.author ? "You" : n.user).font(.system(size: pt(14), weight: .semibold))
+                        Text(n.date.formatted(.dateTime.month(.abbreviated).day().year().hour().minute())).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
                     }
-                    Text(n.text).font(.system(size: 15)).lineSpacing(5).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                    Text(n.text).font(.system(size: pt(15))).lineSpacing(5).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 14).frame(maxWidth: .infinity, alignment: .leading)
                 .background(n.user == OEIS.author ? Theme.raised.opacity(0.6) : Theme.surface, in: RoundedRectangle(cornerRadius: 12))
             }
             let reminders = t.notes.count - people.count
-            if reminders > 0 { Text("\(reminders) automatic \(reminders == 1 ? "reminder" : "reminders") hidden").font(.system(size: 12)).foregroundStyle(Theme.sub) }
+            if reminders > 0 { Text("\(reminders) automatic \(reminders == 1 ? "reminder" : "reminders") hidden").font(.system(size: pt(12))).foregroundStyle(Theme.sub) }
         }
         .sheet(item: $sheet) { WebSheet(page: $0) }
     }
@@ -145,9 +146,9 @@ struct ProfileDetail: View {
     var body: some View {
         DetailFrame {
             VStack(alignment: .leading, spacing: 10) {
-                Text("OEIS profile").font(.system(size: 13)).foregroundStyle(Theme.sub)
-                Text(OEIS.author).font(.system(size: 26, weight: .bold)).tracking(-0.4)
-                if let bio = store.profile?.bio, !bio.isEmpty { Text(bio).font(.system(size: 16)).lineSpacing(6).fixedSize(horizontal: false, vertical: true) }
+                Text("OEIS profile").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                Text(OEIS.author).font(.system(size: pt(26), weight: .bold)).tracking(-0.4)
+                if let bio = store.profile?.bio, !bio.isEmpty { Text(bio).font(.system(size: pt(16))).lineSpacing(6).fixedSize(horizontal: false, vertical: true) }
             }
             HStack(spacing: 12) {
                 SoftButton(title: signedIn ? "Sign out" : "Sign in to OEIS", icon: signedIn ? "rectangle.portrait.and.arrow.right" : "person.crop.circle") {
@@ -156,7 +157,7 @@ struct ProfileDetail: View {
                 SoftButton(title: "Open profile", icon: "arrow.up.right") { sheet = WebPage(url: OEIS.profile) }
             }
             Text("Reading needs no account. Sign in to reply to editors. You sign in on OEIS\u{2019}s own page, and Ergot never sees your password. GitHub or an emailed link work best here.")
-                .font(.system(size: 14)).lineSpacing(4).foregroundStyle(Theme.sub).fixedSize(horizontal: false, vertical: true)
+                .font(.system(size: pt(14))).lineSpacing(4).foregroundStyle(Theme.sub).fixedSize(horizontal: false, vertical: true)
         }
         .sheet(item: $sheet) { WebSheet(page: $0) }
     }
@@ -167,8 +168,8 @@ struct SoftButton: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.link)
-                .padding(.horizontal, 14).frame(height: 36).background(Theme.raised, in: Capsule()).contentShape(Capsule())
+            Label(title, systemImage: icon).font(.system(size: pt(14), weight: .semibold)).foregroundStyle(Theme.link)
+                .padding(.horizontal, 14).frame(minHeight: hit(36)).background(Theme.raised, in: Capsule()).contentShape(Capsule())
         }
         .buttonStyle(.plain)
     }
@@ -195,7 +196,7 @@ struct WebSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
-                Label(host, systemImage: "lock.fill").font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.sub)
+                Label(host, systemImage: "lock.fill").font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.sub)
                 Spacer()
                 Button("Open in browser") { open(page.url) }
                 Button("Done") { dismiss() }.keyboardShortcut(.cancelAction)

@@ -89,8 +89,8 @@ struct LabDetail: View {
     var body: some View {
         DetailFrame {
             VStack(alignment: .leading, spacing: 10) {
-                Text(lab.note).font(.system(size: 13)).foregroundStyle(Theme.sub)
-                Text(lab.title).font(.system(size: 26, weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true)
+                Text(lab.note).font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                Text(lab.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true)
             }
             switch lab {
             case .collatz: CollatzLab()
@@ -118,8 +118,8 @@ struct Figures: View {
         HStack(alignment: .top, spacing: 28) {
             ForEach(items, id: \.1) { v, label in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(v).font(.system(size: 22, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
-                    Text(label).font(.system(size: 12)).foregroundStyle(Theme.sub)
+                    Text(v).font(.system(size: pt(22), weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
+                    Text(label).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -135,8 +135,8 @@ struct Choices: View {
         HStack(spacing: 8) {
             ForEach(names.indices, id: \.self) { i in
                 Button { pick(i) } label: {
-                    Text(names[i]).font(.system(size: 13, weight: .medium).monospacedDigit()).foregroundStyle(i == on ? Color.white : Theme.link).lineLimit(1)
-                        .padding(.horizontal, 12).frame(height: 32).background(i == on ? Theme.blue : Theme.raised, in: Capsule()).contentShape(Capsule())
+                    Text(names[i]).font(.system(size: pt(13), weight: .medium).monospacedDigit()).foregroundStyle(i == on ? Color.white : Theme.link).lineLimit(1)
+                        .padding(.horizontal, 12).frame(minWidth: hit(0), minHeight: hit(32)).background(i == on ? Theme.blue : Theme.raised, in: Capsule()).contentShape(Capsule())
                 }
                 .buttonStyle(.plain).accessibilityAddTraits(i == on ? .isSelected : [])
             }
@@ -149,7 +149,7 @@ struct NumberField: View {
     @Binding var text: String
     var body: some View {
         HStack(spacing: 12) {
-            Text(label).font(.system(size: 14)).foregroundStyle(Theme.sub)
+            Text(label).font(.system(size: pt(14))).foregroundStyle(Theme.sub)
             Group {
                 if Scroll<EmptyView>.flat { Text(text).frame(maxWidth: .infinity, alignment: .leading) } else {
                     TextField(label, text: $text).textFieldStyle(.plain)
@@ -158,7 +158,7 @@ struct NumberField: View {
                         #endif
                 }
             }
-            .font(.system(size: 16, weight: .semibold).monospacedDigit())
+            .font(.system(size: pt(16), weight: .semibold).monospacedDigit())
         }
         .padding(.horizontal, 14).frame(height: 40).background(Theme.surface, in: RoundedRectangle(cornerRadius: 10))
         .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.line))
@@ -178,7 +178,7 @@ struct CollatzLab: View {
             LogChart(values: path).frame(height: 220)
             Figures(items: [((path.count - 1).formatted(), home ? "steps to reach 1" : "steps before we stopped"), ((path.max() ?? n).formatted(), "highest value")])
             Text(path.prefix(12).map { $0.formatted() }.joined(separator: " \u{2192} ") + (path.count > 12 ? " \u{2192} \u{2026} \u{2192} \(path.last!.formatted())" : ""))
-                .font(.system(size: 13, design: .monospaced)).lineSpacing(4).foregroundStyle(Theme.sub).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                .font(.system(size: pt(13), design: .monospaced)).lineSpacing(4).foregroundStyle(Theme.sub).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
             Prose(home ? "This number found its way home. Proving that every positive number does is the unsolved part." : "Not home yet when we stopped. That proves nothing either way.", quiet: true)
         } else { Prose("Type a whole number from 1 to 1,000,000,000.", quiet: true) }
     }
@@ -196,7 +196,7 @@ struct LogChart: View {
             ForEach(ticks, id: \.self) { t in
                 let y = 4 + h * (1 - CGFloat(Double(t) / top))
                 Path { $0.move(to: CGPoint(x: 64, y: y)); $0.addLine(to: CGPoint(x: 64 + w, y: y)) }.stroke(Theme.line, lineWidth: 1)
-                Text(Double(pow(10, Double(t))).formatted(.number.notation(.compactName))).font(.system(size: 11).monospacedDigit()).foregroundStyle(Theme.sub).frame(width: 52, alignment: .trailing).position(x: 28, y: y)
+                Text(Double(pow(10, Double(t))).formatted(.number.notation(.compactName))).font(.system(size: pt(11)).monospacedDigit()).foregroundStyle(Theme.sub).frame(width: 52, alignment: .trailing).position(x: 28, y: y)
             }
             Path { p in for i in values.indices { i == 0 ? p.move(to: at(i)) : p.addLine(to: at(i)) } }.stroke(Theme.blue, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
             if !values.isEmpty { Circle().fill(Theme.blue).frame(width: 8, height: 8).position(at(values.count - 1)) }
@@ -216,10 +216,10 @@ struct GoldbachLab: View {
         NumberField(label: "Even number", text: $text).onChange(of: text) { _ in found = even.map(Lab.pairs) ?? [] }
         Choices(names: ["28", "100", "10,000"], on: nil) { text = ["28", "100", "10000"][$0] }
         if let n = even, let p = found.first, p.0 + p.1 == n {
-            Text("\(n.formatted()) = \(p.0.formatted()) + \(p.1.formatted())").font(.system(size: 28, weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5).textSelection(.enabled)
-            Text("\(found.count.formatted()) prime \(found.count == 1 ? "pair" : "pairs")").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.link)
+            Text("\(n.formatted()) = \(p.0.formatted()) + \(p.1.formatted())").font(.system(size: pt(28), weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5).textSelection(.enabled)
+            Text("\(found.count.formatted()) prime \(found.count == 1 ? "pair" : "pairs")").font(.system(size: pt(14), weight: .semibold)).foregroundStyle(Theme.link)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: 8) {
-                ForEach(found.prefix(60), id: \.0) { a, b in Text("\(a.formatted()) + \(b.formatted())").font(.system(size: 13).monospacedDigit()).foregroundStyle(Theme.sub) }
+                ForEach(found.prefix(60), id: \.0) { a, b in Text("\(a.formatted()) + \(b.formatted())").font(.system(size: pt(13)).monospacedDigit()).foregroundStyle(Theme.sub) }
             }
             if found.count > 60 { Prose("The first 60 are shown.", quiet: true) }
             Prose("Finding a pair settles this number. It doesn\u{2019}t settle the infinitely many still ahead.", quiet: true)
@@ -234,7 +234,7 @@ struct SatLab: View {
         Prose("Set x and y to true or false. Can you make all four rules true at once?")
         ForEach([("x", $x), ("y", $y)], id: \.0) { name, v in
             HStack(spacing: 16) {
-                Text(name).font(.system(size: 16, weight: .semibold, design: .monospaced)).frame(width: 16)
+                Text(name).font(.system(size: pt(16), weight: .semibold, design: .monospaced)).frame(width: 16)
                 Choices(names: ["True", "False"], on: v.wrappedValue ? 0 : 1) { v.wrappedValue = $0 == 0 }
             }
         }
@@ -243,9 +243,9 @@ struct SatLab: View {
             ForEach(rules.indices, id: \.self) { i in
                 if i > 0 { Hairline() }
                 HStack {
-                    Text(rules[i].0).font(.system(size: 14, design: .monospaced))
+                    Text(rules[i].0).font(.system(size: pt(14), design: .monospaced))
                     Spacer()
-                    Text(rules[i].1 ? "True" : "False").font(.system(size: 14, weight: .semibold)).foregroundStyle(rules[i].1 ? Theme.green : Theme.orange)
+                    Text(rules[i].1 ? "True" : "False").font(.system(size: pt(14), weight: .semibold)).foregroundStyle(rules[i].1 ? Theme.green : Theme.orange)
                 }
                 .padding(.horizontal, 16).frame(height: 44)
             }
@@ -279,9 +279,9 @@ struct GeneLab: View {
 
     func codon(_ label: String, _ letters: String, _ aa: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(label).font(.system(size: 12)).foregroundStyle(Theme.sub)
-            Text(letters).font(.system(size: 28, weight: .bold, design: .monospaced))
-            Text(Variant.name(aa)).font(.system(size: 14)).foregroundStyle(Theme.link)
+            Text(label).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
+            Text(letters).font(.system(size: pt(28), weight: .bold, design: .monospaced))
+            Text(Variant.name(aa)).font(.system(size: pt(14))).foregroundStyle(Theme.link)
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line))
@@ -304,11 +304,11 @@ struct ProofDetail: View {
     var body: some View {
         DetailFrame {
             VStack(alignment: .leading, spacing: 10) {
-                Text(p.group).font(.system(size: 13)).foregroundStyle(Theme.sub)
-                Text(p.title).font(.system(size: 26, weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                Text(p.group).font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                Text(p.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 HStack(spacing: 6) {
                     Circle().fill(p.color).frame(width: 8, height: 8)
-                    Text(p.level).font(.system(size: 13, weight: .semibold)).foregroundStyle(p.color)
+                    Text(p.level).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(p.color)
                 }
             }
             Prose(p.text)
