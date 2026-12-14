@@ -4,6 +4,7 @@ SwiftUI, macOS 13+ and iOS 17+, xcodegen. The app lists the lab's discoveries fr
 
 - Build and test: `xcodegen generate && xcodebuild -project Ergot.xcodeproj -scheme Ergot -derivedDataPath build test`. The xcodeproj is generated, never committed.
 - Screenshots without launching: `TEST_RUNNER_SHOT=<folder> TEST_RUNNER_CATALOG=$PWD/../ledger/discoveries.json TEST_RUNNER_LEDGER=$PWD/../ledger/ledger.json` on the same test command renders every screen at several window sizes.
+- `Tests/ClickTests.swift` presses the real buttons in an off-screen window, so it needs no Accessibility permission. Make a pressable row with `.press`, not `.onTapGesture`: on the Mac a tap gesture can't be pressed by VoiceOver.
 - A new discovery is a new row in `../ledger/discoveries.json`; its `level` uses the ledger's words. Checks run on launch and every half hour while the app is open (Joshua asked for this on 2026-12-13).
 - "Explain it simply" asks `ergot.jaybulb.com/api/plain` (`worker.js`) and runs only when someone presses it.
 - The splash objects come from `scripts/splash-art.py`.

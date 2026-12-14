@@ -231,7 +231,7 @@ struct ContentView: View {
                 if scope == .reported {
                     ForEach(reports) { d in
                         ReportRow(d: d, on: d.id == (reports.first { $0.id == picked } ?? reports.first)?.id)
-                            .onTapGesture { picked = d.id; reading = true }
+                            .press { picked = d.id; reading = true }
                     }
                 } else if scope == .oeis {
                     oeisRows
@@ -247,7 +247,7 @@ struct ContentView: View {
                         }
                         ForEach(group) { f in
                             FindingRow(f: f, lead: scope.isLane ? nil : f.lane, on: proof == nil && f.id == current)
-                                .onTapGesture { picked = f.id; reading = true }
+                                .press { picked = f.id; reading = true }
                         }
                     }
                 }
@@ -308,7 +308,7 @@ struct ContentView: View {
 
     @ViewBuilder var labRows: some View {
         ForEach(labs) { l in
-            Row(title: l.title, note: l.note, color: l.open ? Theme.orange : Theme.link, on: l == lab).tag(l.id).onTapGesture { picked = l.id; reading = true }
+            Row(title: l.title, note: l.note, color: l.open ? Theme.orange : Theme.link, on: l == lab).tag(l.id).press { picked = l.id; reading = true }
         }
     }
 
@@ -317,7 +317,7 @@ struct ContentView: View {
             let group = proofs.filter { $0.group == g }
             if !group.isEmpty {
                 heading(g, top: g == proofs.first?.group ? 0 : 20)
-                ForEach(group) { p in Row(title: p.title, note: p.level, color: p.color, on: p.id == proof?.id).tag(p.id).onTapGesture { picked = p.id; reading = true } }
+                ForEach(group) { p in Row(title: p.title, note: p.level, color: p.color, on: p.id == proof?.id).tag(p.id).press { picked = p.id; reading = true } }
             }
         }
         if !findings.isEmpty { heading("In the ledger", top: proofs.isEmpty ? 0 : 20) }
@@ -326,7 +326,7 @@ struct ContentView: View {
     /// A search asks OEIS itself; with no search, your threads come first, then what is new there.
     @ViewBuilder var oeisRows: some View {
         if query.isEmpty { mineRows } else {
-            ForEach(finder.found) { s in SequenceRow(s: s, on: s.id == sequence?.id).tag(s.id).onTapGesture { finder.leave(); picked = s.id; reading = true } }
+            ForEach(finder.found) { s in SequenceRow(s: s, on: s.id == sequence?.id).tag(s.id).press { finder.leave(); picked = s.id; reading = true } }
             if finder.busy { HStack(spacing: 10) { if !Scroll<EmptyView>.flat { ProgressView().controlSize(.small) }; Text("Asking OEIS").font(.system(size: 13)).foregroundStyle(Theme.sub) }.padding(12) }
             else if finder.more { Button("Show more") { finder.next() }.buttonStyle(.plain).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.link).padding(12) }
             else if finder.failed { Button("OEIS didn\u{2019}t answer. Try again") { finder.look(query) }.buttonStyle(.plain).font(.system(size: 13, weight: .medium)).foregroundStyle(Theme.link).padding(12) }
@@ -341,15 +341,15 @@ struct ContentView: View {
     @ViewBuilder var mineRows: some View {
         let talks = talks
         ForEach(talks) { t in
-            TalkRow(t: t, on: t.id == (picked ?? talks.first?.id)).tag(t.id).onTapGesture { finder.leave(); picked = t.id; reading = true }
+            TalkRow(t: t, on: t.id == (picked ?? talks.first?.id)).tag(t.id).press { finder.leave(); picked = t.id; reading = true }
         }
         Row(title: OEIS.author, note: "Your profile", color: Theme.link, on: picked == "oeis/profile" || (picked == nil && talks.isEmpty))
-            .tag("oeis/profile").onTapGesture { finder.leave(); picked = "oeis/profile"; reading = true }
+            .tag("oeis/profile").press { finder.leave(); picked = "oeis/profile"; reading = true }
         Row(title: "More on OEIS", note: "Send one in, plots, music, index", color: Theme.link, on: picked == "oeis/more")
-            .tag("oeis/more").onTapGesture { finder.leave(); picked = "oeis/more"; reading = true }
+            .tag("oeis/more").press { finder.leave(); picked = "oeis/more"; reading = true }
         if !finder.recent.isEmpty {
             heading("New on OEIS")
-            ForEach(finder.recent) { s in SequenceRow(s: s, on: s.id == picked).tag(s.id).onTapGesture { finder.leave(); picked = s.id; reading = true } }
+            ForEach(finder.recent) { s in SequenceRow(s: s, on: s.id == picked).tag(s.id).press { finder.leave(); picked = s.id; reading = true } }
         }
     }
 
@@ -523,7 +523,7 @@ struct Sidebar: View {
         .padding(.horizontal, 10).frame(height: 32)
         .background(on ? Theme.raised : .clear, in: RoundedRectangle(cornerRadius: 8))
         .contentShape(Rectangle())
-        .onTapGesture { scope = s }
+        .press { scope = s }
         .accessibilityElement(children: .combine).accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
         .tag(s)
     }
@@ -543,6 +543,18 @@ struct Pill: View {
 /// Short dates, "Nov 24, 2026", from the ledger's ISO days.
 func day(_ iso: String) -> String {
     Days.iso.date(from: iso).map { $0.formatted(.dateTime.month(.abbreviated).day().year()) } ?? iso
+}
+
+extension View {
+    /// A whole row you can press. On the Mac it is a real button, so VoiceOver and the keyboard can press it too;
+    /// on iOS the List around it already does that, and a button would take the tap from its selection.
+    @ViewBuilder func press(_ act: @escaping () -> Void) -> some View {
+        #if os(macOS)
+        Button(action: act) { self }.buttonStyle(.plain)
+        #else
+        onTapGesture(perform: act)
+        #endif
+    }
 }
 
 /// A row is one title and one quiet line; the dot carries the evidence colour.
