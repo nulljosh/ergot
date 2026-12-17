@@ -112,3 +112,7 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 
 ## Ingested 2026-12-13
 - [ ] (Note "Ergot") Add cancer research: a lane for it.
+
+## Ingested 2026-12-17
+- [ ] (Note "Ergot") Ship to the App Store?
+- [ ] (Note "Ergot") Make it easier to message users etc., and mark messages as read, addressed etc.
