@@ -93,7 +93,6 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 - [ ] **App:** 34 titles still end in an ellipsis. Show them in full or shorten them on purpose.
 - [ ] **App:** run it on a real iPhone; so far it has only run in the simulator.
 - [ ] **App:** the app is ad-hoc signed and not on the App Store; sign it properly and submit.
-- [x] **Site:** redeploy the ergot site, which was not redeployed after 3a851c5. Deployed 2026-12-17.
 
 ## UI gaps (mobbin pass 2026-11-24)
 
