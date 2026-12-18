@@ -197,6 +197,12 @@ final class ErgotTests: XCTestCase {
             try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: out + "/" + name + ".png"))
         }
         for (name, w, h, dark, view) in shots { try save(name, w, h, dark, view) }
+        // The "How it was checked" steps, open, in both looks.
+        UserDefaults.standard.set(true, forKey: "fold.checked")
+        for dark in [false, true] {
+            try save(dark ? "checked-dark" : "checked", 680, 1180, dark, AnyView(FindingDetail(f: rows[0]).background(Theme.bg).foregroundStyle(Theme.text)))
+        }
+        UserDefaults.standard.removeObject(forKey: "fold.checked")
 
         // Frames for the demo film: FILM is a folder; each name is "<order>-<milliseconds>".
         guard let film = env["FILM"], let texts = env["TEXTS"], let said = try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: URL(fileURLWithPath: texts))) else { return }

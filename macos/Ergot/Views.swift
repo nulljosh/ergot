@@ -843,15 +843,26 @@ struct FindingDetail: View {
             Explain(f: f, sample: sample)
             rich(f.claim).font(.system(size: pt(16))).lineSpacing(7).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
 
-            let steps = [("Evidence", f.level), ("Second check", f.check), ("Literature", f.literature), ("Status", f.status)].filter { !$0.1.isEmpty }
+            let steps = [("How strong it is", f.level), ("The second method", f.check), ("What the literature says", f.literature), ("Where it stands", f.status)].filter { !$0.1.isEmpty }
             VStack(alignment: .leading, spacing: 0) {
                 Fold("How it was checked", key: "checked") {
-                    VStack(alignment: .leading, spacing: 18) {
-                        ForEach(steps, id: \.0) { s in
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(s.0).font(.system(size: pt(13))).foregroundStyle(Theme.sub)
-                                rich(s.1).font(.system(size: pt(15))).lineSpacing(4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                    // Numbered steps on one rail, in the order the lab works: a result, a second method
+                    // that shares no code with the first, the papers, then what is next.
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
+                            HStack(alignment: .top, spacing: 14) {
+                                VStack(spacing: 0) {
+                                    Text("\(i + 1)").font(.system(size: pt(12), weight: .semibold).monospacedDigit()).foregroundStyle(Theme.link)
+                                        .frame(width: 24, height: 24).overlay(Circle().strokeBorder(Theme.link, lineWidth: 1.5))
+                                    if i < steps.count - 1 { Rectangle().fill(Theme.line).frame(width: 1.5).frame(maxHeight: .infinity) }
+                                }
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(s.0).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(Theme.sub)
+                                    rich(s.1).font(.system(size: pt(15))).lineSpacing(4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+                                }
+                                .padding(.top, 3).padding(.bottom, i < steps.count - 1 ? 18 : 0)
                             }
+                            .accessibilityElement(children: .combine)   // reads "1, What the first method shows, ..."
                         }
                     }
                 }

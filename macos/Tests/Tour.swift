@@ -58,7 +58,8 @@ extension ClickTests {
 
         t.say("Proofs, in plain language")
         await click("Proofs"); sees("A proof covers every case")
-        await click(s.proofs[1].title); sees(s.proofs[1].title)
+        let proof = s.proofs[1].title   // read first: Swift 5.9 won't pass actor state into an async call
+        await click(proof); sees(proof)
         t.say("Candidates: results that look new")
         await click("Candidates"); sees("Candidate")
 

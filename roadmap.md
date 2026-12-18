@@ -103,7 +103,7 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 | Source chips on every result (OEIS, Lean, ClinicalTrials.gov, paper DOI) that open the primary source | Perplexity, ReadCube | S | landing done 2026-11-24; Mac app next |
 | Copyable identifiers (A-number, NCT, PMID, DOI) with one-click copy in the Mac app detail | ReadCube | S | done: each source row in the detail has a copy button (`RefRow`), checked 2026-12-18 |
 | One live visual per field on the landing (a small chart or diagram drawn from the lane's own numbers) | Brilliant, WorldData | M | done 2026-11-26 (`landing/viz.js`, 11 charts, each captioned) |
-| Step-by-step "how it was checked" view per result (claim, first method, second method, literature) | Wolfram|Alpha, Brilliant | M | open |
+| Step-by-step "how it was checked" view per result (claim, first method, second method, literature) | Wolfram|Alpha, Brilliant | M | done, Mac app 2.3: numbered steps on one rail (how strong it is, the second method, the literature, where it stands) |
 | Sections by field with "See all" in the Mac app sidebar | NASA | S | done: the sidebar's "Fields" section shows the five busiest, "All fields" opens the rest, checked 2026-12-18 |
 | Share image per result (og card) | all | S | hub done 2026-11-24 |
 
