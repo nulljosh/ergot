@@ -140,7 +140,7 @@ import XCTest
         let s = try store(), f = s.list(.all, query: "", newest: false)[1]
         await show(ContentView().environmentObject(s))
         await click(String(f.title.prefix(30)))
-        await click("How it was checked"); sees("Evidence")
+        await click("How it was checked"); sees("How strong it is")
         await click("How it was checked")
         await click(f.ids.count == 1 ? "1 source" : "\(f.ids.count) sources")
         let r = try XCTUnwrap(f.ids.first { $0.page != nil })
