@@ -71,7 +71,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 - [ ] **CS:** an independent count of the 5-state halters past step 2000 that does not use halters.c deciders (now only argued complete by A004147(5) minus the two-program count to 2000).
 - [ ] **Biology:** after the held-out benchmark, predict the effect class of every HBB substitution and score it only against held-out ClinVar records.
 - [ ] **Physics (Joshua or a browser):** read Wei, Lu and Ke, J. Math. 2022, DOI 10.1155/2022/4120166 (hexagon torus matchings by Pfaffians), the 2006 CPC triangular enumeration paper, and Fee and Granville 1991 / Ford and Jha 1993 on Wendt. All block scripts. They decide whether the triangular formula and the 2n+1 bound are new (the OEIS and arXiv pass of 2026-10-27 found neither).
-- [ ] **Chemistry:** extend the A000628 check past its 38 published terms with a brute force of steric unrooted trees, since the formula has only the b-file behind it there.
+- [x] **Chemistry:** extend the A000628 check past its 38 published terms with a brute force of steric unrooted trees, since the formula has only the b-file behind it there. Done: the brute force reaches n = 12 (enumeration cannot reach 39); past 38 a dissymmetry formula agrees with the centroid one to n = 100.
 - [ ] **Medicine:** seeded sample of the 61 sign slips against their papers (RESULT and DERIVED PMIDs, PMC full text). The Salk report (AJPH 1955, PMID 14361811) and ISIS-2 have no open copy; park them.
 
 ## Not doing

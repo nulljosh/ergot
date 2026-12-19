@@ -1,5 +1,6 @@
 """Alcohols C_nH_{2n+1}OH: structural (OEIS A000598) and stereo (A000625) counts, two ways each,
-plus stereo alkanes (A000628) by the same rotations and a centroid formula.
+plus stereo alkanes (A000628) by the same rotations: a centroid formula, a dissymmetry formula
+and a brute force of unrooted trees.
 
 An alcohol is an alkyl group rooted at the carbon holding the OH, so every carbon has three
 child slots. Structural isomers ignore how the slots are arranged (the symmetric group S3).
@@ -64,8 +65,23 @@ def _sorted_form(a, b, c):
     return tuple(sorted((a, b, c)))
 
 
-def brute_force(limit, stereo):
-    """Counts for n = 0..limit from explicit trees, one canonical nested tuple per class."""
+def stereo_alkanes_dissymmetry(limit):
+    """A000628 again, without centroids: trees = (rooted at a carbon) - (rooted at a bond) +
+    (bonds that join two identical halves). Shares only stereo_series with stereo_alkanes."""
+    c = stereo_series(limit)
+    c2 = _mul(c, c, limit)
+    s2 = _spread(c, 2, limit)
+    carbon = [x + 3 * y + 8 * z for x, y, z in zip(
+        _mul(c2, c2, limit), _mul(s2, s2, limit), _mul(c, _spread(c, 3, limit), limit))]
+    groups = [0] + c[1:]
+    pairs = _mul(groups, groups, limit)
+    twins = _spread(groups, 2, limit)
+    return [1] + [_divide_exact(carbon[n - 1], 12) - _divide_exact(pairs[n] - twins[n], 2)
+                  for n in range(1, limit + 1)]
+
+
+def _rooted_trees(limit, stereo):
+    """[n] -> the set of canonical nested tuples for n = 0..limit."""
     form = _rotation_form if stereo else _sorted_form
     trees = {0: {()}}
     for n in range(1, limit + 1):
@@ -78,7 +94,55 @@ def brute_force(limit, stereo):
                         for c in trees[k]:
                             found.add(form(a, b, c))
         trees[n] = found
+    return trees
+
+
+def brute_force(limit, stereo):
+    """Counts for n = 0..limit from explicit trees, one canonical nested tuple per class."""
+    trees = _rooted_trees(limit, stereo)
     return [len(trees[n]) for n in range(limit + 1)]
+
+
+def _turns(p, q, r, s):
+    """Each neighbour of a carbon moved to the front by an even permutation, so handedness holds."""
+    return ((p, (q, r, s)), (q, (p, s, r)), (r, (s, p, q)), (s, (r, q, p)))
+
+
+def _unrooted_form(root):
+    """One form per molecule: the smallest reading of the tree from any of its carbons."""
+    best = None
+    stack = [(root, 0)]
+    while stack:
+        node, parents = stack.pop()
+        turns = _turns(*node)
+        for first, rest in turns:
+            reading = (first,) + _rotation_form(*rest)
+            if best is None or reading < best:
+                best = reading
+        # Below the starting carbon, neighbour 0 is where we came from.
+        for first, rest in turns[parents:]:
+            if first:
+                stack.append(((_rotation_form(*rest),) + first, 1))
+    return best
+
+
+def brute_force_alkanes(limit):
+    """Stereo alkanes for n = 0..limit from explicit unrooted trees, with a[0] = 1."""
+    trees = _rooted_trees(limit - 1, True)
+    counts = [1]
+    for n in range(1, limit + 1):
+        found = set()
+        for i in range(n):
+            for j in range(n - i):
+                for k in range(n - i - j):
+                    m = n - 1 - i - j - k
+                    for a in trees[i]:
+                        for b in trees[j]:
+                            for c in trees[k]:
+                                for d in trees[m]:
+                                    found.add(_unrooted_form((a, b, c, d)))
+        counts.append(len(found))
+    return counts
 
 
 def main():
@@ -91,6 +155,10 @@ def main():
         wrong = [n for n in ref if n <= FORMULA_MAX_N and series[n] != ref[n]]
         if wrong:
             raise SystemExit('%s disagrees at n = %s' % (name, wrong[:5]))
+    if stereo_alkanes_dissymmetry(FORMULA_MAX_N) != alkanes:
+        raise SystemExit('the two A000628 formulas disagree')
+    if brute_force_alkanes(BRUTE_MAX_N) != alkanes[:BRUTE_MAX_N + 1]:
+        raise SystemExit('brute force disagrees with the A000628 formula')
     brute_structural = brute_force(BRUTE_MAX_N, False)
     brute_stereo = brute_force(BRUTE_MAX_N, True)
     if brute_structural != structural[:BRUTE_MAX_N + 1] or brute_stereo != stereo[:BRUTE_MAX_N + 1]:
@@ -107,8 +175,8 @@ def main():
         json.dump(result, f, indent=1)
         f.write('\n')
     print(json.dumps(result)[:300])
-    print('agrees with every b-file (A000598 and A000625 to n = %d, A000628 to its 38 terms), brute force to n = %d, in %.1f s'
-          % (FORMULA_MAX_N, BRUTE_MAX_N, time.time() - started))
+    print('agrees with every b-file (A000598 and A000625 to n = %d, A000628 to its 38 terms), two A000628 formulas agree to n = %d, brute force to n = %d, in %.1f s'
+          % (FORMULA_MAX_N, FORMULA_MAX_N, BRUTE_MAX_N, time.time() - started))
 
 
 if __name__ == '__main__':
