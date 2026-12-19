@@ -29,6 +29,24 @@ DANGLING = (r'(?:and|or|but|with|for|from|to|of|in|on|at|by|as|the|an?|that|whic
             r'|under|up|down|into|about|against|between|through|each|every|all|both|using|gives|give|still)')
 
 
+# Claims no cut can shorten without changing what they say: a dropped range ("for n from 2 to 8"), a dropped "but",
+# or nothing left to read. Written by hand, by how the claim starts. tests/test_ledger_json.py says when a row needs one.
+SHORT = {
+    'The four determinants in step 4 of the triangular ground-state proof':
+        'The four determinants in step 4 of the triangular ground-state proof match a separate count for n = 2 to 8',
+    'PP(177) search: ':
+        'PP(177) search finds 6-state witnesses for nine other values from 179 to 189, none for 177',
+    'Every decider here ':
+        "Every decider here, run over bbchallenge's open lists for BB(2,5) and BB(6), settles none of them",
+    'Predeclared BLOSUM62 rule scores 0.67':
+        'Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50 for both baselines',
+    'Flagged abstracts carry PubMed erratum links':
+        'Flagged abstracts show no clear excess of PubMed erratum links against matched abstracts',
+    'Adverse-event counting orders over 80,546':
+        'Adverse-event counts over 80,546 studies: 28 serious totals in 26 trials exceed the sum of their terms',
+}
+
+
 def kind(level):
     """One of six claim classes, from the ledger's own words. The full wording stays in 'level'."""
     l = level.lower()
@@ -69,6 +87,9 @@ def title(claim):
     """The claim's first sentence without its code, cut at a clause before 110 characters (140 if the
     first clause runs long), never mid-phrase and never with an ellipsis. A short label gives way to
     the next sentence."""
+    for start, short in SHORT.items():
+        if claim.startswith(start):
+            return short
     plain = re.sub(r'\s*\([^()]*`[^()]*\)', '', claim).replace('`', '')
     parts = re.split(r'(?<=[a-z0-9)])\. (?=[A-Z])', plain, maxsplit=2)
     first = parts[1] if len(parts) > 1 and len(parts[0]) <= 40 and 'study' in parts[0] else parts[0]

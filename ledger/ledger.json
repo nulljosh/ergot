@@ -5,7 +5,7 @@
   {
    "date": "2026-12-13",
    "lane": "physics",
-   "title": "The four determinants in step 4 of the triangular ground-state proof match a separate count for every n",
+   "title": "The four determinants in step 4 of the triangular ground-state proof match a separate count for n = 2 to 8",
    "claim": "The four determinants in step 4 of the triangular ground-state proof match a separate count for every n from 2 to 8. `torus_check.py matrices` builds each n^2 by n^2 matrix K(s, t) from the bond list and takes its exact determinant, with no closed form. A row-by-row count with no determinant finds the same four crossing-parity classes at every size, and the class (n mod 2, n mod 2) always has the opposite sign to the other three. Twice that class is 2,620,800 at n = 7 and 906,124,242 at n = 8, equal to the transfer-matrix ground-state counts",
    "level": "observed (n = 2 to 8)",
    "kind": "observed",
@@ -583,7 +583,7 @@
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Adverse-event counting orders over 80,546 studies with results",
+   "title": "Adverse-event counts over 80,546 studies: 28 serious totals in 26 trials exceed the sum of their terms",
    "claim": "Adverse-event counting orders over 80,546 studies with results: no term breaks a per-cell order (the registry enforces them), but 28 serious totals in 26 trials exceed the sum of their terms and 6 group counts in 3 trials exceed those at risk (588 of 214, NCT00329160)",
    "level": "observed",
    "kind": "observed",
@@ -859,7 +859,7 @@
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(177) search: nbhd.c",
+   "title": "PP(177) search finds 6-state witnesses for nine other values from 179 to 189, none for 177",
    "claim": "PP(177) search: nbhd.c (every 1- and 2-transition change of 65 six-state seeds, cap 100,000, then 27 more seeds from its finds) gives 6-state witnesses for 179, 180, 181, 183 to 187, 189; nothing for 177, 178, 182, 188",
    "level": "computed (each rerun by platypus.sim)",
    "kind": "observed",
@@ -1323,7 +1323,7 @@
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "Every decider here",
+   "title": "Every decider here, run over bbchallenge's open lists for BB(2,5) and BB(6), settles none of them",
    "claim": "Every decider here (cycle and translated runs to 200,000 steps, backward width 12, closed tape, blocks to 6, n-grams to 5, direct FAR to 5 states) over bbchallenge's open lists: BB(2,5) last 37 (Oct 9 2026) and BB(6) 623 (Oct 24 2026), 20 s and 5 s per decider: 0 decided",
    "level": "observed",
    "kind": "observed",
@@ -1670,7 +1670,7 @@
   {
    "date": "2026-10-26",
    "lane": "biology",
-   "title": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50",
+   "title": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50 for both baselines",
    "claim": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50 for both baselines",
    "level": "observed",
    "kind": "observed",
@@ -2224,7 +2224,7 @@
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Flagged abstracts carry PubMed erratum links at 4.6% (30 of 659) vs 2.3% of a random 3,000",
+   "title": "Flagged abstracts show no clear excess of PubMed erratum links against matched abstracts",
    "claim": "Flagged abstracts carry PubMed erratum links at 4.6% (30 of 659) vs 2.3% of a random 3,000 (Fisher P = 0.002), but against 3,000 unflagged abstracts matched for length and a ratio with CI the rates are 6.2% (17 of 274) vs 5.5% (164 of 3,000), Fisher P = 0.58; the raw gap is a confound",
    "level": "observed",
    "kind": "observed",

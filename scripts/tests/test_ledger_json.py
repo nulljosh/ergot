@@ -4,6 +4,7 @@
 """
 import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -19,6 +20,24 @@ class TitleTests(unittest.TestCase):
             self.assertFalse(row['title'].endswith(('\u2026', '...')), row['title'])
             self.assertTrue(12 <= len(row['title']) <= 140, row['title'])
             self.assertEqual(row['title'].count('('), row['title'].count(')'), row['title'])
+
+    def test_no_cut_changes_the_claim(self):
+        """A title may stop at a comma, colon or bracket. Stopping mid-phrase can drop a range or a limit, and stopping
+        before a "but" can drop the point, so those rows need a title written by hand in SHORT."""
+        for row in json.loads((ROOT / 'ledger' / 'ledger.json').read_text())['rows']:
+            if any(row['claim'].startswith(s) for s in lj.SHORT):
+                continue
+            plain = re.sub(r'\s*\([^()]*`[^()]*\)', '', row['claim']).replace('`', '')
+            at = plain.find(row['title'])
+            self.assertGreaterEqual(at, 0, row['title'])
+            rest = plain[at + len(row['title']):]
+            self.assertRegex(rest, r'^(?:$|[.,;:]| \(| - )', 'cut mid-phrase: ' + row['title'])
+            self.assertNotRegex(rest.split('. ')[0], r'^[,;:][^.;]{0,80}\bbut\b', 'cut before a but: ' + row['title'])
+
+    def test_every_hand_written_title_is_used(self):
+        claims = [row['claim'] for row in json.loads((ROOT / 'ledger' / 'ledger.json').read_text())['rows']]
+        for start in lj.SHORT:
+            self.assertEqual(sum(c.startswith(start) for c in claims), 1, start)
 
     def test_a_long_claim_is_cut_at_a_clause(self):
         claim = ('Rule 110 cycle lengths on rings of 22 to 34 cells (A332717 rows, A332718 counts 10, 3, 11, 7, 8, 9, '
