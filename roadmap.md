@@ -49,6 +49,7 @@ Every STEM field is welcome. A field gets a folder only when a tick starts its f
 | Astronomy | live (`astronomy/`) | Kepler's third law across the NASA Exoplanet Archive, with the scatter reported | the archive itself |
 | Earth science | live (`earth/`) | Gutenberg-Richter b-value on the USGS earthquake catalog, then entries that contradict themselves (magnitude, depth, location) | the USGS ComCat feed |
 | Ecology | queued | Species-area and abundance laws on GBIF occurrence counts, then records that contradict their own coordinates or dates | GBIF itself |
+| Cancer research | queued | Fit the rise of cancer death rates with age as a power law (the multistage model), then list the sites that do not follow it | Armitage and Doll, British Journal of Cancer 1954 |
 | Statistics | live (`statistics/`) | Reproduce the birthday-problem and coupon-collector exact values by computation | closed forms |
 | AI | live (`ai/`) | Reproduce a published benchmark number from the paper's own released predictions, then rows that contradict themselves (a score that cannot follow from its own counts, a test item in the training split) | the papers' and leaderboards' own released files |
 | Medicine | live (`medicine/`) | Recompute the headline effect and its confidence interval from the published counts of landmark trials (ISIS-2 aspirin, the 1954 Salk polio trial) | the papers' own tables |
@@ -109,7 +110,7 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 ## Ingested 2026-12-07
 
 ## Ingested 2026-12-13
-- [ ] (Note "Ergot") Add cancer research: a lane for it.
+- [x] (Note "Ergot") Add cancer research: a lane for it. Queued under Fields; the folder comes with its first study.
 
 ## Ingested 2026-12-17
 - [ ] (Note "Ergot") Ship to the App Store?
