@@ -36,8 +36,8 @@ Reply with the single word PASS if nothing fails. Otherwise reply with FAIL and 
 /** The answer's text, without the model's own reasoning. */
 const said = (out) => (out.output || []).filter((o) => o.type === 'message').flatMap((o) => o.content || []).map((c) => c.text || '').join('').trim();
 
-const reply = (status, body) => new Response(JSON.stringify(body), {
-  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=2592000' : 'no-store' },
+const reply = (status, body, cache = status === 200 ? 'public, max-age=2592000' : 'no-store') => new Response(JSON.stringify(body), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache },
 });
 
 /** Ages share an answer once they read alike, which also bounds how many answers can ever be written. */
@@ -84,6 +84,11 @@ async function plain(request, env, ctx, url) {
   if (len !== String(row.claim.length)) return reply(409, { error: 'This result has changed. Reload and try again.' });
 
   const years = snap(+age);
+  // ledger/simple.json: every result already explained for a reader of about 12, so young readers never wait and nobody gets an error
+  const notes = await env.ASSETS.fetch(new Request(HOME + '/ledger/simple.json'));
+  const note = notes.ok ? (await notes.json())[id] : null;
+  const ready = note && String(note.len) === len ? note.text : ''; // a claim that changed since is explained live instead
+  if (ready && years <= 14) return reply(200, { text: ready }, 'public, max-age=3600');
   const key = new Request(`${HOME}/api/plain?id=${encodeURIComponent(id)}&age=${years}&len=${len}&v=${VERSION}`);
   const hit = await caches.default.match(key);
   if (hit) return hit;
@@ -93,8 +98,8 @@ async function plain(request, env, ctx, url) {
     const about = `Record:\n${JSON.stringify(record)}`, ask = `Reader's age: ${years}\n${about}`;
     const run = async (instructions, input, effort) => said(await env.AI.run(MODEL, { instructions, input, reasoning: { effort }, max_output_tokens: 2500 }));
     let wrong = '';
-    const start = Date.now(); // nobody waits minutes: no new try after 45 seconds
-    for (let go = 0; go < 4 && !text && Date.now() - start < 45000; go++) { // written once, checked separately, rewritten if either check finds a fault
+    const start = Date.now(), limit = ready ? 15000 : 45000; // nobody waits minutes: no new try after this long
+    for (let go = 0; go < 4 && !text && Date.now() - start < limit; go++) { // written once, checked separately, rewritten if either check finds a fault
       const draft = await run(RULES, wrong ? `${ask}\n\nAn earlier version was rejected: ${wrong}\nWrite it again without that fault.` : ask, 'low'); // thinking longer made it slow and ran it out of room mid-sentence; the checks below catch mistakes
       if (!draft) continue;
       const hard = tooHard(draft, years); // a young reader's answer is measured before the model checks it
@@ -102,8 +107,10 @@ async function plain(request, env, ctx, url) {
       const verdict = await run(CHECK, `${about}\n\nExplanation:\n${draft}`, 'high');
       if (/^PASS\b/.test(verdict)) text = draft; else wrong = verdict.replace(/^FAIL[:\s]*/, '').slice(0, 400);
     }
-    if (!text) { console.log('explain rejected', id, years, wrong); return reply(422, { error: 'No explanation passed our check for this one. Read the claim below.' }); }
+    if (!text) console.log('explain rejected', id, years, wrong);
+    if (!text && !ready) return reply(422, { error: 'No explanation passed our check for this one. Read the claim below.' });
   } catch (e) { console.log('explain failed', e.message); }
+  if (!text && ready) return reply(200, { text: ready }, 'no-store');
   if (!text) return reply(502, { error: 'The explanation could not be written. Try again in a minute.' });
   const done = reply(200, { text });
   ctx.waitUntil(caches.default.put(key, done.clone()));

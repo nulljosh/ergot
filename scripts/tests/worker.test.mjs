@@ -53,3 +53,30 @@ test('ages read alike share one answer', () => {
   assert.equal(snap(12), 12);
   assert.equal(snap(35), 40);
 });
+
+const at = (path) => JSON.parse(readFileSync(root + path, 'utf8'));
+const simple = at('ledger/simple.json'), ledger = at('ledger/ledger.json');
+
+test('every explanation written ahead reads easily at 12 and names a real result', () => {
+  for (const [id, note] of Object.entries(simple)) {
+    assert.equal(tooHard(note.text, 12), '', id);
+    assert.ok(note.text.split(/\s+/).length <= 110, id + ' is too long');
+    assert.ok(ledger.rows.some((r) => r.id === id), id + ' is not in the ledger');
+  }
+  const missing = ledger.rows.filter((r) => simple[r.id]?.len !== r.claim.length).map((r) => r.id);
+  if (missing.length) console.log('no explanation in ledger/simple.json yet:', missing.join(', ')); // those are explained live
+});
+
+test('a young reader gets the written one at once; an older one gets it when the model fails', async () => {
+  const { default: worker } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+  let asked = 0;
+  const env = { ASSETS: { fetch: async (r) => new Response(readFileSync(root + new URL(r.url).pathname.slice(1))) }, AI: { run: async () => { asked++; throw new Error('down'); } } };
+  globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
+  const row = ledger.rows.find((r) => simple[r.id]?.len === r.claim.length);
+  const get = (age, len = row.claim.length) => worker.fetch(new Request(`https://ergot.jaybulb.com/api/plain?id=${row.id}&age=${age}&len=${len}`), env, { waitUntil() {} });
+  assert.equal((await (await get(12)).json()).text, simple[row.id].text);
+  assert.equal(asked, 0);
+  const old = await get(40);
+  assert.equal(old.status, 200); assert.equal((await old.json()).text, simple[row.id].text); assert.equal(asked, 1);
+  assert.equal((await get(12, 1)).status, 409);
+});

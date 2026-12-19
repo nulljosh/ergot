@@ -6,6 +6,7 @@ One lab for every STEM field. Every claim, checked. A lane is a folder at the ro
 
 - `roadmap.md`: what is next, across lanes. `docs/LOOP-HANDOFF.md`: current state, the tick protocol and the restart prompt.
 - `ledger/ledger.md`: one row per result (older rows in `part-1` to `part-5`). `scripts/ledger-json.py` turns them into `ledger.json`.
+- `ledger/simple.json`: each result explained for a 12-year-old, written by hand. Add one with every new row (`len` is the claim's length); without it the page asks a model live, which is slow and sometimes fails.
 - `ledger/discoveries.json`: results that are new or reported. The site hero and the app read it from GitHub, so add a row there too.
 - `landing/`: the site. `brand/`: mark, tokens, diagrams, all written by `scripts/brand.py` (see `brand/BRAND.md`). `macos/`: the app.
 
