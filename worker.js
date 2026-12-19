@@ -51,9 +51,11 @@ const CITED = /\b(arXiv|PMID|PMC\d|DOI|NCT\d|et al\.|A\d{6})\b/i;
 /**
  * Whether an explanation is still too hard for a reader this young, in plain mechanics only:
  * sentence length, field words, notation and references. Returns the fault, or '' when it reads.
- * Nothing here judges meaning; the model's own check does that.
+ * Every age gets the stray-script check. Nothing here judges meaning; the model's own check does that.
  */
 export function tooHard(text, years) {
+  const stray = text.match(/[\u0400-\u04ff\u0590-\u06ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/); // the model sometimes slips into another script
+  if (stray) return `the word "${stray[0]}", which is not English. Write every word in English.`;
   if (years > 14) return '';
   const sentences = text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
   const words = (s) => s.split(/\s+/).filter(Boolean).length;

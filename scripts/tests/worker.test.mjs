@@ -34,6 +34,10 @@ test('notation and references are sent back', () => {
   assert.match(tooHard('The lab read the paper. It is on arXiv. The numbers matched.', 12), /reference "arXiv"/);
 });
 
+test('a word in another script is sent back at any age', () => {
+  for (const age of [12, 40]) assert.match(tooHard('The run took about 4 hours on a 普通 laptop.', age), /not English/);
+});
+
 test('an adult answer is left alone', () => {
   const grown = 'Robin\'s inequality sigma(n) < e^gamma n ln ln n was verified for every integer from 5041 to 10^7, '
     + 'with 27 exceptions below 5041 matching OEIS A067698, which is a finite check rather than a proof of anything.';
