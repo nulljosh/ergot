@@ -15,3 +15,4 @@ jobs:
       - run: python3 scripts/ledger-json.py --check
       - run: python3 scripts/ledger-page.py --check
       - run: for f in $(git ls-files 'landing/*.js'); do node --check "$f"; done
+      - run: node --test scripts/tests/

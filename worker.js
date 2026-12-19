@@ -1,7 +1,7 @@
 // Old domains move to ergot.jaybulb.com for good; /api/plain explains one ledger row in plain English; the rest is the static site in dist/.
 const HOME = 'https://ergot.jaybulb.com';
 const MODEL = '@cf/openai/gpt-oss-120b';
-const VERSION = 3; // raise it when the prompt changes, so old answers stop being served
+const VERSION = 4; // raise it when the prompt changes, so old answers stop being served
 
 const RULES = `You explain one research result from a lab's ledger in plain English, for a reader of the age given.
 
@@ -15,7 +15,14 @@ Accuracy comes before everything else:
 - If it repeats known work, say so. If it may be new, say nobody outside the lab has confirmed it yet.
 - Leave out any detail you cannot explain correctly.
 
-Style: at most 110 words, plain text, no markdown, no lists, no greeting. Do not mention the reader or their age. Use short sentences. For a young child use everyday words and one simple comparison. For an adult use normal adult prose. Do not define a word by repeating it.`;
+Style: at most 110 words, plain text, no markdown, no lists, no greeting. Do not mention the reader or their age. Use short sentences. For a young child use everyday words and one simple comparison. For an adult use normal adult prose. Do not define a word by repeating it.
+
+For a reader of 14 or under, these are hard rules, not preferences:
+- Every sentence under 20 words, and most of them nearer 12.
+- Everyday words only. No field words (residue, modulo, determinant, isomer, substitution, lattice, heuristic, asymptotic, confidence interval, standard deviation, hazard ratio, decider, cycle index, partition function) unless you replace them with what they mean in ordinary words.
+- No notation, no formulas, no symbols: no =, ^, *, <, >, %, no "sigma(n)", no "10^7". Write numbers out as words of ordinary size ("ten million").
+- No sequence ids, paper references, PMIDs, DOIs, arXiv numbers or "et al.".
+- Say what was counted or tested in terms the reader can picture.`;
 
 const CHECK = `You check a plain-English explanation of a research result against the lab's record. Be strict.
 Go through it sentence by sentence. Each fact, number, unit and cause must be stated in the record. These are failures:
@@ -35,6 +42,33 @@ const reply = (status, body) => new Response(JSON.stringify(body), {
 
 /** Ages share an answer once they read alike, which also bounds how many answers can ever be written. */
 export const snap = (n) => (n <= 18 ? n : n < 30 ? 25 : n < 60 ? 40 : 65);
+
+// Field words a 12-year-old has no reason to know. The model is told to replace them, and this
+// catches it when it does not, before the answer ever reaches a reader.
+const JARGON = /\b(residues?|modulo|determinants?|isomers?|substitutions?|lattices?|heuristics?|asymptotic|stochastic|coefficients?|confidence interval|standard (deviation|error)|hazard ratios?|odds ratios?|risk differences?|decider|deciders|cycle index|partition function|enumerations?|conjectures?|congruences?|polynomials?|eigen\w+|holdouts?|transitions?|quartiles?|medians?|parameters?|variances?|probabilit(y|ies)|empirical|theorems?|lemmas?)\b/i;
+const CITED = /\b(arXiv|PMID|PMC\d|DOI|NCT\d|et al\.|A\d{6})\b/i;
+
+/**
+ * Whether an explanation is still too hard for a reader this young, in plain mechanics only:
+ * sentence length, field words, notation and references. Returns the fault, or '' when it reads.
+ * Nothing here judges meaning; the model's own check does that.
+ */
+export function tooHard(text, years) {
+  if (years > 14) return '';
+  const sentences = text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+  const words = (s) => s.split(/\s+/).filter(Boolean).length;
+  const long = sentences.find((s) => words(s) >= 20);
+  if (long) return `a sentence of ${words(long)} words ("${long.slice(0, 60)}"). Keep every sentence under 20 words.`;
+  const all = sentences.reduce((n, s) => n + words(s), 0);
+  if (sentences.length && all / sentences.length > 15) return 'the sentences average over 15 words. Make them shorter.';
+  const jargon = text.match(JARGON);
+  if (jargon) return `the field word "${jargon[0]}". Say what it means in everyday words instead.`;
+  const cited = text.match(CITED);
+  if (cited) return `the reference "${cited[0]}". Leave sequence ids, papers and their numbers out.`;
+  const symbol = text.match(/[=^<>%*]|\b\d+\s*\/\s*\d+\b|\w\(\w\)/i);
+  if (symbol) return `the notation "${symbol[0]}". Write it in words.`;
+  return '';
+}
 
 async function plain(request, env, ctx, url) {
   if (request.method !== 'GET') return reply(405, { error: 'Use GET.' });
@@ -56,9 +90,11 @@ async function plain(request, env, ctx, url) {
     const about = `Record:\n${JSON.stringify(record)}`, ask = `Reader's age: ${years}\n${about}`;
     const run = async (instructions, input, effort) => said(await env.AI.run(MODEL, { instructions, input, reasoning: { effort }, max_output_tokens: 2500 }));
     let wrong = '';
-    for (let go = 0; go < 3 && !text; go++) { // written once, checked separately, rewritten if the check finds a fault
+    for (let go = 0; go < 4 && !text; go++) { // written once, checked separately, rewritten if either check finds a fault
       const draft = await run(RULES, wrong ? `${ask}\n\nAn earlier version was rejected: ${wrong}\nWrite it again without that fault.` : ask, 'medium');
       if (!draft) continue;
+      const hard = tooHard(draft, years); // a young reader's answer is measured before the model checks it
+      if (hard) { wrong = hard; continue; }
       const verdict = await run(CHECK, `${about}\n\nExplanation:\n${draft}`, 'high');
       if (/^PASS\b/.test(verdict)) text = draft; else wrong = verdict.replace(/^FAIL[:\s]*/, '').slice(0, 400);
     }
