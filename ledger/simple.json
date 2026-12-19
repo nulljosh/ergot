@@ -1,0 +1,558 @@
+{
+ "2026-12-13-physics-1": {
+  "len": 547,
+  "text": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. In a triangle they cannot all get their wish. The lab has a formula for how many best arrangements there are. One step of it sorts the arrangements into four groups. The lab counted those groups a second way, for seven grid sizes. Both ways matched every time. That is a good check, not a proof for every size."
+ },
+ "2026-12-10-math-1": {
+  "len": 512,
+  "text": "Take a number and add up everything that divides it. For 6 that is 1, 2, 3 and 6. Robin's rule says this total never gets too big once you pass 5,040. The lab tested every number from there up to ten million, and the rule held each time. Below that, exactly 27 numbers break it, the same 27 others had listed. If the rule held forever, it would settle a famous puzzle, the Riemann hypothesis. This check cannot do that, because numbers never end."
+ },
+ "2026-12-10-math-2": {
+  "len": 506,
+  "text": "Take a number and add up everything that divides it. Lagarias's rule gives a limit that this total should never pass. The lab tested every number from 2 to ten million, and the rule held each time. The number 12 comes closest to the limit. The results also match a published list of 20,000 values. This repeats known work. It does not prove the rule for every number."
+ },
+ "2026-12-10-math-3": {
+  "len": 626,
+  "text": "The Riemann hypothesis is a famous puzzle about special points, called zeros, that seem to sit on one line. The lab found the first 1,000 of them from scratch. All 1,000 matched a trusted table, with none missing and none extra. A simple guess about where they fall goes wrong at 42 places. Those matched a published list too. This repeats known work and is not a proof."
+ },
+ "2026-12-10-math-4": {
+  "len": 820,
+  "text": "The Riemann hypothesis is a famous puzzle about special points, called zeros, that seem to sit on one line. The lab found the first 10,000 of them. All of them matched a trusted table, with none missing and none extra. The lab's first try wrongly claimed three hidden pairs. A review caught the mistake, and it was fixed. This repeats known work and is not a proof."
+ },
+ "2026-12-10-math-5": {
+  "len": 523,
+  "text": "Finding 10,000 special points, called zeros, does not show you found them all. A method named after Alan Turing can. The lab used it and got exactly 10,000, so none were missed in that stretch. Every one sits on the line where the Riemann hypothesis says it should. The computer worked with rounded numbers, and the size of its rounding error is an estimate. It says nothing about the points further along."
+ },
+ "2026-11-24-medicine-1": {
+  "len": 1063,
+  "text": "Some medical studies posted an average age outside their own age limits. Had someone typed months or days as years? Mostly, no. Those guesses fit no better than random ones. In just three studies of babies and small children, months was almost the only guess that fit. Those three may be worth telling the website about."
+ },
+ "2026-11-08-chemistry-1": {
+  "len": 501,
+  "text": "An alcohol is a small chain of carbon atoms with an extra piece attached. The same atoms can be joined in many ways. The lab counted the ways for up to 100 carbons. Then it counted again, telling apart copies that differ only in how they sit in space. With 100 carbons, that makes about 3.6 million times as many. Both counts match published lists, so this repeats known work."
+ },
+ "2026-11-08-statistics-1": {
+  "len": 320,
+  "text": "How many people do you need before three of them probably share a birthday? The answer is 88. With 88 people the chance is just over half, and with 87 it is just under. The lab worked it out exactly in two different ways, and they agreed. It matches the published answer."
+ },
+ "2026-11-08-math-1": {
+  "len": 551,
+  "text": "You cannot put seven pigeons in six holes with only one in each. A computer can find that out by trying choices one by one. The lab counted the steps it needs, from one hole up to six. They grew fast, from 1 to 1,439, in a neat pattern. The lab also looked for big gaps between prime numbers, and the widest it saw was 168. These are checks of some cases, not proofs of a rule."
+ },
+ "2026-11-08-math-2": {
+  "len": 269,
+  "text": "You cannot put seven pigeons in six holes with only one in each. A computer can find that out by trying choices one by one. The lab wrote a proof of exactly how many steps this takes, for any number of holes. It only works for one way of ordering the choices. Other orders took more steps. Whether some order takes fewer is still an open question."
+ },
+ "2026-10-29-physics-1": {
+  "len": 595,
+  "text": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. The lab has a formula for how many best arrangements there are, and one step needed a check. So it listed the arrangements one at a time, for five grid sizes. The step was right every time. For two sizes the totals also matched numbers someone else had published. Five sizes is not a proof."
+ },
+ "2026-10-29-cs-1": {
+  "len": 460,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. Can one print exactly 182 marks and then stop? The lab has not found one. It looked close to the ten machines that print 181 or 183, changing a few rules at a time. None of them printed 182. That does not make it impossible. It only means the answer was not hiding there."
+ },
+ "2026-10-29-cs-2": {
+  "len": 422,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab hunts for ones that print an exact number of marks and then stop. One trick had worked: start from machines that print slightly more or slightly fewer marks. Here the lab tried it on every number still missing below 260. It found none of them. So the trick is not a key that opens every lock."
+ },
+ "2026-10-28-cs-1": {
+  "len": 485,
+  "text": "Picture a pretend computer so small that its rules fit on three cards. There are more than 16 million of them. Some stop and some run forever. A proof-checking program called Lean has now proved that exactly 7,571,840 of them stop. None of those runs longer than 21 steps. The numbers were already known. Having a program check the proof is the new part."
+ },
+ "2026-10-28-medicine-1": {
+  "len": 309,
+  "text": "Medical studies report how much people differ from each other. They also report how sure they are about the average. Those two numbers are easy to mix up. Some studies on a public website seemed to have the wrong label. The lab read 14 of the papers behind them, and 13 showed the label was wrong. With an earlier batch, that makes 15 out of 16."
+ },
+ "2026-10-28-cs-2": {
+  "len": 311,
+  "text": "Picture a pretend computer so small that its rules fit on five cards. The lab worked out every number of marks such a machine can print before it stops. There are exactly 130 different totals. Every number from 0 to 73 is there, but 74 is not. The lab then found the fewest cards needed for each total from 1 to 117. The public list stopped at 37. Nobody outside the lab has confirmed this yet."
+ },
+ "2026-10-28-medicine-2": {
+  "len": 227,
+  "text": "Medical studies report how much people differ, and how sure they are about the average. Those two are easy to mix up. Here the lab looked for studies that swapped them the less common way round. Only one paper gave enough detail to check, and it showed the label was wrong. One case is too few to say how often this happens."
+ },
+ "2026-10-28-cs-3": {
+  "len": 173,
+  "text": "Picture a pretend computer so small that its rules fit on a few cards. How many cards does it need to print an exact number of marks and then stop? The lab had answers for 1 to 117 marks. Now it has them up to 130. Every machine was run again to make sure. Nobody outside the lab has confirmed this yet."
+ },
+ "2026-10-28-cs-4": {
+  "len": 237,
+  "text": "Picture a tiny pretend computer walking around a ring of squares. Its rules fit on two cards. How long can it run before it stops? The lab found the longest run for rings of 20 to 27 squares. On the biggest ring it is 406 steps. The public list stopped at 19 squares. A second program checked each record run, but nobody outside the lab has yet."
+ },
+ "2026-10-28-medicine-3": {
+  "len": 374,
+  "text": "If a study only takes people aged 20 to 30, their ages cannot be spread wider than that. The lab checked 77,561 groups of people in medical studies. In 28 groups, the posted spread was wider than the whole age range allowed. That looks like a typing mistake. A few hundred more looked odd, but nobody has read those yet. Some may have simple reasons."
+ },
+ "2026-10-28-cs-5": {
+  "len": 150,
+  "text": "Rule 110 is a simple game played on a ring of squares. Each square turns on or off depending on itself and its two neighbours. Sooner or later the pattern has to repeat. The lab found every possible repeat length for rings of 22 to 34 squares. The public list stopped at 21. A second program agreed on the rings it tried. Nobody outside the lab has confirmed it yet."
+ },
+ "2026-10-28-medicine-4": {
+  "len": 280,
+  "text": "Each medical study says which ages can join. The lab found 123 studies that list people in an age group their own rules do not allow. In 16 of them, everyone is in the wrong group. One study of people aged 22 to 70 listed all 1,512 of them as 18 or under. Most of the smaller slips have not been read one by one."
+ },
+ "2026-10-28-medicine-5": {
+  "len": 186,
+  "text": "The lab found 15 medical studies with a wrong label on a public website. The label says the number shows how much people differ. It really shows how sure the study is about the average. Each study's own paper confirms it. This entry is the list, made ready to send to the people who run the website."
+ },
+ "2026-10-28-medicine-6": {
+  "len": 128,
+  "text": "The lab sent its list of 15 wrongly labelled medical studies to the people who run the website. It also sent a longer list of its tiny pretend computers to a public library of number patterns. Both are waiting for an answer."
+ },
+ "2026-10-28-cs-6": {
+  "len": 224,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 131 marks and then stops, after 9,481 steps. No machine with five cards can print 131. So six cards is the smallest that works. The lab ran it again to be sure, but nobody outside has confirmed it yet."
+ },
+ "2026-10-28-medicine-7": {
+  "len": 184,
+  "text": "Two medical studies seem to have a plus or minus sign wrong in their posted results. Each study's own paper prints the other sign. That one fits the rest of the result. The lab wrote a note to tell the website. It spotted a third odd case, which is one for that study's own team."
+ },
+ "2026-10-28-cs-7": {
+  "len": 85,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 132 marks and stops, and another that prints 133. It now knows the fewest cards needed for every number of marks from 1 to 133. Each machine was run again as a check. Nobody outside the lab has confirmed this yet."
+ },
+ "2026-10-28-medicine-8": {
+  "len": 88,
+  "text": "The lab wrote to the people who run a medical website. Two studies there have a plus or minus sign that looks wrong. It also mentioned a third odd case. It is waiting for an answer."
+ },
+ "2026-10-28-medicine-9": {
+  "len": 268,
+  "text": "Medical studies list the health problems people had, with totals. The lab checked the adding up in 80,546 studies. Almost all of it was fine. In 26 studies, the total of serious problems was bigger than the parts added together. In three studies a count was bigger than the group itself, such as 588 people out of 214. The website may not be checking those totals."
+ },
+ "2026-10-28-astronomy-1": {
+  "len": 341,
+  "text": "Planets far from their star take longer to go around it. Kepler's law says exactly how much longer. The lab tested it on 5,609 planets, and a typical one fits almost perfectly. But 55 miss by more than double. For 324 planets the fit is perfect only because their distance was worked out from the law itself. This repeats a known law, and the odd cases still need a closer look."
+ },
+ "2026-10-28-information-1": {
+  "len": 115,
+  "text": "Computers send messages as words made of 0s and 1s. If every word differs from the others in enough places, small mistakes can be spotted and fixed. The lab found the longest possible lists of such words, for words of three to seven digits. With seven digits and at least three differences, the most is 16 words. Every answer matches the published table."
+ },
+ "2026-10-28-earth-1": {
+  "len": 229,
+  "text": "Small earthquakes are common and big ones are rare. A known rule says each step up in size makes them about ten times rarer. The lab checked it on 45,844 earthquakes from 2020 to 2025. For the bigger ones, measured the usual way, the rule held. With another way of measuring, it did not. That is because the biggest quakes get moved to the first scale."
+ },
+ "2026-10-28-earth-2": {
+  "len": 205,
+  "text": "The lab searched a list of 45,844 earthquakes for entries that cannot be true. Examples would be a place that is not on the map, or a quake starting higher than Mount Everest. It found none. The list is clean on everything the lab checked."
+ },
+ "2026-10-28-medicine-10": {
+  "len": 243,
+  "text": "A study cannot count more people than it has. The lab checked that in 80,750 medical studies. In 79 of them, 274 counts were bigger than the number of people studied. In 11 studies, some shares came out above one hundred percent. The website catches most slips like this, but not all of them."
+ },
+ "2026-10-28-medicine-11": {
+  "len": 281,
+  "text": "In a medical study, everyone who starts must either finish or leave. The lab checked that in 80,750 studies. Every stage added up. In only four studies, the reasons for leaving did not add up to the number who left. So this part of the website is in very good shape."
+ },
+ "2026-10-28-astronomy-2": {
+  "len": 292,
+  "text": "Kepler's law ties a planet's distance to the length of its year. The planet XO-6 b seems to break it. Its listed distance is about one and a half times too big. The lab read the paper it came from. The planet list had copied the number correctly. The clash is inside the paper, where two ways of measuring the star do not agree."
+ },
+ "2026-10-28-astronomy-3": {
+  "len": 301,
+  "text": "Why do 55 planets seem to break Kepler's law, which ties distance to the length of a year? For 16 of them the lab found the reason. Their distance was worked out from the star's size and the way the planet dims its light. When those two disagree, the distance comes out wrong. One more had a listed distance over three times what other tables give."
+ },
+ "2026-10-28-cs-8": {
+  "len": 235,
+  "text": "Picture a pretend computer so small that its rules fit on a few cards. How many cards does it need to print an exact number of marks and then stop? The lab now has the answer for every number from 1 to 176. Before this it had reached 135. The public list stops at 37. Every machine was run again, but nobody outside the lab has confirmed them."
+ },
+ "2026-10-28-astronomy-4": {
+  "len": 165,
+  "text": "One way of weighing a planet only tells you the least it could weigh. So that number should never be bigger than the planet's real weight. In one big planet list it was bigger for 99 planets out of 440. Nearly always, the two numbers came from different papers. Only 8 were clearly off. The lesson is to be careful when mixing numbers from different places."
+ },
+ "2026-10-28-information-2": {
+  "len": 148,
+  "text": "Computers send messages as words made of 0s and 1s. If every word differs from the others in enough places, mistakes can be fixed. With eight digits and at least three differences, how many words can you have? The answer is 20. The computer took over four hours to try everything. It matches the published table."
+ },
+ "2026-10-28-astronomy-5": {
+  "len": 222,
+  "text": "Kepler's law ties a planet's distance to the length of its year. One object in a planet list seemed to break it. The lab read the paper behind it. The list had copied the distance correctly. But the paper says that number is very unsure, and the distance from Kepler's law fits inside its margin. So it was a weak measurement, not a copying mistake."
+ },
+ "2026-10-28-astronomy-6": {
+  "len": 352,
+  "text": "One paper measured ten planets and how far each sits from its star. Kepler's law gives another way to work that out. In 8 of the 10, the paper puts the planet further away than the law does. Three of those are so far off that chance is unlikely. One more planet's printed distance looks too small. The lab does not know why yet."
+ },
+ "2026-10-28-astronomy-7": {
+  "len": 297,
+  "text": "Kepler's law ties a planet's distance to the length of its year. The lab used it to test 117 papers that each measured five or more planets. Most papers fit the law closely. A few were off overall, some too near and some too far. The lab has not found out why, so this is a question and not an answer."
+ },
+ "2026-10-28-astronomy-8": {
+  "len": 294,
+  "text": "Four planets circle a star called K2-285. Each planet's path tells you how tightly packed the star is. It is one star, so all four should agree. In one paper they do not. One planet gives the right answer, and the other three give bigger and bigger ones. The lab thinks two measurements got mixed up with each other, but that is only a likely reason."
+ },
+ "2026-10-28-astronomy-9": {
+  "len": 356,
+  "text": "When several planets circle one star, each can tell you how tightly packed that star is. They should all agree. The lab checked 387 cases, and only 5 clearly disagreed. The worst was a star called K2-285. One paper explains its own difference. Two of the other papers had not been read yet."
+ },
+ "2026-10-28-astronomy-10": {
+  "len": 245,
+  "text": "The lab read two papers where planets of the same star disagreed about that star. In the first, the numbers had been taken from an older table one planet at a time. So a clash was expected. The second is about a star called K2-5. One of its planets gives a very strange answer, and its neighbour does not. That one measurement looks like the odd one out."
+ },
+ "2026-10-28-cs-9": {
+  "len": 218,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for nine more numbers, between 179 and 189. It found nothing for 177, 178, 182 or 188. Those might need a wider search, or might not exist at all."
+ },
+ "2026-10-28-astronomy-11": {
+  "len": 92,
+  "text": "Scientists sometimes publish corrections to their papers. The lab had found odd planet numbers in two papers, so it searched the web for corrections. It found none. It did not look through the journals' own lists, so a correction could still exist."
+ },
+ "2026-10-28-astronomy-12": {
+  "len": 314,
+  "text": "One paper measured planets around three stars. It also says how tightly packed each star is. But the weight and size of the same stars, in the same paper, give a different answer. The difference runs from almost double to more than six times. The paper says it agrees with earlier work, yet two of its planets do not. The lab has left this as an open question."
+ },
+ "2026-10-28-astronomy-13": {
+  "len": 192,
+  "text": "An early planet list from the Kepler telescope put planets a little too close to their stars. The lab compared it with a later list of the same 2,297 planets. Part of the difference came from the distances being measured too short. Part came from new facts about the stars. Four later lists all fit Kepler's law closely."
+ },
+ "2026-10-28-physics-1": {
+  "len": 269,
+  "text": "Some atoms fall apart over time. Two big tables say how long that takes for each kind. The lab compared them for 2,775 kinds of atom. Only 22 clearly disagreed, mostly where one table had newer facts. One kind, called promethium-138, has its two forms swapped between the tables with no warning. Three more still need a closer look."
+ },
+ "2026-10-28-cs-10": {
+  "len": 199,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for seven new numbers between 191 and 200. Four stubborn numbers were still missing: 177, 178, 182 and 188."
+ },
+ "2026-10-28-biology-1": {
+  "len": 437,
+  "text": "The company Anthropic reported an unusual protein. About 950 AI helpers had found it by searching 15.8 billion proteins. It comes from a virus that attacks bacteria. One lab test showed that the code beside it is switched on during an attack. The authors say they have not shown that the protein works, and do not know what it does. Ergot only read their report and is not following it up."
+ },
+ "2026-10-28-physics-2": {
+  "len": 276,
+  "text": "A public table lists the ways atoms can fall apart. If you download the whole table, five kinds of atom list the same way twice. If you ask for one atom at a time, it appears only once. For two of them, the copy even has a different number. The lab may tell the people who run the table, but has not done so yet."
+ },
+ "2026-10-28-cs-11": {
+  "len": 243,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. It started from 17 known machines and changed up to two rules at a time. That gave machines for 25 new numbers, between 193 and 260. Doing the same again from those 25 found nothing more."
+ },
+ "2026-10-28-cs-12": {
+  "len": 171,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab took its machines that print 175 and 176 marks and changed a few rules at a time. Every changed machine that stopped still printed 175 or 176. So this family is a dead end for finding the missing numbers, such as 177."
+ },
+ "2026-10-28-cs-13": {
+  "len": 178,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 192 marks and then stops, after 39,632 steps. Below 204, only four numbers were still missing after this: 177, 178, 182 and 188."
+ },
+ "2026-10-28-cs-14": {
+  "len": 318,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab finally found one that prints exactly 177 marks and then stops. It takes 17,003 steps. No machine with five cards or fewer can do it, so six is the smallest. The lab ran it again to check. Nobody outside the lab has confirmed it yet."
+ },
+ "2026-10-28-cs-15": {
+  "len": 229,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This time it let each machine run twice as long before giving up. That found five new numbers, including 256 and 257. Those two need 59,257 steps, so the old limit had cut them off."
+ },
+ "2026-10-28-cs-16": {
+  "len": 299,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. It let each machine run for up to 200,000 steps, four times longer than before. That gave machines for 19 new numbers. The slowest took about 192,000 steps. So waiting longer helped more than starting from more machines."
+ },
+ "2026-10-28-cs-17": {
+  "len": 166,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for nine new numbers, from 204 up to 569. Below 260, the list of missing numbers shrank from 34 to 23 in one evening."
+ },
+ "2026-10-28-cs-18": {
+  "len": 386,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for 15 new numbers. A neat trick gave five of them. The last thing a machine does is print a mark or leave a blank. Swap that, and the total changes by one."
+ },
+ "2026-10-28-cs-19": {
+  "len": 198,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for four new numbers: 233, 261, 297 and 298. It also hunted for 178, 182 and 188, letting machines run for a million steps. Those three stayed missing."
+ },
+ "2026-10-28-cs-20": {
+  "len": 422,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 188 marks and then stops, after 43,786 steps. Long searches had missed it. What worked was starting from all 4,339 machines it had ever found, not just 134 of them. Nobody outside the lab has confirmed it yet."
+ },
+ "2026-10-28-cs-21": {
+  "len": 342,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab noticed that the totals these machines print nearly always come in pairs, one apart. That makes sense, because the last move either prints a mark or leaves a blank. Near 178, every pair was 176 with 177, or 179 with 180. So 178 sat in the gap. This was seen in the machines it had, and is not a rule for all of them."
+ },
+ "2026-10-28-cs-22": {
+  "len": 348,
+  "text": "Why was it so hard to find a tiny pretend computer that prints exactly 178 marks? The lab thought it was because totals come in pairs. It tested that on 94 machines that print 177 and 346 that print 179. Changing the last move of each gave only totals it already had. 177 always paired with 176, and 179 with 180. The idea held up."
+ },
+ "2026-10-28-cs-23": {
+  "len": 475,
+  "text": "Picture a pretend computer so small that its rules fit on six cards. The lab finally found one that prints exactly 178 marks and then stops, after 18,774 steps. It knew that totals come in pairs, so it searched close to machines that print 177 or 179. No smaller machine can do it. The lab now has answers for 1 to 181. Nobody outside has confirmed them yet."
+ },
+ "2026-10-28-ai-1": {
+  "len": 488,
+  "text": "AI programs that write code are scored on a test of 500 tasks. The lab looked at all 182 public entries. Only 13 share a file listing every task, and 6 of those miss some tasks. For the other 169, you cannot tell which tasks were tried and failed. The lab is not saying any score is wrong. It is saying that outsiders cannot check most of them."
+ },
+ "2026-10-27-cs-1": {
+  "len": 199,
+  "text": "Picture a pretend computer so small that its rules fit on two cards. The lab counted how many of them stop. If they can write three different symbols, about 16.5 million stop. With four symbols, more than 54 billion do. A second program agreed on the three-symbol count. There was no outside count to compare with."
+ },
+ "2026-10-27-medicine-1": {
+  "len": 242,
+  "text": "A medical study gives a result and a range around it. The result should sit in the middle of that range. In 61 results, one end of the range seems to have the wrong plus or minus sign. Flip the sign, and everything fits. Two papers printed it the flipped way, which backs this up. A few others may just be luck."
+ },
+ "2026-10-27-cs-2": {
+  "len": 165,
+  "text": "Picture a pretend computer so small that its rules fit on a few cards. Some of them stop, and the lab counted how many different stopping times there are. With one card there is 1. With two there are 6, then 21, then 79. With five cards there are 1,207. This may be a new number pattern, but nobody outside the lab has confirmed it."
+ },
+ "2026-10-27-cs-3": {
+  "len": 186,
+  "text": "Picture every pretend computer whose rules fit on five cards. Almost 27 trillion of them stop. The lab added up how many steps they all take before stopping. The answer is about 64 trillion. The public list had this total for one to four cards, so this is the next one. The program takes shortcuts that were tested but not proved. Nobody outside has confirmed it yet."
+ },
+ "2026-10-27-medicine-2": {
+  "len": 239,
+  "text": "Medical studies post how spread out their people are, for each group and for everyone together. The groups put limits on what the overall number can be. The lab checked 70,923 of them, and 407 cannot be right. Some say there is no spread at all. Others look like a different kind of number typed in the wrong place."
+ },
+ "2026-10-27-cs-4": {
+  "len": 215,
+  "text": "Picture a pretend computer whose rules fit on two cards and which can write three symbols. What is the longest it can run and still stop? The answer is 38 steps. A proof-checking program called Lean has now confirmed that, going through every case. The answer was already known. This is a second, separate check of it."
+ },
+ "2026-10-27-medicine-3": {
+  "len": 234,
+  "text": "Medical studies list how many people are in each group, and the total. The lab checked 435,201 of those totals, and every one was right. In 22 studies, the counts for things like age or sex came to more than the group's size. Most were exactly double, because in some studies each person is counted twice. So there was no real problem to report."
+ },
+ "2026-10-27-cs-5": {
+  "len": 271,
+  "text": "For some tiny pretend computers, nobody knows whether they ever stop. There are public lists of these puzzles. The lab ran every test it has on two of them, with 37 and 623 machines. It solved none. That is worth knowing, because it suggests new ideas are needed."
+ },
+ "2026-10-27-medicine-4": {
+  "len": 340,
+  "text": "When one group is bigger than another, the overall average should lean towards the bigger group. In 234 medical studies, the posted average ignores that. It treats the groups as if they were the same size. Luck alone would explain only about 27 of the 328 cases. The lab counts 134 of them as clear."
+ },
+ "2026-10-27-medicine-5": {
+  "len": 208,
+  "text": "Some studies measure how long patients go before something happens. They print a typical time for each group, and a number comparing them. The lab checked whether these fit together, in 323 cases. Only one looked wrong, and that was the computer misreading it. So no clear mistakes were found. The lab could not check which group the number favoured."
+ },
+ "2026-10-27-cs-6": {
+  "len": 378,
+  "text": "Picture a pretend computer so small that its rules fit on two or three cards. The lab's own program had sorted all of them into ones that stop and ones that never do. A proof-checking program called Lean then confirmed all 5,478 cases. At this point it had not yet proved that the list of cases was complete."
+ },
+ "2026-10-27-medicine-6": {
+  "len": 432,
+  "text": "Studies sometimes print a number that says how big a difference is. It can be checked against the averages printed beside it. The lab checked 62 of these, and 14 looked wrong. After reading them all, none was a clear mistake. Nine had a good reason, and five could not be settled."
+ },
+ "2026-10-27-cs-7": {
+  "len": 344,
+  "text": "Picture a pretend computer so small that its rules fit on three cards. What is the longest it can run and still stop? The answer is 21 steps. A proof-checking program called Lean has now proved it in full, going through every case. The answer was already known. This is a second, separate check of it."
+ },
+ "2026-10-27-cs-8": {
+  "len": 121,
+  "text": "Say you want to sort some things by comparing two at a time, following a fixed plan. How few comparisons can always do it? For two things it is 1, for three it is 3, and for four it is 5. For seven things it is 16. The lab's computer tried every plan that mattered. The answers match what was already known."
+ },
+ "2026-10-27-medicine-7": {
+  "len": 330,
+  "text": "Medical studies report how much people differ, and how sure they are about the average. Those two are easy to mix up. The lab found 165 overall numbers too big to fit their groups. If the groups' numbers were really the other kind, 71 of them fit perfectly. Random guesses fit far fewer. One paper confirmed the mix-up in its own table."
+ },
+ "2026-10-27-cs-9": {
+  "len": 177,
+  "text": "Picture a pretend computer so small that its rules fit on two cards. What is the longest it can run and still stop? The answer is 6 steps. A proof-checking program called Lean has now proved it in full, going through every case. The answer was already known. This is a second, separate check of it."
+ },
+ "2026-10-27-medicine-8": {
+  "len": 319,
+  "text": "Medical studies report how much people differ, and how sure they are about the average. Those two are easy to mix up. The lab checked the labels on thousands of posted results. In 97 studies, 304 were labelled as the first kind but fit the second. The opposite mix-up was rarer, with 63. Most of these have not been checked against the studies' own papers."
+ },
+ "2026-10-27-cs-10": {
+  "len": 183,
+  "text": "Picture a pretend computer so small that its rules fit on two cards. There are 20,736 of them. A proof-checking program called Lean went through them all and proved that exactly 9,784 stop. Added together, those take 13,504 steps. The numbers were already known, and two other programs agree."
+ },
+ "2026-10-27-medicine-9": {
+  "len": 321,
+  "text": "Some medical results seemed to argue with themselves. One number said there was a real difference, and another said there was not. The lab found the reason for 60 of them. The study had only asked whether things got better, not whether they changed either way. That is allowed. The website just has no clear place to say so."
+ },
+ "2026-10-27-medicine-10": {
+  "len": 301,
+  "text": "The lab thought 97 medical studies had mixed up two kinds of number. It picked 20 at random and looked for their papers. Only three papers could answer the question. Two agreed there was a mix-up. The third was a false alarm, caused by two different units. Most of the rest could not be read for free."
+ },
+ "2026-10-27-cs-11": {
+  "len": 297,
+  "text": "Picture a pretend computer so small that its rules fit on a few cards. The lab had counted their different stopping times. For one to four cards there are 1, 6, 21 and 79. Now a second, simpler program got the same answers. It shares no code with the first. That makes a mistake much less likely."
+ },
+ "2026-10-27-cs-12": {
+  "len": 401,
+  "text": "Picture every pretend computer whose rules fit on five cards. The lab had counted how long they run before stopping. A second program, sharing no code, has now redone the part up to 2,000 steps. It matched exactly, across almost 27 trillion machines. With a count from outside the lab, this backs up the full total too."
+ },
+ "2026-10-27-medicine-11": {
+  "len": 284,
+  "text": "The lab had found medical results where two kinds of number were mixed up. One turned out to be a false alarm, caused by two different units. So it added a rule to skip those and ran the check again. That left 292 likely mix-ups in 90 studies. The opposite mix-up showed up 60 times."
+ },
+ "2026-10-26-math-1": {
+  "len": 54,
+  "text": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. The lab looked at numbers that leave 11 or 23 when divided by 32. Each one drops below where it started after eight steps. A proof-checking program confirmed it for all of them. This was known, and the big puzzle is still open."
+ },
+ "2026-10-26-math-2": {
+  "len": 43,
+  "text": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. Some groups of numbers are easy to settle, and some are stubborn. The lab split four stubborn groups in half to see if that helped. It did not settle any of them. That was already known."
+ },
+ "2026-10-26-math-3": {
+  "len": 31,
+  "text": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. The lab sorted all numbers into groups, then kept splitting the groups in two, 20 times. Each time it counted the groups not yet known to drop. The counts match a published list."
+ },
+ "2026-10-26-cs-1": {
+  "len": 75,
+  "text": "Picture a pretend computer so small that its rules fit on a few cards. What is the longest it can run and still stop? The lab found 1, 6, 21 and 107 steps, for one to four cards. The most marks they print are 1, 4, 6 and 13. These match the known answers. At this point some machines had not been settled, so it was not yet a proof."
+ },
+ "2026-10-26-biology-1": {
+  "len": 117,
+  "text": "Tiny changes in a gene can be harmless or can make people ill. The lab tested a simple, older rule for telling which is which. It used 28 changes in one gene for blood. The rule scored 0.67, where plain guessing scores 0.50. With only 28 changes, that is a small test. It is a starting point to beat, not a discovery."
+ },
+ "2026-10-26-physics-1": {
+  "len": 139,
+  "text": "Picture tiny magnets on a square grid, each pointing up or down. The lab counted every possible arrangement, for grids up to ten by ten. The magnets change most at one special temperature. As the grids grew, the answer moved from 2.51 down to 2.35. That is heading towards the known value of 2.27. This repeats known work."
+ },
+ "2026-10-26-chemistry-1": {
+  "len": 41,
+  "text": "Alkanes are made of carbon and hydrogen, like the gas in a camping stove. The same number of carbons can be joined in different ways. The lab counted all the ways, for 1 to 100 carbons. As a check, it drew out every shape for up to 12 carbons. The two counts agreed. This repeats known work."
+ },
+ "2026-10-26-cs-2": {
+  "len": 144,
+  "text": "Some tiny pretend computers never stop, because they repeat the same moves while sliding along. The lab built a test that spots this. With three rule cards, it settled 3,027 of the 3,119 puzzling machines. With four, it settled 500,893 of 521,462. Thousands were run again as a check, and none stopped. This repeats known work."
+ },
+ "2026-10-26-math-4": {
+  "len": 165,
+  "text": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. The lab sorted numbers into groups and kept splitting them in two, 24 times. Each time it counted how many groups were settled for good. The counts match published lists. The big puzzle is still open."
+ },
+ "2026-10-26-medicine-1": {
+  "len": 108,
+  "text": "A large study once tested two medicines for heart attacks: aspirin and one that breaks up clots. The lab redid the sums from the numbers in the paper. The odds of dying fell by about 25 percent with the clot medicine. With aspirin they fell by about 23 percent, and with both by about 42. That matches what the study reported."
+ },
+ "2026-10-26-statistics-1": {
+  "len": 110,
+  "text": "In a room of 23 people, the chance that two share a birthday is just over half. To see all six sides of a die, you need about 15 rolls on average. To collect a full set of 50 cards, you need about 225. The lab worked these out exactly, then checked them by pretend play on a computer. They match the known answers."
+ },
+ "2026-10-26-cs-3": {
+  "len": 134,
+  "text": "Some tiny pretend computers never stop, but showing that is hard. The lab added new tests, including one that works backwards from the stop. With three rule cards, the puzzling machines went from 92 to 4. With four cards, they went from 20,569 to 1,539. The machines run again as a check never stopped. This repeats known work."
+ },
+ "2026-10-26-cs-4": {
+  "len": 176,
+  "text": "Picture a pretend computer so small that its rules fit on three cards. What is the longest it can run and still stop? The answer is 21 steps, and the most marks it can print is 6. The lab's own program settled every single machine. With four cards, 643 were still puzzling. The three-card answer was already known."
+ },
+ "2026-10-26-biology-2": {
+  "len": 179,
+  "text": "Tiny changes in a gene can be harmless or can make people ill. The lab had tested a simple rule for telling which is which. Here it tried the same rule on more changes, 41 instead of 28. The score stayed at 0.67, where plain guessing gives 0.50. So the rule held steady, but it is still a weak one."
+ },
+ "2026-10-26-cs-5": {
+  "len": 150,
+  "text": "Some tiny pretend computers never stop, but showing that is hard. With four rule cards, the lab still had 643 puzzling machines. A stronger test cut that to 41. Every machine it settled was run again for 100,000 steps, and none stopped. This repeats known work."
+ },
+ "2026-10-26-physics-2": {
+  "len": 195,
+  "text": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. They cannot all get their wish. The lab counted the best possible arrangements for grids of size two to nine. At size nine there are about 547 billion. The small grids were checked by listing everything. The list may be new, but it is not a breakthrough."
+ },
+ "2026-10-26-physics-3": {
+  "len": 162,
+  "text": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. The lab had counted the best arrangements for small grids. Here it counted them again in a different way, and the answers matched. It also reached one size further. At size ten there are about 45 trillion."
+ },
+ "2026-10-26-physics-4": {
+  "len": 166,
+  "text": "Picture tiny magnets on a grid of triangles. The lab counted the best arrangements for grids up to size 15. It then spotted a pattern. For some odd sizes, double the size and add one, and you get a prime number. That prime then divides the count, often many times over. This was seen in five cases. Five cases is a clue, not a proof."
+ },
+ "2026-10-26-physics-5": {
+  "len": 185,
+  "text": "Picture tiny magnets on a grid of triangles. The lab found a short formula for how many best arrangements there are. It gives the right count for every size from 2 to 15. The lab also showed that if the formula is right, a pattern it had spotted must be true. The formula itself was not yet proved here."
+ },
+ "2026-10-26-physics-6": {
+  "len": 234,
+  "text": "Picture tiny magnets on a grid of triangles. The lab had a formula for how many best arrangements there are. Here it worked out why the formula is true. It turned the magnets into a puzzle about joining points in pairs, which others had already solved. So there is now a written argument. Someone outside the lab still needs to check it."
+ },
+ "2026-10-26-cs-6": {
+  "len": 138,
+  "text": "Some tiny pretend computers never stop, but showing that is hard. With four rule cards, the lab had 41 puzzling machines left. A new kind of test settled 14 of them, leaving 27. Each answer comes with a certificate that can be checked again. This repeats known work."
+ },
+ "2026-10-26-cs-7": {
+  "len": 157,
+  "text": "Picture a pretend computer so small that its rules fit on four cards. What is the longest it can run and still stop? The answer is 107 steps, and the most marks it can print is 13. The lab's program settled the last 27 puzzling machines, so none are left. Each comes with a certificate that can be checked again. The answer was already known."
+ },
+ "2026-10-26-cs-8": {
+  "len": 159,
+  "text": "Picture a pretend computer whose rules fit on two cards and which can write three symbols. What is the longest it can run and still stop? The answer is 38 steps. The most squares it can leave marked is 9. The lab's own program settled every machine. The answer was already known."
+ },
+ "2026-10-26-cs-9": {
+  "len": 107,
+  "text": "For some tiny pretend computers, nobody knows whether they ever stop. One public list has 623 of them, with six rule cards each. The lab tried its best test on all of them. The same test had settled every leftover case among two smaller kinds. Here it settled none. That suggests bigger machines need better ideas."
+ },
+ "2026-10-26-medicine-2": {
+  "len": 168,
+  "text": "If a study says 24 out of 73 people, it can also give that as a percent. The two should match. The lab checked 1,256 of these pairs in summaries of medical studies. In 17 of them, the numbers do not match, however you round them. Each one was read by hand. Six more were too unclear to call."
+ },
+ "2026-10-26-medicine-3": {
+  "len": 239,
+  "text": "Medical studies print a number called P. If it is under 0.05, people usually treat the result as real. The lab worked P out again for 1,895 simple comparisons. In 26, the printed P fell on the wrong side of that line. After reading each one, 14 were clear mistakes. Smaller differences were not read."
+ },
+ "2026-10-26-medicine-4": {
+  "len": 192,
+  "text": "Studies often give a count and a percent for the same thing. The two should match. The lab checked 15,347 of these pairs in summaries of medical studies, and 387 did not. It read 40 of those, picked at random, and 33 were clear mistakes. So there are probably about 330 in all. That is an estimate, because not every one was read."
+ },
+ "2026-10-26-medicine-5": {
+  "len": 213,
+  "text": "Medical studies often print a result, a range around it, and a number for how surprising it is. All three should agree. The lab checked 31,021 results and found 132 that did not. It read 40 of those, picked at random, and 28 were clear mistakes. So there are probably about 90 in all. That is an estimate."
+ },
+ "2026-10-26-medicine-6": {
+  "len": 162,
+  "text": "Sometimes a study is so flawed that the journal takes it back. The lab had found studies with number mistakes in their summaries. Are those taken back more often? No. It happened to about 2 in 1,000 of them, and about 3 in 1,000 of all studies. So these slips are not a warning sign of a bad study, as far as this test can tell."
+ },
+ "2026-10-26-medicine-7": {
+  "len": 174,
+  "text": "The middle value of a group must lie inside the range of that group. The lab checked 6,638 of these in summaries of medical studies. The computer flagged 27, and the lab read every one. In 15 the numbers could not be right. The others had simple reasons."
+ },
+ "2026-10-26-medicine-8": {
+  "len": 161,
+  "text": "If a study has 100 people, the men and women should not add up to more than 100. The lab checked 997 summaries of medical studies. In 4 of them, the men and women came to more than everyone. In 8 more they came to fewer, with no reason given. Every one of these was read by hand."
+ },
+ "2026-10-26-physics-7": {
+  "len": 245,
+  "text": "Picture tiny magnets on a grid of triangles. The lab has a formula for how many best arrangements there are. One gap was left in the proof, and here the lab filled it. So the formula now has a written proof for every size. So does the pattern the lab had spotted. Someone outside the lab still needs to read it."
+ },
+ "2026-10-26-physics-8": {
+  "len": 150,
+  "text": "Picture tiny magnets on a grid of triangles. The lab had counted the best arrangements. It then found a paper from 2010 that gives the same counts for two sizes, 3,630 and 263,640. That is good news, because it shows the counting is right. It also means part of this was already known."
+ },
+ "2026-10-26-physics-9": {
+  "len": 194,
+  "text": "The lab has a formula that counts arrangements of tiny magnets on a grid of triangles. The pieces of that formula turned out to be numbers from a different part of maths. Both were already in a public library of number patterns. The link between them may be new. But one pattern the lab had spotted is probably already known."
+ },
+ "2026-10-26-physics-10": {
+  "len": 233,
+  "text": "The lab had linked magnets on a triangle grid to some numbers from another part of maths. Had anyone seen it before? Each side is well known by itself. After two long searches, no source was found that joins them. So the link may be new, but it is small. A search can never be sure it has not missed something."
+ },
+ "2026-10-26-physics-11": {
+  "len": 241,
+  "text": "The lab corrected its own mistake. It had compared its magnet counts with a value of 0.3383 from a paper from 1950. That number was a misprint, and the author fixed it in 1973. The right value is about 0.3231. The lab's own formula gives that too. Earlier entries that use the old number are wrong on that point."
+ },
+ "2026-10-26-medicine-9": {
+  "len": 312,
+  "text": "Medical studies print a range around a result, and a number called P for how surprising it is. You can work out P from the range. The lab did that for 31,021 results. In 114 the printed P was more than ten times off. It read 31 of those, and 21 were clear mistakes. So there are probably about 80 in all. That is an estimate."
+ },
+ "2026-10-26-medicine-10": {
+  "len": 275,
+  "text": "Medical studies often print the difference between two groups. Beside it are a range and a number for how surprising it is. All three should agree. The lab checked 11,237 of these and flagged just over a hundred. It read 39, and 28 were clear mistakes. So there are probably about 90 in all. That is an estimate."
+ },
+ "2026-10-26-medicine-11": {
+  "len": 207,
+  "text": "A study splits its people into groups. The groups should not add up to more people than joined. The lab checked 2,099 sentences that give both numbers. In 13 the groups came to too many, and 9 of those were clear mistakes. One says 674 people were split into 337 and 377, which makes 714."
+ },
+ "2026-10-26-medicine-12": {
+  "len": 217,
+  "text": "If everyone in a group is between 20 and 30, their ages can only be spread out so much. The lab checked 533 cases like this in summaries of medical studies. In 8 the spread was too big to be possible. All of them seem to have one kind of range labelled as another."
+ },
+ "2026-10-26-medicine-13": {
+  "len": 285,
+  "text": "Studies sometimes publish a correction later. The lab had flagged some studies for number mistakes. Those had corrections twice as often as other studies. But that was misleading. When it compared them with similar studies, the rates were almost the same, at about 6 in 100. So the flags do not predict corrections."
+ },
+ "2026-10-26-cs-10": {
+  "len": 235,
+  "text": "Some tiny pretend computers with four rule cards never stop. For the last 41 of them, the lab had made certificates that show why. A proof-checking program called Lean has now confirmed all 41. It also rejects a certificate that has been spoiled on purpose. The answer was already known. This is a second, separate check."
+ },
+ "2026-10-26-medicine-14": {
+  "len": 330,
+  "text": "Some studies say how many people must be treated for one to be helped. That number can be worked out from other numbers in the same summary. The lab checked 518 of them. The computer flagged 23 across this and a similar check, and every one was read. Seven were clear mistakes, in six summaries."
+ },
+ "2026-10-26-cs-11": {
+  "len": 227,
+  "text": "If a tiny pretend computer ever gets back to exactly where it was before, it will go around forever. The lab used that to show that 532 small machines never stop. A proof-checking program called Lean has now confirmed the idea and all 532 cases. It covers only those machines. This is a second, separate check of known work."
+ },
+ "2026-10-26-medicine-15": {
+  "len": 344,
+  "text": "Medical studies print the result of a test, and a number called P that comes from it. If P is under 0.05, people usually treat the result as real. The lab worked out 4,243 of these again. In 55 the printed P fell on the wrong side of that line. After reading them all, 41 were clear mistakes. Most of those had been printed as real results."
+ },
+ "2026-10-26-cs-12": {
+  "len": 330,
+  "text": "Some tiny pretend computers never stop, because they repeat the same moves while sliding along. A proof-checking program called Lean has now confirmed that idea. It then confirmed it for all 3,063 machines of this kind with two or three rule cards. This is a second, separate check of known work."
+ },
+ "2026-10-26-medicine-16": {
+  "len": 451,
+  "text": "Studies often give a percent for each of two groups, and a number comparing them. The lab checked whether these fit together in 747 summaries. In 17 they were far apart, and the lab read every one. Three were clear mistakes. Seven had a good reason, six could not be settled, and one was the computer misreading it."
+ }
+}
