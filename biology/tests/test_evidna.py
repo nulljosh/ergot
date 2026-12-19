@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
@@ -6,7 +7,7 @@ from unittest.mock import patch
 from Bio import SeqIO
 from Bio.SeqFeature import BeforePosition, SimpleLocation
 
-from evidna import DATA, analyze, connect, hypothesize, save, study
+from evidna import DATA, analyze, connect, hypothesize, observation, save, study
 
 
 class LabTests(unittest.TestCase):
@@ -41,11 +42,25 @@ class LabTests(unittest.TestCase):
             first = hypothesize(db, report)
             with self.assertRaises(ValueError):
                 hypothesize(db, report, first['id'])
-            save(db, 'observation', {'text': 'Test fixture', 'source': 'unit test'}, first['id'])
-            revised = hypothesize(db, report, first['id'])
+            save(db, 'observation', observation('No file', 'unit test'), first['id'])
+            with self.assertRaises(ValueError):
+                hypothesize(db, report, first['id'])
+            with tempfile.TemporaryDirectory() as folder:
+                evidence = Path(folder) / 'result.txt'
+                evidence.write_text('original')
+                save(db, 'observation', observation('Test fixture', str(evidence)), first['id'])
+                evidence.write_text('changed')
+                with self.assertRaises(ValueError):
+                    hypothesize(db, report, first['id'])
+                evidence.unlink()
+                with self.assertRaises(ValueError):
+                    hypothesize(db, report, first['id'])
+                evidence.write_text('original')
+                revised = hypothesize(db, report, first['id'])
             self.assertEqual(revised['status'], 'unvalidated')
             self.assertEqual(ask.call_count, 4)
             self.assertIn('Test fixture', json.dumps(ask.call_args_list[2].args))
+            self.assertNotIn('No file', json.dumps(ask.call_args_list[2].args))
             with self.assertRaises(ValueError):
                 hypothesize(db, analyze(DATA, 'c.21G>A'), first['id'])
             with self.assertRaises(sqlite3.IntegrityError):

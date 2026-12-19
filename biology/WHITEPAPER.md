@@ -35,7 +35,9 @@ Both outputs are saved as unvalidated text.
 
 SQLite stores timestamped hypotheses and source-labelled observations.
 Foreign keys preserve links between observations and hypotheses.
-A revision requires an existing hypothesis and at least one attached observation.
+A revision requires an existing hypothesis and at least one attached observation
+whose evidence file still matches the SHA-256 fingerprint taken when recorded.
+Observations without a matching file are kept but not sent to the model.
 It must use the same sequence fingerprint and variant.
 The next AI proposal receives that prior evidence as context.
 Old entries remain available; this is contextual revision, not weight training.
@@ -77,7 +79,7 @@ The first AI proposal predicts roughly 30 Da lower mass and about +1 charge.
 Its prediction was compared with calculation, without another model call.
 
 Open gaps: independent biological benchmarks, hypothesis-quality evaluation,
-structure/function evidence, evidence-file integrity, and reviewed experiment records.
+structure/function evidence, and reviewed experiment records.
 Physical experiments and instrument automation remain future work.
 
 ## Measured computational results
