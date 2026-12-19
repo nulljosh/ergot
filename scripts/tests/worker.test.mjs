@@ -38,6 +38,10 @@ test('a word in another script is sent back at any age', () => {
   for (const age of [12, 40]) assert.match(tooHard('The run took about 4 hours on a 普通 laptop.', age), /not English/);
 });
 
+test('an answer cut off mid-sentence is sent back at any age', () => {
+  for (const age of [12, 40]) assert.match(tooHard('They checked sizes from two to eight. They built a big table of numbers for each size', age), /middle of a sentence/);
+});
+
 test('an adult answer is left alone', () => {
   const grown = 'Robin\'s inequality sigma(n) < e^gamma n ln ln n was verified for every integer from 5041 to 10^7, '
     + 'with 27 exceptions below 5041 matching OEIS A067698, which is a finite check rather than a proof of anything.';
