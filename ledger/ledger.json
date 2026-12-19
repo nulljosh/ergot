@@ -5,7 +5,7 @@
   {
    "date": "2026-12-13",
    "lane": "physics",
-   "title": "The four determinants in step 4 of the triangular ground-state proof match a separate count for every n from…",
+   "title": "The four determinants in step 4 of the triangular ground-state proof match a separate count for every n",
    "claim": "The four determinants in step 4 of the triangular ground-state proof match a separate count for every n from 2 to 8. `torus_check.py matrices` builds each n^2 by n^2 matrix K(s, t) from the bond list and takes its exact determinant, with no closed form. A row-by-row count with no determinant finds the same four crossing-parity classes at every size, and the class (n mod 2, n mod 2) always has the opposite sign to the other three. Twice that class is 2,620,800 at n = 7 and 906,124,242 at n = 8, equal to the transfer-matrix ground-state counts",
    "level": "observed (n = 2 to 8)",
    "kind": "observed",
@@ -19,7 +19,7 @@
   {
    "date": "2026-12-10",
    "lane": "math",
-   "title": "Robin's inequality sigma(n) < e^gamma n ln ln n holds for every n from 5041 to 10,000,000…",
+   "title": "Robin's inequality sigma(n) < e^gamma n ln ln n holds for every n from 5041 to 10,000,000",
    "claim": "First Riemann-track study. Robin's inequality sigma(n) < e^gamma n ln ln n holds for every n from 5041 to 10,000,000, checked one n at a time (`math/robin.py 10000000`, 9 s, 200 MB). Exactly 27 n at or below 5040 fail it, the 27 terms of OEIS A067698. Past 5040 the closest approach is 10080 at 0.98582 of the bound, then 55440 at 0.98325, and nothing up to 10^7 gets nearer; 16 of the 25 closest are superabundant (A004394). No case came within 1e-9 of the line, so no float verdict needed a decimal re-decision",
    "level": "reproduced (observed, finite)",
    "kind": "literature",
@@ -225,7 +225,7 @@
   {
    "date": "2026-10-29",
    "lane": "physics",
-   "title": "Step 4 of the triangular ground-state proof, its weakest link…",
+   "title": "Step 4 of the triangular ground-state proof, its weakest link",
    "claim": "Step 4 of the triangular ground-state proof, its weakest link, now has an independent machine check for n = 2 to 6. `torus_check.py` enumerates every perfect matching of the dual honeycomb torus, classifies each by crossing parity, and finds the four P(s, t) determinants reproduce the four class counts exactly, with the class (n mod 2, n mod 2) positive and the other three negative, and 2 N(n mod 2, n mod 2) equal to the transfer-matrix count. At n = 5 and 6 that count is 3630 and 263640, the values Krawczyk published, so matchings to parity classes to a published number closes end to end",
    "level": "observed (n = 2 to 6; uses none of the closed form)",
    "kind": "observed",
@@ -267,7 +267,7 @@
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Lean 4 proves the weighted tree counts every table, then Count3.lean machine-checks A004147(3) = 7,571,840…",
+   "title": "Lean 4 proves the weighted tree counts every table, then Count3.lean machine-checks A004147(3) = 7,571,840",
    "claim": "Lean 4 proves the weighted tree counts every table (`CountTree.lean`: where a partial table first reaches an undefined entry, 4 halting choices finish every completion there, the rest are children), then `Count3.lean` machine-checks A004147(3) = 7,571,840, A386859(3) = 13,141,792 and that the 3-state halting times are exactly 1 to 21 (R(3) = 21). The 16^6 tables are never listed; one kernel pass needed 12 GB, so `count_lean.py` cuts the tree into 182 pieces read back in tree order",
    "level": "machine-checked (propext, Quot.sound only)",
    "kind": "machine-checked",
@@ -292,7 +292,7 @@
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Paper check of every flagged trial in the SD-labelled-but-fits-SE set (second pass…",
+   "title": "Paper check of every flagged trial in the SD-labelled-but-fits-SE set",
    "claim": "Paper check of every flagged trial in the SD-labelled-but-fits-SE set (second pass, the 74 not in the first sample): 40 have a PMC paper, 14 print the flagged arm values with the spread named, 13 say SE; the 14th (NCT04581200) says SD but prints an interval unlike the registry's. Both passes: 15 of 16 say SE",
    "level": "observed (all 14 read by hand)",
    "kind": "observed",
@@ -405,7 +405,7 @@
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Rule 110 cycle lengths on rings of 22 to 34 cells (A332717 rows, A332718 counts 10, 3, 11, 7, 8, 9, 15, 7…",
+   "title": "Rule 110 cycle lengths on rings of 22 to 34 cells",
    "claim": "Rule 110 cycle lengths on rings of 22 to 34 cells (A332717 rows, A332718 counts 10, 3, 11, 7, 8, 9, 15, 7, 14, 5, 12, 9, 12), where OEIS stopped at 21",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -489,7 +489,7 @@
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(131) = 6 (A399346): 0RB0LB_1RC1RB_1LD0RF_1LB1LD_0RZ1RA_0RB1RE halts in 9,481 steps with 131 ones…",
+   "title": "PP(131) = 6 (A399346): 0RB0LB_1RC1RB_1LD0RF_1LB1LD_0RZ1RA_0RB1RE halts in 9,481 steps with 131 ones",
    "claim": "PP(131) = 6 (A399346): 0RB0LB_1RC1RB_1LD0RF_1LB1LD_0RZ1RA_0RB1RE halts in 9,481 steps with 131 ones, found by a random walk over 6-state machines seeded with 5-state halters; 131 is outside the complete 5-state ones spectrum",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -617,7 +617,7 @@
   {
    "date": "2026-10-28",
    "lane": "information",
-   "title": "A(n, d) for n = 3 to 7 by exhaustive maximum-clique search reproduces the published table (A(7,3) = 16…",
+   "title": "A(n, d) for n = 3 to 7 by exhaustive maximum-clique search reproduces the published table",
    "claim": "A(n, d) for n = 3 to 7 by exhaustive maximum-clique search reproduces the published table (A(7,3) = 16, A(7,4) = 8)",
    "level": "reproduced",
    "kind": "literature",
@@ -645,7 +645,7 @@
   {
    "date": "2026-10-28",
    "lane": "earth",
-   "title": "USGS M4.5+ catalog 2020 to 2025 checked for rows that contradict themselves (depth above Everest…",
+   "title": "USGS M4.5+ catalog 2020 to 2025 checked for rows that contradict themselves",
    "claim": "USGS M4.5+ catalog 2020 to 2025 checked for rows that contradict themselves (depth above Everest, coordinates out of range, update before origin, gap outside 0 to 360, negative errors): none in 45,844 rows",
    "level": "observed (null)",
    "kind": "observed",
@@ -775,7 +775,7 @@
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "KOI-2513.01 traced: Cañas et al. 2023 (arXiv:2302.07713, Table 9) print a = 0.5 (+0.2…",
+   "title": "KOI-2513.01 traced: Cañas et al. 2023 (arXiv:2302.07713, Table 9) print a = 0.5",
    "claim": "KOI-2513.01 traced: Cañas et al. 2023 (arXiv:2302.07713, Table 9) print a = 0.5 (+0.2, -0.4) au for this grazing brown dwarf, so the archive's 0.5000 au copies the paper; Kepler's law (0.135 au) lies inside the lower error",
    "level": "literature",
    "kind": "literature",
@@ -845,7 +845,7 @@
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Density splits read: Ofir 2025 (arXiv:2410.11401) adopts per-planet KOI a/R* for Kepler-49 and -82…",
+   "title": "Density splits read: Ofir 2025 (arXiv:2410.11401) adopts per-planet KOI a/R* for Kepler-49 and -82",
    "claim": "Density splits read: Ofir 2025 (arXiv:2410.11401) adopts per-planet KOI a/R* for Kepler-49 and -82, so their split is expected; Kruse 2019 (arXiv:1907.10806, Table 7) fits K2-5 b and c alone, and b's a/R* 5.42 implies 0.09 g/cm^3 against c's 3.4",
    "level": "literature",
    "kind": "literature",
@@ -859,7 +859,7 @@
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(177) search: nbhd.c (every 1- and 2-transition change of 65 six-state seeds, cap 100,000…",
+   "title": "PP(177) search: nbhd.c",
    "claim": "PP(177) search: nbhd.c (every 1- and 2-transition change of 65 six-state seeds, cap 100,000, then 27 more seeds from its finds) gives 6-state witnesses for 179, 180, 181, 183 to 187, 189; nothing for 177, 178, 182, 188",
    "level": "computed (each rerun by platypus.sim)",
    "kind": "observed",
@@ -1033,7 +1033,7 @@
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Reseeding the depth-2 search from those six witnesses, with the step cap raised from 50,000 to 100,000…",
+   "title": "Reseeding the depth-2 search from those six witnesses, with the step cap raised from 50,000 to 100,000",
    "claim": "Reseeding the depth-2 search from those six witnesses, with the step cap raised from 50,000 to 100,000, gives first witnesses for 217, 241, 256, 257 and 303. 256 and 257 need 59,257 steps, which is why the earlier cap missed them",
    "level": "computed (each rerun by platypus.sim)",
    "kind": "observed",
@@ -1047,7 +1047,7 @@
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Raising the neighbourhood search's step cap to 200,000 over the first 25 of 134 known 6-state witnesses gives…",
+   "title": "Raising the neighbourhood search's step cap to 200,000 over the first 25 of 134 known 6-state witnesses gives 19 first witnesses",
    "claim": "Raising the neighbourhood search's step cap to 200,000 over the first 25 of 134 known 6-state witnesses gives 19 first witnesses: 236, 237, 238, 255, 280, 281, 282, 308 to 311, 322, 323, 369, 370 and 407 to 410. The largest halt near 192,000 steps, so the earlier 50,000 cap could not have seen them",
    "level": "computed (each rerun from blank by platypus.sim)",
    "kind": "observed",
@@ -1219,7 +1219,7 @@
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "The runtime spectrum: distinct halting times from blank number 1, 6, 21, 79 and 1,207 for 1 to 5 states…",
+   "title": "The runtime spectrum: distinct halting times from blank number 1, 6, 21, 79 and 1,207 for 1 to 5 states",
    "claim": "The runtime spectrum: distinct halting times from blank number 1, 6, 21, 79 and 1,207 for 1 to 5 states (2 symbols); the second-longest 5-state runtime is 23,554,764",
    "level": "computed (same tree walk as A386859(5))",
    "kind": "observed",
@@ -1323,7 +1323,7 @@
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "Every decider here (cycle and translated runs to 200,000 steps, backward width 12, closed tape, blocks to 6…",
+   "title": "Every decider here",
    "claim": "Every decider here (cycle and translated runs to 200,000 steps, backward width 12, closed tape, blocks to 6, n-grams to 5, direct FAR to 5 states) over bbchallenge's open lists: BB(2,5) last 37 (Oct 9 2026) and BB(6) 623 (Oct 24 2026), 20 s and 5 s per decider: 0 decided",
    "level": "observed",
    "kind": "observed",
@@ -1569,7 +1569,7 @@
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "5-state halting times up to step 2000 recounted by plainwalk.c…",
+   "title": "5-state halting times up to step 2000 recounted by plainwalk.c",
    "claim": "5-state halting times up to step 2000 recounted by plainwalk.c, a decider-free C walk sharing no code with halters.c: same 26,751,695,551,680 machines, 64,014,052,916,160 steps, 919 runtimes, max 1992, first gap 427; with A004147(5) (Ligocki) this proves the 333-leaf long-halter list complete by weight, so A386859(5) = 64,068,865,333,248 and 1,207 runtimes rest on two programs plus an outside count",
    "level": "computed (two independent programs and an outside count agree)",
    "kind": "observed",
@@ -1594,7 +1594,7 @@
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "SD-label check rerun with a scale rule (skip when the estimate exceeds 3 times the arm difference…",
+   "title": "SD-label check rerun with a scale rule",
    "claim": "SD-label check rerun with a scale rule (skip when the estimate exceeds 3 times the arm difference, which caught the mixed-units false flag): 292 SD-labelled intervals in 90 trials fit standard errors, of 7,685; 60 of 16,878 SE-labelled fit SDs; spike 268, 38, 65, then 256, then 13, 3",
    "level": "observed",
    "kind": "observed",
@@ -1670,7 +1670,7 @@
   {
    "date": "2026-10-26",
    "lane": "biology",
-   "title": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50 for both…",
+   "title": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50",
    "claim": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50 for both baselines",
    "level": "observed",
    "kind": "observed",
@@ -1718,7 +1718,7 @@
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Translated-cycler decider proves 3,027 of 3,119 three-state holdouts and 500,893 of 521,462 four-state…",
+   "title": "Translated-cycler decider proves 3,027 of 3,119 three-state holdouts and 500,893 of 521,462 four-state holdouts never halt",
    "claim": "Translated-cycler decider proves 3,027 of 3,119 three-state holdouts and 500,893 of 521,462 four-state holdouts never halt; 92 and 20,569 remain",
    "level": "observed",
    "kind": "observed",
@@ -1796,7 +1796,7 @@
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Backward reasoning plus two closed-tape deciders cut 3-state holdouts 92 to 4 and 4-state 20,569 to 1,539…",
+   "title": "Backward reasoning plus two closed-tape deciders cut 3-state holdouts 92 to 4 and 4-state 20,569 to 1,539",
    "claim": "Backward reasoning plus two closed-tape deciders cut 3-state holdouts 92 to 4 and 4-state 20,569 to 1,539 (run 23 s); maxima unchanged",
    "level": "observed",
    "kind": "observed",
@@ -1824,7 +1824,7 @@
   {
    "date": "2026-10-26",
    "lane": "biology",
-   "title": "Inputs v1 (NM_000518.4 titles too, identical CDS) grow the labeled set 93 to 134 and the held-out set 28 to…",
+   "title": "Inputs v1 (NM_000518.4 titles too, identical CDS) grow the labeled set 93 to 134 and the held-out set 28 to 41",
    "claim": "Inputs v1 (NM_000518.4 titles too, identical CDS) grow the labeled set 93 to 134 and the held-out set 28 to 41; v0 unchanged scores 0.67 again (sensitivity 0.59, specificity 0.75)",
    "level": "observed",
    "kind": "observed",
@@ -1866,7 +1866,7 @@
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Same ground states recounted a second way (2-colourings of the triangular torus with no one-colour triangle…",
+   "title": "Same ground states recounted a second way",
    "claim": "Same ground states recounted a second way (2-colourings of the triangular torus with no one-colour triangle, 0/1 row transfer), extended to n = 10: 44898196092066",
    "level": "observed (exact counts)",
    "kind": "observed",
@@ -1894,7 +1894,7 @@
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Closed form a(n) = ((-1)^n P(1,1) + 3 P(-1,1)) / 2 for triangular ground states…",
+   "title": "Closed form a(n) = ((-1)^n P(1,1) + 3 P(-1,1)) / 2 for triangular ground states",
    "claim": "Closed form a(n) = ((-1)^n P(1,1) + 3 P(-1,1)) / 2 for triangular ground states (P = product of 1+a+b over n-th roots of s and t); and if p = 2n+1 is prime, p^(ceil(n/2)-1) divides a(n)",
    "level": "written argument for the bound, conditional on the closed form; closed form observed",
    "kind": "written",
@@ -1922,7 +1922,7 @@
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Finite automata reduction decider with stored, rechecked certificates cuts 4-state holdouts 41 to 27…",
+   "title": "Finite automata reduction decider with stored, rechecked certificates cuts 4-state holdouts 41 to 27",
    "claim": "Finite automata reduction decider with stored, rechecked certificates cuts 4-state holdouts 41 to 27 (20 counters, 5 square-root, 2 other)",
    "level": "machine-decided (sound, certificates rechecked)",
    "kind": "observed",
@@ -1978,7 +1978,7 @@
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "17 of 1,256 fraction-percentage pairs in 18,000 randomized-trial abstracts (PubMed…",
+   "title": "17 of 1,256 fraction-percentage pairs in 18,000 randomized-trial abstracts",
    "claim": "17 of 1,256 fraction-percentage pairs in 18,000 randomized-trial abstracts (PubMed, 2022 to 2024) disagree under every rounding; 16 abstracts, each listed with its PMID",
    "level": "observed (each flag read by hand; 6 more ambiguous)",
    "kind": "observed",
@@ -2076,7 +2076,7 @@
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Proof completed: the Kasteleyn signs for this torus follow from a cycle argument (k parallel cycles of class…",
+   "title": "Proof completed: the Kasteleyn signs for this torus follow from a cycle argument",
    "claim": "Proof completed: the Kasteleyn signs for this torus follow from a cycle argument (k parallel cycles of class (u, v) have sign (-1)^(k(n(u+v)-1))), so the closed form and the bound p^(ceil(n/2)-1) dividing a(n) for prime p = 2n+1 hold for every n",
    "level": "written proof (physics/TRIANGULAR.md)",
    "kind": "written",
@@ -2090,7 +2090,7 @@
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Literature: Krawczyk (arXiv:1004.1070, 2010) gives 3630 and 263640 ground states for the periodic 5x5 and 6x6…",
+   "title": "Literature: Krawczyk (arXiv:1004.1070, 2010) gives 3630 and 263640 ground states for the periodic 5x5 and 6x6 triangular lattices",
    "claim": "Literature: Krawczyk (arXiv:1004.1070, 2010) gives 3630 and 263640 ground states for the periodic 5x5 and 6x6 triangular lattices, matching a(5), a(6)",
    "level": "literature",
    "kind": "literature",
@@ -2154,7 +2154,7 @@
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Correction: the triangular ground-state entropy per spin converges to 0.32307 (0.32313 at n = 120)…",
+   "title": "Correction: the triangular ground-state entropy per spin converges to 0.32307 (0.32313 at n = 120)",
    "claim": "Correction: the triangular ground-state entropy per spin converges to 0.32307 (0.32313 at n = 120), the Mahler measure of 1+x+y, not 0.3383. Earlier rows quoting 0.3383 used the misprint in Wannier's 1950 paper, corrected in his 1973 erratum",
    "level": "exact (closed form to n = 120)",
    "kind": "observed",
@@ -2168,7 +2168,7 @@
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "P recomputed from each ratio's own 95% CI (Altman and Bland 2011: SE from the log bounds…",
+   "title": "P recomputed from each ratio's own 95% CI",
    "claim": "P recomputed from each ratio's own 95% CI (Altman and Bland 2011: SE from the log bounds, z from the log estimate, every rounding tried): 114 of 31,021 printed P values sit more than 10x outside what their interval allows; a hand-read of 31 gives 21 clear, so about 80 more clear mismatches beyond the earlier 90",
    "level": "observed (sample estimate)",
    "kind": "observed",
@@ -2210,7 +2210,7 @@
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "SD against its own range (Bhatia-Davis bound, sample SD at most sqrt(2…",
+   "title": "SD against its own range (Bhatia-Davis bound, sample SD at most sqrt(2 (m-a)(b-m))) over 235,860 trial abstracts",
    "claim": "SD against its own range (Bhatia-Davis bound, sample SD at most sqrt(2 (m-a)(b-m))) over 235,860 trial abstracts: 533 mean, SD and range triples, 8 SDs in 4 abstracts impossible, all reading as a 95% CI labelled range",
    "level": "observed (all flags read)",
    "kind": "observed",
@@ -2224,7 +2224,7 @@
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Flagged abstracts carry PubMed erratum links at 4.6% (30 of 659) vs 2.3% of a random 3,000…",
+   "title": "Flagged abstracts carry PubMed erratum links at 4.6% (30 of 659) vs 2.3% of a random 3,000",
    "claim": "Flagged abstracts carry PubMed erratum links at 4.6% (30 of 659) vs 2.3% of a random 3,000 (Fisher P = 0.002), but against 3,000 unflagged abstracts matched for length and a ratio with CI the rates are 6.2% (17 of 274) vs 5.5% (164 of 3,000), Fisher P = 0.58; the raw gap is a confound",
    "level": "observed",
    "kind": "observed",
@@ -2252,7 +2252,7 @@
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Number needed to treat against its own risk difference (NNT = 1 / ARR…",
+   "title": "Number needed to treat against its own risk difference",
    "claim": "Number needed to treat against its own risk difference (NNT = 1 / ARR, any rounding forgiven) over 235,860 trial abstracts: 518 NNTs and 104 relative risk reductions checked, 23 flags all read by hand, 7 clear NNT mismatches in 6 abstracts (39628282 twice, 29506674, 31448789, 31799993, 32791894, 35263859), 0 clear RRR mismatches",
    "level": "observed (every flag read by hand)",
    "kind": "observed",
@@ -2308,7 +2308,7 @@
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Printed risk and odds ratios against the crude ratio from the \"A% vs B%\" pair right before them…",
+   "title": "Printed risk and odds ratios against the crude ratio from the \"A% vs B%\" pair right before them",
    "claim": "Printed risk and odds ratios against the crude ratio from the \"A% vs B%\" pair right before them, over 235,860 trial abstracts: 747 compared (every rounding, both orders, RR complement; adjusted, cluster and rate ratios skipped by wording), 17 more than 1.5x from every crude value, all read by hand: 3 clear in 2 abstracts (one says univariate; one has a P that fits the crude OR, not the printed one), 6 open, 7 explained by a named design, 1 misread",
    "level": "observed (every flag read by hand)",
    "kind": "observed",

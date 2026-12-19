@@ -23,6 +23,12 @@ IDS = [  # kind, pattern, link
 ]
 
 
+# Words a cut title must not end on, so a shortened title still reads as a finished phrase.
+DANGLING = (r'(?:and|or|but|with|for|from|to|of|in|on|at|by|as|the|an?|that|which|then|than|per|plus|vs|so|if'
+            r'|when|while|where|its|their|it|is|are|was|were|has|have|had|not|no|only|also|after|before|over'
+            r'|under|up|down|into|about|against|between|through|each|every|all|both|using|gives|give|still)')
+
+
 def kind(level):
     """One of six claim classes, from the ledger's own words. The full wording stays in 'level'."""
     l = level.lower()
@@ -41,8 +47,28 @@ def kind(level):
     return 'note'
 
 
+def _end_cleanly(text):
+    """Trim a cut title back to a word it can end on: no trailing joining word, no half-open bracket."""
+    text = text.strip().rstrip(' ,;:.-')
+    while True:
+        m = re.search(r'(?i)[\s(]+' + DANGLING + r'$', text)
+        if not m or m.start() < 40:
+            break
+        text = text[:m.start()].rstrip(' ,;:.-')
+    if text.count('(') > text.count(')'):
+        text = text[:text.rfind('(')].rstrip(' ,;:.-')
+    while True:  # a list or a count cut off after a few characters says nothing
+        tail = re.search(r'[,:] [^,:]{1,14}$', text)
+        if not tail or tail.start() < 40:
+            break
+        text = text[:tail.start()]
+    return text
+
+
 def title(claim):
-    """The claim's first sentence without its code, cut at a clause (or a word) before 110 characters. A short label gives way to the next sentence."""
+    """The claim's first sentence without its code, cut at a clause before 110 characters (140 if the
+    first clause runs long), never mid-phrase and never with an ellipsis. A short label gives way to
+    the next sentence."""
     plain = re.sub(r'\s*\([^()]*`[^()]*\)', '', claim).replace('`', '')
     parts = re.split(r'(?<=[a-z0-9)])\. (?=[A-Z])', plain, maxsplit=2)
     first = parts[1] if len(parts) > 1 and len(parts[0]) <= 40 and 'study' in parts[0] else parts[0]
@@ -54,8 +80,12 @@ def title(claim):
     for m in re.finditer(r'[:;] ', first[:110]):  # the part before a colon stands alone, so it needs no ellipsis
         if m.start() >= 25 and first[:m.start()].count('(') == first[:m.start()].count(')'):
             return first[:m.start()]
-    cut = max((m.start() for m in re.finditer(r'[,;:] | \(', first[:110])), default=0)  # end on a clause, not mid-phrase
-    return (first[:cut] if cut >= 40 else first[:110].rsplit(' ', 1)[0].rstrip(',;:')) + '…'
+    for window in (110, 140):  # end on a clause, not mid-phrase; a long first clause may run to 140
+        cuts = [m.start() for m in re.finditer(r'[,;:] | \(| - ', first[:window])
+                if m.start() >= 40 and first[:m.start()].count('(') == first[:m.start()].count(')')]
+        if cuts:
+            return _end_cleanly(first[:cuts[-1]])
+    return _end_cleanly(first[:110].rsplit(' ', 1)[0])
 
 
 def ids(text):

@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts/tests
       - run: python3 scripts/ledger-json.py --check
       - run: python3 scripts/ledger-page.py --check
       - run: for f in $(git ls-files 'landing/*.js'); do node --check "$f"; done

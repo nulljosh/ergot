@@ -90,7 +90,6 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 - **OEIS:** A386859, A394183, A332718 and A402754 are published. A399346 (rev #44) is proposed.
 - **Apps:** `macos/` builds Mac and iPhone targets at 2.0.0 (build 4). There is no App Store record or TestFlight build.
 - [ ] **App:** "Explain it simply" is still too technical for a 12-year-old. Rewrite it in plain words.
-- [ ] **App:** 34 titles still end in an ellipsis. Show them in full or shorten them on purpose.
 - [ ] **App:** run it on a real iPhone; so far it has only run in the simulator.
 - [ ] **App:** the app is ad-hoc signed and not on the App Store; sign it properly and submit.
 
