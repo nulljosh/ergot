@@ -1,7 +1,7 @@
 // Old domains move to ergot.jaybulb.com for good; /api/plain explains one ledger row in plain English; the rest is the static site in dist/.
 const HOME = 'https://ergot.jaybulb.com';
 const MODEL = '@cf/openai/gpt-oss-120b';
-const VERSION = 4; // raise it when the prompt changes, so old answers stop being served
+const VERSION = 5; // raise it when the prompt changes, so old answers stop being served
 
 const RULES = `You explain one research result from a lab's ledger in plain English, for a reader of the age given.
 
@@ -51,11 +51,12 @@ const CITED = /\b(arXiv|PMID|PMC\d|DOI|NCT\d|et al\.|A\d{6})\b/i;
 /**
  * Whether an explanation is still too hard for a reader this young, in plain mechanics only:
  * sentence length, field words, notation and references. Returns the fault, or '' when it reads.
- * Every age gets the stray-script check. Nothing here judges meaning; the model's own check does that.
+ * Every age gets the stray-script and unfinished-sentence checks. Nothing here judges meaning; the model's own check does that.
  */
 export function tooHard(text, years) {
   const stray = text.match(/[\u0400-\u04ff\u0590-\u06ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/); // the model sometimes slips into another script
   if (stray) return `the word "${stray[0]}", which is not English. Write every word in English.`;
+  if (!/[.!?]["'\u201d\u2019)]?$/.test(text.trim())) return 'it stops in the middle of a sentence. Finish it, and keep it short.';
   if (years > 14) return '';
   const sentences = text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
   const words = (s) => s.split(/\s+/).filter(Boolean).length;
@@ -92,8 +93,9 @@ async function plain(request, env, ctx, url) {
     const about = `Record:\n${JSON.stringify(record)}`, ask = `Reader's age: ${years}\n${about}`;
     const run = async (instructions, input, effort) => said(await env.AI.run(MODEL, { instructions, input, reasoning: { effort }, max_output_tokens: 2500 }));
     let wrong = '';
-    for (let go = 0; go < 4 && !text; go++) { // written once, checked separately, rewritten if either check finds a fault
-      const draft = await run(RULES, wrong ? `${ask}\n\nAn earlier version was rejected: ${wrong}\nWrite it again without that fault.` : ask, 'medium');
+    const start = Date.now(); // nobody waits minutes: no new try after 45 seconds
+    for (let go = 0; go < 4 && !text && Date.now() - start < 45000; go++) { // written once, checked separately, rewritten if either check finds a fault
+      const draft = await run(RULES, wrong ? `${ask}\n\nAn earlier version was rejected: ${wrong}\nWrite it again without that fault.` : ask, 'low'); // thinking longer made it slow and ran it out of room mid-sentence; the checks below catch mistakes
       if (!draft) continue;
       const hard = tooHard(draft, years); // a young reader's answer is measured before the model checks it
       if (hard) { wrong = hard; continue; }
