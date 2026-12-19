@@ -41,7 +41,7 @@ uv run evidna.py record 1 --observation 'Describe an actual result here' --sourc
 uv run evidna.py hypothesize --parent 1
 ```
 
-`record` stores a user-reported observation, not an independently verified fact. Use real results, never the example placeholder. A revision requires an observation and the same sequence fingerprint and variant. Failed AI calls do not save a partial hypothesis. Local notebooks are ignored by Git. `--db /path/to/notebook.sqlite3` goes before the command.
+`record` stores a user-reported observation, not an independently verified fact. Use real results, never the example placeholder. When `--source` is a local file, its SHA-256 is recorded. Only observations whose file is still present and unchanged inform a revision; accessions, URLs, and entries without a fingerprint stay in history but are left out. A matching fingerprint shows the file has not changed, not that the observation is true. A revision requires at least one such observation and the same sequence fingerprint and variant. Failed AI calls do not save a partial hypothesis. Local notebooks are ignored by Git. `--db /path/to/notebook.sqlite3` goes before the command.
 
 ## Your first biology lesson
 

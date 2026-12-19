@@ -20,5 +20,5 @@ Real lab experiments and automation are future work. No autonomous experiments, 
 
 - [ ] Add a second public gene and independent benchmark fixtures.
 - [ ] Define a held-out hypothesis-quality benchmark with predeclared scoring.
-- [ ] Add evidence-file fingerprints and checks before observations inform revisions.
+- [x] Add evidence-file fingerprints and checks before observations inform revisions.
 - [ ] Test the public workbench on native Safari, Android hardware, and a screen reader.
