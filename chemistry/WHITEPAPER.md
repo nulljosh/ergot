@@ -16,6 +16,6 @@ The two agree for n = 1 to 12. The formula runs to n = 100, and every value matc
 
 ## Next
 
-Done 2026-11-08: `alcohols.py` counts alcohols (A000598), alcohols with stereoisomers (A000625) and alkanes with stereoisomers (A000628). The first two are also brute forced to 12 carbons.
+Done 2026-11-08: `alcohols.py` counts alcohols (A000598), alcohols with stereoisomers (A000625) and alkanes with stereoisomers (A000628). All three are also brute forced to 12 carbons. Past the 38 published terms of A000628, a second formula (dissymmetry theorem, no centroids) agrees with the first to n = 100; enumeration cannot reach that far, since n = 38 already has about 1.4 × 10^15 molecules.
 
 Apache License 2.0 · Copyright 2026 Joshua Trommel.
