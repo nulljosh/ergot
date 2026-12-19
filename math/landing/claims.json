@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "id": "sat",
+      "claim": "Zero incorrect decisions. Our simple method got stuck on 10 unsatisfiable cases.",
+      "domain": "CNF formulas on 1 to 3 labelled variables, no tautologies",
+      "bound": "up to 4 distinct clauses",
+      "level": "observed",
+      "source": "results.json"
+    },
+    {
+      "id": "goldbach",
+      "claim": "One verified pair for every even number in range. No counterexamples within that bound.",
+      "domain": "even numbers from 4",
+      "bound": "up to 10,000",
+      "level": "observed",
+      "source": "ladder.json"
+    },
+    {
+      "id": "collatz",
+      "claim": "The longest took 261 steps, starting at 6,171. Every start reached one within 1,000 steps.",
+      "domain": "Collatz starts from 1",
+      "bound": "up to 10,000, capped at 1,000 steps",
+      "level": "observed",
+      "source": "ladder.json"
+    },
+    {
+      "id": "descent",
+      "claim": "Every start from 2 through 1,000,000 eventually fell below its starting number. Two implementations agreed on every result.",
+      "domain": "Collatz starts from 2",
+      "bound": "up to 1,000,000, capped at 1,000 steps",
+      "level": "observed",
+      "source": "descent.json"
+    },
+    {
+      "id": "residue",
+      "claim": "Two more groups have an exact eight-step first descent: numbers with remainder 11 or 23 when divided by 32. Together with the earlier arguments, written algebra covers 28 groups. Remainders 7, 15, 27 and 31 remain outside these proofs.",
+      "domain": "integers above 1, by remainder mod 32",
+      "bound": "28 of 32 remainder groups",
+      "level": "written",
+      "source": "RESEARCH.md"
+    },
+    {
+      "id": "lean",
+      "claim": "Lean independently checks three small theorems. Every number above one that leaves remainder 1 when divided by 4, such as 5, 9 and 13, first descends in exactly three ordinary steps. Every number of the form 32k+11 or 32k+23 first descends in exactly eight. The other written arguments are not yet Lean-checked. None of this proves Collatz termination.",
+      "domain": "4k+1 with k at least 1; 32k+11 and 32k+23 with k at least 0",
+      "bound": "every k in that domain",
+      "level": "machine-checked",
+      "source": "proof-check.json"
+    }
+  ]
+}

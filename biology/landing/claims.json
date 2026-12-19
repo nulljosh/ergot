@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "scan",
+      "claim": "Each substitution has a predicted coding consequence.",
+      "domain": "single-base substitutions of the HBB coding sequence, NM_000518.5",
+      "bound": "all 1,332",
+      "level": "observed",
+      "source": "findings.json"
+    },
+    {
+      "id": "annotations",
+      "claim": "256 of 261 reproduced. Two are unmatched and three complex ones are excluded.",
+      "domain": "UniProt HBB protein annotations",
+      "bound": "one pinned snapshot",
+      "level": "observed",
+      "source": "findings.json"
+    },
+    {
+      "id": "cases",
+      "claim": "All 9 known cases give the expected result.",
+      "domain": "known sequence cases",
+      "bound": "9 fixed cases",
+      "level": "observed",
+      "source": "findings.json"
+    },
+    {
+      "id": "runs",
+      "claim": "All 5 repeat runs gave identical metrics.",
+      "domain": "the same public inputs",
+      "bound": "5 runs",
+      "level": "observed",
+      "source": "findings.json"
+    },
+    {
+      "id": "hb-bristol",
+      "claim": "Two annotations sit outside a single-base explanation. One is Hb Bristol: published research reports a DNA change encoding methionine, followed by protein processing that yields aspartate.",
+      "domain": "the Hb Bristol variant of beta-globin",
+      "bound": "one published study, 1996",
+      "level": "literature",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8704193/"
+    }
+  ]
+}
