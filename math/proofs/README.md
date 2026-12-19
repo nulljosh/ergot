@@ -16,4 +16,6 @@ verification.json records the source hash and actual compiler output. The theore
 
 The eight-step lemmas for 32k+11 and 32k+23 are also checked (all k >= 0, same definitions, same axioms). The other written first-descent arguments are not yet formalized. A proof of first descent in selected starting classes does not by itself prove termination for those classes: the smaller endpoint may be outside them.
 
+`Level8.lean` checks one whole level of the residue tree: a natural number first descends at exactly step 13 if and only if it is 39, 79, 95, 123, 175, 199 or 219 mod 256. That is the term 7 of A100982; the other terms of the row are still observed only. `lake build` checks it; `verification.json` covers `Noema.lean` alone.
+
 [Official tactic reference](https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference), [Lean release](https://github.com/leanprover/lean4/releases/tag/v4.35.0).

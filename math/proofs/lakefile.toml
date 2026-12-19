@@ -1,6 +1,9 @@
 name = "noema_proofs"
 version = "0.1.0"
-defaultTargets = ["Noema"]
+defaultTargets = ["Noema", "Level8"]
 
 [[lean_lib]]
 name = "Noema"
+
+[[lean_lib]]
+name = "Level8"
