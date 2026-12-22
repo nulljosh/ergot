@@ -9,6 +9,7 @@ One lab for every STEM field. Every claim, checked. A lane is a folder at the ro
 - `ledger/simple.json`: each result explained for a 12-year-old, written ahead and read against the row. Add one with every new row (`len` is the claim's length); without it the page asks a model live, which is slow and sometimes fails.
 - `ledger/discoveries.json`: results that are new or reported. The site hero and the app read it from GitHub, so add a row there too.
 - `ledger/fields.json`: one question per Fieldbook field (92); `scripts/fields-page.py` writes the landing's atlas and numbers from it.
+- `math/landing/claims.json`, `biology/landing/claims.json`: each lab page's claims; `scripts/claims-page.py` writes them into the page. Edit the JSON, not the marked blocks.
 - `landing/`: the site. `brand/`: mark, tokens, diagrams, all written by `scripts/brand.py` (see `brand/BRAND.md`). `macos/`: the app.
 
 ## The loop
