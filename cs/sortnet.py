@@ -4,6 +4,7 @@ A comparator network sorts every input if and only if it sorts every 0/1 input (
 2^n bit patterns is a complete proof that a network sorts. Minimality is proved by generate and prune: grow every
 network one comparator at a time, keep only the set of outputs it can still produce, and drop a candidate whose
 output set is, up to a relabelling of channels, a superset of another's (it can never finish sooner).
+sortnet.c is the same search in C, for larger n.
 """
 from itertools import permutations
 
