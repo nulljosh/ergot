@@ -17,7 +17,3 @@ A syllogism has two premises and a conclusion about three groups, such as "all m
 `rules.py` decides the same 256 forms with the five rules of the medieval logic books and no worlds at all. The two programs share no code and agree on every form. Both lists match the 24 named forms of the textbooks, Barbara to Bamalip.
 
 This is a textbook result, reproduced so the lane has a tested base. Whether "all" should assume the group has members is a choice of convention, not something the count settles.
-
-## The joined-numbers guess
-
-`docs/research/THEORY.md` asks each new field for a prediction before any data is fetched. This study has no public table, so it is "no test" on that scoreboard.
