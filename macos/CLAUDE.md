@@ -12,3 +12,4 @@ SwiftUI, macOS 13+ and iOS 17+, xcodegen. The app lists the lab's discoveries fr
 - `Lab.swift` holds the "Try it" screens. The gene numbers are the site's own `biology/landing/results.json` and `study.json`; the proofs are read out of `landing/proofs/index.html` into `ledger.json` by `scripts/ledger-json.py`, so edit the page, not the app.
 - OEIS has no API for comments or profiles: `OEIS.swift` and `mcp/ergot_mcp.py` read its public history page, which is not in date order. "Needs a reply" means still in review and an editor spoke last. Sign-in is a web sheet limited to oeis.org and github.com.
 - Releases so far are ad-hoc signed, not notarized: importing the Developer ID asks for approval at the iMac.
+- iPhone pictures: the simulators on the iMac are broken, so `gh workflow run app.yml` walks the app on a GitHub Mac (`UITests/Tour.swift`) and uploads `ios-shots`. The dark shot still comes out light: setting the appearance from the test did not take.
