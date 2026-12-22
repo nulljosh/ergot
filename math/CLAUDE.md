@@ -1,6 +1,6 @@
 # Ergot math
 
-Python 3.9+, standard library only. `mathlab.py` is small SAT, `conjectures.py` is bounded Goldbach, Collatz and twin primes, `descent.py` is first descent and the residue tree. `proofs/` is Lean 4.35.0, no Mathlib.
+Python 3.9+, standard library only. `mathlab.py` is small SAT, `conjectures.py` is bounded Goldbach, Collatz and twin primes, `descent.py` is first descent and the residue tree. `proofs/` is Lean 4.35.0, no Mathlib. `plank_descent.py` restates its three first-descent bounds for `plank prove`; that test is skipped without `plank` and `z3`, and math CI installs neither.
 
 - Riemann track: `robin.py` (Robin's inequality), `superabundant.py` (Robin to 10^30 through superabundant numbers), `lagarias.py` (Lagarias's criterion), `zeta.py` (zeros of zeta on the critical line, Gram's law, Turing's method), `lehmer.py` (Lehmer pairs). Reference data (Odlyzko zeros1, OEIS b-files) is downloaded to the session scratchpad, not committed.
 - `tiny.py` is pigeonhole DPLL node counts and prime gaps on disjoint windows.
