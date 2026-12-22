@@ -75,7 +75,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 ## Not doing
 
-No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadmap.md`) only reproduces finite checks of statements equivalent to it. No structure prediction, model training, autonomous experiments or instrument control. No universal claim from a finite check.
+No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadmap.md`) only reproduces finite checks of statements equivalent to it. No structure prediction, model training, autonomous experiments or instrument control. No universal claim from a finite check. No claim that Collatz terminates for every start: a density result (Terras 1976, Tao 2019) is not "all", and a model's "proof" that stops at density is not one either.
 
 ## Ingested 2026-10-30
 - [ ] Was the ClinicalTrials.gov lost-minus-sign note dealt with? Not yet: the PRS Results Team replied (case CAS-1718369, tracking 019948000036024) that it is under review and they will get back. Wait for their answer. (screenshot: notes/attachments/2026-10-30/ergot-2.png)
