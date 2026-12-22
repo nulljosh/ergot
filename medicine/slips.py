@@ -31,7 +31,7 @@ BULK = 'https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/pubmed26n%04d.xml.gz'
 MARKERS = frozenset(w['word'] for w in json.loads((HERE / 'markers.json').read_text())['words'])
 ERA, BEFORE = (2024, 2025), (2020, 2021)
 TIME_BAND = (0.87, 1.15)    # T2a: slip rate in ERA over slip rate in BEFORE
-WORDING_BAND = (0.75, 1.33)  # T2b: marked over unmarked abstracts in ERA, within journal
+WORDING_BAND = (0.75, 1.33)  # T2b: marked over unmarked abstracts in ERA; T2c: marked in ERA over all of BEFORE; within journal
 Z = 1.959964
 
 # Words that make "3/4" a label, a score or a dilution and not a count of people. From the flags read in test 1.
@@ -211,16 +211,28 @@ def mantel_haenszel(strata):
     return {'ratio': round(r, 4), 'interval': [round(r * math.exp(-Z * se), 4), round(r * math.exp(Z * se), 4)]}
 
 
-def wording(records):
-    """T2b: abstracts with a slip, marked against unmarked, within journal and number of pairs."""
+def within_journal(exposed, unexposed):
+    """Abstracts with a slip, one group against the other, within journal and number of pairs. Also how many
+    strata hold both groups, since only those say anything."""
     strata = defaultdict(lambda: [0, 0, 0, 0])
-    for record in records:
-        flagged, kept = counts(record)
-        if kept:
-            cell = strata[(record['journal'], min(kept, 3))]
-            cell[0 if record['marks'] else 2] += flagged > 0
-            cell[1 if record['marks'] else 3] += 1
+    for side, group in ((0, exposed), (2, unexposed)):
+        for record in group:
+            flagged, kept = counts(record)
+            if kept:
+                cell = strata[(record['journal'], min(kept, 3))]
+                cell[side] += flagged > 0
+                cell[side + 1] += 1
     return mantel_haenszel(strata.values()), sum(1 for a, n1, b, n0 in strata.values() if n1 and n0)
+
+
+def two_ways(exposed, unexposed):
+    """The within-journal ratio, the plain ratio, and the verdict: 'unclear' when the second contradicts the first."""
+    within, informative = within_journal(exposed, unexposed)
+    crude = ratio(exposed, unexposed)
+    first = verdict(within and within['interval'], WORDING_BAND)
+    if crude and first in ('for', 'against') and verdict(crude['interval'], WORDING_BAND) not in (first, 'unclear'):
+        first = 'unclear'
+    return {'within_journal': within, 'strata_with_both': informative, 'crude': crude, 'verdict': first}
 
 
 def verdict(interval, band):
@@ -244,12 +256,10 @@ def analyse(folder):
     era = [r for y in ERA for r in by_year[y]]
     before = [r for y in BEFORE for r in by_year[y]]
     marked, plain = [r for r in era if r['marks']], [r for r in era if not r['marks']]
-    time_ratio, crude = ratio(era, before), ratio(marked, plain)
-    within, informative = wording(era)
+    time_ratio = ratio(era, before)
     a = verdict(time_ratio and time_ratio['interval'], TIME_BAND)
-    b = verdict(within and within['interval'], WORDING_BAND)
-    if crude and b in ('for', 'against') and verdict(crude['interval'], WORDING_BAND) not in (b, 'unclear'):
-        b = 'unclear'  # the second method contradicts the first
+    b, c = two_ways(marked, plain), two_ways(marked, before)
+    verdicts = (a, b['verdict'], c['verdict'])
     table = []
     for year in sorted(y for y in by_year if 2019 <= y <= 2026):
         p, v, k, n = rate(by_year[year])
@@ -257,9 +267,8 @@ def analyse(folder):
                       'pairs': n, 'flagged': k, 'rate': round(p, 5), 'se': round(math.sqrt(v), 5)})
     dropped = sum(1 for r in records for p in r['pairs'] if p[4])
     return {'files': len(list(Path(folder).glob('[0-9]*.jsonl'))), 'abstracts_with_pairs': len(records), 'pairs_dropped_as_notation': dropped,
-            'years': table, 'time': time_ratio, 'time_verdict': a, 'wording_within_journal': within, 'strata_with_both': informative,
-            'wording_crude': crude, 'wording_verdict': b,
-            'guess': 'goes forward' if (a, b) == ('for', 'for') else 'dropped' if 'against' in (a, b) else 'stays a guess'}
+            'years': table, 'T2a_time': dict(time_ratio or {}, verdict=a), 'T2b_marked_against_unmarked': b, 'T2c_marked_against_before': c,
+            'guess': 'goes forward' if set(verdicts) == {'for'} else 'dropped' if 'against' in verdicts else 'stays a guess'}
 
 
 def power(folder):

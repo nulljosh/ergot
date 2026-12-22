@@ -4,7 +4,7 @@
 
 Joshua's loop toward 3.0 and toward a theory that survives: Fieldbook's 92 fields, one question each (`ledger/fields.json`), and one guess at a time in `docs/research/THEORY.md`. On 2026-12-21 he said to keep going until there is a breakthrough and to strengthen the loop. The 3.0 list is in `roadmap.md` under "Toward 3.0".
 
-Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclear, 4 too small), and a later search showed its base rate was published in 2018. Test 2 is written down and tagged `predeclared/test-2`; its harvest runs with `python3 medicine/slips.py harvest <scratch>/slips 1216 1334`, then `1020 1120`, then `1121 1215` (about 40 seconds a file, niced, resumable, one job at a time). When all three are in: `power`, then `analyse`, then `blind` and the hand read, then the ledger row.
+Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclear, 4 too small), and a later search showed its base rate was published in 2018. Test 2 is written down and tagged `predeclared/test-2` (amended the same night, before any outcome, as `predeclared/test-2-amended`); its harvest runs with `python3 medicine/slips.py harvest <scratch>/slips 1216 1334`, then `1020 1120`, then `1121 1215` (about 40 seconds a file, niced, resumable, one job at a time). When all three are in: `power`, then `analyse`, then `blind` and the hand read, then the ledger row.
 
 **The theory cycle.** Every guess goes through these in order. Each step exists because skipping it cost a tick.
 

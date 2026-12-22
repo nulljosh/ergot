@@ -143,6 +143,14 @@ Weak points, stated now:
 - An abstract with no count beside a percentage tells us nothing, and marked abstracts hold fewer pairs.
 - "For" on T2b means no large difference, not no difference.
 
+**Amendment, 2026-12-21, about 22:00**, while the bulk files were downloading (24 of 315 on disk) and before any outcome was read or counted. It can only make the guess harder to pass. Tag `predeclared/test-2-amended`.
+
+A further search found Holzwarth, Gonzalez-Marquez and Kobak, "Most biomedical publications show signs of LLM-assisted writing" (arXiv 2608.10715, August 2026): by the end of 2025, 89% of open-access biomedical papers show excess vocabulary of this kind. So most "unmarked" abstracts of 2024 and 2025 may have been reworded too. T2b then compares heavy traces with light ones, not tools with no tools, and leans further toward "for". A clean comparison needs abstracts from before the tools existed:
+
+**T2c, wording against before.** Marked abstracts of 2024 and 2025 against all abstracts of 2020 and 2021, the same way as T2b: within journal and number of pairs, the same second method, the same band of 0.75 to 1.33.
+
+The guess now goes forward only if T2a, T2b and T2c are all "for", and is dropped if any is "against". A "for" on T2b alone is not to be read as showing that rewording is harmless. T2c mixes wording with the passing of time, which is what T2a is there to judge.
+
 Result: not run yet.
 
 ## Before calling any of it new
@@ -151,6 +159,8 @@ Second pass, 2026-12-21, after test 1. This is the one that mattered, and it sho
 
 - **The check itself is published.** Georgescu and Wren, "Algorithmic identification of discrepancies between published ratios and their reported confidence intervals and P-values", Bioinformatics 2018 (PMID 29309530, https://pmc.ncbi.nlm.nih.gov/articles/PMC5946902): percent and ratio pairs pulled from MEDLINE abstracts, 2.7% discrepant, smaller discrepancies commoner than large ones, fewer in journals with a higher impact factor and with more authors. Abstract read in full through Europe PMC; the paper itself not yet. Test 1 is therefore a reproduction of a known rate, and its guess, that the rate belongs to the kind of calculation, is close to their framing.
 - Language-model wording in abstracts is measured: Kobak, Gonzalez-Marquez, Horvat and Lause, Science Advances 2025 (https://www.science.org/doi/full/10.1126/sciadv.adt3813), at least 13.5% of 2024 abstracts, from excess style words. Their word list and counts are public and are what `medicine/markers.json` is built from.
+- All 13 papers that cite Georgescu and Wren (Europe PMC, 2026-12-21) were listed: none reports a slip rate by year after 2017 or by AI wording. The nearest is a registered report that found no difference in statistical inconsistencies between COVID-19 and other preprints, 9 to 10% in both (PMID 37593717): work done in a hurry did not slip more.
+- The full text of Georgescu and Wren is closed to machine download, so whether it breaks its rate down by year up to 2017 is still unchecked. Someone should read it before test 2 is called new.
 - Three searches found no study of whether arithmetic slips differ in abstracts reworded by a language model, and none giving the slip rate by year after 2017. Three searches finding nothing is still not proof.
 
 First pass, 2026-12-21, two web searches, before test 1. It missed the paper above because it searched for the idea and not for the method's own words ("percent ratio pairs").

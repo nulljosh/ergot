@@ -88,6 +88,25 @@ class SlipTests(unittest.TestCase):
         self.assertEqual(r['ratio'], 1.0)
         self.assertTrue(r['interval'][0] < 1 < r['interval'][1])
 
+    def test_within_journal_and_the_whole_verdict(self):
+        def abstract(pmid, year, journal, slip, marked):
+            return {'pmid': str(pmid), 'year': year, 'journal': journal, 'authors': 1, 'trial': False,
+                    'marks': ['delves'] if marked else [], 'pairs': [[1, 2, '50', not slip, False, '']]}
+        # journal A slips 1 in 10 and is mostly marked; journal B slips 4 in 10 and is mostly not: no effect inside either
+        exposed = [abstract(i, 2025, 'A', i % 10 == 0, True) for i in range(900)] + [abstract(i, 2025, 'B', i % 10 < 4, True) for i in range(1000, 1100)]
+        plain = [abstract(i, 2025, 'A', i % 10 == 0, False) for i in range(2000, 2100)] + [abstract(i, 2025, 'B', i % 10 < 4, False) for i in range(3000, 3900)]
+        within, both = slips.within_journal(exposed, plain)
+        self.assertEqual((within['ratio'], both), (1.0, 2))
+        self.assertLess(slips.ratio(exposed, plain)['ratio'], 0.5)     # the plain ratio is fooled by the journals
+        self.assertEqual(slips.two_ways(exposed, plain)['verdict'], 'unclear')
+        before = [abstract(i, 2021, 'A' if i % 2 else 'B', i % 20 < 5, False) for i in range(5000, 7000)]
+        with tempfile.TemporaryDirectory() as folder:
+            lines = [{'file': 1, 'years': {'2021': [2000, 0], '2025': [2000, 1000]}}] + exposed + plain + before
+            (Path(folder) / '0001.jsonl').write_text('\n'.join(json.dumps(l) for l in lines) + '\n')
+            result = slips.analyse(folder)
+        self.assertEqual({k for k in result if k.startswith('T2')}, {'T2a_time', 'T2b_marked_against_unmarked', 'T2c_marked_against_before'})
+        self.assertIn(result['guess'], ('goes forward', 'dropped', 'stays a guess'))
+
     def test_verdict(self):
         self.assertEqual(slips.verdict([0.95, 1.08], slips.TIME_BAND), 'for')
         self.assertEqual(slips.verdict([1.2, 1.4], slips.TIME_BAND), 'against')
