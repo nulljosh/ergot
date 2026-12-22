@@ -4,7 +4,7 @@
 
 ## Next steps, in order
 
-1. **Watch the three OEIS reviews.** A399346, A332717 (b-file) and A400776 (the triangular antiferromagnet) were all in review on 2026-12-13. Answer editors when they write.
+1. **OEIS: all three approved** (A399346 on 2026-12-14, A332717 and A400776 on 2026-12-20). Three slots are free. Next submission candidates: the 4-input circuit counts (`math/circuits.py`), then the 3x3 and 4x4 Ising rows.
 2. **Send the 15 trial notes.** ClinicalTrials.gov said to write to each trial's own contact. Draft them from `medicine/docs/SDSE-NOTE.md`; Joshua sends.
 3. **Write one result up for outside readers.** The best candidate is the 5-state running times (A402754), as a short arXiv note with the code and both counts.
 4. **Get the app to TestFlight** under the new name and icon.
@@ -99,7 +99,7 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 ## State 2026-12-13
 
 - **Name:** Noema became Ergot on 2026-12-13: repo, site, app, brand kit and folders. The old repo and domains redirect. The Lean file keeps its old name because its checked hash depends on it.
-- **OEIS:** A386859, A394183, A332718 and A402754 are published. A399346 (rev #44) is proposed.
+- **OEIS:** A386859, A394183, A332718, A402754, A399346, A332717 and A400776 are all published (last three approved 2026-12-14 and 2026-12-20).
 - **Apps:** `macos/` builds Mac and iPhone targets at 2.0.0 (build 4). There is no App Store record or TestFlight build.
 - [ ] **App:** "Explain it simply" is still too technical for a 12-year-old. Rewrite it in plain words.
 - [ ] **App:** run it on a real iPhone; so far it has only run in the simulator.

@@ -25,7 +25,7 @@ The terminal app (jmux) has no macOS Accessibility permission, so Mac QA ran ins
 - Commit 3a851c5 (pushed) fixed both known iPhone bugs, text size, 44-point buttons, iPad landscape and welcome VoiceOver, and the OEIS second-comment date. Mac suite: 22 tests, 0 failures, 2 skipped. The /Applications copy was rebuilt from 3a851c5.
 - Grades: Mac A, iPad A, iPhone A-. None is A+.
 - Open, all in roadmap.md and filed as issues: "Explain it simply" is too technical for a 12-year-old; 34 titles still end in an ellipsis; only the simulator has run the app, never a real iPhone; the app is ad-hoc signed and not on the App Store; the ergot site was not redeployed.
-- OEIS: A332717 is still proposed. Nobody has written since our reply.
+- OEIS: A332717, A399346 and A400776 were all approved by 2026-12-20. Nothing is waiting.
 
 ### Next, in order (only if Joshua restarts the loop)
 
