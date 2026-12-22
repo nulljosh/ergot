@@ -20,6 +20,7 @@
 - [ ] The same-mistake guess (`docs/research/THEORY.md`, version 2): test 1 run on its first ten fields (`medicine/fields.py`), then the literature search. Version 1 was dropped the day it was written because it could not lose.
 - [ ] One claims ledger for the landing pages (step 6 below, PR #59).
 - [ ] The Mac app lists the 92 fields and their questions.
+- [ ] A second prover beside Lean: Plank contracts checked by `plank prove` (Z3), for claims about whole numbers and true or false. First use 2026-12-21: the 256 syllogisms (`philosophy/solver.py`). Next: install plank and z3 in CI so the test runs there, then the percentage rounding rule and a Collatz step bound.
 
 ## Now
 

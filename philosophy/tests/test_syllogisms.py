@@ -3,6 +3,7 @@
     python3 -m unittest discover -s tests
 """
 import sys
+import shutil
 import unittest
 from pathlib import Path
 
@@ -43,6 +44,21 @@ class SyllogismTests(unittest.TestCase):
     def test_there_are_256_worlds_and_256_forms(self):
         self.assertEqual(len(list(syllogisms.worlds(False))), 256)
         self.assertEqual(len(list(syllogisms.worlds(True))), 218)
+
+class SolverTests(unittest.TestCase):
+    """The third way: each form as a Plank contract, proved or broken by Z3. Runs where plank and z3 are installed."""
+
+    @unittest.skipUnless(shutil.which('plank') and shutil.which('z3'), 'needs plank 40 and z3')
+    def test_plank_proves_the_same_forms(self):
+        import solver
+        self.assertEqual(solver.proved(False), sorted(syllogisms.valid(False)))
+        self.assertEqual(solver.proved(True), sorted(syllogisms.valid(True)))
+
+    def test_every_form_is_written_once(self):
+        import solver
+        text = solver.program(False)
+        self.assertEqual(text.count('ensures { result }'), 256)
+        self.assertIn('fn AAA_1(', text)
 
 
 if __name__ == '__main__':

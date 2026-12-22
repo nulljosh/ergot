@@ -17,3 +17,5 @@ A syllogism has two premises and a conclusion about three groups, such as "all m
 `rules.py` decides the same 256 forms with the five rules of the medieval logic books and no worlds at all. The two programs share no code and agree on every form. Both lists match the 24 named forms of the textbooks, Barbara to Bamalip.
 
 This is a textbook result, reproduced so the lane has a tested base. Whether "all" should assume the group has members is a choice of convention, not something the count settles.
+
+A third check: `python3 solver.py` writes all 256 forms as [Plank](https://github.com/nulljosh/plank) contracts and lets `plank prove` (Z3) either prove each one for every world or return a world that breaks it. It finds the same 15 and 24. It needs `plank` 40 or newer and `z3`, and its test is skipped where they are missing.
