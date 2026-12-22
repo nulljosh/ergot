@@ -195,6 +195,7 @@ final class Store: ObservableObject {
     @Published var checked: Date?
     @Published var notes: [String: [Note]] = [:]    // OEIS comments by sequence
     @Published var profile: Profile?
+    @Published var marks = UserDefaults.standard.dictionary(forKey: "talkMarks") as? [String: Double] ?? [:]  // comments read or addressed
     @Published var proofs: [Proof] = []
     var gene = Gene.bundled
     private var busy = false

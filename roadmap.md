@@ -127,4 +127,4 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 
 ## Ingested 2026-12-17
 - [ ] (Note "Ergot") Ship to the App Store?
-- [ ] (Note "Ergot") Make it easier to message users etc., and mark messages as read, addressed etc.
+- [x] (Note "Ergot") Make it easier to message users etc., and mark messages as read, addressed etc. In the app's OEIS comments: "Message" on each person's comment, and "Mark read" and "Mark addressed" on each thread (kept on the device).

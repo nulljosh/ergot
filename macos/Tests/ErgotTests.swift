@@ -71,6 +71,24 @@ final class ErgotTests: XCTestCase {
         XCTAssertFalse(OEIS.valid("A1/../x"))
     }
 
+    @MainActor func testTalkMarks() throws {
+        let saved = UserDefaults.standard.dictionary(forKey: "talkMarks")
+        defer { UserDefaults.standard.set(saved, forKey: "talkMarks") }
+        let watch = Watch(kind: "oeis", seq: "A000001")
+        let store = Store(preview: [Discovery(id: "d", lane: "cs", title: "T", plain: "", level: "", date: "", source: "", watch: [watch])])
+        store.marks = [:]
+        let first = Note(date: Date(timeIntervalSinceReferenceDate: 100), user: "An Editor", text: "Why?")
+        store.notes["A000001"] = [first]
+        let t = { store.talks[0] }  // read again after each change
+        XCTAssertTrue(t().unread); XCTAssertTrue(t().waiting)
+        store.mark(t(), read: true); XCTAssertFalse(t().unread); XCTAssertTrue(t().waiting)
+        store.mark(t(), addressed: true); XCTAssertTrue(t().addressed); XCTAssertFalse(t().waiting)
+        store.notes["A000001"] = [first, Note(date: Date(timeIntervalSinceReferenceDate: 200), user: "An Editor", text: "And?")]
+        XCTAssertTrue(t().unread); XCTAssertTrue(t().waiting); XCTAssertFalse(t().addressed)
+        XCTAssertEqual(OEIS.message("Sean A. Irvine").absoluteString, "https://oeis.org/wiki/User_talk:Sean_A._Irvine")
+        XCTAssertTrue(WebSheet.allowed(OEIS.message("Zo\u{00E9} ?#")))
+    }
+
     func testLinksAndWebSheetStaySafe() {
         XCTAssertNil(Link.safe("file:///etc/passwd")); XCTAssertNil(Link.safe("javascript:alert(1)")); XCTAssertNil(Link.safe(""))
         XCTAssertEqual(Link.repo("ledger/a b?.md").absoluteString, "https://github.com/nulljosh/ergot/blob/main/ledger/a%20b%3F.md")
