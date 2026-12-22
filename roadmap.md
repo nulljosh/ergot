@@ -75,7 +75,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 ## Not doing
 
-No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadmap.md`) only reproduces finite checks of statements equivalent to it. No structure prediction, model training, autonomous experiments or instrument control. No universal claim from a finite check.
+No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadmap.md`) only reproduces finite checks of statements equivalent to it. No structure prediction, model training, autonomous experiments or instrument control. No universal claim from a finite check. No claim that Collatz terminates for every start: a density result (Terras 1976, Tao 2019) is not "all", and a model's "proof" that stops at density is not one either.
 
 ## Ingested 2026-10-30
 - [ ] Was the ClinicalTrials.gov lost-minus-sign note dealt with? Not yet: the PRS Results Team replied (case CAS-1718369, tracking 019948000036024) that it is under review and they will get back. Wait for their answer. (screenshot: notes/attachments/2026-10-30/ergot-2.png)
@@ -114,4 +114,5 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 
 ## Ingested 2026-12-22
 - [ ] (Note "Ergot") Loop on breakthrough theories?
-- [ ] (Note "Ergot") Screenshot only: a Reddit post about asking Opus 5.6 to "prove the Collatz Conjecture". It gave Terras (1976), almost every n eventually drops below itself, and Tao (2019), almost all orbits reach almost bounded values, then said density 1 is not "all", and switched to Opus 5.5 when pushed. Question: a Collatz lane, or just kept as a joke? notes/attachments/2026-12-22/24559-1.heic
+- [x] (Note "Ergot") Screenshot only: a Reddit post about asking Opus 5.6 to "prove the Collatz Conjecture". It gave Terras (1976), almost every n eventually drops below itself, and Tao (2019), almost all orbits reach almost bounded values, then said density 1 is not "all", and switched to Opus 5.5 when pushed. Question: a Collatz lane, or just kept as a joke? notes/attachments/2026-12-22/24559-1.heic
+  - Answer: no new lane. Collatz already runs as a study in `math/` (first descent, residue tree, Lean lemmas), and its claims stay bounded: Terras and Tao are literature, not a termination proof. The post is kept as the example for the "Not doing" rule below.
