@@ -1,0 +1,302 @@
+{
+ "field": "Nervous system",
+ "query": "\"Nervous System Diseases\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 29997,
+ "with_pairs": 335,
+ "pairs": 764,
+ "flagged": 35,
+ "rate": 0.04581,
+ "design_effect": 2.983,
+ "interval": [
+  0.02624,
+  0.07881
+ ],
+ "verdict": "unclear",
+ "rows": [
+  {
+   "pmid": "35481405",
+   "x": 24,
+   "n": 29,
+   "printed": "85.7",
+   "exact": 82.759,
+   "snippet": "nths. Commonest pre-op diagnosis was non-functional adenoma 24/29 (85.7%). Commone"
+  },
+  {
+   "pmid": "35481405",
+   "x": 20,
+   "n": 28,
+   "printed": "70.1",
+   "exact": 71.429,
+   "snippet": "%). Commonest surgical approach was transsphenoidal surgery 20/28 (70.1%). At 12 m"
+  },
+  {
+   "pmid": "35970620",
+   "x": 9,
+   "n": 892,
+   "printed": "1.02",
+   "exact": 1.009,
+   "snippet": "ies of ECTR from 2000 to 2021. In the retrospective series, 9 of 892 (1.02%) ECTR cas"
+  },
+  {
+   "pmid": "36068432",
+   "x": 13,
+   "n": 28,
+   "printed": "48",
+   "exact": 46.429,
+   "snippet": "requently reported. Among these, hydrocephalus was found in 13/28 (48%), and hyd"
+  },
+  {
+   "pmid": "36446895",
+   "x": 20,
+   "n": 370,
+   "printed": "4.4",
+   "exact": 5.405,
+   "snippet": "s or aneuploidy were detected in saliva but not in blood in 20/370 (4.4%). All 20"
+  },
+  {
+   "pmid": "36481997",
+   "x": 67,
+   "n": 84,
+   "printed": "89.3",
+   "exact": 79.762,
+   "snippet": "nstagram. A total of 277 of 327 (84.7%) Instagram posts and 67 of 84 (89.3%) Twitter"
+  },
+  {
+   "pmid": "36577900",
+   "x": 48,
+   "n": 152,
+   "printed": "29",
+   "exact": 31.579,
+   "snippet": "re and elevated ICP during hospitalization were recorded in 48 of 152 (29%) and 103"
+  },
+  {
+   "pmid": "36729811",
+   "x": 60,
+   "n": 158,
+   "printed": "38.6",
+   "exact": 37.975,
+   "snippet": "1-WI for both readers (61/158 [38.6%] vs 48/158 [30.4%] and 60/158 [38.6%] vs 47/15"
+  },
+  {
+   "pmid": "37581883",
+   "x": 20,
+   "n": 50,
+   "printed": "42.3",
+   "exact": 40.0,
+   "snippet": "llary defect (21.7% vs. 3.9%; p = 0.005), vision worse than 20 of 50 (42.3% vs. 16.2%"
+  },
+  {
+   "pmid": "37598979",
+   "x": 34,
+   "n": 37,
+   "printed": "93",
+   "exact": 91.892,
+   "snippet": "nhanced sequences that were blindly reviewed; and more than 34 of 37 (93%) were ide"
+  },
+  {
+   "pmid": "37769702",
+   "x": 1,
+   "n": 2,
+   "printed": "14.3",
+   "exact": 50.0,
+   "snippet": "nd rupture (10.7%). Dissection extended proximally to zones 1/2 (14.3%) and zone"
+  },
+  {
+   "pmid": "38056077",
+   "x": 4,
+   "n": 11,
+   "printed": "36.6",
+   "exact": 36.364,
+   "snippet": ".7%) cats. Outcome was poor in 13 (59%) cats, consisting of 4 of 11 (36.6%) of the p"
+  },
+  {
+   "pmid": "38064128",
+   "x": 52,
+   "n": 6083,
+   "printed": "0.09",
+   "exact": 0.855,
+   "snippet": "teristics, treatment, and outcome were extracted. In total, 52/6083 (0.09%) patients"
+  },
+  {
+   "pmid": "38184899",
+   "x": 6,
+   "n": 14,
+   "printed": "42.3",
+   "exact": 42.857,
+   "snippet": "iod of interest (12 months following the last ED visit). In 6/14 (42.3 %) death wa"
+  },
+  {
+   "pmid": "38199005",
+   "x": 16,
+   "n": 65,
+   "printed": "15.2",
+   "exact": 24.615,
+   "snippet": "%) were operated on: 49/65 (75.4 %) in the MESCC group and 16/65 (15.2 %) in the p"
+  },
+  {
+   "pmid": "38199005",
+   "x": 21,
+   "n": 44,
+   "printed": "45.4",
+   "exact": 47.727,
+   "snippet": "pVCF group, p < 0.0001. At 6 months FU, in the MESCC group, 21/44 (45.4 %) of non-a"
+  },
+  {
+   "pmid": "38220516",
+   "x": 17,
+   "n": 261,
+   "printed": "6.4",
+   "exact": 6.513,
+   "snippet": "ys. Biomarker profiling was run preoperatively. Altogether, 17 of 261 (6.4%) patients"
+  },
+  {
+   "pmid": "38556254",
+   "x": 13,
+   "n": 61,
+   "printed": "20",
+   "exact": 21.311,
+   "snippet": "not receive systemic anticoagulation. EVT was performed in 13/61 (20%) of the c"
+  },
+  {
+   "pmid": "38631687",
+   "x": 5,
+   "n": 7,
+   "printed": "6.9",
+   "exact": 71.429,
+   "snippet": "period. The overall complication rate was 7/73 (9.6%), and 5/7 (6.9%) of the c"
+  },
+  {
+   "pmid": "39533150",
+   "x": 92,
+   "n": 160,
+   "printed": "56",
+   "exact": 57.5,
+   "snippet": "(45%; p = 0.036). Thirty-two of the 62 TPBS group (52%) and 92/160 (56%) of the T"
+  },
+  {
+   "pmid": "39643155",
+   "x": 47,
+   "n": 75,
+   "printed": "61",
+   "exact": 62.667,
+   "snippet": "was 97% (IC95%: 91-99). SARS-CoV-2 viremia was positive in 47/75 (61%) patients"
+  },
+  {
+   "pmid": "39706108",
+   "x": 2,
+   "n": 12,
+   "printed": "12",
+   "exact": 16.667,
+   "snippet": "toimmune diseases were present in 34/77 patients (44 %) vs. 2/12 (12 %) in the s"
+  },
+  {
+   "pmid": "39728729",
+   "x": 3,
+   "n": 60,
+   "printed": "99.1",
+   "exact": 5.0,
+   "snippet": "BCVA cut-offs. Khera district had the highest CSC at BCVA <3/60 (99.1%) and <6/6"
+  },
+  {
+   "pmid": "39728729",
+   "x": 6,
+   "n": 60,
+   "printed": "97.9",
+   "exact": 10.0,
+   "snippet": "era district had the highest CSC at BCVA <3/60 (99.1%) and <6/60 (97.9%), whereas"
+  },
+  {
+   "pmid": "39728729",
+   "x": 6,
+   "n": 18,
+   "printed": "88",
+   "exact": 33.333,
+   "snippet": "97.9%), whereas Kapurthala district had the highest CSC at <6/18 (88%). Nalbari"
+  },
+  {
+   "pmid": "39728729",
+   "x": 3,
+   "n": 60,
+   "printed": "78",
+   "exact": 5.0,
+   "snippet": "t <6/18 (88%). Nalbari district had the lowest CSC at BCVA <3/60 (78%) and <6/6"
+  },
+  {
+   "pmid": "39728729",
+   "x": 6,
+   "n": 60,
+   "printed": "70.2",
+   "exact": 10.0,
+   "snippet": "albari district had the lowest CSC at BCVA <3/60 (78%) and <6/60 (70.2%), and Nay"
+  },
+  {
+   "pmid": "39728729",
+   "x": 6,
+   "n": 18,
+   "printed": "45.6",
+   "exact": 33.333,
+   "snippet": "78%) and <6/60 (70.2%), and Nayagarh had the lowest CSC at <6/18 (45.6%). Overall"
+  },
+  {
+   "pmid": "39728729",
+   "x": 3,
+   "n": 60,
+   "printed": "18.7",
+   "exact": 5.0,
+   "snippet": "n females. Gender variation was highest in Thoubal at BCVA <3/60 (18.7%) and <6/6"
+  },
+  {
+   "pmid": "39728729",
+   "x": 6,
+   "n": 60,
+   "printed": "19.2",
+   "exact": 10.0,
+   "snippet": "variation was highest in Thoubal at BCVA <3/60 (18.7%) and <6/60 (19.2%). At BCVA"
+  },
+  {
+   "pmid": "39733826",
+   "x": 1061,
+   "n": 6393,
+   "printed": "14",
+   "exact": 16.596,
+   "snippet": "cus spp. 2064/6393 (32%, 95% CI 28-36), Staphylococcus spp. 1061/6393 (14%, 95% CI 1"
+  },
+  {
+   "pmid": "39733826",
+   "x": 696,
+   "n": 6393,
+   "printed": "9",
+   "exact": 10.887,
+   "snippet": "393 (14%, 95% CI 12-16), and Gram-negative enteric bacteria 696/6393 (9%, 95% CI 7"
+  },
+  {
+   "pmid": "39733826",
+   "x": 1909,
+   "n": 6433,
+   "printed": "27",
+   "exact": 29.675,
+   "snippet": ". Predisposing conditions included otitis media/mastoiditis 1909/6433 (27%, 95% CI 2"
+  },
+  {
+   "pmid": "39733826",
+   "x": 1022,
+   "n": 4652,
+   "printed": "19",
+   "exact": 21.969,
+   "snippet": "mastoiditis 1909/6433 (27%, 95% CI 22-33), immunocompromise 1022/4652 (19%, 95% CI 1"
+  },
+  {
+   "pmid": "39740232",
+   "x": 118,
+   "n": 124,
+   "printed": "91.5",
+   "exact": 95.161,
+   "snippet": "9.5% reduction in prior treatment load. At last follow-up, 118 of 124 (91.5%) remained"
+  }
+ ]
+}
