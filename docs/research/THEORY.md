@@ -79,7 +79,7 @@ Known weak points, stated now:
 - The first five fields are all clinical medicine, where one would expect sameness. Psychology, zoology and agriculture are the ones that could surprise.
 - The hand read is done by the same assistant that wrote the check.
 
-Scoreboard (2026-12-21, 5 of 10 fields): 2 for, 0 against, 2 unclear, 1 no test.
+Scoreboard (2026-12-21, 7 of 10 fields): 3 for, 0 against, 2 unclear, 2 no test.
 
 | Field | Abstracts | Pairs | Flagged | Rate | 95% interval | Verdict |
 |---|---|---|---|---|---|---|
@@ -88,6 +88,8 @@ Scoreboard (2026-12-21, 5 of 10 fields): 2 for, 0 against, 2 unclear, 1 no test.
 | Respiratory system | 29,975 | 791 | 35 | 4.42% | 3.17% to 6.14% | unclear |
 | Nervous system | 29,997 | 764 | 35 | 4.58% | 2.62% to 7.88% | unclear |
 | Psychology | 29,997 | 175 | 6 | 3.43% | 1.54% to 7.47% | no test |
+| Nutrition | 21,713 | 139 | 8 | 5.75% | 2.69% to 11.88% | no test |
+| Zoology | 29,135 | 1,479 | 47 | 3.18% | 2.30% to 4.37% | for |
 
 What the first three say, read plainly:
 
@@ -96,7 +98,8 @@ What the first three say, read plainly:
 - Two papers appeared in two fields each among the 60 flags read.
 - Nervous system, hand read of 20 seeded flags: at least 6 were not fractions but eyesight scores written as 3/60, 6/60 and 6/18, most from one abstract, which is why its design effect is 2.98. So its 4.58% overstates the real rate, and the check misfires in a way that depends on the field's own notation. That is evidence against the simple form of the guess, even though the verdict rule says unclear.
 - Psychology gave only 175 pairs in 30,000 abstracts: its summaries seldom print a count beside a percentage. Fields differ in how often the checkable thing is printed at all, which the guess did not consider.
-- The integumentary download failed on the first try and was run again.
+- Zoology, hand read of 20: 3 were not fractions (serovar "5/12", a group named "VD 1/2", "day 21/28"). Nutrition gave 139 pairs, too few to test.
+- The integumentary download failed twice on a cut-off reply, which the retry did not catch; fixed and run a third time.
 - The clustering rule was committed before any count was read. Its code was written after the cardiovascular count had been seen, following the committed wording. The design effects came out at 1.52, 1.15 and 1.06.
 
 ## Test 2, not yet designed in full

@@ -1,0 +1,86 @@
+{
+ "field": "Nutrition",
+ "query": "\"Nutritional Physiological Phenomena\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 21713,
+ "with_pairs": 55,
+ "pairs": 139,
+ "flagged": 8,
+ "rate": 0.05755,
+ "design_effect": 1.298,
+ "interval": [
+  0.02691,
+  0.11885
+ ],
+ "verdict": "no test",
+ "rows": [
+  {
+   "pmid": "37220269",
+   "x": 1,
+   "n": 3,
+   "printed": "30.9",
+   "exact": 33.333,
+   "snippet": "nsumption, sleep behavior, and daytime energy level. Nearly 1/3 (30.9%) of the s"
+  },
+  {
+   "pmid": "38999839",
+   "x": 1,
+   "n": 3,
+   "printed": "35.7",
+   "exact": 33.333,
+   "snippet": "e 1489 participants was 46.26 years, 48.9% were males, over 1/3 (35.7%) were ide"
+  },
+  {
+   "pmid": "39339727",
+   "x": 45,
+   "n": 707,
+   "printed": "6.1",
+   "exact": 6.365,
+   "snippet": "y based on vegetarian or plant-based diets was supported by 45/707 (6.1%), only if"
+  },
+  {
+   "pmid": "39591900",
+   "x": 31,
+   "n": 187,
+   "printed": "16.0",
+   "exact": 16.578,
+   "snippet": "ed at the time of HCC diagnosis or LC decompensation. About 31/187 (16.0%) and 22/1"
+  },
+  {
+   "pmid": "39683614",
+   "x": 19,
+   "n": 37,
+   "printed": "42",
+   "exact": 51.351,
+   "snippet": "erum folate concentrations >45.3 nmol/L: 14/45 (31%) at T1, 19/37 (42%) at T2, a"
+  },
+  {
+   "pmid": "39683614",
+   "x": 7,
+   "n": 37,
+   "printed": "16",
+   "exact": 18.919,
+   "snippet": "ons >45.3 nmol/L: 14/45 (31%) at T1, 19/37 (42%) at T2, and 7/37 (16%) at both"
+  },
+  {
+   "pmid": "39738840",
+   "x": 3,
+   "n": 4,
+   "printed": "50.8",
+   "exact": 75.0,
+   "snippet": "tive patients were normal/underweight (61.5%), had high WLG 3/4 (50.8%), and mod"
+  },
+  {
+   "pmid": "39760623",
+   "x": 9,
+   "n": 16,
+   "printed": "42.9",
+   "exact": 56.25,
+   "snippet": "iencies were found in 16/21 (76.2%) in the classic diet and 9/16 (42.9%) in the M"
+  }
+ ]
+}

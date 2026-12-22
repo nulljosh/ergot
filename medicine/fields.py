@@ -13,6 +13,7 @@ within a factor of two of that, in every field.
 The pairs are found by percents.py, unchanged. Each pair is then judged twice: by percents.py in floating point and
 here in exact fractions. The two must agree on every pair.
 """
+import http.client
 import json
 import math
 import sys
@@ -144,7 +145,7 @@ def _get(url, body=None):
         try:
             with urllib.request.urlopen(url, body, timeout=120) as response:
                 return response.read()
-        except OSError as error:  # URLError, HTTPError and timeouts
+        except (OSError, http.client.HTTPException) as error:  # URLError, HTTPError, timeouts and cut-off replies
             last = error
     raise last
 

@@ -1,0 +1,398 @@
+{
+ "field": "Zoology",
+ "query": "\"Animal Diseases\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 29135,
+ "with_pairs": 596,
+ "pairs": 1479,
+ "flagged": 47,
+ "rate": 0.03178,
+ "design_effect": 1.313,
+ "interval": [
+  0.02302,
+  0.04372
+ ],
+ "verdict": "for",
+ "rows": [
+  {
+   "pmid": "34730876",
+   "x": 27,
+   "n": 32,
+   "printed": "84.1",
+   "exact": 84.375,
+   "snippet": "of 16 (87.5%). Positive bacterial cultures were obtained in 27 of 32 (84.1%) dogs. Th"
+  },
+  {
+   "pmid": "34953153",
+   "x": 48,
+   "n": 437,
+   "printed": "10.1",
+   "exact": 10.984,
+   "snippet": "red, 437 pregnancies were obtained at 14 days (75.9%), with 48/437 (10.1%) embryoni"
+  },
+  {
+   "pmid": "34961979",
+   "x": 94,
+   "n": 358,
+   "printed": "26.4",
+   "exact": 26.257,
+   "snippet": "t common clinical sign was exfoliative dermatitis, noted in 94 (26.4%) of 358 goats. Th"
+  },
+  {
+   "pmid": "35150842",
+   "x": 41,
+   "n": 177,
+   "printed": "22.8",
+   "exact": 23.164,
+   "snippet": "evealed episodes consistent with a paroxysmal dyskinesia in 41 (22.8%) of 177 responden"
+  },
+  {
+   "pmid": "35199370",
+   "x": 285,
+   "n": 329,
+   "printed": "88.0",
+   "exact": 86.626,
+   "snippet": "= .04). Death during a UO episode was 329/1108 (29.6%), and 285/329 (88.0%) deaths i"
+  },
+  {
+   "pmid": "35785793",
+   "x": 37,
+   "n": 54,
+   "printed": "89",
+   "exact": 68.519,
+   "snippet": "ented with skin lesions, of which 51 (94%) were anogenital. 37 (89%) of 54 individua"
+  },
+  {
+   "pmid": "35830150",
+   "x": 10,
+   "n": 42,
+   "printed": "42",
+   "exact": 23.81,
+   "snippet": "efined as \"tumor on ink\"). Six out of 23 (26%) MCT PNEs and 10/42 (42%) of STS P"
+  },
+  {
+   "pmid": "35867158",
+   "x": 16,
+   "n": 38,
+   "printed": "42.71",
+   "exact": 42.105,
+   "snippet": "g the evaluated animals, 22/38 (57.89%) tested negative and 16/38 (42.71%) tested p"
+  },
+  {
+   "pmid": "35943949",
+   "x": 42,
+   "n": 167,
+   "printed": "40",
+   "exact": 25.15,
+   "snippet": "(48%) horses. The fetlock region was also commonly scanned (42/167 [40%] horses),"
+  },
+  {
+   "pmid": "36165167",
+   "x": 106,
+   "n": 130,
+   "printed": "85.1",
+   "exact": 81.538,
+   "snippet": "clinically normal dogs. However, resistance to penicillin (106/130 (85.1%) swabs) a"
+  },
+  {
+   "pmid": "36444400",
+   "x": 21,
+   "n": 36,
+   "printed": "25",
+   "exact": 58.333,
+   "snippet": "er a light microscope. Cryptosporidium spp. was detected in 21 (25%) of 36 agricultu"
+  },
+  {
+   "pmid": "36695009",
+   "x": 11,
+   "n": 42,
+   "printed": "26.11",
+   "exact": 26.19,
+   "snippet": "ing, and PCR. PCR revealed T. annulata and T. orientalis in 11/42 (26.11%) and 24/4"
+  },
+  {
+   "pmid": "36716290",
+   "x": 8,
+   "n": 108,
+   "printed": "7.3",
+   "exact": 7.407,
+   "snippet": "location and type were recorded. DDLC SBI was identified in 8/108 (7.3%) horses."
+  },
+  {
+   "pmid": "36716290",
+   "x": 8,
+   "n": 108,
+   "printed": "7.3",
+   "exact": 7.407,
+   "snippet": "LOS na regi\u00e3o DDLC. LOS na regi\u00e3o DDLC for identificada em 8/108 (7.3%) dos equi"
+  },
+  {
+   "pmid": "36799875",
+   "x": 29,
+   "n": 189,
+   "printed": "15.7",
+   "exact": 15.344,
+   "snippet": "per transfusion episode (range: 0.2-6.7). Of 189 episodes, 29 of 189 (15.7%) were pro"
+  },
+  {
+   "pmid": "36906609",
+   "x": 5,
+   "n": 12,
+   "printed": "50",
+   "exact": 41.667,
+   "snippet": "vival time [7/12 (58%) articles], frequency of recurrences [5/12 (50%) studies]"
+  },
+  {
+   "pmid": "37199512",
+   "x": 91,
+   "n": 124,
+   "printed": "40.6",
+   "exact": 73.387,
+   "snippet": "224 (59.4%) eyes from 99/126 (78.6%) dogs receiving STA and 91/124 (40.6%) eyes fro"
+  },
+  {
+   "pmid": "37212312",
+   "x": 12,
+   "n": 18,
+   "printed": "66.0",
+   "exact": 66.667,
+   "snippet": "e 24 and July 31, 2022, 25 contacts were included, of which 12/18 (66.0%) sexual a"
+  },
+  {
+   "pmid": "37212312",
+   "x": 1,
+   "n": 7,
+   "printed": "14.0",
+   "exact": 14.286,
+   "snippet": "5 contacts were included, of which 12/18 (66.0%) sexual and 1/7 (14.0%) nonsexua"
+  },
+  {
+   "pmid": "37556297",
+   "x": 39,
+   "n": 47,
+   "printed": "53.8",
+   "exact": 82.979,
+   "snippet": "onkey agar, and blood agar plates. Using 16S rRNA gene PCR, 39/47 (53.8%) colonies"
+  },
+  {
+   "pmid": "37556297",
+   "x": 39,
+   "n": 47,
+   "printed": "53.8",
+   "exact": 82.979,
+   "snippet": "sangre. Utilizando un m\u00e9todo de PCR para el gene 16S rRNA, 39/47 (53.8 %) colonias"
+  },
+  {
+   "pmid": "37562776",
+   "x": 21,
+   "n": 28,
+   "printed": "68",
+   "exact": 75.0,
+   "snippet": "rding the proportion of goats with detectable titers on day 21/28 (68% vs 0%, re"
+  },
+  {
+   "pmid": "37586695",
+   "x": 8,
+   "n": 55,
+   "printed": "26.4",
+   "exact": 14.545,
+   "snippet": "or recurrence was confirmed in 8 of 35 (22.9%) modified and 8 of 55 (26.4%) traditio"
+  },
+  {
+   "pmid": "37586695",
+   "x": 6,
+   "n": 55,
+   "printed": "13.2",
+   "exact": 10.909,
+   "snippet": "ional approach dogs and was suspected in 3 of 35 (8.6%) and 6 of 55 (13.2%; P = .68)"
+  },
+  {
+   "pmid": "37589253",
+   "x": 12,
+   "n": 15,
+   "printed": "2.44",
+   "exact": 80.0,
+   "snippet": "predominant tick species. From the 491 tick pools screened, 12/15 (2.44%) positive"
+  },
+  {
+   "pmid": "37599560",
+   "x": 68,
+   "n": 73,
+   "printed": "89",
+   "exact": 93.151,
+   "snippet": "g calm, and overall outcome was reported as satisfactory in 68 of 73 (89%) dogs for"
+  },
+  {
+   "pmid": "37641267",
+   "x": 1344,
+   "n": 1800,
+   "printed": "71.5",
+   "exact": 74.667,
+   "snippet": "to the CPT for ITS detection following calving. There were 1344/1800 (71.5%) of quart"
+  },
+  {
+   "pmid": "37822110",
+   "x": 115,
+   "n": 248,
+   "printed": "48.32",
+   "exact": 46.371,
+   "snippet": "nsidered to have an acceptable placement in comparison with 115/248 (48.32%) with FH."
+  },
+  {
+   "pmid": "37846027",
+   "x": 14,
+   "n": 45,
+   "printed": "35.6",
+   "exact": 31.111,
+   "snippet": "oted in 18 imaging reports. Of the surgically treated dogs, 14/45 (35.6%) had shor"
+  },
+  {
+   "pmid": "37881113",
+   "x": 19,
+   "n": 39,
+   "printed": "40.4",
+   "exact": 48.718,
+   "snippet": ".3% were receiving antiretroviral therapy (ART). A total of 19/39 (40.4%) had a CD"
+  },
+  {
+   "pmid": "37918106",
+   "x": 9,
+   "n": 87,
+   "printed": "10.2",
+   "exact": 10.345,
+   "snippet": "ria isolated. 7 of 124 (5.6%) dogs that received Nocita and 9 of 87 (10.2%) that did"
+  },
+  {
+   "pmid": "38029842",
+   "x": 2007,
+   "n": 2008,
+   "printed": "73",
+   "exact": 99.95,
+   "snippet": "lls in the past 20 years were due to a melamine incident in 2007/2008 (73% of those"
+  },
+  {
+   "pmid": "38056077",
+   "x": 4,
+   "n": 11,
+   "printed": "36.6",
+   "exact": 36.364,
+   "snippet": ".7%) cats. Outcome was poor in 13 (59%) cats, consisting of 4 of 11 (36.6%) of the p"
+  },
+  {
+   "pmid": "38149443",
+   "x": 41,
+   "n": 300,
+   "printed": "13.3",
+   "exact": 13.667,
+   "snippet": "ethods. In the study, intestinal parasites were detected in 41 (13.3%) of 300 patients"
+  },
+  {
+   "pmid": "38151525",
+   "x": 118,
+   "n": 398,
+   "printed": "40",
+   "exact": 29.648,
+   "snippet": "als were assigned to two classes (class I \u2264 40% overweight: 118/398 [40%] dogs and"
+  },
+  {
+   "pmid": "38151525",
+   "x": 180,
+   "n": 398,
+   "printed": "60",
+   "exact": 45.226,
+   "snippet": "0%] dogs and 68/116 [59%] cats; class II, > 40% overweight: 180/398 [60%] dogs and"
+  },
+  {
+   "pmid": "38580147",
+   "x": 1,
+   "n": 2,
+   "printed": "76.2",
+   "exact": 50.0,
+   "snippet": "ith VD 5 (67.6%) resumed ovarian cyclicity compared with VD 1/2 (76.2%) and VD 4"
+  },
+  {
+   "pmid": "38580147",
+   "x": 1,
+   "n": 2,
+   "printed": "91.5",
+   "exact": 50.0,
+   "snippet": "VD 5 (85.8%) cows received at least one AI compared with VD 1/2 (91.5%), VD 3 (9"
+  },
+  {
+   "pmid": "38580147",
+   "x": 1,
+   "n": 2,
+   "printed": "76.5",
+   "exact": 50.0,
+   "snippet": "ith VD 5 (64.4%) were pregnant at 300 DIM than cows with VD 1/2 (76.5%), VD 3 (7"
+  },
+  {
+   "pmid": "38608656",
+   "x": 38,
+   "n": 212,
+   "printed": "22.6",
+   "exact": 17.925,
+   "snippet": "52/223 [68%]). Median vitals were normal, but hyperthermia (38/212 [22.6%]), tachyc"
+  },
+  {
+   "pmid": "38608656",
+   "x": 140,
+   "n": 223,
+   "printed": "62.5",
+   "exact": 62.78,
+   "snippet": "[75.3%]), urinary incontinence (102/223 [45.7%]), lethargy (140/223 [62.5%]), and vo"
+  },
+  {
+   "pmid": "38881498",
+   "x": 30,
+   "n": 71,
+   "printed": "41",
+   "exact": 42.254,
+   "snippet": "t-Gd sequences (P = .019). Brain lesions were identified in 30/71 (41%) cases; t"
+  },
+  {
+   "pmid": "39194201",
+   "x": 5,
+   "n": 12,
+   "printed": "13.87",
+   "exact": 41.667,
+   "snippet": "rovars of G. parasuis were serovars 4 (19.50%), 7 (15.97%), 5/12 (13.87%), and 13"
+  },
+  {
+   "pmid": "39241800",
+   "x": 24,
+   "n": 89,
+   "printed": "26.7",
+   "exact": 26.966,
+   "snippet": "56 dogs. Local progression rates were similar for grade 1 (24 of 89 [26.7%]), grade"
+  },
+  {
+   "pmid": "39347878",
+   "x": 10,
+   "n": 58,
+   "printed": "16",
+   "exact": 17.241,
+   "snippet": "/58(2%) Eritrea, Uganda 2/58 (3%), 2/58(3%) Sudan and Kenya 10/58(16%). Only 5/"
+  },
+  {
+   "pmid": "39476520",
+   "x": 4,
+   "n": 19,
+   "printed": "20",
+   "exact": 21.053,
+   "snippet": ", and the distribution frequency of virus among species was 4/19 (20 %) in Budge"
+  },
+  {
+   "pmid": "39608787",
+   "x": 130,
+   "n": 291,
+   "printed": "55.3",
+   "exact": 44.674,
+   "snippet": "curacy; 95% confidence interval: 70.3 to 80.4) and scheme A 130 of 291 (55.3% accuracy;"
+  }
+ ]
+}
