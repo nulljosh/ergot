@@ -17,6 +17,11 @@ enum OEIS {
     static func draft(_ seq: String) -> URL { URL(string: "https://oeis.org/draft/\(valid(seq) ? seq : "")")! }
     static let profile = URL(string: "https://oeis.org/wiki/User:Joshua_Trommel")!
     static let login = URL(string: "https://oeis.org/login")!
+    /// The wiki page where a message to this person goes. The name comes off a web page, so it is only ever a path on oeis.org.
+    static func message(_ user: String) -> URL {
+        let name = user.replacingOccurrences(of: " ", with: "_").addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        return URL(string: "https://oeis.org/wiki/User_talk:" + name) ?? profile
+    }
 
     /// Every comment on the page, oldest first. The page repeats them under each revision, so repeats are dropped.
     static func notes(_ html: String, now: Date = Date()) -> [Note] {
@@ -73,9 +78,14 @@ struct Talk: Identifiable {
     let seq, title: String
     let notes: [Note]
     let status: Status
+    var readAt: Double = 0, doneAt: Double = 0  // the time of the latest comment when it was marked, so a newer one reopens the thread
     var id: String { "oeis/" + seq }
-    var waiting: Bool { status != .accepted && OEIS.waiting(notes) }  // once accepted, nobody is waiting
+    var waiting: Bool { status != .accepted && !addressed && OEIS.waiting(notes) }  // once accepted, nobody is waiting
     var last: Note? { notes.last { $0.user != OEIS.robot } }
+    var latest: Double { last?.date.timeIntervalSinceReferenceDate ?? 0 }
+    var theirs: Bool { last.map { $0.user != OEIS.author } ?? false }  // the last word is someone else's, so there is something to mark
+    var addressed: Bool { theirs && doneAt >= latest }
+    var unread: Bool { theirs && max(readAt, doneAt) < latest }
 }
 
 extension Store {
@@ -84,13 +94,22 @@ extension Store {
         discoveries.flatMap { d in
             d.watch.enumerated().compactMap { i, w in
                 guard w.kind == "oeis", let seq = w.seq, OEIS.valid(seq) else { return nil }
-                return Talk(seq: seq, title: d.title, notes: notes[seq] ?? [], status: status["\(d.id)/\(i)"] ?? .checking)
+                return Talk(seq: seq, title: d.title, notes: notes[seq] ?? [], status: status["\(d.id)/\(i)"] ?? .checking,
+                            readAt: marks["read/" + seq] ?? 0, doneAt: marks["done/" + seq] ?? 0)
             }
         }
         .sorted { a, b in
             if a.waiting != b.waiting { return a.waiting }
             return (a.last?.date ?? .distantPast) > (b.last?.date ?? .distantPast)
         }
+    }
+
+    /// Marks stay on this device; OEIS is never told.
+    func mark(_ t: Talk, read: Bool) { keep("read/" + t.seq, read ? t.latest : nil) }
+    func mark(_ t: Talk, addressed: Bool) { keep("done/" + t.seq, addressed ? t.latest : nil) }
+    private func keep(_ key: String, _ value: Double?) {
+        marks[key] = value
+        UserDefaults.standard.set(marks, forKey: "talkMarks")
     }
 }
 
@@ -99,12 +118,14 @@ struct TalkRow: View {
     let on: Bool
     var body: some View {
         let last = t.last.map { "\($0.user), \($0.date.formatted(.dateTime.month(.abbreviated).day()))" } ?? t.status.label
-        Row(title: t.title, note: t.seq + " \u{00B7} " + (t.waiting ? "Needs a reply \u{00B7} " : "") + last, color: t.waiting ? Theme.orange : Theme.color(t.status), on: on)
+        let state = (t.unread ? "Unread \u{00B7} " : "") + (t.waiting ? "Needs a reply \u{00B7} " : t.addressed ? "Addressed \u{00B7} " : "")
+        Row(title: t.title, note: t.seq + " \u{00B7} " + state + last, color: t.waiting ? Theme.orange : Theme.color(t.status), on: on)
     }
 }
 
 struct TalkDetail: View {
     let t: Talk
+    @EnvironmentObject var store: Store
     @State private var sheet: WebPage?
 
     var body: some View {
@@ -115,16 +136,30 @@ struct TalkDetail: View {
                 Text(t.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 6) {
                     Circle().fill(t.waiting ? Theme.orange : Theme.color(t.status)).frame(width: 8, height: 8)
-                    Text(t.waiting ? "Needs a reply" : t.status.label).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(t.waiting ? Theme.orange : Theme.color(t.status))
+                    Text(t.waiting ? "Needs a reply" : t.addressed ? "Addressed" : t.status.label).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(t.waiting ? Theme.orange : Theme.color(t.status))
                 }
             }
             SoftButton(title: t.status == .accepted ? "Open on OEIS" : "Reply on OEIS", icon: "arrowshape.turn.up.left") { sheet = WebPage(url: OEIS.draft(t.seq)) }
+            if t.theirs {
+                HStack(spacing: 12) {
+                    if !t.addressed {
+                        SoftButton(title: t.unread ? "Mark read" : "Mark unread", icon: t.unread ? "envelope.open" : "envelope.badge") { store.mark(t, read: t.unread) }
+                    }
+                    SoftButton(title: t.addressed ? "Reopen" : "Mark addressed", icon: t.addressed ? "arrow.uturn.backward" : "checkmark") { store.mark(t, addressed: !t.addressed) }
+                }
+            }
             if people.isEmpty { Text("No comments on this one.").font(.system(size: pt(16))).foregroundStyle(Theme.sub) }
             ForEach(people, id: \.self) { n in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(n.user == OEIS.author ? "You" : n.user).font(.system(size: pt(14), weight: .semibold))
                         Text(n.date.formatted(.dateTime.month(.abbreviated).day().year().hour().minute())).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
+                        if n.user != OEIS.author {
+                            Spacer(minLength: 8)
+                            Button("Message") { sheet = WebPage(url: OEIS.message(n.user)) }
+                                .buttonStyle(.plain).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(Theme.link)
+                                .accessibilityLabel("Message \(n.user)")
+                        }
                     }
                     Text(n.text).font(.system(size: pt(15))).lineSpacing(5).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 }
