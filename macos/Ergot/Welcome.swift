@@ -140,7 +140,7 @@ struct Welcome: View {
         VStack(spacing: 20) {
             MarkView(size: 80)
             (Text("Every claim, ").foregroundColor(.white) + Text("checked.").foregroundColor(aqua)).font(.system(size: pt(44), weight: .bold)).tracking(-1.2)
-            copy("Ergot is a lab that asks exact questions in eleven fields. This app is its ledger: every result, and how it was checked.")
+            copy("Ergot is a lab that asks exact questions in twelve fields. This app is its ledger: every result, and how it was checked.")
         }
         .multilineTextAlignment(.center)
     }
