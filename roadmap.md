@@ -73,7 +73,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 - [ ] **Math:** binary patterns in the longest-surviving residues mod 2^20.
 - [x] **Math:** Lean-check one whole level of the tree (every class mod 2^8 that closes does so in 13 steps), so the A100982 row becomes machine-checked rather than observed.
-- [ ] **CS:** OEIS. Submitted for review 2026-10-28 from Joshua's account: A386859 (a(5)), A399346 (to 130 terms), A394183 (to 27 terms). OEIS allows 3 pending edits per user; A332718 (`docs/oeis/A332718.md`) and A399346 (after its fix) were proposed 2026-11-26, and the runtime-spectrum sequence (`docs/oeis/A402754-runtime-spectrum.md`, now A402754) is in. A332717 (`cs/b332717.txt`) and A400776 were proposed on 2026-12-13; all three slots are full, and the next step waits on an editor.
+- [x] **CS:** OEIS. All three open edits are now approved (A399346 on 2026-12-14, A332717 and A400776 on 2026-12-20; dates as recorded in `ledger/ledger.md` on 2026-12-21, read from the OEIS history pages), so the slots are free. Submitted for review 2026-10-28 from Joshua's account: A386859 (a(5)), A399346 (to 130 terms), A394183 (to 27 terms). OEIS allows 3 pending edits per user; A332718 (`docs/oeis/A332718.md`) and A399346 (after its fix) were proposed 2026-11-26, and the runtime-spectrum sequence (`docs/oeis/A402754-runtime-spectrum.md`, now A402754) is in. A332717 (`cs/b332717.txt`) and A400776 were proposed on 2026-12-13; all three slots were full until the approvals above.
   - 2026-11-12 (mail): Sean A. Irvine **published** A394183 and A386859, so two slots are open for A332718 and the runtime-spectrum sequence. A399346 is still in draft with his comment: "'a(n) <= 5 exactly for the n in this list' is unclear. What list? Also, multiple consecutive comments need to be signed as a block. See the Style sheet." Fix at https://oeis.org/draft/A399346 (reply on the page, not by mail).
   - 2026-11-26: A399346 fixed and **proposed** (rev #36). Comment rewritten and signed as one block, b-file replaced with n = 1..181 (`b399346_2.txt`), reply posted to Irvine. DATA stays at 130 terms (OEIS 260-character limit). Now waiting on an editor (`oeis` skill).
   - 2026-11-26: A332718 extended to 34 terms and **proposed** (rev #7), checked against an independent Brent run for n = 20 to 22. Next free slot: the runtime-spectrum sequence (`docs/oeis/A402754-runtime-spectrum.md`), then the A332717 b-file.
@@ -101,7 +101,7 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 ## State 2026-12-13
 
 - **Name:** Noema became Ergot on 2026-12-13: repo, site, app, brand kit and folders. The old repo and domains redirect. The Lean file keeps its old name because its checked hash depends on it.
-- **OEIS:** A386859, A394183, A332718, A402754, A399346, A332717 and A400776 are all published (last three approved 2026-12-14 and 2026-12-20).
+- **OEIS:** A386859, A394183, A332718, A402754, A399346, A332717 and A400776 are all published (last three approved 2026-12-14 and 2026-12-20, per `ledger/ledger.md`, row of 2026-12-21).
 - **Apps:** `macos/` builds Mac and iPhone targets at 2.0.0 (build 4). There is no App Store record or TestFlight build.
 - [ ] **App:** "Explain it simply" is still too technical for a 12-year-old. Rewrite it in plain words.
 - [ ] **App:** run it on a real iPhone; so far it has only run in the simulator.
