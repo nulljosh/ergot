@@ -1,0 +1,302 @@
+{
+ "field": "Respiratory system",
+ "query": "\"Respiratory Tract Diseases\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 29975,
+ "with_pairs": 370,
+ "pairs": 791,
+ "flagged": 35,
+ "rate": 0.04425,
+ "design_effect": 1.055,
+ "interval": [
+  0.03171,
+  0.06143
+ ],
+ "verdict": "unclear",
+ "rows": [
+  {
+   "pmid": "35120426",
+   "x": 22,
+   "n": 32,
+   "printed": "68.85",
+   "exact": 68.75,
+   "snippet": "nd PD-L1 were reported to be available in 47/53 (88.7%) and 22/32 (68.85%) centers"
+  },
+  {
+   "pmid": "35120426",
+   "x": 21,
+   "n": 26,
+   "printed": "80.6",
+   "exact": 80.769,
+   "snippet": "nomic issues) by 25/42 (59.5%) of respondents from BPRs and 21/26 (80.6%) from BDR"
+  },
+  {
+   "pmid": "35576100",
+   "x": 40,
+   "n": 211,
+   "printed": "20",
+   "exact": 18.957,
+   "snippet": "932 (23%) patients had cutaneous manifestations. Of those, 40/211 (20%) patients"
+  },
+  {
+   "pmid": "35946316",
+   "x": 7,
+   "n": 13,
+   "printed": "58.3",
+   "exact": 53.846,
+   "snippet": "uring that time. Resident cohorting had been implemented in 7 of 13 (58.3%) SNFs pri"
+  },
+  {
+   "pmid": "36002758",
+   "x": 428,
+   "n": 681,
+   "printed": "49.1",
+   "exact": 62.849,
+   "snippet": "e their singing or chanting volume if required, even though 428/681 (49.1%) found fa"
+  },
+  {
+   "pmid": "36074205",
+   "x": 11,
+   "n": 27,
+   "printed": "40.5",
+   "exact": 40.741,
+   "snippet": "etry. After two vaccine doses anti-RBD IgG were produced in 11/27 (40.5%) of patie"
+  },
+  {
+   "pmid": "36115921",
+   "x": 33,
+   "n": 58,
+   "printed": "56.4",
+   "exact": 56.897,
+   "snippet": "58.6%), 27 (46.6%), 41 (70.7%), 45 (77.6%), 29 (50.0%), and 33 (56.4%) of 58 cases, re"
+  },
+  {
+   "pmid": "36356712",
+   "x": 61,
+   "n": 187,
+   "printed": "48",
+   "exact": 32.62,
+   "snippet": "coexisting CRS-NP. In TRAVERSE, 317 of 1530 (21%) QUEST and 61 of 187 (48%) VENTURE"
+  },
+  {
+   "pmid": "36463090",
+   "x": 6,
+   "n": 23,
+   "printed": "22",
+   "exact": 26.087,
+   "snippet": "E was used in all cases of massive haemoptysis 5/5 (100 %), 6/23 (22 %) episodes"
+  },
+  {
+   "pmid": "36477946",
+   "x": 266,
+   "n": 377,
+   "printed": "67.7",
+   "exact": 70.557,
+   "snippet": "erial pathogens as dominant. Hospital admission was seen in 266/377 (67.7%) recipien"
+  },
+  {
+   "pmid": "36509147",
+   "x": 131,
+   "n": 3092,
+   "printed": "5.2",
+   "exact": 4.237,
+   "snippet": "lightly overestimated the PTS. The Bland-Altman plot showed 131 of 3092 (5.2%) cases we"
+  },
+  {
+   "pmid": "36509387",
+   "x": 1523,
+   "n": 3388,
+   "printed": "45.5",
+   "exact": 44.953,
+   "snippet": "e analysed (63 [55-70] years, 75.8% males). VAP occurred in 1523/3388 (45.5%) patients"
+  },
+  {
+   "pmid": "36516593",
+   "x": 3,
+   "n": 25,
+   "printed": "10.7",
+   "exact": 12.0,
+   "snippet": "rhages: 10/272 (3.7%) and Cerebral venous sinus thrombosis: 3/25 (10.7%). Tempora"
+  },
+  {
+   "pmid": "36927838",
+   "x": 10,
+   "n": 362,
+   "printed": "0.02",
+   "exact": 2.762,
+   "snippet": "k of allergic reactions to Covid-19 vaccines\" [1]. Results. 10/362 (0.02%) had posi"
+  },
+  {
+   "pmid": "37758964",
+   "x": 28,
+   "n": 30,
+   "printed": "93.5",
+   "exact": 93.333,
+   "snippet": "78, p < 0.05). Anti-COVID-19 Ab were identified in serum of 28/30 (93.5%) blood do"
+  },
+  {
+   "pmid": "37853090",
+   "x": 68,
+   "n": 223,
+   "printed": "36",
+   "exact": 30.493,
+   "snippet": "association between RSS and BPD-PH. BPD-PH was observed in 68/223 (36%) of subje"
+  },
+  {
+   "pmid": "37879317",
+   "x": 7,
+   "n": 133,
+   "printed": "6.5",
+   "exact": 5.263,
+   "snippet": "ith resectable non-small cell lung cancer (NSCLC), and only 7 of 133 (6.5%) had pote"
+  },
+  {
+   "pmid": "37950082",
+   "x": 68,
+   "n": 1121,
+   "printed": "5.9",
+   "exact": 6.066,
+   "snippet": "rence in prevalence between subjects with and without COPD (68/1121 [5.9%] vs. 109/"
+  },
+  {
+   "pmid": "37955745",
+   "x": 43,
+   "n": 133,
+   "printed": "38.1",
+   "exact": 32.331,
+   "snippet": "pment concerned 37/59 (62.7%) postnatal steroid-treated and 43/133 (38.1%; p = 0.00"
+  },
+  {
+   "pmid": "38064128",
+   "x": 52,
+   "n": 6083,
+   "printed": "0.09",
+   "exact": 0.855,
+   "snippet": "teristics, treatment, and outcome were extracted. In total, 52/6083 (0.09%) patients"
+  },
+  {
+   "pmid": "38086256",
+   "x": 11,
+   "n": 18,
+   "printed": "67",
+   "exact": 61.111,
+   "snippet": "ients were lost to follow-up. Of the remaining 18 patients, 11/18 (67%) received"
+  },
+  {
+   "pmid": "38095275",
+   "x": 36,
+   "n": 94,
+   "printed": "37.9",
+   "exact": 38.298,
+   "snippet": "dules <6 mm, 29/202 (14.4%) ground glass nodules \u22656 mm, and 36/94 (37.9%) part-sol"
+  },
+  {
+   "pmid": "38117684",
+   "x": 3479,
+   "n": 4659,
+   "printed": "73.3",
+   "exact": 74.673,
+   "snippet": "variables were examined as potential confounders. In total, 3479 (73.3%) of 4659 responden"
+  },
+  {
+   "pmid": "39217263",
+   "x": 34,
+   "n": 192,
+   "printed": "17.6",
+   "exact": 17.708,
+   "snippet": "predict infants at low risk of BPD-PH. We identified PH in 34 of 192 (17.6%) VLBW inf"
+  },
+  {
+   "pmid": "39293473",
+   "x": 21,
+   "n": 69,
+   "printed": "31.9",
+   "exact": 30.435,
+   "snippet": "tory signs (48 of 69 [69.6%]) and dental-related disorders (21 of 69 [31.9%]) were pr"
+  },
+  {
+   "pmid": "39293473",
+   "x": 40,
+   "n": 69,
+   "printed": "60.0",
+   "exact": 57.971,
+   "snippet": "(49 of 69 [71.0%]), sinusitis (50 of 69 [72.5%]), and both (40 of 69 [60.0%]) were mo"
+  },
+  {
+   "pmid": "39504499",
+   "x": 49,
+   "n": 94,
+   "printed": "52.7",
+   "exact": 52.128,
+   "snippet": "med COVID-19 induced ARDS supported by ECMO was carried out 49/94 (52.7%) patients"
+  },
+  {
+   "pmid": "39531720",
+   "x": 64,
+   "n": 347,
+   "printed": "18.0",
+   "exact": 18.444,
+   "snippet": "Dar es Salaam. Among 347 asymptomatic children and adults, 64/347 (18.0%) demonstr"
+  },
+  {
+   "pmid": "39623172",
+   "x": 285,
+   "n": 2245,
+   "printed": "10.4",
+   "exact": 12.695,
+   "snippet": "TE. Placement of IVCF in anticipation of MBS decreased from 285/2245 (10.4%) in 2015"
+  },
+  {
+   "pmid": "39636171",
+   "x": 8,
+   "n": 29,
+   "printed": "25.58",
+   "exact": 27.586,
+   "snippet": "% versus SpO2 >95% before delivery was 5/18 (27.77%) versus 8/29 (25.58%), respect"
+  },
+  {
+   "pmid": "39643155",
+   "x": 47,
+   "n": 75,
+   "printed": "61",
+   "exact": 62.667,
+   "snippet": "was 97% (IC95%: 91-99). SARS-CoV-2 viremia was positive in 47/75 (61%) patients"
+  },
+  {
+   "pmid": "39645000",
+   "x": 6,
+   "n": 9,
+   "printed": "66.9",
+   "exact": 66.667,
+   "snippet": "st-COVID-19 diagnosis in 6/11 (54.5 %), 18/43 (41.8 %), and 6/9 (66.9 %) LTR with"
+  },
+  {
+   "pmid": "39657617",
+   "x": 8,
+   "n": 44,
+   "printed": "15.7",
+   "exact": 18.182,
+   "snippet": "zed 36/44 (81.8%) lesions and biopsied 27/44 (61%) lesions. 8/44 (15.7%) lesions"
+  },
+  {
+   "pmid": "39673054",
+   "x": 11,
+   "n": 84,
+   "printed": "13.4",
+   "exact": 13.095,
+   "snippet": "on was asymptomatic 8/82 (9.8%), mild 63/82 (76.8%), medium 11/84 (13.4%). The fiv"
+  },
+  {
+   "pmid": "39705477",
+   "x": 10,
+   "n": 11,
+   "printed": "42",
+   "exact": 90.909,
+   "snippet": "r tests showed that BRAF-V600E gene mutations were found in 10/11 (42%) patients"
+  }
+ ]
+}

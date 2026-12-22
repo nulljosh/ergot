@@ -558,5 +558,9 @@
  "2026-12-21-philosophy-1": {
   "len": 453,
   "text": "A syllogism is a tiny argument with two starting lines and one ending line. An old example says all men are mortal, and Socrates is a man, so Socrates is mortal. There are 256 shapes of this kind of argument. The lab tried every shape against every kind of world there could be. Only 15 shapes always work. Nine more work only when every group has someone in it. A second program used the old rule book and got the same answer. Logic books have listed these same shapes for hundreds of years, so this is known work, done again."
+ },
+ "2026-12-21-medicine-1": {
+  "len": 550,
+  "text": "Papers often print a count and a percentage side by side, like 21 of 29 (72%). We checked whether the two agree in about 90,000 research summaries about the heart, the lungs and the gut. Around 3 or 4 times in 100 they do not. We had guessed ahead of time that the answer would land between about 1 and 5 in 100 in every field, because slips like this come from typing, not from the science. Two fields landed inside that range and one was too close to the edge to call. Seven more fields to go."
  }
 }

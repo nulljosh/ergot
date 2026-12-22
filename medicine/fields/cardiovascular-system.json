@@ -1,0 +1,294 @@
+{
+ "field": "Cardiovascular system",
+ "query": "\"Cardiovascular Diseases\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 29997,
+ "with_pairs": 443,
+ "pairs": 1021,
+ "flagged": 34,
+ "rate": 0.0333,
+ "design_effect": 1.521,
+ "interval": [
+  0.02216,
+  0.04975
+ ],
+ "verdict": "for",
+ "rows": [
+  {
+   "pmid": "35179063",
+   "x": 1,
+   "n": 5,
+   "printed": "25",
+   "exact": 20.0,
+   "snippet": "ys necessary for lesions classified as OG (11 [100%] of 11, 1 [25%] of 5, respecti"
+  },
+  {
+   "pmid": "35410542",
+   "x": 95,
+   "n": 97,
+   "printed": "97.5",
+   "exact": 97.938,
+   "snippet": "ice, technical and procedural successes were 125/125(100%), 95/97(97.5%) and 45/4"
+  },
+  {
+   "pmid": "35576100",
+   "x": 40,
+   "n": 211,
+   "printed": "20",
+   "exact": 18.957,
+   "snippet": "932 (23%) patients had cutaneous manifestations. Of those, 40/211 (20%) patients"
+  },
+  {
+   "pmid": "36126908",
+   "x": 35,
+   "n": 267,
+   "printed": "13.7",
+   "exact": 13.109,
+   "snippet": "red to that in the poor recording group [10/233 (4.3 %) vs. 35/267 (13.7 %) patients"
+  },
+  {
+   "pmid": "36259326",
+   "x": 28,
+   "n": 29,
+   "printed": "100",
+   "exact": 96.552,
+   "snippet": "xperienced OHCA. In the CCU group, 50 out of 52 (96.2%) and 28 of 29 (100%) patients"
+  },
+  {
+   "pmid": "36419327",
+   "x": 5,
+   "n": 11,
+   "printed": "16.6",
+   "exact": 45.455,
+   "snippet": "26%) patients, of which 17 required surgical treatments. In 5 of 11 (16.6%) patients"
+  },
+  {
+   "pmid": "36472615",
+   "x": 6,
+   "n": 53,
+   "printed": "11.1",
+   "exact": 11.321,
+   "snippet": "enic or pathogenic genetic variants were 2 of 21 (9.5%) and 6 of 53 (11.1%) before a"
+  },
+  {
+   "pmid": "36481997",
+   "x": 67,
+   "n": 84,
+   "printed": "89.3",
+   "exact": 79.762,
+   "snippet": "nstagram. A total of 277 of 327 (84.7%) Instagram posts and 67 of 84 (89.3%) Twitter"
+  },
+  {
+   "pmid": "36577900",
+   "x": 48,
+   "n": 152,
+   "printed": "29",
+   "exact": 31.579,
+   "snippet": "re and elevated ICP during hospitalization were recorded in 48 of 152 (29%) and 103"
+  },
+  {
+   "pmid": "37070930",
+   "x": 253,
+   "n": 2044,
+   "printed": "14.1",
+   "exact": 12.378,
+   "snippet": "43.0% underwent surgeries. Surgery for RD was performed in 253 (14.1%) of 2044 patients"
+  },
+  {
+   "pmid": "37487509",
+   "x": 106,
+   "n": 114,
+   "printed": "94.7",
+   "exact": 92.982,
+   "snippet": "ever, MRB patency at discharge (25/28 [89.3%] in UVC(+) vs. 106/114 [94.7%] in UVC(-"
+  },
+  {
+   "pmid": "37495089",
+   "x": 13,
+   "n": 15,
+   "printed": "92.9",
+   "exact": 86.667,
+   "snippet": ".4 months; P = .05) and had more preoperative risk factors (13/15 [92.9%] vs 126/2"
+  },
+  {
+   "pmid": "37769702",
+   "x": 1,
+   "n": 2,
+   "printed": "14.3",
+   "exact": 50.0,
+   "snippet": "nd rupture (10.7%). Dissection extended proximally to zones 1/2 (14.3%) and zone"
+  },
+  {
+   "pmid": "37853090",
+   "x": 68,
+   "n": 223,
+   "printed": "36",
+   "exact": 30.493,
+   "snippet": "association between RSS and BPD-PH. BPD-PH was observed in 68/223 (36%) of subje"
+  },
+  {
+   "pmid": "37968188",
+   "x": 2,
+   "n": 20,
+   "printed": "5",
+   "exact": 10.0,
+   "snippet": "ed in one case and hyperfibrinolysis in the second case. In 2 of 20 (5%) auto-HSC"
+  },
+  {
+   "pmid": "38008267",
+   "x": 163,
+   "n": 201,
+   "printed": "81.5",
+   "exact": 81.095,
+   "snippet": "as achieved in 92 of 99 (92.9%) pre-EVAR coiled patients vs 163 of 201 (81.5%) patients"
+  },
+  {
+   "pmid": "38056077",
+   "x": 4,
+   "n": 11,
+   "printed": "36.6",
+   "exact": 36.364,
+   "snippet": ".7%) cats. Outcome was poor in 13 (59%) cats, consisting of 4 of 11 (36.6%) of the p"
+  },
+  {
+   "pmid": "38101126",
+   "x": 2,
+   "n": 14,
+   "printed": "1.9",
+   "exact": 14.286,
+   "snippet": "py that demonstrated residual tracheomalacia; however, only 2/14 (1.9 %) patients"
+  },
+  {
+   "pmid": "38220516",
+   "x": 17,
+   "n": 261,
+   "printed": "6.4",
+   "exact": 6.513,
+   "snippet": "ys. Biomarker profiling was run preoperatively. Altogether, 17 of 261 (6.4%) patients"
+  },
+  {
+   "pmid": "38531094",
+   "x": 21,
+   "n": 29,
+   "printed": "69",
+   "exact": 72.414,
+   "snippet": "stenting was performed in 18/29 (62%) of the patients, and 21/29 (69%) underwen"
+  },
+  {
+   "pmid": "38556254",
+   "x": 13,
+   "n": 61,
+   "printed": "20",
+   "exact": 21.311,
+   "snippet": "not receive systemic anticoagulation. EVT was performed in 13/61 (20%) of the c"
+  },
+  {
+   "pmid": "38631687",
+   "x": 5,
+   "n": 7,
+   "printed": "6.9",
+   "exact": 71.429,
+   "snippet": "period. The overall complication rate was 7/73 (9.6%), and 5/7 (6.9%) of the c"
+  },
+  {
+   "pmid": "38733297",
+   "x": 37,
+   "n": 229,
+   "printed": "16.6",
+   "exact": 16.157,
+   "snippet": "roximal migration), type IB in 46/229 (20.1%), type IIIA in 37/229 (16.6%), type II"
+  },
+  {
+   "pmid": "39216612",
+   "x": 11,
+   "n": 15,
+   "printed": "69.3",
+   "exact": 73.333,
+   "snippet": "the duplex patency at 3, 6, and 12 months was 19/20 (95%), 11/15 (69.3%), and 11/"
+  },
+  {
+   "pmid": "39216612",
+   "x": 11,
+   "n": 13,
+   "printed": "61",
+   "exact": 84.615,
+   "snippet": "at 3, 6, and 12 months was 19/20 (95%), 11/15 (69.3%), and 11/13 (61%). Rutherf"
+  },
+  {
+   "pmid": "39216612",
+   "x": 11,
+   "n": 15,
+   "printed": "69.3",
+   "exact": 73.333,
+   "snippet": "of 23 (100%), at 3 months in 19 of 20 (95%), at 6 months in 11 of 15 (69.3%), and at"
+  },
+  {
+   "pmid": "39216612",
+   "x": 11,
+   "n": 13,
+   "printed": "61",
+   "exact": 84.615,
+   "snippet": "(95%), at 6 months in 11 of 15 (69.3%), and at 12 months in 11 of 13 (61%). Freedom"
+  },
+  {
+   "pmid": "39216612",
+   "x": 12,
+   "n": 13,
+   "printed": "79",
+   "exact": 92.308,
+   "snippet": "0 (95%), at 6 months in 13 of 15 (86%), and at 12 months in 12 of 13 (79%). Poplite"
+  },
+  {
+   "pmid": "39217263",
+   "x": 34,
+   "n": 192,
+   "printed": "17.6",
+   "exact": 17.708,
+   "snippet": "predict infants at low risk of BPD-PH. We identified PH in 34 of 192 (17.6%) VLBW inf"
+  },
+  {
+   "pmid": "39357600",
+   "x": 1,
+   "n": 75,
+   "printed": "1.2",
+   "exact": 1.333,
+   "snippet": "(8.9%) had caval thrombosis/occlusion/severe stenosis, and 1 of 75 (1.2%) had new"
+  },
+  {
+   "pmid": "39545913",
+   "x": 87,
+   "n": 181,
+   "printed": "38",
+   "exact": 48.066,
+   "snippet": "36 [75%]) vs cases with low expression of both markers (n = 87 of 181 [38%]) (P = 0."
+  },
+  {
+   "pmid": "39623172",
+   "x": 285,
+   "n": 2245,
+   "printed": "10.4",
+   "exact": 12.695,
+   "snippet": "TE. Placement of IVCF in anticipation of MBS decreased from 285/2245 (10.4%) in 2015"
+  },
+  {
+   "pmid": "39693600",
+   "x": 32,
+   "n": 42,
+   "printed": "76.0",
+   "exact": 76.19,
+   "snippet": "pathy detected and were referred to see an ophthalmologist; 32/42 (76.0%) of these"
+  },
+  {
+   "pmid": "39708031",
+   "x": 59,
+   "n": 141,
+   "printed": "44",
+   "exact": 41.844,
+   "snippet": "ed adjacent to areas with increased echogenicity on ICE for 59 of 141 (44%) VAs, adj"
+  }
+ ]
+}

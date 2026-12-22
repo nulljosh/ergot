@@ -1,0 +1,302 @@
+{
+ "field": "Digestive system",
+ "query": "\"Digestive System Diseases\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 29989,
+ "with_pairs": 404,
+ "pairs": 1001,
+ "flagged": 35,
+ "rate": 0.03497,
+ "design_effect": 1.15,
+ "interval": [
+  0.02466,
+  0.04936
+ ],
+ "verdict": "for",
+ "rows": [
+  {
+   "pmid": "35481389",
+   "x": 10,
+   "n": 46,
+   "printed": "21.6",
+   "exact": 21.739,
+   "snippet": "these patients underwent a successful endoscopic resection. 10 of 46 (21.6%) patients"
+  },
+  {
+   "pmid": "35487453",
+   "x": 1,
+   "n": 80,
+   "printed": "75",
+   "exact": 1.25,
+   "snippet": "an underlying autoimmune disease or antinuclear antibodies \u22651/80 (75% vs 26.7%;"
+  },
+  {
+   "pmid": "36029969",
+   "x": 179,
+   "n": 675,
+   "printed": "25.9",
+   "exact": 26.519,
+   "snippet": "s likely to attain clinical response (105 of 556 [18.8%] vs 179 of 675 [25.9%]; adjuste"
+  },
+  {
+   "pmid": "36112194",
+   "x": 9,
+   "n": 26,
+   "printed": "34.5",
+   "exact": 34.615,
+   "snippet": "measured > 6 mm in 56/204 (27.5%) cases at 3 months and in 9/26 (34.5%) at 6 mon"
+  },
+  {
+   "pmid": "36191725",
+   "x": 40,
+   "n": 957,
+   "printed": "4.4",
+   "exact": 4.18,
+   "snippet": ">3\u00d7 the upper limit of normal (ULN), similar to TEMPO 3:4 (40 of 957 [4.4%] vs 5 of"
+  },
+  {
+   "pmid": "36243829",
+   "x": 295,
+   "n": 320,
+   "printed": "62.8",
+   "exact": 92.188,
+   "snippet": "t (K) assessed inter-reader agreement. For readers 1 and 2, 295/320 (62.8%/68.1%) ca"
+  },
+  {
+   "pmid": "36399920",
+   "x": 24,
+   "n": 72,
+   "printed": "33.0",
+   "exact": 33.333,
+   "snippet": "follow-up period was 47.3 (12-138) months. PLM occurred in 24/72 (33.0%) cases; t"
+  },
+  {
+   "pmid": "36410455",
+   "x": 34,
+   "n": 112,
+   "printed": "5.5",
+   "exact": 30.357,
+   "snippet": "undred and twelve of 619 (18.2%) PLWH showed SLD, including 34/112 (5.5%) with LS"
+  },
+  {
+   "pmid": "36410455",
+   "x": 2,
+   "n": 40,
+   "printed": "2.5",
+   "exact": 5.0,
+   "snippet": "40 (72.5%) of patients with NVLD, alcoholic liver damage in 2/40 (2.5%) and mixe"
+  },
+  {
+   "pmid": "36411089",
+   "x": 33,
+   "n": 201,
+   "printed": "15",
+   "exact": 16.418,
+   "snippet": "d dilated appendix (n=6). The appendix was not mentioned in 33/201 (15%), either"
+  },
+  {
+   "pmid": "36463090",
+   "x": 6,
+   "n": 23,
+   "printed": "22",
+   "exact": 26.087,
+   "snippet": "E was used in all cases of massive haemoptysis 5/5 (100 %), 6/23 (22 %) episodes"
+  },
+  {
+   "pmid": "36481322",
+   "x": 14,
+   "n": 405,
+   "printed": "0.2",
+   "exact": 3.457,
+   "snippet": "ctors predicting 30dR included female sex (10/116 [8.6%] vs 14/405 [0.2%]) and you"
+  },
+  {
+   "pmid": "36513913",
+   "x": 116,
+   "n": 581,
+   "printed": "33.4",
+   "exact": 19.966,
+   "snippet": "erwent rTME for rectal cancer, a subgroup analysis compared 116/581 (33.4%) with MFA"
+  },
+  {
+   "pmid": "36513913",
+   "x": 231,
+   "n": 581,
+   "printed": "66.6",
+   "exact": 39.759,
+   "snippet": "roup analysis compared 116/581 (33.4%) with MFA > 20 cm2 to 231/581 (66.6%) with MFA"
+  },
+  {
+   "pmid": "37028826",
+   "x": 50,
+   "n": 54,
+   "printed": "89.3",
+   "exact": 92.593,
+   "snippet": "MIPD mostly robotic (234/401, 58.3%). MIPD was performed in 50/54 (89.3%) centers,"
+  },
+  {
+   "pmid": "37487509",
+   "x": 106,
+   "n": 114,
+   "printed": "94.7",
+   "exact": 92.982,
+   "snippet": "ever, MRB patency at discharge (25/28 [89.3%] in UVC(+) vs. 106/114 [94.7%] in UVC(-"
+  },
+  {
+   "pmid": "37526668",
+   "x": 4,
+   "n": 5,
+   "printed": "1.5",
+   "exact": 80.0,
+   "snippet": "s LR-M (0% vs. 34.4%, p = 0.062) and HCCs categorized as LR-4/5 (1.5% vs. 12.0%"
+  },
+  {
+   "pmid": "37728881",
+   "x": 17,
+   "n": 51,
+   "printed": "35.3",
+   "exact": 33.333,
+   "snippet": "and fibrosis was performed in 51/51 (100%), 49/51 (96.1%), 17/51 (35.3%) and 38/5"
+  },
+  {
+   "pmid": "37840111",
+   "x": 598,
+   "n": 686,
+   "printed": "87.4",
+   "exact": 87.172,
+   "snippet": "eas they misclassified 517/686 (75.4%), 211/686 (30.8%) and 598/686 (87.4%) patients"
+  },
+  {
+   "pmid": "37918106",
+   "x": 9,
+   "n": 87,
+   "printed": "10.2",
+   "exact": 10.345,
+   "snippet": "ria isolated. 7 of 124 (5.6%) dogs that received Nocita and 9 of 87 (10.2%) that did"
+  },
+  {
+   "pmid": "37926929",
+   "x": 175,
+   "n": 279,
+   "printed": "65.06",
+   "exact": 62.724,
+   "snippet": "all stratified groups as presented in the following tables. 175 (65.06%) of 279 patients"
+  },
+  {
+   "pmid": "37968188",
+   "x": 2,
+   "n": 20,
+   "printed": "5",
+   "exact": 10.0,
+   "snippet": "ed in one case and hyperfibrinolysis in the second case. In 2 of 20 (5%) auto-HSC"
+  },
+  {
+   "pmid": "38149443",
+   "x": 41,
+   "n": 300,
+   "printed": "13.3",
+   "exact": 13.667,
+   "snippet": "ethods. In the study, intestinal parasites were detected in 41 (13.3%) of 300 patients"
+  },
+  {
+   "pmid": "38492905",
+   "x": 17,
+   "n": 30,
+   "printed": "67",
+   "exact": 56.667,
+   "snippet": "vely with infant delivery level. Thirty-two of 41 (88%) and 17 of 30 (67%) vedolizu"
+  },
+  {
+   "pmid": "38506040",
+   "x": 505,
+   "n": 831,
+   "printed": "60.6",
+   "exact": 60.77,
+   "snippet": "48 (35-57) days in the last 5-year era. CoJ was achieved in 505/831 (60.6%), also in"
+  },
+  {
+   "pmid": "39102000",
+   "x": 16,
+   "n": 44,
+   "printed": "16.4",
+   "exact": 36.364,
+   "snippet": "s considered to indicate a myocardial segment was inflamed. 16/44 (16.4%) IBD pati"
+  },
+  {
+   "pmid": "39103605",
+   "x": 144,
+   "n": 5520,
+   "printed": "2.4",
+   "exact": 2.609,
+   "snippet": "/30,040 (2.5%) SPS, 96/3750 (2.6%) patiromer, 2.6% SZC, vs. 144/5520 (2.4%) without"
+  },
+  {
+   "pmid": "39219545",
+   "x": 1285,
+   "n": 1612,
+   "printed": "80.3",
+   "exact": 79.715,
+   "snippet": "were included, with median follow-up 32 months (IQR 14-53). 1285/1612 (80.3%) underwen"
+  },
+  {
+   "pmid": "39244217",
+   "x": 122,
+   "n": 213,
+   "printed": "57.4",
+   "exact": 57.277,
+   "snippet": "labs, iAP or some combination. By imputation, an average of 122/213 (57.4% (95% CI 5"
+  },
+  {
+   "pmid": "39356515",
+   "x": 431,
+   "n": 3349,
+   "printed": "14",
+   "exact": 12.87,
+   "snippet": "evaluated through propensity score matching. In our study, 431 of 3349 (14%) patients"
+  },
+  {
+   "pmid": "39423777",
+   "x": 1,
+   "n": 382,
+   "printed": "3",
+   "exact": 0.262,
+   "snippet": ", only one patient had confirmed lung metastasis from GIST (1/382 [3 %]). There"
+  },
+  {
+   "pmid": "39438192",
+   "x": 1,
+   "n": 2,
+   "printed": "28.7",
+   "exact": 50.0,
+   "snippet": "ATS category. The study population were distributed by ATS 1/2 (28.7 %), ATS 3 ("
+  },
+  {
+   "pmid": "39438192",
+   "x": 4,
+   "n": 5,
+   "printed": "24.7",
+   "exact": 80.0,
+   "snippet": "ere distributed by ATS 1/2 (28.7 %), ATS 3 (46.6 %) and ATS 4/5 (24.7 %). Over ha"
+  },
+  {
+   "pmid": "39591900",
+   "x": 31,
+   "n": 187,
+   "printed": "16.0",
+   "exact": 16.578,
+   "snippet": "ed at the time of HCC diagnosis or LC decompensation. About 31/187 (16.0%) and 22/1"
+  },
+  {
+   "pmid": "39693822",
+   "x": 43,
+   "n": 80,
+   "printed": "37",
+   "exact": 53.75,
+   "snippet": "agement was non-operative in 73/116 (63 %) and operative in 43/80 (37 %). Median"
+  }
+ ]
+}
