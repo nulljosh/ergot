@@ -17,7 +17,7 @@
 
 - [ ] Test 2 of the guess, tagged `predeclared/test-2`: does the slip rate move with the year or with AI wording? Rules in THEORY.md, code in `medicine/slips.py`.
 - [ ] The Mac app lists the 92 fields and their questions.
-- [ ] A second prover beside Lean: Plank contracts checked by `plank prove` (Z3), for claims about whole numbers and true or false. First use 2026-12-21: the 256 syllogisms (`philosophy/solver.py`). It runs in CI too. The Collatz step bounds are written (`math/plank_descent.py`) and tested under Plank by the philosophy CI job, which does not start on a change under `math/` alone. Next: the percentage rounding rule.
+- [ ] A second prover beside Lean: Plank contracts checked by `plank prove` (Z3), for claims about whole numbers and true or false. First use 2026-12-21: the 256 syllogisms (`philosophy/solver.py`). It runs in CI too. The Collatz step bounds are written for k below 2^50 (`math/plank_descent.py`) and tested under Plank by the philosophy CI job, which does not start on a change under `math/` alone. Next: the percentage rounding rule.
 
 ## Now
 
