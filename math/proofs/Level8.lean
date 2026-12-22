@@ -41,11 +41,11 @@ theorem orbit_affine (r k t : Nat) (fixed : parityFixed t r = true) :
     unfold step forced
     by_cases parity : (affine t r).2 % 2 = 0
     · have h : ((affine t r).1 * k + (affine t r).2) % 2 = 0 := by omega
-      rw [if_pos h, if_pos parity]
+      rw [ite_eq_left h, ite_eq_left parity]
       dsimp only
       omega
     · have h : ¬((affine t r).1 * k + (affine t r).2) % 2 = 0 := by omega
-      rw [if_neg h, if_neg parity]
+      rw [ite_eq_right h, ite_eq_right parity]
       dsimp only
       rw [Nat.mul_assoc]
       omega
@@ -104,7 +104,7 @@ theorem first_descent_thirteen_iff (n : Nat) :
   subst parts
   unfold rowOk at row
   by_cases listed : r ∈ levelEight
-  · rw [if_pos listed] at row
+  · rw [ite_eq_left listed] at row
     unfold closes at row
     rw [Bool.and_eq_true] at row
     obtain ⟨early, last⟩ := row
@@ -116,7 +116,7 @@ theorem first_descent_thirteen_iff (n : Nat) :
       · exact member_below 13 r 0 k last (Nat.zero_le k)
       · intro s hs
         exact member_stays s r k (List.all_eq_true.mp early s (List.mem_range.mpr hs))
-  · rw [if_neg listed, Bool.or_eq_true] at row
+  · rw [ite_eq_right listed, Bool.or_eq_true] at row
     constructor
     · intro descent
       exfalso
