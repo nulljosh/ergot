@@ -5,6 +5,7 @@
 import sys
 import shutil
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -51,8 +52,10 @@ class SolverTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('plank') and shutil.which('z3'), 'needs plank 40 and z3')
     def test_plank_proves_the_same_forms(self):
         import solver
-        self.assertEqual(solver.proved(False), sorted(syllogisms.valid(False)))
-        self.assertEqual(solver.proved(True), sorted(syllogisms.valid(True)))
+        with ThreadPoolExecutor(2) as pool:  # two separate plank runs, side by side
+            every, members = pool.map(solver.proved, (False, True))
+        self.assertEqual(every, sorted(syllogisms.valid(False)))
+        self.assertEqual(members, sorted(syllogisms.valid(True)))
 
     def test_every_form_is_written_once(self):
         import solver

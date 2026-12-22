@@ -2,10 +2,10 @@ name: ergot philosophy
 on:
   push:
     branches: [main]
-    paths: ['philosophy/**']
+    paths: ['philosophy/**', '.github/workflows/philosophy.yml']
   pull_request:
     branches: [main]
-    paths: ['philosophy/**']
+    paths: ['philosophy/**', '.github/workflows/philosophy.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,4 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      # Plank and Z3 for the third check (solver.py). The version line fails the job if either is missing, so the test can't be skipped quietly.
+      - name: Plank and Z3
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -O https://github.com/nulljosh/plank/releases/download/v60.0.0/plank-60.0.0.tar.gz
+          echo "d2fd0c0bd4e11204de3a2c570961110fc586fe75efa586bbebef9ba52ec394d0  plank-60.0.0.tar.gz" | sha256sum -c -
+          tar xzf plank-60.0.0.tar.gz && make -C plank-60.0.0 && sudo make -C plank-60.0.0 install
+          pip install --quiet z3-solver==4.15.4.0
+          plank --version && z3 --version
       - run: python -m unittest discover -s tests -v
