@@ -43,7 +43,6 @@ final class ErgotTests: XCTestCase {
         XCTAssertFalse(rows[0].matches("zzzz-not-in-any-row"))
     }
 
-    // The app's own path to the explain service, run only when asked: TEST_RUNNER_LIVE=1 TEST_RUNNER_LEDGER=<ledger.json>
     // The Fieldbook list the app bundles: 92 fields, each once, with its question and source; a started field names its lane.
     func testFieldbook() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../ledger/fields.json")
@@ -56,6 +55,7 @@ final class ErgotTests: XCTestCase {
         XCTAssertNil(fields.first { $0.name == "Algebra" }?.lane)
     }
 
+    // The app's own path to the explain service, run only when asked: TEST_RUNNER_LIVE=1 TEST_RUNNER_LEDGER=<ledger.json>
     @MainActor func testLiveExplain() async throws {
         let env = ProcessInfo.processInfo.environment
         guard env["LIVE"] != nil else { throw XCTSkip("set TEST_RUNNER_LIVE") }
