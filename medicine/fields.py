@@ -86,11 +86,27 @@ def wilson(k, n, z=1.959964):
     return max(0.0, mid - half), min(1.0, mid + half)
 
 
-def verdict(flagged, pairs):
+def design_effect(counts):
+    """How much wider the interval must be because pairs in one abstract go wrong together: the variance of the
+    rate between abstracts over its binomial variance, never below 1. counts holds (flagged, pairs) per abstract."""
+    m, n, k = len(counts), sum(c[1] for c in counts), sum(c[0] for c in counts)
+    if m < 2 or k in (0, n):
+        return 1.0
+    p = k / n
+    between = m / (m - 1) * sum((f - p * t) ** 2 for f, t in counts) / (n * n)
+    return max(1.0, between / (p * (1 - p) / n))
+
+
+def interval(flagged, pairs, effect=1.0):
+    """The Wilson interval on counts shrunk by the design effect."""
+    return wilson(flagged / effect, pairs / effect)
+
+
+def verdict(flagged, pairs, effect=1.0):
     """'for' when the whole interval is inside the band, 'against' when it is wholly outside, else 'unclear'."""
     if pairs < MIN_PAIRS:
         return 'no test'
-    lo, hi = wilson(flagged, pairs)
+    lo, hi = interval(flagged, pairs, effect)
     if LOW <= lo and hi <= HIGH:
         return 'for'
     if hi < LOW or lo > HIGH:
@@ -101,8 +117,9 @@ def verdict(flagged, pairs):
 def measure(abstracts):
     """Counts for a {pmid: text} map. Raises if the two ways of judging a pair ever disagree."""
     pairs = flagged = 0
-    rows = []
+    rows, counts = [], []
     for pmid in sorted(abstracts):
+        before = (flagged, pairs)
         for x, n, printed, snippet in percents.pairs(abstracts[pmid]):
             pairs += 1
             ok = percents.consistent(x, n, printed)
@@ -111,9 +128,13 @@ def measure(abstracts):
             if not ok:
                 flagged += 1
                 rows.append({'pmid': pmid, 'x': x, 'n': n, 'printed': printed, 'exact': round(100 * x / n, 3), 'snippet': ' '.join(snippet.split())})
-    lo, hi = wilson(flagged, pairs)
-    return {'abstracts': len(abstracts), 'pairs': pairs, 'flagged': flagged, 'rate': round(flagged / pairs, 5) if pairs else None,
-            'interval': [round(lo, 5), round(hi, 5)], 'verdict': verdict(flagged, pairs), 'rows': rows}
+        if pairs > before[1]:
+            counts.append((flagged - before[0], pairs - before[1]))
+    effect = design_effect(counts)
+    lo, hi = interval(flagged, pairs, effect)
+    return {'abstracts': len(abstracts), 'with_pairs': len(counts), 'pairs': pairs, 'flagged': flagged,
+            'rate': round(flagged / pairs, 5) if pairs else None, 'design_effect': round(effect, 3),
+            'interval': [round(lo, 5), round(hi, 5)], 'verdict': verdict(flagged, pairs, effect), 'rows': rows}
 
 
 def _get(url, body=None):

@@ -35,6 +35,15 @@ class FieldTests(unittest.TestCase):
         self.assertAlmostEqual(float(fields.LOW), 0.01261, places=5)
         self.assertAlmostEqual(float(fields.HIGH), 0.05043, places=5)
 
+    def test_design_effect(self):
+        alone = [(1, 1)] * 5 + [(0, 1)] * 95
+        self.assertAlmostEqual(fields.design_effect(alone), 100 / 99)          # one pair an abstract: no clustering
+        together = [(5, 5)] + [(0, 5)] * 19
+        self.assertGreater(fields.design_effect(together), 4)                  # all the flags in one abstract
+        self.assertEqual(fields.design_effect([(0, 3), (0, 2)]), 1.0)
+        self.assertEqual(fields.verdict(38, 1500), 'for')
+        self.assertEqual(fields.verdict(38, 1500, effect=8), 'unclear')        # a wider interval leaves the band
+
     def test_verdicts(self):
         self.assertEqual(fields.verdict(5, 400), 'no test')
         self.assertEqual(fields.verdict(38, 1500), 'for')        # 2.5%, interval inside the band
