@@ -45,8 +45,8 @@
 .nc-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; }
 .nc-bar i { display: block; height: 100%; width: 0; background: var(--aqua); transition: width 1.6s ease; }
 @media (max-width: 600px) {
-  .hero { padding: 0 var(--sp-2); }
-  .hero-card { border-radius: 22px; min-height: 0; padding: var(--sp-8) var(--sp-4) var(--sp-6); }
+  .hero { padding: 8px 8px 0; }
+  .hero-card { border-radius: 22px; min-height: 0; padding: 104px var(--sp-4) var(--sp-6); }  /* clears the floating pill */
   .prompt-pill { font-size: 12px; }
   .nwall { margin-top: var(--sp-6); }
 }
@@ -57,3 +57,4 @@
 /* between phone and full width the ears step outward, so the spur clears the headline */
 @media (min-width: 901px) and (max-width: 1360px) { .rye-l { left: -9%; } .rye-r { right: -10%; } }
 @media (max-width: 600px) { .prompt-pill span { display: none; } .prompt-pill i { padding-left: 12px; } }
+@media (pointer: coarse) { .prompt-pill { height: 44px; line-height: 44px; } }

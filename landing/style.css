@@ -51,7 +51,7 @@ html { scroll-padding-top: 76px; }
 
 /* the hero card: Ergot's navy over the rye field, the line in its sky (see hero.css) */
 .hero { padding: 12px 12px 0; }
-.hero > .wrap { padding: 120px 0 0; }
+.hero > .wrap { padding: 120px 12px 0; }
 
 /* sections */
 .sec { padding: var(--sp-9) 0 0; }
