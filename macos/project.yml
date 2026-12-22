@@ -17,6 +17,10 @@ targets:
     platform: macOS
     sources:
       - path: Ergot
+        excludes:
+          - PrivacyInfo.xcprivacy
+      - path: Ergot/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: ../ledger/discoveries.json
         buildPhase: resources
       - path: ../ledger/ledger.json
@@ -44,6 +48,9 @@ targets:
       - path: Ergot
         excludes:
           - Ergot.entitlements
+          - PrivacyInfo.xcprivacy
+      - path: Ergot/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: ../ledger/discoveries.json
         buildPhase: resources
       - path: ../ledger/ledger.json
