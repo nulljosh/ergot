@@ -1,6 +1,6 @@
 # Ergot
 
-One lab for every STEM field. Every claim, checked. A lane is a folder at the root: `math`, `cs`, `physics`, `chemistry`, `biology`, `medicine`, `statistics`, `astronomy`, `earth`, `information`, `ai`. Each has its own CLAUDE.md; read the one you touch.
+One lab for every STEM field. Every claim, checked. A lane is a folder at the root: `math`, `cs`, `physics`, `chemistry`, `biology`, `medicine`, `statistics`, `astronomy`, `earth`, `information`, `ai`, `philosophy`. Each has its own CLAUDE.md; read the one you touch.
 
 ## Where things are
 

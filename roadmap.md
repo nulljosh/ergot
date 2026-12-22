@@ -16,7 +16,7 @@
 3.0 is "every field": Ergot covers Fieldbook's 92 fields, not 11 lanes. It ships when all of these hold.
 
 - [x] A question for every Fieldbook field (`ledger/fields.json`, on the landing as the field atlas). 2026-12-21.
-- [ ] 30 fields with a first result (21 on 2026-12-21). Take the unstarted field whose data is easiest to fetch; its first study reproduces something published.
+- [ ] 30 fields with a first result (22 on 2026-12-21: philosophy added). Take the unstarted field whose data is easiest to fetch; its first study reproduces something published.
 - [ ] The joined-numbers guess (`docs/research/THEORY.md`) tested in 10 fields with the prediction written first, and a literature search done.
 - [ ] One claims ledger for the landing pages (step 6 below, PR #59).
 - [ ] The Mac app lists the 92 fields and their questions.
@@ -63,6 +63,7 @@ Every STEM field is welcome. A field gets a folder only when a tick starts its f
 | Statistics | live (`statistics/`) | Reproduce the birthday-problem and coupon-collector exact values by computation | closed forms |
 | AI | live (`ai/`) | Reproduce a published benchmark number from the paper's own released predictions, then rows that contradict themselves (a score that cannot follow from its own counts, a test item in the training split) | the papers' and leaderboards' own released files |
 | Medicine | live (`medicine/`) | Recompute the headline effect and its confidence interval from the published counts of landmark trials (ISIS-2 aspirin, the 1954 Salk polio trial) | the papers' own tables |
+| Philosophy | live (`philosophy/`) | Which of the 256 classical syllogisms are valid, by exhaustive search over worlds | the 24 named forms of the textbooks |
 
 ## Frontier
 

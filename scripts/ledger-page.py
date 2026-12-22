@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / 'landing/ledger/index.html'
 LANES = {'math': 'Math', 'cs': 'Computer science', 'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology', 'medicine': 'Medicine',
-         'statistics': 'Statistics', 'astronomy': 'Astronomy', 'earth': 'Earth', 'information': 'Information', 'ai': 'AI'}
+         'statistics': 'Statistics', 'astronomy': 'Astronomy', 'earth': 'Earth', 'information': 'Information', 'ai': 'AI', 'philosophy': 'Philosophy'}
 KINDS = {'machine-checked': 'Machine-checked', 'written': 'Written proof', 'candidate': 'Candidate', 'literature': 'Reproduced', 'observed': 'Observed', 'note': 'Note'}
 
 

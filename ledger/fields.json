@@ -87,7 +87,7 @@
 ["Mind & Society", "Anthropology", null, "Do skull measurements in the open set break the shape limits they must obey?", "Howells data"],
 ["Mind & Society", "Political science", null, "Do posted district votes add to the national total?", "MIT Election Lab"],
 ["Mind & Society", "History", null, "Do the reigns in king lists overlap when they should not?", "Wikidata"],
-["Mind & Society", "Philosophy", null, "Which of the 256 classical syllogisms are valid, by checking every one?", "Aristotle's 24"],
+["Mind & Society", "Philosophy", "philosophy", "Which of the 256 classical syllogisms are valid, by checking every one?", "Aristotle's 24"],
 ["Mind & Society", "Law", null, "Do the court's listed vote splits match the votes of its own justices?", "Supreme Court Database"],
 ["Mind & Society", "Geography", null, "Does population over area give the density printed beside it?", "World Bank"],
 ["Mind & Society", "Archaeology", null, "Do radiocarbon dates from one site come in the order of its layers?", "IntCal20 and open site data"],

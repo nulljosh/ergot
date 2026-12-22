@@ -33,7 +33,7 @@ For each new field, before fetching anything, write in the lane's README:
 
 Then count. The guess loses a field when the one-entry rate is higher, or when both are zero in a table with at least 10,000 rows per rule. It is dropped if it loses in 3 of the first 10 fields tested this way. A field with no joined rules does not count.
 
-Scoreboard (predeclared tests only): 0 for, 0 against, 0 no test.
+Scoreboard (predeclared tests only): 0 for, 0 against, 1 no test (philosophy: syllogisms have no public table).
 
 ## Before calling any of it new
 
