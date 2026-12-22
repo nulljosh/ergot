@@ -1,5 +1,17 @@
 # Ergot loop handoff (2026-12-07, small hours)
 
+## Every-field loop (2026-12-21, running)
+
+Joshua's loop toward 3.0: Fieldbook's 92 fields, one question each (`ledger/fields.json`), and one guess tested across them (`docs/research/THEORY.md`). The 3.0 list is in `roadmap.md` under "Toward 3.0".
+
+Each tick: take one unstarted field from `ledger/fields.json`, write the rules and the prediction in the new lane's README before fetching, run the study under the tick protocol below, add the ledger row, set the field's lane in `fields.json`, run `scripts/fields-page.py`, update THEORY.md's scoreboard, push, wait for green, `./deploy.sh`. "Breakthrough" keeps the discovery gate below; the guess is not one until it has predeclared tests and a literature search behind it.
+
+Restart prompt:
+
+```text
+/loop Ergot: refresh the landing page to match Joshua Tree and Plank, work towards the next major semver, and keep going until we have a breakthrough theory, incorporating all fields of study from Fieldbook
+```
+
 ## App loop (2026-12-14, stopped)
 
 ### What the loop is

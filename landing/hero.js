@@ -56,6 +56,3 @@
   addEventListener('resize', function () { measure(); wake(); });
   addEventListener('load', measure);
 })();
-
-// "Pick a field" also unfolds the list of fields it points at.
-document.querySelectorAll('a[href="#fields"]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('more').open = true; }); });

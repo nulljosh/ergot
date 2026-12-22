@@ -11,6 +11,16 @@
 5. **Fold Evidna into Ergot.** The biology page still has its own name, fonts and logo. Put it and the math page on the shared design system.
 6. **One claims ledger for the landing pages**, so no page can say more than the ledger holds.
 
+## Toward 3.0
+
+3.0 is "every field": Ergot covers Fieldbook's 92 fields, not 11 lanes. It ships when all of these hold.
+
+- [x] A question for every Fieldbook field (`ledger/fields.json`, on the landing as the field atlas). 2026-12-21.
+- [ ] 30 fields with a first result (21 on 2026-12-21). Take the unstarted field whose data is easiest to fetch; its first study reproduces something published.
+- [ ] The joined-numbers guess (`docs/research/THEORY.md`) tested in 10 fields with the prediction written first, and a literature search done.
+- [ ] One claims ledger for the landing pages (step 6 below, PR #59).
+- [ ] The Mac app lists the 92 fields and their questions.
+
 ## Now
 
 - [ ] **Biology:** review `benchmarks/latest.json`, then read the two annotations no one-base change explains and the original Hb Bristol paper.
@@ -21,7 +31,7 @@
 - [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split.
 - [ ] **Biology:** add a second public gene, but only with expected cases someone else specified.
 - [ ] **Both:** one claims ledger. A small `claims.json` per lab: claim, exact domain, bound, level (observed, written, machine-checked, literature), source. The landing pages render from it, so no page can state more than the ledger holds.
-- [ ] **Both:** link each study to its Fieldbook entry (Collatz and number theory, genetics and molecular biology), one line each.
+- [x] **Both:** link each study to its Fieldbook entry. Done 2026-12-21 for all 92 fields: the landing's field atlas links each one.
 
 ## Later
 
