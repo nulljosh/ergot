@@ -79,7 +79,7 @@ Known weak points, stated now:
 - The first five fields are all clinical medicine, where one would expect sameness. Psychology, zoology and agriculture are the ones that could surprise.
 - The hand read is done by the same assistant that wrote the check.
 
-Scoreboard (2026-12-21, 7 of 10 fields): 3 for, 0 against, 2 unclear, 2 no test.
+Result of test 1 (2026-12-21, all 10 fields): 4 for, 0 against, 2 unclear, 4 no test. The rule set beforehand needed 8 for and none against, so the guess does not go forward. It is not refuted either. It stays a guess.
 
 | Field | Abstracts | Pairs | Flagged | Rate | 95% interval | Verdict |
 |---|---|---|---|---|---|---|
@@ -90,6 +90,9 @@ Scoreboard (2026-12-21, 7 of 10 fields): 3 for, 0 against, 2 unclear, 2 no test.
 | Psychology | 29,997 | 175 | 6 | 3.43% | 1.54% to 7.47% | no test |
 | Nutrition | 21,713 | 139 | 8 | 5.75% | 2.69% to 11.88% | no test |
 | Zoology | 29,135 | 1,479 | 47 | 3.18% | 2.30% to 4.37% | for |
+| Integumentary system | 29,826 | 779 | 25 | 3.21% | 2.09% to 4.90% | for |
+| Epidemiology and public health | 29,985 | 291 | 9 | 3.09% | 1.63% to 5.80% | no test |
+| Agriculture | 6,905 | 13 | 2 | 15.38% | 4.13% to 43.39% | no test |
 
 What the first three say, read plainly:
 
@@ -99,6 +102,9 @@ What the first three say, read plainly:
 - Nervous system, hand read of 20 seeded flags: at least 6 were not fractions but eyesight scores written as 3/60, 6/60 and 6/18, most from one abstract, which is why its design effect is 2.98. So its 4.58% overstates the real rate, and the check misfires in a way that depends on the field's own notation. That is evidence against the simple form of the guess, even though the verdict rule says unclear.
 - Psychology gave only 175 pairs in 30,000 abstracts: its summaries seldom print a count beside a percentage. Fields differ in how often the checkable thing is printed at all, which the guess did not consider.
 - Zoology, hand read of 20: 3 were not fractions (serovar "5/12", a group named "VD 1/2", "day 21/28"). Nutrition gave 139 pairs, too few to test.
+- Integumentary, hand read of 20: 1 was not a fraction (the stain "cytokeratin 5/6").
+- Why the test fell short: four of the ten fields print too few count-and-percentage pairs to test at all. The test was planned without checking that first. That is a design mistake, not a finding.
+- Seen after the fact, so a guess for a new test and not a result: the six fields with enough pairs all land between 3.2% and 4.6%, 211 of 5,835 pooled, 3.62%, against 2.52% for trial abstracts. Non-trial summaries may go wrong about one and a half times as often. Part of that gap is the check misreading notation (eyesight scores, titres, stage labels), which trial abstracts rarely contain. A fair test 2 would strip those by rule first, fix a prediction for the ratio, and use fresh years.
 - The integumentary download failed twice on a cut-off reply, which the retry did not catch; fixed and run a third time.
 - The clustering rule was committed before any count was read. Its code was written after the cardiovascular count had been seen, following the committed wording. The design effects came out at 1.52, 1.15 and 1.06.
 

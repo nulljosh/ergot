@@ -1,0 +1,94 @@
+{
+ "field": "Epidemiology and public health",
+ "query": "\"Public Health\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 29985,
+ "with_pairs": 139,
+ "pairs": 291,
+ "flagged": 9,
+ "rate": 0.03093,
+ "design_effect": 1.016,
+ "interval": [
+  0.01628,
+  0.05799
+ ],
+ "verdict": "no test",
+ "rows": [
+  {
+   "pmid": "36124773",
+   "x": 725,
+   "n": 3497,
+   "printed": "27",
+   "exact": 20.732,
+   "snippet": "female. The median total EFS score was 3 (range 0-16), and 725/3497 (27%) were con"
+  },
+  {
+   "pmid": "36509147",
+   "x": 131,
+   "n": 3092,
+   "printed": "5.2",
+   "exact": 4.237,
+   "snippet": "lightly overestimated the PTS. The Bland-Altman plot showed 131 of 3092 (5.2%) cases we"
+  },
+  {
+   "pmid": "37204782",
+   "x": 97,
+   "n": 160,
+   "printed": "4.4",
+   "exact": 60.625,
+   "snippet": "interval, 0.27-0.71; P=0.0007; I2=70%) and hospitalization (97/160 [4.4%] vs. 24/1"
+  },
+  {
+   "pmid": "37506905",
+   "x": 543,
+   "n": 648,
+   "printed": "85",
+   "exact": 83.796,
+   "snippet": "emic wave were determined. Amongst 2158 wastewater samples, 543/648 (85 %) samples"
+  },
+  {
+   "pmid": "37921872",
+   "x": 215,
+   "n": 624,
+   "printed": "35.5",
+   "exact": 34.455,
+   "snippet": "64 (13.7%) self-registered for the prevention programs, n = 215/624 (35.5%) showed i"
+  },
+  {
+   "pmid": "39089354",
+   "x": 80,
+   "n": 88,
+   "printed": "90.1",
+   "exact": 90.909,
+   "snippet": "tal of 90 of 98 (91.8%) patients successfully underwent AR; 80 of 88 (90.1%) patients"
+  },
+  {
+   "pmid": "39419591",
+   "x": 16,
+   "n": 38,
+   "printed": "44.4",
+   "exact": 42.105,
+   "snippet": "12 (66.7%) of 18 who were institutionalized as compared to 16 (44.4%) of 38 who lived"
+  },
+  {
+   "pmid": "39533791",
+   "x": 30,
+   "n": 120,
+   "printed": "20.0",
+   "exact": 25.0,
+   "snippet": "rst month of the life. After at least 3 years of follow-up, 30/120 (20.0 %) of the c"
+  },
+  {
+   "pmid": "39693600",
+   "x": 32,
+   "n": 42,
+   "printed": "76.0",
+   "exact": 76.19,
+   "snippet": "pathy detected and were referred to see an ophthalmologist; 32/42 (76.0%) of these"
+  }
+ ]
+}

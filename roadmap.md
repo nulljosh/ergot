@@ -17,7 +17,7 @@
 
 - [x] A question for every Fieldbook field (`ledger/fields.json`, on the landing as the field atlas). 2026-12-21.
 - [ ] 30 fields with a first result (22 on 2026-12-21: philosophy added). Take the unstarted field whose data is easiest to fetch; its first study reproduces something published.
-- [ ] The same-mistake guess (`docs/research/THEORY.md`, version 2): test 1 run on its first ten fields (`medicine/fields.py`), then the literature search. Version 1 was dropped the day it was written because it could not lose.
+- [x] The same-mistake guess (`docs/research/THEORY.md`, version 2): test 1 run on its first ten fields (`medicine/fields.py`), then the literature search. Version 1 was dropped the day it was written because it could not lose. Done 2026-12-21: 4 for, 0 against, 2 unclear, 4 no test; inconclusive. Test 2 is sketched in THEORY.md.
 - [ ] One claims ledger for the landing pages (step 6 below, PR #59).
 - [ ] The Mac app lists the 92 fields and their questions.
 - [ ] A second prover beside Lean: Plank contracts checked by `plank prove` (Z3), for claims about whole numbers and true or false. First use 2026-12-21: the 256 syllogisms (`philosophy/solver.py`). Next: install plank and z3 in CI so the test runs there, then the percentage rounding rule and a Collatz step bound.

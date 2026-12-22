@@ -1,0 +1,222 @@
+{
+ "field": "Integumentary system",
+ "query": "\"Skin Diseases\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 29826,
+ "with_pairs": 356,
+ "pairs": 779,
+ "flagged": 25,
+ "rate": 0.03209,
+ "design_effect": 1.238,
+ "interval": [
+  0.02091,
+  0.04895
+ ],
+ "verdict": "for",
+ "rows": [
+  {
+   "pmid": "35576100",
+   "x": 40,
+   "n": 211,
+   "printed": "20",
+   "exact": 18.957,
+   "snippet": "932 (23%) patients had cutaneous manifestations. Of those, 40/211 (20%) patients"
+  },
+  {
+   "pmid": "35962865",
+   "x": 13,
+   "n": 14,
+   "printed": "92.3",
+   "exact": 92.857,
+   "snippet": "lowering, and combining low C3 and/or C4 levels identified 13/14 (92.3%, p < 0.00"
+  },
+  {
+   "pmid": "35965156",
+   "x": 63,
+   "n": 1948,
+   "printed": "5.3",
+   "exact": 3.234,
+   "snippet": "octor didn't order it\" 162/1948 (8.3%), and \"I'm too young\" 63/1948 (5.3%). Multipl"
+  },
+  {
+   "pmid": "36045270",
+   "x": 7,
+   "n": 149,
+   "printed": "4.8",
+   "exact": 4.698,
+   "snippet": "in the total population [13/85 (15.3%) in the AC group and 7/149 (4.8%) in the n"
+  },
+  {
+   "pmid": "36156357",
+   "x": 364,
+   "n": 948,
+   "printed": "38.0",
+   "exact": 38.397,
+   "snippet": "ses were IBC-NST. LVI was seen in128 of 200 (64 %) IMPC and 364 of 948 (38.0 %) PSIMPC,"
+  },
+  {
+   "pmid": "36156357",
+   "x": 147,
+   "n": 200,
+   "printed": "73.4",
+   "exact": 73.5,
+   "snippet": "8 %) IBC-NST (P < 0.001). Lymph node metastasis was seen in 147 of 200 (73.4 %) IMPC and"
+  },
+  {
+   "pmid": "36395445",
+   "x": 5,
+   "n": 6,
+   "printed": "100",
+   "exact": 83.333,
+   "snippet": "ly observed. The malignant components expressed cytokeratin 5/6 (100%) and GATA"
+  },
+  {
+   "pmid": "36422998",
+   "x": 12,
+   "n": 23,
+   "printed": "16",
+   "exact": 52.174,
+   "snippet": "), followed by anti-TNF (32%), anti-IL-17 (16%) and anti-IL-12/23 (16%) agents."
+  },
+  {
+   "pmid": "37553245",
+   "x": 22,
+   "n": 34,
+   "printed": "34.4",
+   "exact": 64.706,
+   "snippet": "llary and metaplastic patterns. In TICs, PD-L1 \u22651% found in 22/34 (34.4%) human ep"
+  },
+  {
+   "pmid": "37596908",
+   "x": 8,
+   "n": 51,
+   "printed": "15.5",
+   "exact": 15.686,
+   "snippet": "esional measles, mumps, and rubella vaccine administration, 8/51 (15.5%) patients"
+  },
+  {
+   "pmid": "37981615",
+   "x": 50,
+   "n": 93,
+   "printed": "54.1",
+   "exact": 53.763,
+   "snippet": "he underlying mechanisms were exploited. IDO-1 expressed in 50 of 93 (54.1%) TNBC pat"
+  },
+  {
+   "pmid": "37983027",
+   "x": 15,
+   "n": 23,
+   "printed": "52.2",
+   "exact": 65.217,
+   "snippet": "gh radiotherapy alone was most common for stage IV disease (15 of 23 [52.2%]). Five-y"
+  },
+  {
+   "pmid": "38052269",
+   "x": 173,
+   "n": 210,
+   "printed": "82.8",
+   "exact": 82.381,
+   "snippet": "1. Intermediate to high expression of TRPS1 was observed in 173/210 (82.8 %) of breas"
+  },
+  {
+   "pmid": "38052269",
+   "x": 63,
+   "n": 73,
+   "printed": "93",
+   "exact": 86.301,
+   "snippet": "ned 136/210 (64.8 %) of breast, 0/69 (0 %) of prostate, and 63/73 (93 %) of bladd"
+  },
+  {
+   "pmid": "38052269",
+   "x": 63,
+   "n": 73,
+   "printed": "93",
+   "exact": 86.301,
+   "snippet": "ression of GATA3 was seen in 131/210 (62.4 %) of breast and 63/73 (93 %) of bladd"
+  },
+  {
+   "pmid": "38066198",
+   "x": 75,
+   "n": 102,
+   "printed": "75.5",
+   "exact": 73.529,
+   "snippet": "ATB2, 85/102 (83%) CKAE1/AE3, 80/102 (78.4%) synaptophysin, 75/102 (75.5%) INSM1, 6"
+  },
+  {
+   "pmid": "38104355",
+   "x": 43,
+   "n": 52,
+   "printed": "81",
+   "exact": 82.692,
+   "snippet": "pective sections based on the degree of agreement. In total 43/52 (81%) course p"
+  },
+  {
+   "pmid": "39073126",
+   "x": 78,
+   "n": 87,
+   "printed": "83.9",
+   "exact": 89.655,
+   "snippet": "Standardization (ISO)-standards. XRF analysis showed Cr in 78/87 (83.9%) samples"
+  },
+  {
+   "pmid": "39086016",
+   "x": 16,
+   "n": 36,
+   "printed": "45.44",
+   "exact": 44.444,
+   "snippet": "ly associated with relapse are ORS DIF positivity with IgG (16/36 [45.44%] P = 0.00"
+  },
+  {
+   "pmid": "39090834",
+   "x": 27,
+   "n": 141,
+   "printed": "18.0",
+   "exact": 19.149,
+   "snippet": "xcision was performed in 96/141 (68.1%) patients. Among the 27/141 (18.0%) patients"
+  },
+  {
+   "pmid": "39389629",
+   "x": 170,
+   "n": 208,
+   "printed": "81.9",
+   "exact": 81.731,
+   "snippet": "and 18F-FDG PET/MRI correctly determined the UICC stage in 170 of 208 (81.9%; 95% CI,"
+  },
+  {
+   "pmid": "39601250",
+   "x": 56,
+   "n": 92,
+   "printed": "61.0",
+   "exact": 60.87,
+   "snippet": "ective study included 92 SSc recipients (age 51 years \u00b1 10, 56/92 (61.0%) females)"
+  },
+  {
+   "pmid": "39663902",
+   "x": 180,
+   "n": 209,
+   "printed": "80",
+   "exact": 86.124,
+   "snippet": "nd dryness. Treatment with isotretinoin was not required in 180/209 (80%) of subje"
+  },
+  {
+   "pmid": "39690402",
+   "x": 93,
+   "n": 117,
+   "printed": "78.2",
+   "exact": 79.487,
+   "snippet": "th Chi-square, Kruskal-Wallis test and logistic regression. 93/117 (78.2%) of PHC c"
+  },
+  {
+   "pmid": "39716414",
+   "x": 14,
+   "n": 148,
+   "printed": "9.3",
+   "exact": 9.459,
+   "snippet": "ively, we found a contact allergy to the EPTBS allergens in 14/148 (9.3%) patients"
+  }
+ ]
+}

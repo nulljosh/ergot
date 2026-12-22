@@ -1,0 +1,38 @@
+{
+ "field": "Agriculture",
+ "query": "\"Agriculture\"[majr]",
+ "years": [
+  2024,
+  2023,
+  2022
+ ],
+ "abstracts": 6905,
+ "with_pairs": 3,
+ "pairs": 13,
+ "flagged": 2,
+ "rate": 0.15385,
+ "design_effect": 1.08,
+ "interval": [
+  0.04135,
+  0.43388
+ ],
+ "verdict": "no test",
+ "rows": [
+  {
+   "pmid": "35085945",
+   "x": 145,
+   "n": 219,
+   "printed": "66.5",
+   "exact": 66.21,
+   "snippet": "ZCTA (a mean \u03b2-coefficient of 0.004 with P values <0.05 in 145 of 219 [66.5%] ZCTA) an"
+  },
+  {
+   "pmid": "35172695",
+   "x": 26,
+   "n": 35,
+   "printed": "76",
+   "exact": 74.286,
+   "snippet": ") farms, calf bedding was removed infrequently (<weekly) on 26/35 (76%) farms an"
+  }
+ ]
+}
