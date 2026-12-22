@@ -105,7 +105,7 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 - **Apps:** `macos/` builds Mac and iPhone targets at 2.0.0 (build 4). There is no App Store record or TestFlight build.
 - [ ] **App:** "Explain it simply" is still too technical for a 12-year-old. Rewrite it in plain words.
 - [ ] **App:** run it on a real iPhone; so far it has only run in the simulator.
-- [ ] **App:** the app is ad-hoc signed and not on the App Store; sign it properly and submit.
+- [ ] **App:** the app is ad-hoc signed and not on the App Store; sign it properly and submit. The privacy manifest Apple asks for is in (`macos/Ergot/PrivacyInfo.xcprivacy`); the store text in `macos/store/metadata/version/` is still for 1.1.0.
 
 ## UI gaps (mobbin pass 2026-11-24)
 
