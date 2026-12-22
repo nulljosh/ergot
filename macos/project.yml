@@ -79,6 +79,18 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.ergot.tests
         GENERATE_INFOPLIST_FILE: YES
+  ErgotiOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: ErgotiOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heyitsmejosh.ergot.ios.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ErgotiOS
 schemes:
   Ergot:
     build:
@@ -91,3 +103,6 @@ schemes:
     build:
       targets:
         ErgotiOS: all
+        ErgotiOSUITests: [test]
+    test:
+      targets: [ErgotiOSUITests]

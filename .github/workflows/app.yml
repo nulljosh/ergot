@@ -1,0 +1,54 @@
+# The iPhone app, built and walked through on a simulator, with a picture of every screen ("ios-shots").
+# One Mac, by hand or when the tour changes: GitHub lends only a few Macs at a time. macos-15 on purpose, and iOS 18 because it starts faster.
+name: ergot app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['macos/UITests/**', '.github/workflows/app.yml']
+permissions:
+  contents: read
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: macos
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode and XcodeGen
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -1); echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"; echo "$X"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; "$RUNNER_TEMP/xcodegen/bin/xcodegen"
+      # one after the other: a starting iPhone and a build fight over three cores
+      - name: Build
+        run: |
+          xcodebuild build-for-testing -quiet ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO -scheme ErgotiOS -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | head -30; tail -5 build.log; exit 1; }
+      - name: Start the iPhone
+        run: |
+          D=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          ds=[(k,d) for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith('iPhone') and d['name'].endswith('Pro')]
+          old=[x for x in ds if 'iOS-18' in x[0]] or ds
+          print(sorted(old,key=lambda x:([int(n) for n in x[0].split('iOS-')[1].split('-')],x[1]['name']))[-1][1]['udid'])")
+          echo "D=$D" >> "$GITHUB_ENV"; xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1
+      - name: Tour
+        run: |
+          F=0
+          TEST_RUNNER_SHOTS="$PWD/shots" xcodebuild test-without-building -scheme ErgotiOS -destination "platform=iOS Simulator,id=$D" -derivedDataPath build > test.log 2>&1 || F=1
+          grep -hE "Test Case.*(passed|failed)|error:" test.log | sort -u | head -40 || true
+          ls shots || true
+          exit $F
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-shots
+          path: |
+            macos/shots
+            macos/*.log
