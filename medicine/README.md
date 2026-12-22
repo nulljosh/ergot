@@ -108,3 +108,5 @@ At first glance yes. 30 of 659 flagged abstracts carry a PubMed erratum link, 4.
 ## One check, many fields
 
 `fields.py` runs the fraction-and-percentage check on papers that are not trials, one field at a time, to test whether every field gets the same arithmetic wrong equally often. The prediction and the rules are in [docs/research/THEORY.md](../docs/research/THEORY.md), written before any abstract was fetched. Results land in `fields/`.
+
+`slips.py` is test 2 of the same-mistake guess (`docs/research/THEORY.md`): it streams PubMed bulk files, applies the same pair check, and compares the slip rate across years and between abstracts with and without the marker words in `markers.json`.

@@ -1,0 +1,462 @@
+{
+ "about": "Style words whose share of PubMed abstracts in 2024 was at least 3 times their mean share in 2021 and 2022. Words and yearly counts are from Kobak, Gonzalez-Marquez, Horvat and Lause, Science Advances 2025, https://github.com/berenslab/llm-excess-vocab (MIT): results/excess_words.csv rows of type \"style\", and results/yearly-counts.csv.gz. An abstract is \"marked\" when it has at least one of these words.",
+ "rule": "type == style and share_2024 / mean(share_2021, share_2022) >= 3",
+ "words": [
+  {
+   "word": "advancements",
+   "before": 0.003098,
+   "in_2024": 0.013299,
+   "ratio": 4.29
+  },
+  {
+   "word": "advancing",
+   "before": 0.002409,
+   "in_2024": 0.007704,
+   "ratio": 3.2
+  },
+  {
+   "word": "advocating",
+   "before": 0.000374,
+   "in_2024": 0.001197,
+   "ratio": 3.2
+  },
+  {
+   "word": "aiding",
+   "before": 0.000666,
+   "in_2024": 0.002701,
+   "ratio": 4.05
+  },
+  {
+   "word": "aligning",
+   "before": 0.000531,
+   "in_2024": 0.002119,
+   "ratio": 3.99
+  },
+  {
+   "word": "aligns",
+   "before": 0.000358,
+   "in_2024": 0.001552,
+   "ratio": 4.34
+  },
+  {
+   "word": "bolstering",
+   "before": 0.000112,
+   "in_2024": 0.000537,
+   "ratio": 4.8
+  },
+  {
+   "word": "commendable",
+   "before": 5.6e-05,
+   "in_2024": 0.000484,
+   "ratio": 8.72
+  },
+  {
+   "word": "comprehending",
+   "before": 0.000189,
+   "in_2024": 0.001228,
+   "ratio": 6.5
+  },
+  {
+   "word": "consolidates",
+   "before": 9e-05,
+   "in_2024": 0.000339,
+   "ratio": 3.75
+  },
+  {
+   "word": "crafting",
+   "before": 0.000109,
+   "in_2024": 0.000354,
+   "ratio": 3.24
+  },
+  {
+   "word": "delve",
+   "before": 0.000191,
+   "in_2024": 0.001965,
+   "ratio": 10.31
+  },
+  {
+   "word": "delved",
+   "before": 3.3e-05,
+   "in_2024": 0.000706,
+   "ratio": 21.21
+  },
+  {
+   "word": "delves",
+   "before": 6.2e-05,
+   "in_2024": 0.003572,
+   "ratio": 57.9
+  },
+  {
+   "word": "delving",
+   "before": 4.7e-05,
+   "in_2024": 0.000553,
+   "ratio": 11.77
+  },
+  {
+   "word": "dependable",
+   "before": 0.000118,
+   "in_2024": 0.000481,
+   "ratio": 4.06
+  },
+  {
+   "word": "discernible",
+   "before": 0.000316,
+   "in_2024": 0.001218,
+   "ratio": 3.85
+  },
+  {
+   "word": "elucidates",
+   "before": 0.000664,
+   "in_2024": 0.00232,
+   "ratio": 3.5
+  },
+  {
+   "word": "emerges",
+   "before": 0.001281,
+   "in_2024": 0.00395,
+   "ratio": 3.08
+  },
+  {
+   "word": "emphasising",
+   "before": 0.000224,
+   "in_2024": 0.000851,
+   "ratio": 3.8
+  },
+  {
+   "word": "emphasizes",
+   "before": 0.002527,
+   "in_2024": 0.008116,
+   "ratio": 3.21
+  },
+  {
+   "word": "emphasizing",
+   "before": 0.002066,
+   "in_2024": 0.011742,
+   "ratio": 5.68
+  },
+  {
+   "word": "encompassed",
+   "before": 0.000548,
+   "in_2024": 0.003103,
+   "ratio": 5.66
+  },
+  {
+   "word": "encompassing",
+   "before": 0.001844,
+   "in_2024": 0.007936,
+   "ratio": 4.3
+  },
+  {
+   "word": "endeavors",
+   "before": 0.000391,
+   "in_2024": 0.001633,
+   "ratio": 4.18
+  },
+  {
+   "word": "escalating",
+   "before": 0.000597,
+   "in_2024": 0.00192,
+   "ratio": 3.21
+  },
+  {
+   "word": "excels",
+   "before": 4.2e-05,
+   "in_2024": 0.000352,
+   "ratio": 8.41
+  },
+  {
+   "word": "exceptional",
+   "before": 0.001887,
+   "in_2024": 0.006057,
+   "ratio": 3.21
+  },
+  {
+   "word": "expediting",
+   "before": 0.000126,
+   "in_2024": 0.000395,
+   "ratio": 3.14
+  },
+  {
+   "word": "formidable",
+   "before": 0.000393,
+   "in_2024": 0.001515,
+   "ratio": 3.85
+  },
+  {
+   "word": "fostering",
+   "before": 0.000922,
+   "in_2024": 0.003846,
+   "ratio": 4.17
+  },
+  {
+   "word": "garnered",
+   "before": 0.000571,
+   "in_2024": 0.003652,
+   "ratio": 6.39
+  },
+  {
+   "word": "garnering",
+   "before": 7.4e-05,
+   "in_2024": 0.000257,
+   "ratio": 3.49
+  },
+  {
+   "word": "grappling",
+   "before": 5.4e-05,
+   "in_2024": 0.000255,
+   "ratio": 4.72
+  },
+  {
+   "word": "groundbreaking",
+   "before": 0.000138,
+   "in_2024": 0.000816,
+   "ratio": 5.9
+  },
+  {
+   "word": "groundwork",
+   "before": 0.000469,
+   "in_2024": 0.001518,
+   "ratio": 3.24
+  },
+  {
+   "word": "harnesses",
+   "before": 0.000109,
+   "in_2024": 0.000336,
+   "ratio": 3.07
+  },
+  {
+   "word": "heightened",
+   "before": 0.001812,
+   "in_2024": 0.006442,
+   "ratio": 3.56
+  },
+  {
+   "word": "holds",
+   "before": 0.002927,
+   "in_2024": 0.010418,
+   "ratio": 3.56
+  },
+  {
+   "word": "intricacies",
+   "before": 0.00016,
+   "in_2024": 0.001154,
+   "ratio": 7.19
+  },
+  {
+   "word": "intricate",
+   "before": 0.001358,
+   "in_2024": 0.009925,
+   "ratio": 7.31
+  },
+  {
+   "word": "intricately",
+   "before": 0.000166,
+   "in_2024": 0.000982,
+   "ratio": 5.93
+  },
+  {
+   "word": "introduces",
+   "before": 0.002718,
+   "in_2024": 0.008299,
+   "ratio": 3.05
+  },
+  {
+   "word": "leverages",
+   "before": 0.000625,
+   "in_2024": 0.00222,
+   "ratio": 3.55
+  },
+  {
+   "word": "leveraging",
+   "before": 0.001805,
+   "in_2024": 0.007492,
+   "ratio": 4.15
+  },
+  {
+   "word": "meticulously",
+   "before": 0.000162,
+   "in_2024": 0.001665,
+   "ratio": 10.29
+  },
+  {
+   "word": "necessitates",
+   "before": 0.00121,
+   "in_2024": 0.003645,
+   "ratio": 3.01
+  },
+  {
+   "word": "necessitating",
+   "before": 0.001114,
+   "in_2024": 0.005607,
+   "ratio": 5.03
+  },
+  {
+   "word": "notable",
+   "before": 0.003953,
+   "in_2024": 0.014741,
+   "ratio": 3.73
+  },
+  {
+   "word": "nuanced",
+   "before": 0.000917,
+   "in_2024": 0.002978,
+   "ratio": 3.25
+  },
+  {
+   "word": "offering",
+   "before": 0.003912,
+   "in_2024": 0.018902,
+   "ratio": 4.83
+  },
+  {
+   "word": "overlooking",
+   "before": 0.000149,
+   "in_2024": 0.0005,
+   "ratio": 3.35
+  },
+  {
+   "word": "pinpointed",
+   "before": 0.000183,
+   "in_2024": 0.000621,
+   "ratio": 3.4
+  },
+  {
+   "word": "pinpointing",
+   "before": 0.000133,
+   "in_2024": 0.000425,
+   "ratio": 3.2
+  },
+  {
+   "word": "pivotal",
+   "before": 0.005658,
+   "in_2024": 0.017299,
+   "ratio": 3.06
+  },
+  {
+   "word": "posing",
+   "before": 0.001152,
+   "in_2024": 0.003825,
+   "ratio": 3.32
+  },
+  {
+   "word": "realm",
+   "before": 0.000466,
+   "in_2024": 0.00226,
+   "ratio": 4.86
+  },
+  {
+   "word": "renowned",
+   "before": 0.000225,
+   "in_2024": 0.001068,
+   "ratio": 4.74
+  },
+  {
+   "word": "revolutionize",
+   "before": 0.000336,
+   "in_2024": 0.001244,
+   "ratio": 3.7
+  },
+  {
+   "word": "revolutionizing",
+   "before": 0.000175,
+   "in_2024": 0.000732,
+   "ratio": 4.19
+  },
+  {
+   "word": "scrutinizing",
+   "before": 7.2e-05,
+   "in_2024": 0.00023,
+   "ratio": 3.2
+  },
+  {
+   "word": "seamlessly",
+   "before": 0.000237,
+   "in_2024": 0.000763,
+   "ratio": 3.22
+  },
+  {
+   "word": "showcased",
+   "before": 0.00021,
+   "in_2024": 0.000948,
+   "ratio": 4.52
+  },
+  {
+   "word": "showcases",
+   "before": 0.000214,
+   "in_2024": 0.001088,
+   "ratio": 5.09
+  },
+  {
+   "word": "showcasing",
+   "before": 0.000154,
+   "in_2024": 0.002291,
+   "ratio": 14.85
+  },
+  {
+   "word": "stands",
+   "before": 0.001039,
+   "in_2024": 0.003469,
+   "ratio": 3.34
+  },
+  {
+   "word": "surpasses",
+   "before": 0.000211,
+   "in_2024": 0.001023,
+   "ratio": 4.84
+  },
+  {
+   "word": "surpassing",
+   "before": 0.000312,
+   "in_2024": 0.002772,
+   "ratio": 8.87
+  },
+  {
+   "word": "transformative",
+   "before": 0.000583,
+   "in_2024": 0.002291,
+   "ratio": 3.93
+  },
+  {
+   "word": "underexplored",
+   "before": 0.000637,
+   "in_2024": 0.002298,
+   "ratio": 3.61
+  },
+  {
+   "word": "underscore",
+   "before": 0.001666,
+   "in_2024": 0.011466,
+   "ratio": 6.88
+  },
+  {
+   "word": "underscored",
+   "before": 0.000325,
+   "in_2024": 0.001964,
+   "ratio": 6.05
+  },
+  {
+   "word": "underscores",
+   "before": 0.001044,
+   "in_2024": 0.014389,
+   "ratio": 13.78
+  },
+  {
+   "word": "underscoring",
+   "before": 0.000627,
+   "in_2024": 0.005704,
+   "ratio": 9.1
+  },
+  {
+   "word": "unveiled",
+   "before": 0.00089,
+   "in_2024": 0.003027,
+   "ratio": 3.4
+  },
+  {
+   "word": "unveils",
+   "before": 0.000291,
+   "in_2024": 0.00121,
+   "ratio": 4.15
+  }
+ ]
+}

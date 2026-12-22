@@ -10,9 +10,15 @@
    "level": "observed (a planned test that came back short; intervals allow for clustering within abstracts)",
    "kind": "observed",
    "check": "every pair judged again in exact fractions; 20 seeded flags read by hand in each field with enough pairs: the check misread notation as a fraction in 0, 0, 2, at least 6, 3 and 1 of 20 (eyesight scores such as 6/60, titres, stage and serovar labels)",
-   "literature": "none found for a count across fields in a first search; the full search is still owed",
+   "literature": "the check and its base rate are published: Georgescu and Wren 2018 found 2.7% of such pairs discrepant across MEDLINE (PMID 29309530), so this reproduces a known rate; no count by field found",
    "status": "closed as inconclusive. After the fact, the six testable fields pool to 211 of 5,835, 3.62%, against 2.52% in trial abstracts; that is a guess for a second test, written up in `docs/research/THEORY.md`, not a result",
-   "ids": [],
+   "ids": [
+    {
+     "kind": "pmid",
+     "id": "29309530",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29309530/"
+    }
+   ],
    "file": "ledger/ledger.md",
    "id": "2026-12-21-medicine-1"
   },
@@ -24,9 +30,15 @@
    "level": "observed (three fields, one check; the intervals allow for pairs in one abstract going wrong together)",
    "kind": "observed",
    "check": "every pair judged again in exact fractions (`fields.exact_ok`), and the run stops if that ever disagrees with `percents.consistent`; 20 seeded flags a field read by hand: 20 of 20 real mismatches as printed in cardiovascular and in respiratory; in digestive 2 of 20 were not fractions at all (an antibody titre of 1/80 and a class label \"ATS 1/2\") and 2 could not be judged from the snippet",
-   "literature": "Garza et al. and statcheck count such errors in trials and psychology; no count across fields found in a first search (`docs/research/THEORY.md`); the full search is still owed",
+   "literature": "Georgescu and Wren 2018 ran this check on all of MEDLINE and found 2.7% (PMID 29309530), found after this row was first written; a reproduction",
    "status": "test 1 stands at 3 of 10 fields. Two papers turned up in two fields each among the 60 flags read, so the fields are not independent. The clustering allowance was committed as a rule before any count was read (b8372b4); its code was written after the first count was seen",
-   "ids": [],
+   "ids": [
+    {
+     "kind": "pmid",
+     "id": "29309530",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29309530/"
+    }
+   ],
    "file": "ledger/ledger.md",
    "id": "2026-12-21-medicine-2"
   },

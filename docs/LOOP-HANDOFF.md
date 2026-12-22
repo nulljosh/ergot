@@ -2,11 +2,33 @@
 
 ## Every-field loop (2026-12-21, running)
 
-Joshua's loop toward 3.0: Fieldbook's 92 fields, one question each (`ledger/fields.json`), and one guess tested across them (`docs/research/THEORY.md`). The 3.0 list is in `roadmap.md` under "Toward 3.0".
+Joshua's loop toward 3.0 and toward a theory that survives: Fieldbook's 92 fields, one question each (`ledger/fields.json`), and one guess at a time in `docs/research/THEORY.md`. On 2026-12-21 he said to keep going until there is a breakthrough and to strengthen the loop. The 3.0 list is in `roadmap.md` under "Toward 3.0".
 
-First, until its ten fields are in: test 1 of THEORY.md. `python3 medicine/fields.py fetch <slug> <scratchpad dir>` (about 5 minutes a field, niced, one at a time), then `measure`, then read 20 seeded flags by hand, add the ledger row, set the field's lane and question in `fields.json`, and update the scoreboard. Never change `percents.py`, the band or the order mid-test. After adding to `ledger/simple.json`, run `node --test scripts/tests/worker.test.mjs`: `deploy.sh` does not, and sentences must stay under 20 words.
+Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclear, 4 too small), and a later search showed its base rate was published in 2018. Test 2 is written down and tagged `predeclared/test-2`; its harvest runs with `python3 medicine/slips.py harvest <scratch>/slips 1216 1334`, then `1020 1120`, then `1121 1215` (about 40 seconds a file, niced, resumable, one job at a time). When all three are in: `power`, then `analyse`, then `blind` and the hand read, then the ledger row.
 
-After that, each tick: take one unstarted field from `ledger/fields.json`, write the rules and the prediction in the new lane's README before fetching, run the study under the tick protocol below, add the ledger row, set the field's lane in `fields.json`, run `scripts/fields-page.py`, update THEORY.md's scoreboard, push, wait for green, `./deploy.sh`. "Breakthrough" keeps the discovery gate below; the guess is not one until it has predeclared tests and a literature search behind it.
+**The theory cycle.** Every guess goes through these in order. Each step exists because skipping it cost a tick.
+
+1. Search first, three ways: the idea, the method's own words, and the nearest named paper's citations. Test 1's base rate was already published and the first search missed it by searching only for the idea.
+2. Say what would prove the guess wrong, with numbers, and what each outcome would be called.
+3. Power check: count how much checkable material there is, looking only at counts and never at outcomes. Four of test 1's ten fields had too few pairs to test.
+4. Commit the rules, tag the commit `predeclared/<name>`, push the tag. Only then fetch outcomes.
+5. Run it. Never change the check, the bands, the order or the word lists mid-test. A rule found missing is added as a dated amendment that can only make the test harder to pass.
+6. Read a seeded sample by hand, blind to the arm where there are arms.
+7. Give the verdict by the rule, including "inconclusive". Write what was seen after the fact as a guess for the next test, never as a result.
+8. `scripts/check.sh`, then push, wait for green, `./deploy.sh`, and check the live page says what the ledger says.
+
+Between tests, one tick each: start an unstarted field from `ledger/fields.json` (30 with a first result is on the 3.0 list; 28 on 2026-12-21), with its rules written in the lane README before fetching.
+
+**Queue, best first.**
+
+1. Test 2 (running).
+2. If T2b comes back unclear for lack of pairs: the same comparison on full texts from the PMC open access set, where tables hold many more count and percentage pairs.
+3. The trial against non-trial gap seen after test 1 (3.62% against 2.52%), tested inside the same journals so impact factor cannot explain it.
+4. Plank as a second prover on more claims, and plank and z3 in CI.
+
+**Needs Joshua.** The lab's strongest candidate is still the link between the triangular magnet count and Wendt's determinant. It waits on two paywalled papers (Blakeley and Millane 2006 is one) that someone with library access has to read. Three OEIS slots are free and need his sign-in.
+
+"Breakthrough" keeps the discovery gate below. Nothing in this loop has passed it.
 
 Restart prompt:
 

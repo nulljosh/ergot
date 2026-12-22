@@ -108,13 +108,52 @@ What the first three say, read plainly:
 - The integumentary download failed twice on a cut-off reply, which the retry did not catch; fixed and run a third time.
 - The clustering rule was committed before any count was read. Its code was written after the cardiovascular count had been seen, following the committed wording. The design effects came out at 1.52, 1.15 and 1.06.
 
-## Test 2, not yet designed in full
+## Test 2: does the slip rate move with the year, or with AI wording?
 
-Sources outside PubMed where people type a number that could be computed: court vote counts, election returns, company balance sheets, textbook answer keys. Prediction to be fixed per source before fetching, from the table above: between 0.2% and 2.2%. And sources where a machine does the sum (World Bank density, FAO yield): zero.
+Written 2026-12-21, after the literature below was found and before any outcome was read. The commit that adds this section carries the tag `predeclared/test-2`.
+
+What changed. A real search turned up Georgescu and Wren (2018), who ran this same check on all of MEDLINE and found 2.7% of percentage and fraction pairs do not match. So the base rate is known and test 1 was a reproduction, a good one: our fields landed between 3.2% and 4.6% with a looser extractor. They also showed the rate falls in journals with a higher impact factor and with more authors. What nobody seems to have asked is whether the rate has moved since, in the years when a growing share of abstracts were reworded by a language model.
+
+The guess, version 3. A slip happens when a person retypes a number. Tools that reword the sentence around the number do not retype it, so they leave the slip rate alone. The rate is a property of people copying numbers, about 1 pair in 35, and it does not follow the year or the wording.
+
+It can lose in two ways, and either loss would be the more interesting result.
+
+**T2a, the year.** The slip rate in abstracts published in 2024 and 2025 over the rate in 2020 and 2021. Prediction: the ratio and its whole 95% interval lie between 0.87 and 1.15.
+
+**T2b, the wording.** Among abstracts published in 2024 and 2025, those with at least one marker word against those with none: the share of abstracts with at least one slip, compared inside the same journal and the same number of pairs (1, 2, 3 or more), pooled by Mantel and Haenszel with the Greenland and Robins interval. Prediction: the ratio and its whole interval lie between 0.75 and 1.33. The band is wide because the data allow no narrower one: see the power check.
+
+Verdicts, as in test 1: "for" when the whole interval is inside the band, "against" when it is wholly outside, otherwise "unclear". The guess goes forward only if both are "for". It is dropped if either is "against".
+
+The rules, all fixed now:
+
+- Data: PubMed's 2026 baseline bulk files n1020 to n1334, every record, read in the order 1216 to 1334, then 1020 to 1120, then the rest. Each file is checked against NCBI's md5. The year is the journal issue's publication year. `medicine/slips.py harvest`.
+- Pairs: `percents.py`, unchanged since test 1. Every pair is judged twice, by `percents.consistent` and in exact fractions by `fields.exact_ok`, and the run stops if they disagree.
+- Notation rule, new, built only from the 236 flags of test 1: a fraction written with a slash is left out when the character before it is <, >, ≤ or ≥, when the word before it is a label (grade, stage, day, titre, acuity and the rest of `LABELS`), when the token before it is 2 to 6 capitals and the denominator is 10 or less, or when it is a spoken fraction such as "nearly 1/3". It looks only at what comes before the fraction, never at whether the pair matches. On the test 1 flags it leaves out 23 of 236.
+- Marker words: the 76 style words in `medicine/markers.json`, namely those in Kobak and others' published list whose share of abstracts in 2024 was at least three times their mean share in 2021 and 2022, computed from their published counts. An abstract is marked when it has at least one.
+- Second method for T2b, sharing no code with the first: the plain pair-level rate ratio with a cluster-robust interval. If it contradicts the first, the verdict is "unclear".
+- Blind hand read: 20 flags from marked and 20 from unmarked abstracts, shuffled, read without knowing which is which. If the share that are not real fractions differs between the two by 4 or more of 20, T2b is "unclear".
+- Shown but not judged: the rate for each year from 2020 to 2025 beside the share of marked abstracts, the count by number of marker words, and trial abstracts alone.
+
+Power check, made before this was written and looking only at how many pairs there are, never at whether they match: one 2025 file gave 303 pairs in 25,850 abstracts, 38 of them in marked abstracts (27% of abstracts were marked); one 2021 file gave 408 pairs, 7 in marked abstracts (6% marked). So the whole era holds about 33,000 pairs and 4,000 in marked abstracts. That is enough for T2a. For T2b it can settle a large difference and nothing finer, which is why its band is wide, and why marked against unmarked in the earlier years is not a judged comparison: there are too few marked pairs.
+
+Weak points, stated now:
+
+- Marker words catch only some reworded abstracts, and some marked abstracts were written by hand. That blurs any real difference toward 1, which favours the guess in T2b. T2a does not have this problem.
+- The mix of who publishes changes from year to year, so a move in T2a need not be the tools.
+- An abstract with no count beside a percentage tells us nothing, and marked abstracts hold fewer pairs.
+- "For" on T2b means no large difference, not no difference.
+
+Result: not run yet.
 
 ## Before calling any of it new
 
-First pass, 2026-12-21, two web searches. Not yet a real search.
+Second pass, 2026-12-21, after test 1. This is the one that mattered, and it should have come first.
+
+- **The check itself is published.** Georgescu and Wren, "Algorithmic identification of discrepancies between published ratios and their reported confidence intervals and P-values", Bioinformatics 2018 (PMID 29309530, https://pmc.ncbi.nlm.nih.gov/articles/PMC5946902): percent and ratio pairs pulled from MEDLINE abstracts, 2.7% discrepant, smaller discrepancies commoner than large ones, fewer in journals with a higher impact factor and with more authors. Abstract read in full through Europe PMC; the paper itself not yet. Test 1 is therefore a reproduction of a known rate, and its guess, that the rate belongs to the kind of calculation, is close to their framing.
+- Language-model wording in abstracts is measured: Kobak, Gonzalez-Marquez, Horvat and Lause, Science Advances 2025 (https://www.science.org/doi/full/10.1126/sciadv.adt3813), at least 13.5% of 2024 abstracts, from excess style words. Their word list and counts are public and are what `medicine/markers.json` is built from.
+- Three searches found no study of whether arithmetic slips differ in abstracts reworded by a language model, and none giving the slip rate by year after 2017. Three searches finding nothing is still not proof.
+
+First pass, 2026-12-21, two web searches, before test 1. It missed the paper above because it searched for the idea and not for the method's own words ("percent ratio pairs").
 
 - Typing error rates are measured. Garza and others pooled 93 clinical research papers: 0.29% of fields wrong with single data entry (95% interval 0.24 to 0.35), 0.14% with double entry, 0.74% with optical scanning, 6.57% when abstracted from medical records (https://pmc.ncbi.nlm.nih.gov/articles/PMC10775420/, figures read from the search summary of the preprint, to be checked against the paper). A derived number rests on two or three typed ones, so the baseline median of 0.57% is about what plain typing would give. That is a fit after the fact.
 - Sameness across fields has a precedent for one check. statcheck finds about one article in eight with a P value on the wrong side of 0.05 in psychology (Nuijten and others, https://link.springer.com/article/10.3758/s13428-015-0664-2), and a 2000 to 2023 study of thirteen experimental linguistics journals reports 12%, "comparable across journals" and stable over years (https://journalpub.escholarship.org/glossapsycholinguistics/article/47896/galley/40035/download). Neither compares distant fields.
