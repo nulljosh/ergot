@@ -25,6 +25,7 @@ GLYPHS = {
     'statistics': '<path d="M4 40h40"/><path d="M5 39c8 0 10-30 19-30s11 30 19 30"/><path d="M24 9v31" stroke-dasharray="2 4"/>',  # the bell curve and its mean
     'astronomy': '<g transform="rotate(-20 24 24)"><ellipse cx="24" cy="24" rx="20" ry="9"/><circle cx="6" cy="24" r="3" fill="currentColor"/><circle cx="44" cy="24" r="2.5" fill="currentColor"/></g>',  # a star at one focus, a planet on the orbit
     'earth': '<path d="M4 24h10l3-13 3 24 3-17 3 11 3-5h14"/>',  # a seismogram trace
+    'philosophy': '<circle cx="18" cy="19" r="11"/><circle cx="30" cy="19" r="11"/><circle cx="24" cy="30" r="11"/>',  # three groups, overlapping: the diagram that decides a syllogism
     'ai': '<path d="M10 12 24 24 10 36M38 12 24 24 38 36M10 12v24M38 12v24"/><circle cx="10" cy="12" r="3" fill="currentColor"/><circle cx="10" cy="36" r="3" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="38" cy="12" r="3" fill="currentColor"/><circle cx="38" cy="36" r="3" fill="currentColor"/>',  # a small network
     'information': '<rect x="8" y="14" width="22" height="22"/><rect x="18" y="8" width="22" height="22"/><path d="M8 14 18 8M30 14 40 8M8 36 18 30M30 36 40 30"/><circle cx="8" cy="36" r="3" fill="currentColor"/><circle cx="40" cy="8" r="3" fill="currentColor"/>',  # two codewords at opposite corners of a cube
 }
@@ -179,7 +180,7 @@ DIAGRAMS = [
     ('docs/architecture.svg', 'math', 'Show your work',
      [('Every lane', ['Precise claim', 'Reproduce a|published result', 'Second, independent|check', 'Ledger row with|its claim level']),
       ('Out to people', ['ledger/|one row a result', 'Lane README|and roadmap', './deploy.sh|tests every lane', 'ergot.jaybulb.com'])],
-     'Claim, reproduction, independent check and ledger row, then README, deploy and site, over eleven lanes', True),
+     'Claim, reproduction, independent check and ledger row, then README, deploy and site, over every lane', True),
     ('cs/architecture.svg', 'cs', 'Busy Beaver',
      [('Deciding', ['busy.py grows|only reached rules', 'Deciders: cycles,|shifts, n-grams', 'FAR certificates|for the rest', 'Lean 4 kernel|checks each leaf']),
       ('Counting halters', ['halters.c|weighted tree walk', 'Step cap set|to the proved BB', 'Long halters|rerun alone', 'Counts, step sums,|runtime spectrum']),
@@ -252,7 +253,7 @@ def sheet():
         x += s + 16
     out.append(cap(40, 1004, 'Lane glyphs'))
     for i, name in enumerate(GLYPHS):
-        x = 40 + i * 80.6
+        x = 40 + i * (960 - 80 - 74) / (len(GLYPHS) - 1)
         out += [rect(x, 1020, 74, 96, SURFACE, 10), glyph(name, x + 19, 1034, 36, TEXT, 2.5), text(x + 37, 1100, {'information': 'info', 'statistics': 'stats', 'astronomy': 'astro', 'chemistry': 'chem'}.get(name, name), 11, SUB, 500, 'middle')]
     out.append('</svg>')
     open(os.path.join(ROOT, 'brand/sheet.svg'), 'w').write(''.join(out) + '\n')

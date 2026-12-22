@@ -2,7 +2,7 @@
 
 # Ergot
 
-**Every claim, checked.** A small open lab that asks exact questions across eleven fields, computes the answers, then checks them a second way.
+**Every claim, checked.** A small open lab that asks exact questions across twelve fields, computes the answers, then checks them a second way.
 
 [Website](https://ergot.jaybulb.com) · [Ledger](https://ergot.jaybulb.com/ledger/) · [Proofs](https://ergot.jaybulb.com/proofs/) · [Mac app](https://github.com/nulljosh/ergot/releases/latest)
 
@@ -40,6 +40,7 @@
 | [Earth](earth) | How often earthquakes of each size happen |
 | [Information](information) | The largest binary codes, by exhaustive search |
 | [Statistics](statistics) | The birthday problem and coupon collector, as exact fractions |
+| [Philosophy](philosophy) | All 256 classical syllogisms, decided by trying every world |
 | [AI](ai) | Published benchmark scores recounted from their own files |
 
 ## Run it

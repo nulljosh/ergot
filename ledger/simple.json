@@ -554,5 +554,9 @@
  "2026-10-26-medicine-16": {
   "len": 451,
   "text": "Studies often give a percent for each of two groups, and a number comparing them. The lab checked whether these fit together in 747 summaries. In 17 they were far apart, and the lab read every one. Three were clear mistakes. Seven had a good reason, six could not be settled, and one was the computer misreading it."
+ },
+ "2026-12-21-philosophy-1": {
+  "len": 453,
+  "text": "A syllogism is a tiny argument with two starting lines and one ending line. An old example says all men are mortal, and Socrates is a man, so Socrates is mortal. There are 256 shapes of this kind of argument. The lab tried every shape against every kind of world there could be. Only 15 shapes always work. Nine more work only when every group has someone in it. A second program used the old rule book and got the same answer. Logic books have listed these same shapes for hundreds of years, so this is known work, done again."
  }
 }

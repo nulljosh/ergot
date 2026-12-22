@@ -46,13 +46,13 @@ enum Theme {
     static func glyph(_ lane: String) -> String {
         ["cs": "cpu", "medicine": "stethoscope", "astronomy": "moon.stars", "math": "function", "physics": "atom",
          "chemistry": "testtube.2", "biology": "leaf", "statistics": "chart.bar", "earth": "globe.americas",
-         "information": "antenna.radiowaves.left.and.right", "ai": "brain"][lane] ?? "circle"
+         "information": "antenna.radiowaves.left.and.right", "ai": "brain", "philosophy": "text.bubble"][lane] ?? "circle"
     }
 
     static func laneName(_ lane: String) -> String {
         ["cs": "Computer science", "medicine": "Medicine", "astronomy": "Astronomy", "math": "Math", "physics": "Physics",
          "chemistry": "Chemistry", "biology": "Biology", "statistics": "Statistics", "earth": "Earth science",
-         "information": "Information", "ai": "AI"][lane] ?? lane.capitalized
+         "information": "Information", "ai": "AI", "philosophy": "Philosophy"][lane] ?? lane.capitalized
     }
 
     static func color(_ s: Status) -> Color {
