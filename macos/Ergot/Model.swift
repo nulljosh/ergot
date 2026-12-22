@@ -19,6 +19,26 @@ struct Discovery: Decodable, Identifiable, Hashable {
 
 struct Catalog: Decodable { let discoveries: [Discovery] }
 
+/// One row of ../ledger/fields.json: a Fieldbook field, the one question Ergot asks of it, and what it is checked against.
+/// `lane` is the folder that has started the study; nil means the question is set and the study is not started.
+struct Field: Decodable, Identifiable, Hashable {
+    let domain, name: String
+    let lane: String?
+    let question, source: String
+    var id: String { name }
+
+    init(from decoder: Decoder) throws {  // each field is a row of five values, not an object
+        var row = try decoder.unkeyedContainer()
+        domain = try row.decode(String.self)
+        name = try row.decode(String.self)
+        if try row.decodeNil() { lane = nil } else { lane = try row.decode(String.self) }
+        question = try row.decode(String.self)
+        source = try row.decode(String.self)
+    }
+}
+
+struct Fieldbook: Decodable { let fields: [Field] }
+
 /// One row of ../ledger/ledger.json, itself generated from every ledger*.md: everything the lab has found, newest first.
 struct Finding: Decodable, Identifiable, Hashable {
     let id, date, lane, title, claim, level, kind, check, literature, status, file: String
@@ -190,6 +210,7 @@ enum Check {
 @MainActor
 final class Store: ObservableObject {
     @Published var discoveries: [Discovery] = []
+    @Published var fields: [Field] = []
     @Published var findings: [Finding] = []
     @Published var status: [String: Status] = [:]   // keyed by "discovery id/watch index"
     @Published var checked: Date?
@@ -213,6 +234,10 @@ final class Store: ObservableObject {
         if let url = Bundle.main.url(forResource: "ledger", withExtension: "json"),
            let data = try? Data(contentsOf: url), let l = try? JSONDecoder().decode(Ledger.self, from: data) {
             self.findings = l.rows; proofs = l.proofs ?? []
+        }
+        if let url = Bundle.main.url(forResource: "fields", withExtension: "json"),
+           let data = try? Data(contentsOf: url), let b = try? JSONDecoder().decode(Fieldbook.self, from: data) {
+            fields = b.fields
         }
     }
 

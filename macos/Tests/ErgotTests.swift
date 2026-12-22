@@ -44,6 +44,18 @@ final class ErgotTests: XCTestCase {
     }
 
     // The app's own path to the explain service, run only when asked: TEST_RUNNER_LIVE=1 TEST_RUNNER_LEDGER=<ledger.json>
+    // The Fieldbook list the app bundles: 92 fields, each once, with its question and source; a started field names its lane.
+    func testFieldbook() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../ledger/fields.json")
+        let fields = try JSONDecoder().decode(Fieldbook.self, from: Data(contentsOf: url)).fields
+        XCTAssertEqual(fields.count, 92)
+        XCTAssertEqual(Set(fields.map(\.name)).count, 92, "names are unique")
+        XCTAssertTrue(fields.allSatisfy { $0.question.hasSuffix("?") && !$0.source.isEmpty })
+        XCTAssertEqual(fields.first?.domain, "Physics")
+        XCTAssertEqual(fields.first { $0.name == "Nuclear physics" }?.lane, "physics")
+        XCTAssertNil(fields.first { $0.name == "Algebra" }?.lane)
+    }
+
     @MainActor func testLiveExplain() async throws {
         let env = ProcessInfo.processInfo.environment
         guard env["LIVE"] != nil else { throw XCTSkip("set TEST_RUNNER_LIVE") }

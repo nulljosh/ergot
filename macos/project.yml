@@ -25,6 +25,8 @@ targets:
         buildPhase: resources
       - path: ../ledger/ledger.json
         buildPhase: resources
+      - path: ../ledger/fields.json
+        buildPhase: resources
       - path: ../biology/landing/results.json
         buildPhase: resources
       - path: ../biology/landing/study.json
@@ -54,6 +56,8 @@ targets:
       - path: ../ledger/discoveries.json
         buildPhase: resources
       - path: ../ledger/ledger.json
+        buildPhase: resources
+      - path: ../ledger/fields.json
         buildPhase: resources
       - path: ../biology/landing/results.json
         buildPhase: resources

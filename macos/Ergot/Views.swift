@@ -111,7 +111,7 @@ extension Color {
 
 /// What the middle column lists.
 enum Scope: Hashable {
-    case all, reported, oeis, proved, candidates, lab, lane(String)
+    case all, reported, oeis, proved, candidates, lab, fields, lane(String)
 
     var title: String {
         switch self {
@@ -121,6 +121,7 @@ enum Scope: Hashable {
         case .proved: return "Proofs"
         case .candidates: return "Candidates"
         case .lab: return "Try it"
+        case .fields: return "Fieldbook"
         case let .lane(l): return Theme.laneName(l)
         }
     }
@@ -128,7 +129,7 @@ enum Scope: Hashable {
     func holds(_ f: Finding) -> Bool {
         switch self {
         case .all, .reported, .oeis: return true
-        case .lab: return false
+        case .lab, .fields: return false
         case .proved: return f.kind == "machine-checked" || f.kind == "written"
         case .candidates: return f.kind == "candidate"
         case let .lane(l): return f.lane == l
@@ -225,7 +226,7 @@ struct ContentView: View {
 
     func listColumn(menu: Bool) -> some View {
         VStack(spacing: 0) {
-            ListHeader(title: scope.title, note: note, scope: menu ? $scope : nil, newest: [.reported, .oeis, .lab].contains(scope) ? nil : $newest, query: $query, prompt: scope == .oeis ? "Search all of OEIS" : "Search")
+            ListHeader(title: scope.title, note: note, scope: menu ? $scope : nil, newest: [.reported, .oeis, .lab, .fields].contains(scope) ? nil : $newest, query: $query, prompt: scope == .oeis ? "Search all of OEIS" : "Search")
             rows
         }
         .onChange(of: query) { q in if scope == .oeis { picked = nil; finder.look(q) } }
@@ -236,6 +237,7 @@ struct ContentView: View {
 
     var note: String {
         if scope == .lab { return "\(labs.count)" }
+        if scope == .fields { return "\(fields.count)" }
         if scope == .proved { return "\(proofs.count + findings.count)" }
         guard scope == .reported || scope == .oeis else { return "\(findings.count)" }
         return store.checked.map { "Checked \($0.formatted(date: .omitted, time: .shortened))" } ?? "Checking"
@@ -263,6 +265,8 @@ struct ContentView: View {
                     oeisRows
                 } else if scope == .lab {
                     labRows
+                } else if scope == .fields {
+                    fieldRows
                 } else {
                     if scope == .proved { proofRows }
                     let days = days, current = currentFinding?.id
@@ -295,6 +299,8 @@ struct ContentView: View {
                     oeisRows
                 } else if scope == .lab {
                     labRows
+                } else if scope == .fields {
+                    fieldRows
                 } else {
                     if scope == .proved { proofRows }
                     ForEach(findings) { f in
@@ -318,6 +324,7 @@ struct ContentView: View {
         case .reported: return reports.count
         case .oeis: return 1
         case .lab: return labs.count
+        case .fields: return fields.count
         case .proved: return proofs.count + findings.count
         default: return findings.count
         }
@@ -325,6 +332,9 @@ struct ContentView: View {
 
     func has(_ parts: [String]) -> Bool { query.isEmpty || parts.contains { $0.localizedCaseInsensitiveContains(query) } }
     var labs: [Lab] { Lab.allCases.filter { has([$0.title, $0.note]) } }
+    var fields: [Field] { scope == .fields ? store.fields.filter { has([$0.name, $0.domain, $0.question, $0.source]) } : [] }
+    var field: Field? { fields.first { $0.id == picked } ?? fields.first }
+    var fieldDomains: [String] { fields.reduce(into: [String]()) { if !$0.contains($1.domain) { $0.append($1.domain) } } }
     var proofs: [Proof] { scope == .proved ? store.proofs.filter { has([$0.title, $0.text, $0.level]) } : [] }
     var lab: Lab? { labs.first { $0.id == picked } ?? labs.first }
     var proof: Proof? { scope == .proved ? proofs.first { $0.id == picked } ?? (picked == nil || !findings.contains { $0.id == picked } ? proofs.first : nil) : nil }
@@ -336,6 +346,17 @@ struct ContentView: View {
     @ViewBuilder var labRows: some View {
         ForEach(labs) { l in
             Row(title: l.title, note: l.note, color: l.open ? Theme.orange : Theme.link, on: l == lab).tag(l.id).press { picked = l.id; reading = true }
+        }
+    }
+
+    /// Each Fieldbook domain under its heading; the dot is filled once a lane has started the field.
+    @ViewBuilder var fieldRows: some View {
+        ForEach(fieldDomains, id: \.self) { dom in
+            heading(dom, top: dom == fieldDomains.first ? 0 : 20)
+            ForEach(fields.filter { $0.domain == dom }) { f in
+                Row(title: f.question, note: f.name, color: f.lane == nil ? Theme.sub : Theme.link, on: f.id == field?.id)
+                    .tag(f.id).press { picked = f.id; reading = true }
+            }
         }
     }
 
@@ -388,6 +409,8 @@ struct ContentView: View {
         Group {
             if scope == .lab {
                 if let lab { LabDetail(lab: lab, gene: store.gene).id(lab.id) } else { Spacer() }
+            } else if scope == .fields {
+                if let field { FieldDetail(f: field).id(field.id) } else { Spacer() }
             } else if let p = proof {
                 ProofDetail(p: p).id(p.id)
             } else if scope == .oeis, let s = sequence {
@@ -414,7 +437,7 @@ struct ContentView: View {
 }
 
 extension Scope {
-    static let library: [Scope] = [.all, .reported, .oeis, .proved, .candidates, .lab]
+    static let library: [Scope] = [.all, .reported, .oeis, .proved, .candidates, .lab, .fields]
     var icon: String {
         switch self {
         case .all: return "tray.full"
@@ -423,6 +446,7 @@ extension Scope {
         case .proved: return "checkmark.seal"
         case .candidates: return "sparkles"
         case .lab: return "slider.horizontal.3"
+        case .fields: return "square.grid.3x3"
         case let .lane(l): return Theme.glyph(l)
         }
     }
@@ -880,6 +904,23 @@ struct FindingDetail: View {
                     .frame(minHeight: hit(0)).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+        }
+    }
+}
+
+/// One Fieldbook field: its question, what it is checked against, and whether a lane has started it.
+struct FieldDetail: View {
+    let f: Field
+    var body: some View {
+        DetailFrame {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("\(f.domain) \u{00B7} \(f.name)").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                Text(f.question).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).lineSpacing(2).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            }
+            Card(title: "Checked against") {
+                Text(f.source).font(.body).padding(16).frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled)
+            }
+            Prose(f.lane.map { "The first result is in \(Theme.laneName($0))." } ?? "The question is set. The study has not started.", quiet: true)
         }
     }
 }
