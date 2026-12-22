@@ -128,3 +128,7 @@ Compared against Brilliant, Perplexity, Wolfram|Alpha, Papers by ReadCube, NASA,
 ## Ingested 2026-12-17
 - [ ] (Note "Ergot") Ship to the App Store?
 - [x] (Note "Ergot") Make it easier to message users etc., and mark messages as read, addressed etc. In the app's OEIS comments: "Message" on each person's comment, and "Mark read" and "Mark addressed" on each thread (kept on the device).
+
+## Ingested 2026-12-22
+- [ ] (Note "Ergot") Loop on breakthrough theories?
+- [ ] (Note "Ergot") Screenshot only: a Reddit post about asking Opus 5.6 to "prove the Collatz Conjecture". It gave Terras (1976), almost every n eventually drops below itself, and Tao (2019), almost all orbits reach almost bounded values, then said density 1 is not "all", and switched to Opus 5.5 when pushed. Question: a Collatz lane, or just kept as a joke? notes/attachments/2026-12-22/24559-1.heic
