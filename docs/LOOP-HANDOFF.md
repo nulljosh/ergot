@@ -4,7 +4,7 @@
 
 Joshua's loop toward 3.0: Fieldbook's 92 fields, one question each (`ledger/fields.json`), and one guess tested across them (`docs/research/THEORY.md`). The 3.0 list is in `roadmap.md` under "Toward 3.0".
 
-First, until its ten fields are in: test 1 of THEORY.md. `python3 medicine/fields.py fetch <slug> <scratchpad dir>` (about 5 minutes a field, niced, one at a time), then `measure`, then read 20 seeded flags by hand, add the ledger row, set the field's lane and question in `fields.json`, and update the scoreboard. Never change `percents.py`, the band or the order mid-test.
+First, until its ten fields are in: test 1 of THEORY.md. `python3 medicine/fields.py fetch <slug> <scratchpad dir>` (about 5 minutes a field, niced, one at a time), then `measure`, then read 20 seeded flags by hand, add the ledger row, set the field's lane and question in `fields.json`, and update the scoreboard. Never change `percents.py`, the band or the order mid-test. After adding to `ledger/simple.json`, run `node --test scripts/tests/worker.test.mjs`: `deploy.sh` does not, and sentences must stay under 20 words.
 
 After that, each tick: take one unstarted field from `ledger/fields.json`, write the rules and the prediction in the new lane's README before fetching, run the study under the tick protocol below, add the ledger row, set the field's lane in `fields.json`, run `scripts/fields-page.py`, update THEORY.md's scoreboard, push, wait for green, `./deploy.sh`. "Breakthrough" keeps the discovery gate below; the guess is not one until it has predeclared tests and a literature search behind it.
 
