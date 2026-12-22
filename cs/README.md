@@ -32,3 +32,5 @@ BB(5) = 47,176,870 was proved in 2024 by the bbchallenge collaboration with a Co
 The Lean side is in [docs/LEAN.md](docs/LEAN.md): every 2- and 3-state leaf, BB(2), BB(3) and BB(2,3) proved in full by the kernel.
 
 What the same tree says about integer sequences, including the Placid Platypus work, is in [docs/SEQUENCES.md](docs/SEQUENCES.md).
+
+Ciphers: `python3 sboxes.py` checks the small swap tables inside AES and DES against the rules their designers printed, by a direct count and by a Walsh transform. All nine tables keep the rules checked. Rule S-8 was not checked, and none of this says how strong the full ciphers are.

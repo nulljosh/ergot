@@ -562,5 +562,13 @@
  "2026-12-21-medicine-1": {
   "len": 550,
   "text": "Papers often print a count and a percentage side by side, like 21 of 29, then 72 in 100. We checked whether the two agree in about 90,000 research summaries. They were about the heart, the lungs and the gut. Around 3 or 4 times in 100 the two do not agree. We had guessed ahead of time where the answer would land. Our guess was between about 1 and 5 in 100 in every field. That is because slips like this come from typing, not from the science. Two fields landed inside that range. One was too close to the edge to call. Seven more fields to go."
+ },
+ "2026-12-21-cs-1": {
+  "len": 469,
+  "text": "Your bank and your phone scramble messages with a standard recipe called AES. An older one is called DES. Inside each is a small table that swaps one number for another. If the table had a pattern, a spy could use it. So the designers set rules for a good table. We tried every input to see if the tables keep those rules. All nine tables did, except for one DES rule we could not read in the old scan. A second method gave the same numbers. This was already known. It does not prove the whole recipe is safe."
+ },
+ "2026-12-21-math-1": {
+  "len": 380,
+  "text": "Draw a shape with straight sides, then cut it into triangles by joining its corners. A square can be cut 2 ways, and a shape with five sides can be cut 5 ways. With 13 sides there are 58,786 ways. The lab listed every one. A second program started with one cutting. It moved one line at a time until nothing new turned up. Both lists were the same. The counts match numbers known for a very long time. So this is a warm-up, not a discovery."
  }
 }

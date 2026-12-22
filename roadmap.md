@@ -16,7 +16,7 @@
 3.0 is "every field": Ergot covers Fieldbook's 92 fields, not 11 lanes. It ships when all of these hold.
 
 - [x] A question for every Fieldbook field (`ledger/fields.json`, on the landing as the field atlas). 2026-12-21.
-- [ ] 30 fields with a first result (22 on 2026-12-21: philosophy added). Take the unstarted field whose data is easiest to fetch; its first study reproduces something published.
+- [x] 30 fields with a first result. Done 2026-12-21 with cryptography (`cs/sboxes.py`) and geometry (`math/triangulations.py`).
 - [x] The same-mistake guess (`docs/research/THEORY.md`, version 2): test 1 run on its first ten fields (`medicine/fields.py`), then the literature search. Version 1 was dropped the day it was written because it could not lose. Done 2026-12-21: 4 for, 0 against, 2 unclear, 4 no test; inconclusive. The base rate turned out to be published (Georgescu and Wren 2018).
 - [ ] Test 2 of the guess, tagged `predeclared/test-2`: does the slip rate move with the year or with AI wording? Rules in THEORY.md, code in `medicine/slips.py`.
 - [ ] One claims ledger for the landing pages (step 6 below, PR #59).

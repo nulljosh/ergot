@@ -58,7 +58,7 @@
 
 ["Mathematics", "Arithmetic and number theory", "math", "Does Robin's inequality, which stands or falls with the Riemann hypothesis, hold as far as we can check?", "OEIS A067698"],
 ["Mathematics", "Algebra", null, "How many groups are there of each small size, counted from scratch?", "OEIS A000001"],
-["Mathematics", "Geometry and trigonometry", null, "How many ways can a polygon be cut into triangles, by listing them all?", "OEIS A000108"],
+["Mathematics", "Geometry and trigonometry", "math", "How many ways can a polygon be cut into triangles, by listing them all?", "OEIS A000108"],
 ["Mathematics", "Calculus", "math", "Where are the first 10,000 zeros of the zeta function, with an error bound on each?", "Odlyzko's tables"],
 ["Mathematics", "Linear algebra", "physics", "Why does a determinant from work on Fermat's Last Theorem count magnets?", "OEIS A048954"],
 ["Mathematics", "Probability", "statistics", "How many people until three share a birthday, as an exact fraction?", "OEIS A014088"],
@@ -74,7 +74,7 @@
 ["Computing", "Information theory", "information", "How many code words fit while every pair stays apart?", "Brouwer's tables"],
 ["Computing", "Artificial intelligence", "ai", "Do the leaderboard's own files support the scores on it?", "SWE-bench"],
 ["Computing", "Algorithms and complexity", "cs", "What is the fewest comparisons that sorts a short list?", "Published sorting networks"],
-["Computing", "Cryptography", null, "Do the standard ciphers' small building blocks have the strength the standard claims?", "NIST FIPS 197"],
+["Computing", "Cryptography", "cs", "Do the small tables inside the standard ciphers keep the rules their designers set?", "NIST FIPS 197 and 46-3"],
 ["Computing", "Computer networking", null, "Do two public views of the internet's routes agree?", "RouteViews and RIPE RIS"],
 ["Computing", "Databases", null, "How many orders can two transactions run in and still be safe, by listing them?", "Published counts"],
 ["Computing", "Software engineering", null, "How often does a package's version number break the promise it makes?", "PyPI and npm"],
