@@ -263,11 +263,17 @@ def analyse(folder):
     table = []
     for year in sorted(y for y in by_year if 2019 <= y <= 2026):
         p, v, k, n = rate(by_year[year])
+        tp, tv, tk, tn = rate([r for r in by_year[year] if r['trial']])
         table.append({'year': year, 'abstracts': years[year][0], 'marked_share': round(years[year][1] / max(1, years[year][0]), 4),
-                      'pairs': n, 'flagged': k, 'rate': round(p, 5), 'se': round(math.sqrt(v), 5)})
+                      'pairs': n, 'flagged': k, 'rate': round(p, 5), 'se': round(math.sqrt(v), 5),
+                      'trials': {'pairs': tn, 'flagged': tk, 'rate': round(tp, 5), 'se': round(math.sqrt(tv), 5)}})
+    by_words = defaultdict(list)    # era abstracts by number of marker words; shown, not judged
+    for record in era:
+        by_words[len(record['marks'])].append(record)
+    words = {str(count): dict(zip(('flagged', 'pairs'), rate(group)[2:])) for count, group in sorted(by_words.items())}
     dropped = sum(1 for r in records for p in r['pairs'] if p[4])
     return {'files': len(list(Path(folder).glob('[0-9]*.jsonl'))), 'abstracts_with_pairs': len(records), 'pairs_dropped_as_notation': dropped,
-            'years': table, 'T2a_time': dict(time_ratio or {}, verdict=a), 'T2b_marked_against_unmarked': b, 'T2c_marked_against_before': c,
+            'years': table, 'marker_words': words, 'T2a_time': dict(time_ratio or {}, verdict=a), 'T2b_marked_against_unmarked': b, 'T2c_marked_against_before': c,
             'guess': 'goes forward' if set(verdicts) == {'for'} else 'dropped' if 'against' in verdicts else 'stays a guess'}
 
 

@@ -100,12 +100,16 @@ class SlipTests(unittest.TestCase):
         self.assertLess(slips.ratio(exposed, plain)['ratio'], 0.5)     # the plain ratio is fooled by the journals
         self.assertEqual(slips.two_ways(exposed, plain)['verdict'], 'unclear')
         before = [abstract(i, 2021, 'A' if i % 2 else 'B', i % 20 < 5, False) for i in range(5000, 7000)]
+        exposed[0]['trial'] = True
         with tempfile.TemporaryDirectory() as folder:
             lines = [{'file': 1, 'years': {'2021': [2000, 0], '2025': [2000, 1000]}}] + exposed + plain + before
             (Path(folder) / '0001.jsonl').write_text('\n'.join(json.dumps(l) for l in lines) + '\n')
             result = slips.analyse(folder)
         self.assertEqual({k for k in result if k.startswith('T2')}, {'T2a_time', 'T2b_marked_against_unmarked', 'T2c_marked_against_before'})
         self.assertIn(result['guess'], ('goes forward', 'dropped', 'stays a guess'))
+        self.assertEqual(result['marker_words'], {'0': {'flagged': 370, 'pairs': 1000}, '1': {'flagged': 130, 'pairs': 1000}})
+        trials = result['years'][-1]['trials']                        # 2025: the one trial abstract, which slipped
+        self.assertEqual((trials['flagged'], trials['pairs']), (1, 1))
 
     def test_verdict(self):
         self.assertEqual(slips.verdict([0.95, 1.08], slips.TIME_BAND), 'for')
