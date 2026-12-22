@@ -19,7 +19,7 @@
 - [x] 30 fields with a first result. Done 2026-12-21 with cryptography (`cs/sboxes.py`) and geometry (`math/triangulations.py`).
 - [x] The same-mistake guess (`docs/research/THEORY.md`, version 2): test 1 run on its first ten fields (`medicine/fields.py`), then the literature search. Version 1 was dropped the day it was written because it could not lose. Done 2026-12-21: 4 for, 0 against, 2 unclear, 4 no test; inconclusive. The base rate turned out to be published (Georgescu and Wren 2018).
 - [ ] Test 2 of the guess, tagged `predeclared/test-2`: does the slip rate move with the year or with AI wording? Rules in THEORY.md, code in `medicine/slips.py`.
-- [ ] One claims ledger for the landing pages (step 6 below, PR #59).
+- [x] One claims ledger for the landing pages (step 6 below).
 - [ ] The Mac app lists the 92 fields and their questions.
 - [ ] A second prover beside Lean: Plank contracts checked by `plank prove` (Z3), for claims about whole numbers and true or false. First use 2026-12-21: the 256 syllogisms (`philosophy/solver.py`). It runs in CI too. Next: the percentage rounding rule and a Collatz step bound.
 
@@ -32,7 +32,7 @@
 - [ ] **Biology:** the held-out set has only four negatives. Declare, before fetching, a second source of benign labels (common HBB variants by population frequency, cited threshold) and score v0 on it.
 - [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split.
 - [ ] **Biology:** add a second public gene, but only with expected cases someone else specified.
-- [ ] **Both:** one claims ledger. A small `claims.json` per lab: claim, exact domain, bound, level (observed, written, machine-checked, literature), source. The landing pages render from it, so no page can state more than the ledger holds.
+- [x] **Both:** one claims ledger. A small `claims.json` per lab: claim, exact domain, bound, level (observed, written, machine-checked, literature), source. The landing pages render from it, so no page can state more than the ledger holds.
 - [x] **Both:** link each study to its Fieldbook entry. Done 2026-12-21 for all 92 fields: the landing's field atlas links each one.
 
 ## Later
