@@ -1,10 +1,23 @@
 # Ergot loop handoff (2026-12-07, small hours)
 
-## Every-field loop (2026-12-21, running)
+## Every-field loop (2026-12-21, paused for a restart of the iMac)
 
 Joshua's loop toward 3.0 and toward a theory that survives: Fieldbook's 92 fields, one question each (`ledger/fields.json`), and one guess at a time in `docs/research/THEORY.md`. On 2026-12-21 he said to keep going until there is a breakthrough and to strengthen the loop. The 3.0 list is in `roadmap.md` under "Toward 3.0".
 
-Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclear, 4 too small), and a later search showed its base rate was published in 2018. Test 2 is written down and tagged `predeclared/test-2` (amended the same night, before any outcome, as `predeclared/test-2-amended`); its harvest runs with `python3 medicine/slips.py harvest <scratch>/slips 1216 1334`, then `1020 1120`, then `1121 1215` (about 40 seconds a file, niced, resumable, one job at a time). When all three are in: `power`, then `analyse`, then `blind` and the hand read, then the ledger row.
+Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclear, 4 too small), and a later search showed its base rate was published in 2018. Test 2 is written down and tagged `predeclared/test-2` (amended the same night, before any outcome, as `predeclared/test-2-amended`); its harvest was stopped cleanly for the restart, with 219 of 315 files done and no outcome read.
+
+**Pick up here, in order.**
+
+1. Finish the harvest (about 35 seconds a file, 96 left, resumable, one background job, nothing heavy beside it). The files were moved to `~/.cache/ergot/slips`, which survives a restart; the old scratchpad copy does not.
+
+   ```sh
+   cd ~/Documents/Josh/Code/ergot/medicine; D=~/.cache/ergot/slips
+   for r in "1216 1334" "1020 1120" "1121 1215"; do nice -n 20 python3 slips.py harvest $D ${=r}; done; python3 slips.py power $D
+   ```
+
+2. `python3 slips.py analyse $D`, then `python3 slips.py blind $D <keyfile>` and the hand read of 40 flags before opening the key. Verdict by the rule in THEORY.md.
+3. Write it up: ledger row, `ledger/simple.json`, the result line in THEORY.md, the landing's `#idea` paragraph. Then `sh scripts/check.sh`, push, green CI.
+4. `./deploy.sh` (about 7 minutes). The live site is behind `main`: it still says 28 of 92 fields and lacks the new `#idea` sentence. Everything up to 4a7e18f is pushed and green.
 
 **The theory cycle.** Every guess goes through these in order. Each step exists because skipping it cost a tick.
 
@@ -17,14 +30,15 @@ Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclea
 7. Give the verdict by the rule, including "inconclusive". Write what was seen after the fact as a guess for the next test, never as a result.
 8. `scripts/check.sh`, then push, wait for green, `./deploy.sh`, and check the live page says what the ledger says.
 
-Between tests, one tick each: start an unstarted field from `ledger/fields.json` (30 with a first result is on the 3.0 list; 28 on 2026-12-21), with its rules written in the lane README before fetching.
+Between tests, one tick each: start an unstarted field from `ledger/fields.json` (30 of 92 have a first result, which meets the 3.0 list), with its rules written in the lane README before fetching.
 
 **Queue, best first.**
 
-1. Test 2 (running).
+1. Test 2 (harvest part done, see above).
 2. If T2b comes back unclear for lack of pairs: the same comparison on full texts from the PMC open access set, where tables hold many more count and percentage pairs.
 3. The trial against non-trial gap seen after test 1 (3.62% against 2.52%), tested inside the same journals so impact factor cannot explain it.
-4. Plank as a second prover on more claims, and plank and z3 in CI.
+4. Plank as a second prover on more claims (it runs in CI since 2026-12-21): the percentage rounding rule, then a Collatz step bound. Rattle is untried.
+5. The rest of the 3.0 list: the claims ledger (PR #59), and the Mac app listing all 92 fields.
 
 **Needs Joshua.** The lab's strongest candidate is still the link between the triangular magnet count and Wendt's determinant. It waits on two paywalled papers (Blakeley and Millane 2006 is one) that someone with library access has to read. Three OEIS slots are free and need his sign-in.
 
