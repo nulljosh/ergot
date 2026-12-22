@@ -117,9 +117,15 @@ def measure(abstracts):
 
 
 def _get(url, body=None):
-    time.sleep(0.4)  # under 3 requests a second, NCBI's limit without a key
-    with urllib.request.urlopen(url, body, timeout=120) as response:
-        return response.read()
+    """One request, kept under NCBI's 3 a second without a key. A busy server gets three more tries, each slower."""
+    for wait in (0.4, 5, 20, 60):
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(url, body, timeout=120) as response:
+                return response.read()
+        except OSError as error:  # URLError, HTTPError and timeouts
+            last = error
+    raise last
 
 
 def fetch(slug, folder):

@@ -68,7 +68,11 @@ The first ten fields that give a test are the test. Their order is fixed: cardio
 
 Each pair is judged twice, by `percents.py` in floating point and by `fields.py` in exact fractions, and the run stops if they ever disagree. For each field, 20 flagged pairs picked by a seeded draw are read by hand, and the share that are clear mistakes is reported beside the mechanical rate.
 
+Amendment, made while the first download was running and before any count was read: pairs in one abstract are not independent (in the baseline, 387 flags sit in 283 abstracts), so a plain Wilson interval is too narrow. The interval is now Wilson on the pair count divided by a design effect, the ratio of the between-abstract variance of the rate to its binomial variance, never below 1. This widens every interval, so it makes both "for" and "against" harder to reach.
+
 Known weak points, stated now:
+
+- A paper can sit in two fields, so the ten fields are not fully independent.
 
 - All ten fields share one database and one language. Constancy inside PubMed says nothing yet about physics or law.
 - A factor of two is wide. If every field passes, the next step is a tighter band, not a celebration.
@@ -83,7 +87,13 @@ Sources outside PubMed where people type a number that could be computed: court 
 
 ## Before calling any of it new
 
-Not searched yet. Likely neighbours: statcheck (Nuijten and others, psychology), GRIM (Brown and Heathers), reviews of data-entry error rates in clinical research, and the statistical data editing literature. A real search comes before the word "candidate", as the discovery gate in `docs/LOOP-HANDOFF.md` requires.
+First pass, 2026-12-21, two web searches. Not yet a real search.
+
+- Typing error rates are measured. Garza and others pooled 93 clinical research papers: 0.29% of fields wrong with single data entry (95% interval 0.24 to 0.35), 0.14% with double entry, 0.74% with optical scanning, 6.57% when abstracted from medical records (https://pmc.ncbi.nlm.nih.gov/articles/PMC10775420/, figures read from the search summary of the preprint, to be checked against the paper). A derived number rests on two or three typed ones, so the baseline median of 0.57% is about what plain typing would give. That is a fit after the fact.
+- Sameness across fields has a precedent for one check. statcheck finds about one article in eight with a P value on the wrong side of 0.05 in psychology (Nuijten and others, https://link.springer.com/article/10.3758/s13428-015-0664-2), and a 2000 to 2023 study of thirteen experimental linguistics journals reports 12%, "comparable across journals" and stable over years (https://journalpub.escholarship.org/glossapsycholinguistics/article/47896/galley/40035/download). Neither compares distant fields.
+- The search found no study that runs a fraction-against-percentage check on abstracts across disciplines. One search finding nothing is not proof that nothing exists.
+
+Still to read: GRIM (Brown and Heathers), Garcia-Berthou and Alcaraz 2004 on Nature and BMJ, the statistical data editing literature, and anything on numeric consistency in abstracts.
 
 ## Fields
 
