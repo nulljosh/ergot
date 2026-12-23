@@ -86,9 +86,11 @@ class FilledExperimentRecordTests(unittest.TestCase):
         self.assertTrue(self.record['simulated_commands_only'])
         signoff = self.record['human_signoff']
         self.assertFalse(signoff['approved_to_run_physical_steps'])
-        self.assertTrue(signoff['reviewer'].strip())
+        self.assertIsNone(signoff['reviewer'])
         self.assertIsNone(signoff['qualified_lab_partner'])
+        self.assertIsNone(signoff['date'])
         self.assertIn('no physical experiment has been run', self.record['status'])
+        self.assertIn('sign-off pending', self.record['status'])
         for measurement in self.record['measurements']:
             self.assertIn('none', measurement['instrument'])
 

@@ -119,4 +119,6 @@ The second gene is insulin (INS, transcript NM_000207.3). Its data is not pinned
 
 `examples/experiment-record-hbb-study.json` is the same record filled in for a run that was actually carried out, the HBB mass and charge study in `examples/hbb-study.json`. It names three controls, including the synonymous c.21G>A negative control; gives each measurement a unit (residue count, daltons, elementary charge at pH 7); quotes the outcome that `examples/hypothesis.json` predeclared next to what the run observed; and lists provenance down to the SHA-256 of both input files. The measurements are computational, so the instrument is "none" and no lab partner is named.
 
+The filled record's human sign-off (reviewer and date) is left blank for the repository owner to complete; nothing in the repository signs it on the owner's behalf.
+
 Both records set simulated commands only and record no physical authorization. A physical step would need a qualified lab partner and a dated sign-off; no instrument code is included.

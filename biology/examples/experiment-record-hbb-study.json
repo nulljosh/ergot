@@ -1,6 +1,6 @@
 {
   "record_type": "human-reviewed experiment record",
-  "status": "filled in from a computational run that was carried out; no physical experiment has been run",
+  "status": "filled in from a computational run that was carried out; no physical experiment has been run; human sign-off pending",
   "study": "HBB sequence, mass, and charge comparison (examples/hbb-study.json)",
   "question": "Does the c.20A>T substitution change exactly one residue of the beta-globin chain, and do the mass and charge of the translated chain move by the predicted amounts?",
   "hypothesis_source": "Claude Haiku through the Claude CLI, recorded in examples/hypothesis.json and challenged by the skeptic pass in the same file. An AI proposal is not evidence; it only fixed what to look for before the run.",
@@ -58,10 +58,10 @@
   },
   "limits": "This record covers a computation, not a laboratory experiment. The numbers are sequence-derived estimates, so they say nothing about folding, oxygen binding, expression or disease risk. Two databases agreeing is a source cross-check, not independent experimental validation. The charge model ignores heme and post-translational changes, and only charge differences are meaningful. The hypothesis came from a model, and the clinical meaning of c.20A>T comes from the wider literature, not from this run.",
   "human_signoff": {
-    "reviewer": "nulljosh, repository owner, who holds the run output in this repository. Every number, date and fingerprint above was read back against examples/hbb-study.json and examples/hypothesis.json before this record was committed.",
+    "reviewer": null,
     "qualified_lab_partner": null,
     "approved_to_run_physical_steps": false,
-    "date": "2026-12-23"
+    "date": null
   },
   "simulated_commands_only": true
 }
