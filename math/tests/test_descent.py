@@ -1,5 +1,5 @@
 import unittest
-from descent import first_descent, accelerated_check, study, residue_tree
+from descent import first_descent, accelerated_check, study, residue_tree, longest_open
 
 
 class DescentTests(unittest.TestCase):
@@ -79,6 +79,27 @@ class ResidueTreeTests(unittest.TestCase):
         # OEIS A100982 a(0)..a(12), admissible sequences; fetched 2026-10-26.
         closed = [l['closed'] for l in residue_tree(20) if l['closed']]
         self.assertEqual(closed, [1, 1, 1, 2, 3, 7, 12, 30, 85, 173, 476, 961, 2652])
+
+    def test_open_prefix_lengths(self):
+        # Each open class needs 12 halvings, with at most one odd step before each.
+        last = residue_tree(12)[-1]
+        self.assertEqual(sorted(last['_open_steps']), last['_open'])
+        self.assertEqual(len(last['_open_steps']), last['open'])
+        for steps in last['_open_steps'].values():
+            self.assertTrue(12 <= steps <= 24, steps)
+
+    def test_longest_open_report(self):
+        report = longest_open(8, 5)
+        self.assertEqual(report['open'], 19)  # A076227 a(8)
+        self.assertEqual(len(report['top']), 5)
+        self.assertEqual(report['top'][0]['steps'], report['longest_prefix'])
+        steps = [t['steps'] for t in report['top']]
+        self.assertEqual(steps, sorted(steps, reverse=True))
+        for t in report['top']:
+            self.assertEqual(len(t['binary']), 8)
+            self.assertEqual(int(t['binary'], 2), t['residue'])
+        self.assertEqual(len(report['ones_in_top']), 8)
+        self.assertEqual(len(report['ones_in_all_open']), 8)
 
     def test_closed_classes_descend_numerically(self):
         for level in residue_tree(12):
