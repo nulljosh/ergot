@@ -2,11 +2,13 @@
 with the year, or with wording that marks help from a language model? Rules are in docs/research/THEORY.md and
 were committed before any outcome was read.
 
-    python3 slips.py harvest DIR 1216 1334     stream PubMed bulk files n1216 to n1334 into DIR (not Git), resumable
+    python3 slips.py harvest DIR               stream every PubMed bulk file of the test into DIR (not Git), resumable
+    python3 slips.py harvest DIR 1216 1334     the same for files n1216 to n1334 only
     python3 slips.py power DIR                 pairs and marker share by year. Never says whether a pair matches
     python3 slips.py analyse DIR               the verdicts, written to medicine/slips/result.json
     python3 slips.py blind DIR KEYFILE         40 shuffled flags to read by hand, the arm of each hidden in KEYFILE
 
+analyse and blind show outcomes, so both refuse to run until every file is harvested.
 The pair extractor is percents.py, unchanged. Every pair is judged twice (percents.consistent and fields.exact_ok).
 """
 import gzip
@@ -28,6 +30,7 @@ import percents
 
 HERE = Path(__file__).parent
 BULK = 'https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/pubmed26n%04d.xml.gz'
+FILES = ((1216, 1334), (1020, 1120), (1121, 1215))    # the bulk files of the test, in the order fixed in THEORY.md
 MARKERS = frozenset(w['word'] for w in json.loads((HERE / 'markers.json').read_text())['words'])
 ERA, BEFORE = (2024, 2025), (2020, 2021)
 TIME_BAND = (0.87, 1.15)    # T2a: slip rate in ERA over slip rate in BEFORE
@@ -154,6 +157,12 @@ def harvest(folder, first, last):
         tmp.write_text('\n'.join(json.dumps(line, ensure_ascii=False) for line in lines) + '\n')
         tmp.rename(out)
         print(number, sum(v[0] for v in lines[0]['years'].values()), 'abstracts', len(lines) - 1, 'with pairs', flush=True)
+
+
+def missing(folder):
+    """The test's bulk files not harvested yet, in reading order."""
+    return [number for first, last in FILES for number in range(first, last + 1)
+            if not (Path(folder) / ('%04d.jsonl' % number)).exists()]
 
 
 def load(folder):
@@ -310,8 +319,11 @@ def blind(folder, keyfile, each=20, seed='test-2'):
 
 if __name__ == '__main__':
     command, folder = sys.argv[1], sys.argv[2]
+    if command in ('analyse', 'blind') and missing(folder):
+        sys.exit('%d files still to harvest, so no outcome is shown. Run: python3 slips.py harvest %s' % (len(missing(folder)), folder))
     if command == 'harvest':
-        harvest(folder, int(sys.argv[3]), int(sys.argv[4]))
+        for first, last in [(int(sys.argv[3]), int(sys.argv[4]))] if len(sys.argv) > 3 else FILES:
+            harvest(folder, first, last)
     elif command == 'power':
         power(folder)
     elif command == 'blind':

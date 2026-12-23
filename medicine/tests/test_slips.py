@@ -1,6 +1,7 @@
 """Test 2's machinery: the notation rule, the bulk reader, the two ratios and the verdict. No network."""
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -65,6 +66,23 @@ class SlipTests(unittest.TestCase):
             records, years = slips.load(folder)
         self.assertEqual(len(records), 2)
         self.assertEqual(years[2025], [2, 2])
+
+    def test_no_outcome_from_a_part_harvest(self):
+        script = str(Path(slips.__file__))
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(len(slips.missing(folder)), 315)
+            self.assertEqual(slips.missing(folder)[0], 1216)           # the order fixed in THEORY.md
+            for number in range(1020, 1334):
+                (Path(folder) / ('%04d.jsonl' % number)).touch()
+            self.assertEqual(slips.missing(folder), [1334])
+            key = Path(folder) / 'key.json'
+            for command in (['analyse', folder], ['blind', folder, str(key)]):
+                run = subprocess.run([sys.executable, script] + command, capture_output=True, text=True)
+                self.assertEqual((run.returncode, run.stdout), (1, ''))
+                self.assertIn('1 files still to harvest', run.stderr)
+            self.assertFalse(key.exists())
+            (Path(folder) / '1334.jsonl').touch()
+            self.assertEqual(slips.missing(folder), [])
 
     def test_mantel_haenszel(self):
         one = slips.mantel_haenszel([(10, 100, 5, 100)])

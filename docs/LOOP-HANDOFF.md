@@ -12,8 +12,10 @@ Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclea
 
    ```sh
    cd ~/Documents/Josh/Code/ergot/medicine; D=~/.cache/ergot/slips
-   for r in "1216 1334" "1020 1120" "1121 1215"; do nice -n 20 python3 slips.py harvest $D ${=r}; done; python3 slips.py power $D
+   nice -n 20 python3 slips.py harvest $D && python3 slips.py power $D
    ```
+
+   It skips the files already done. `analyse` and `blind` refuse to run until all 315 are there, so a part harvest cannot show an outcome.
 
 2. `python3 slips.py analyse $D`, then `python3 slips.py blind $D <keyfile>` and the hand read of 40 flags before opening the key. Verdict by the rule in THEORY.md.
 3. Write it up: ledger row, `ledger/simple.json`, the result line in THEORY.md, the landing's `#idea` paragraph. Then `sh scripts/check.sh`, push, green CI.
