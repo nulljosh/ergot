@@ -12,6 +12,11 @@
     "stop gained": 1, "stop lost": 1, "start-codon change": 1, "synonymous": 0,
     "missense": "1 if BLOSUM62(reference, mutant) <= -2, else 0"
   },
+  "predictor_v1": {
+    "declared": "2026-12-22, after the v0 scores were recorded. Chosen from the UniProt P68871 heme-binding annotation, not from the held-out labels, and not yet scored.",
+    "rule": "predictor_v0 plus: a missense change at codon position 64 or 93 is 1. Positions include the initiator methionine, as codon_position does: mature His63 (distal, E7) is 64 and mature His92 (proximal, F8) is 93. Otherwise identical to v0.",
+    "not_yet_included": "alpha1-beta1 and alpha1-beta2 interface residues. These need a cited structure paper that has not been checked."
+  },
   "baselines": ["majority class of the development set", "every non-synonymous change predicted 1"],
   "metric": "balanced accuracy, with the confusion matrix and counts",
   "rule": "Do not change predictor_v0 or the split after seeing labels. Any new predictor is v1 and is scored on the same held-out set, reported next to v0.",

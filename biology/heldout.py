@@ -55,6 +55,18 @@ def predict(report, blosum=substitution_matrices.load('BLOSUM62')):
     return 1
 
 
+# Heme-binding histidines from UniProt P68871 (distal and proximal binding residues). Numbered with the
+# initiator methionine, as codon_position is: mature His63 is 64, mature His92 is 93.
+HEME_POCKET = {64, 93}
+
+
+def predict_v1(report):
+    """v0 plus: a missense change at a heme-binding residue is 1."""
+    if report['consequence'] == 'missense' and report['codon_position'] in HEME_POCKET:
+        return 1
+    return predict(report)
+
+
 def score(pairs):
     tp = sum(1 for y, p in pairs if y == p == 1)
     tn = sum(1 for y, p in pairs if y == p == 0)
@@ -83,15 +95,16 @@ def run(title=TITLE, suite_name='hbb-heldout-v1'):
             actual = (report['reference_amino_acid'], report['codon_position'], report['mutant_amino_acid'])
             if expected and expected != actual:
                 disagreements.append({'accession': r['accession'], 'title': r['title'], 'engine': actual})
-        labeled.append((int(r['accession'][3:]), label, predict(report), report['consequence']))
+        labeled.append((int(r['accession'][3:]), label, predict(report), report['consequence'], predict_v1(report)))
     labeled.sort()
     cut = int(len(labeled) * 0.7)
     development, held_out = labeled[:cut], labeled[cut:]
-    majority = int(sum(y for _, y, _, _ in development) * 2 >= len(development))
+    majority = int(sum(y for _, y, _, _, _ in development) * 2 >= len(development))
     def suite(rows):
-        return {'predictor_v0': score([(y, p) for _, y, p, _ in rows]),
-                'majority_class': score([(y, majority) for _, y, _, _ in rows]),
-                'non_synonymous_is_1': score([(y, int(c != 'synonymous')) for _, y, _, c in rows])}
+        return {'predictor_v0': score([(y, p) for _, y, p, _, _ in rows]),
+                'predictor_v1': score([(y, q) for _, y, _, _, q in rows]),
+                'majority_class': score([(y, majority) for _, y, _, _, _ in rows]),
+                'non_synonymous_is_1': score([(y, int(c != 'synonymous')) for _, y, _, c, _ in rows])}
     return {'suite': suite_name, 'records': len(records), 'skipped': skipped,
             'labeled': len(labeled), 'engine_disagreements': disagreements,
             'held_out_from_accession': f'VCV{held_out[0][0]:09d}' if held_out else None,
