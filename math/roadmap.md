@@ -63,5 +63,5 @@ Modulo-32 splits and the first small Lean proof are complete. Written first-desc
 - [x] Automate the split (`python3 descent.py tree`, 2026-10-26). Open classes mod 2^m for m = 1..20 match OEIS A076227 term for term (27,328 open at 2^20). Known sequence reproduced; it is now a regression test.
 - [ ] Push the tree to m = 24 and compare with A076227's later terms. Memory and runtime stay bounded; stop if a level takes over a minute.
 - [ ] Tabulate closed classes by descent step per level and search OEIS for that triangle before calling it new.
-- [ ] Ask a sharper question of the open set: which open residues mod 2^20 have the longest forced prefixes, and do they share a pattern in binary?
+- [x] Ask a sharper question of the open set: which open residues mod 2^20 have the longest forced prefixes, and do they share a pattern in binary? (2026-12-22, written argument in `docs/RESEARCH.md`, check in `tests/test_descent.py`.) Only 2^20 - 1, twenty ones, reaches 40 steps. The 18 classes at 39 steps each end in a run of 2 to 19 ones and then a zero. Known algebra, not a new result.
 - [ ] Keep proof-assistant status separate from bounded software checks and written algebra in every public claim.
