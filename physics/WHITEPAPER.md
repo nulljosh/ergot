@@ -18,10 +18,10 @@ Every count is checked three ways: listing every state for grids up to 4x4, Kauf
 
 On the square grid, the temperature where the grid soaks up heat fastest falls from 2.511 at 2x2 to 2.345 at 10x10, heading toward Onsager's 2.269. That is a trend on small grids, not a measurement of the limit. These reproduce Beale (1996).
 
-On the triangle grid with the rule flipped, 9x9 has 547,003,370,634 equally cold arrangements. The leftover disorder per magnet heads to 0.3231, Wannier's value as corrected in his 1973 erratum. TRIANGULAR.md gives an exact formula for every grid size, built from Wendt's determinant. That formula is the lab's open candidate in physics. It still needs a deeper literature search and an outside reader.
+On the triangle grid with the rule flipped, 9x9 has 547,003,370,634 equally cold arrangements. The leftover disorder per magnet heads to 0.3231, Wannier's value as corrected in his 1973 erratum. TRIANGULAR.md gives an exact formula for every grid size. Jiang and Hou published that formula first (arXiv:2611.00154). The lab's open candidate in physics is the link from it to Wendt's determinant. That link still needs a deeper literature search and an outside reader.
 
 ## Limits
 
-Finite grids only. No claim about the infinite limit beyond what is already known. The OEIS draft in `../docs/oeis/triangular-antiferromagnet.md` waits on Joshua.
+Finite grids only. No claim about the infinite limit beyond what is already known. The triangle counts were approved in OEIS as A400776 on 2026-12-20.
 
 Apache License 2.0 · Copyright 2026 Joshua Trommel.

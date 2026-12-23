@@ -18,6 +18,6 @@ From the counts, the point where the grid soaks up heat fastest falls from 2.511
 
 Flip the rule so each magnet wants to point opposite its neighbours, and put the magnets on a triangle grid. Now no arrangement can please everyone, so the coldest state is not unique: a 9x9 grid has 547,003,370,634 equally cold arrangements. `python3 ising.py tri 9` counts them exactly. The leftover disorder per magnet heads to 0.3231: 0.3240 at 30x30 and 0.3231 at 120x120, from the exact formula in TRIANGULAR.md. That is Wannier's value as corrected in his 1973 erratum. The 0.3383 printed in his 1950 paper, and still quoted in places, is the misprint. The 5x5 count (3,630) was also checked by listing all 33 million states.
 
-These counts are not in OEIS, and one search found no published table for these exact grids. The limit has been known since 1950. What looks new is in TRIANGULAR.md: an exact formula for every grid size, built from Wendt's determinant.
+The lab's counts are in OEIS as A400776. The limit has been known since 1950. The exact formula for every grid size, in TRIANGULAR.md, is not new: Jiang and Hou published it first (arXiv:2611.00154). What may be new is the link from that formula to Wendt's determinant. We have not found it anywhere else, but some papers are still unread; TRIANGULAR.md lists them.
 
 The square-grid results reproduce known work. Beale (Physical Review Letters 76, 78, 1996) gave the exact counts for finite periodic grids from Kaufman's formula, and later work runs his method to 192x192.
