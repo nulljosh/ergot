@@ -1,7 +1,7 @@
 import unittest
 from evidna import analyze
-from heldout import (GENBANK, TITLE_V1, benign_frequency, predict, predict_all, predict_v1, run,
-                     score, structure_codons, structure_disagreements)
+from heldout import (GENBANK, TITLE_V1, benign_frequency, max_group_frequency, predict, predict_all,
+                     predict_v1, run, score, structure_codons, structure_disagreements)
 
 
 class HeldOutTests(unittest.TestCase):
@@ -63,6 +63,13 @@ class HeldOutTests(unittest.TestCase):
         self.assertEqual(report['n'], 1)
         self.assertEqual(report['predicted_0'], 1)
         self.assertEqual(report['specificity'], 1.0)
+
+    def test_only_continental_groups_set_the_frequency(self):
+        variant = {'exome': {'populations': [{'id': 'afr', 'ac': 1, 'an': 10}, {'id': 'fin', 'ac': 9, 'an': 10},
+                                             {'id': 'afr_XX', 'ac': 5, 'an': 5}, {'id': 'nfe', 'ac': 0, 'an': 0}]},
+                   'genome': {'populations': [{'id': 'afr', 'ac': 4, 'an': 10}, {'id': 'ami', 'ac': 3, 'an': 4}]}}
+        self.assertEqual(max_group_frequency(variant), (0.25, 'afr'))
+        self.assertEqual(max_group_frequency({'exome': None, 'genome': None}), (None, None))
 
     def test_score(self):
         self.assertEqual(score([(1, 1), (0, 0), (1, 0), (0, 0)])['balanced_accuracy'], 0.75)

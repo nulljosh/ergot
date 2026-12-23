@@ -28,6 +28,8 @@ THREE = {'Ala': 'A', 'Arg': 'R', 'Asn': 'N', 'Asp': 'D', 'Cys': 'C', 'Gln': 'Q',
 # benign_frequency_set in benchmarks/heldout-spec.json, declared 2026-12-22 before any frequency data was fetched
 CODING = re.compile(r'c\.[1-9]\d*[ACGT]>[ACGT]')
 BENIGN_FREQUENCY = 0.05
+# gnomAD ids; founder groups (asj, fin, ami), mid, remaining, sexes and subgroups never set the frequency
+CONTINENTAL = {'afr', 'amr', 'eas', 'nfe', 'sas'}
 TWO_COPIES = {'c.20A>T': 'HbS', 'c.19G>A': 'HbC', 'c.79G>A': 'HbE'}
 
 
@@ -54,6 +56,17 @@ def fetch(gene='HBB', path=DATA):
     return len(rows)
 
 
+def max_group_frequency(variant):
+    """Highest allele frequency in any continental group, exome and genome counts summed."""
+    counts = {}
+    for source in ('exome', 'genome'):
+        for group in (variant.get(source) or {}).get('populations') or []:
+            if group['id'] in CONTINENTAL:
+                ac, an = counts.get(group['id'], (0, 0))
+                counts[group['id']] = (ac + group['ac'], an + group['an'])
+    return max(((ac / an, name) for name, (ac, an) in counts.items() if an), default=(None, None))
+
+
 def fetch_frequencies(path=FREQUENCIES, dataset='gnomad_r4'):
     """Pin public gnomAD allele frequencies for HBB. Run by hand; tests never touch the network.
     Check the field names against the current gnomAD GraphQL schema before trusting a first run."""
@@ -69,15 +82,7 @@ def fetch_frequencies(path=FREQUENCIES, dataset='gnomad_r4'):
         raise ValueError(f'gnomAD returned errors: {payload["errors"]}')
     rows = []
     for variant in payload['data']['gene']['variants']:
-        counts = {}
-        for source in ('exome', 'genome'):
-            # ids with an underscore are subgroups; XX, XY and 'remaining' are not continental groups
-            for group in (variant.get(source) or {}).get('populations') or []:
-                if '_' not in group['id'] and group['id'] not in ('XX', 'XY', 'remaining'):
-                    ac, an = counts.get(group['id'], (0, 0))
-                    counts[group['id']] = (ac + group['ac'], an + group['an'])
-        frequency, population = max(((ac / an, name) for name, (ac, an) in counts.items() if an),
-                                    default=(None, None))
+        frequency, population = max_group_frequency(variant)
         rows.append({'variant_id': variant['variant_id'], 'hgvsc': variant.get('hgvsc'),
                      'transcript_id': variant.get('transcript_id'),
                      'max_group_frequency': frequency, 'population': population})
