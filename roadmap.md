@@ -41,7 +41,7 @@ Fieldbook entries for the studies:
 
 - [ ] **Math:** read Barina's 2025 verification methods and check the tiny congruence-class example (3k+2, in `math/docs/RESEARCH.md`) against the paper before trusting any literature lead.
 - [ ] **Biology:** test the workbench on Safari, Android hardware and a screen reader.
-- [ ] **Biology:** a human-reviewed experiment record (controls, units, outcomes, provenance). No instrument code without a qualified lab partner, simulated commands and explicit human sign-off.
+- [ ] **Biology:** a human-reviewed experiment record (controls, units, outcomes, provenance). The blank template is `biology/examples/experiment-record.json` and a filled record for the committed HBB mass and charge study is `biology/examples/experiment-record-hbb-study.json`. Both set simulated commands only, record no physical authorization and name no lab partner. No instrument code. Left open until the repository owner signs off the filled record.
 
 ## Discovery ledger
 
