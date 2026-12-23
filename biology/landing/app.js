@@ -36,7 +36,15 @@ function render() {
   document.querySelector('#finding-title').textContent = r.consequence === 'synonymous' ? 'Different letters. The same amino acid.' : 'A change in the recipe.';
   document.querySelector('#finding').textContent = `${r.variant} changes codon ${r.codon_position} from ${r.reference_codon} to ${r.mutant_codon}. ${r.reference_amino_acid === r.mutant_amino_acid ? 'Both codons encode glutamate. Synonymous does not establish that all biological effects are absent.' : `The encoded amino acid changes from ${names[r.reference_amino_acid]} to ${names[r.mutant_amino_acid]}. This alone does not measure protein function.`} Position 7 includes the initiator methionine; mature beta-globin convention calls it position 6.`;
 }
-Promise.all(['results.json', 'study.json'].map(url => fetch(url).then(r => { if (!r.ok) throw new Error('Results unavailable'); return r.json(); }))).then(([data, comparison]) => { reports = data; study = comparison; render(); }).catch(() => { document.querySelector('#finding').textContent = 'Could not load results. Reload the page or run the Python analysis locally.'; document.querySelector('#download').disabled = true; });
+Promise.all(['results.json', 'study.json'].map(url => fetch(url).then(r => { if (!r.ok) throw new Error('Results unavailable'); return r.json(); }))).then(([data, comparison]) => { reports = data; study = comparison; render(); }).catch(() => {
+  // The page ships with the first variant's codons, so go back to it and lock the menu: no other choice would match them.
+  const menu = document.querySelector('#variant'); menu.value = '0'; menu.disabled = true;
+  document.querySelector('#length').textContent = '—';
+  document.querySelector('#consequence').textContent = 'Not loaded';
+  document.querySelector('#finding-title').textContent = 'Results did not load.';
+  document.querySelector('#finding').textContent = 'Could not load results. Reload the page or run the Python analysis locally.';
+  document.querySelector('#download').disabled = true;
+});
 document.querySelector('#variant').addEventListener('change', () => { if (reports.length) render(); });
 document.querySelector('#download').addEventListener('click', () => {
   if (!reports.length) return;
