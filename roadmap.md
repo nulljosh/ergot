@@ -38,7 +38,7 @@ Fieldbook entries for the studies:
 
 ## Later
 
-- [ ] **Math:** read Barina's 2025 verification methods and reproduce one tiny congruence-class example before trusting any literature lead.
+- [ ] **Math:** read Barina's 2025 verification methods and check the tiny congruence-class example (3k+2, in `math/docs/RESEARCH.md`) against the paper before trusting any literature lead.
 - [ ] **Biology:** test the workbench on Safari, Android hardware and a screen reader.
 - [ ] **Biology:** a human-reviewed experiment record (controls, units, outcomes, provenance). No instrument code without a qualified lab partner, simulated commands and explicit human sign-off.
 
