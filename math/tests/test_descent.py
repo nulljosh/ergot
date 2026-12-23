@@ -68,6 +68,23 @@ class DescentTests(unittest.TestCase):
                 self.assertEqual(first_descent(32*k+r)['steps'], 8)
 
 
+class ModuloThreeTests(unittest.TestCase):
+    # Written argument in docs/RESEARCH.md: 2k+1 -> 6k+4 -> 3k+2, so a start 3k+2 needs no run of its own.
+    def test_smaller_start_reaches_every_member(self):
+        for k in range(10000):
+            source, value = 2*k + 1, 2*k + 1
+            for _ in range(2):
+                value = 3*value + 1 if value % 2 else value // 2
+            self.assertEqual(value, 3*k + 2)
+            self.assertLess(source, value)
+
+    def test_search_finds_exactly_that_class(self):
+        # Forward search from every odd start, with no use of the formula for the source.
+        limit = 30000
+        reached = {(3*s + 1) // 2 for s in range(1, limit, 2)}
+        self.assertEqual({n for n in reached if n < limit}, {n for n in range(1, limit) if n % 3 == 2})
+
+
 class ResidueTreeTests(unittest.TestCase):
     # OEIS A076227 a(1)..a(20), fetched 2026-10-26 from oeis.org.
     A076227 = [1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734, 1295, 2114, 4228, 7495, 14990, 27328]
