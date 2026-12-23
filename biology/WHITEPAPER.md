@@ -139,11 +139,18 @@ The queue makes zero model calls and stops when its finite work is complete.
 
 ## The unmatched cases sharpen the question
 
-UniProt VAR_002941 records T51K. The reference codon is ACT; encoding lysine
-requires at least two coding-base changes from that codon. A single-base scan
-therefore cannot reproduce it. This is a computed scope limit, not a new finding.
+The saved score in `benchmarks/latest.json` was reviewed on December 22, 2026.
+Its counts and input fingerprints match `benchmarks/baseline.json`, with no regressions.
+
+UniProt VAR_002941 records T51K, in Hb Edmonton. The reference codon is ACT; encoding
+lysine (AAA or AAG) requires at least two coding-base changes from that codon.
+A single-base scan therefore cannot reproduce it. The saved ClinVar record
+VCV000015163 lists the same protein change as a two-base change, c.152_153delinsAR,
+where R means A or G. This is a computed scope limit, not a new finding.
 
 VAR_035240 records V68D, traditionally beta-globin residue 67, in Hb Bristol.
+The reference codon is GTG; encoding aspartate (GAT or GAC) also requires two changes.
+Encoding methionine (ATG) requires only one, c.202G>A, which the scan does include.
 [Rees and colleagues, 1996](https://pubmed.ncbi.nlm.nih.gov/8704193/) report a DNA
 change encoding methionine and evidence of subsequent conversion to aspartate.
 Translation alone cannot explain the final processed residue. The paper provides

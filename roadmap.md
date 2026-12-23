@@ -21,7 +21,8 @@
 
 ## Now
 
-- [ ] **Biology:** review `benchmarks/latest.json`, then read the two annotations no one-base change explains and the original Hb Bristol paper.
+- [x] **Biology:** review `benchmarks/latest.json` and the two annotations no one-base change explains (Hb Edmonton and Hb Bristol). Written up in `biology/WHITEPAPER.md`.
+- [ ] **Biology:** read the original Hb Bristol paper (Rees and colleagues, Blood 1996, PMID 8704193) in full and check the whitepaper's account against it.
 
 ## Next
 
