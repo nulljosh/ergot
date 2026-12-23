@@ -71,9 +71,9 @@ def fetch_frequencies(path=FREQUENCIES, dataset='gnomad_r4'):
     for variant in payload['data']['gene']['variants']:
         counts = {}
         for source in ('exome', 'genome'):
-            # ids with an underscore are subgroups or sexes; 'remaining' is not a continental group
+            # ids with an underscore are subgroups; XX, XY and 'remaining' are not continental groups
             for group in (variant.get(source) or {}).get('populations') or []:
-                if '_' not in group['id'] and group['id'] != 'remaining':
+                if '_' not in group['id'] and group['id'] not in ('XX', 'XY', 'remaining'):
                     ac, an = counts.get(group['id'], (0, 0))
                     counts[group['id']] = (ac + group['ac'], an + group['an'])
         frequency, population = max(((ac / an, name) for name, (ac, an) in counts.items() if an),
