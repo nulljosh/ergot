@@ -1,0 +1,53 @@
+{
+ "protein": "Human beta-globin, the protein coded by HBB (UniProt P68871, NM_000518.5)",
+ "numbering": "Mature beta-globin numbering, counted after the initiator methionine is removed. Add 1 for the codon position in the coding sequence, so Val1 here is codon 2.",
+ "what_this_is": "Residue positions copied from the structure literature, with the source for each group. These are published structural facts, not measurements made here, and no held-out label was looked at when choosing them.",
+ "sources": [
+  {
+   "id": "perutz-1970",
+   "citation": "Perutz, M. F. Stereochemistry of cooperative effects in haemoglobin. Nature 228, 726-739 (1970).",
+   "checked": false,
+   "note": "Citation written from memory. Check it against the paper before quoting it anywhere outside this file."
+  },
+  {
+   "id": "fermi-1984",
+   "citation": "Fermi, G., Perutz, M. F., Shaanan, B. and Fourme, R. The crystal structure of human deoxyhaemoglobin at 1.74 A resolution. Journal of Molecular Biology 175, 159-174 (1984).",
+   "checked": false,
+   "note": "Citation written from memory. Check it against the paper before quoting it anywhere outside this file."
+  }
+ ],
+ "groups": {
+  "heme_pocket": {
+   "what": "Residues that line the pocket holding the heme group, where oxygen binds.",
+   "source": "fermi-1984",
+   "residues": [
+    {"residue": 42, "amino_acid": "F", "name": "Phe CD1, packs against the heme ring"},
+    {"residue": 63, "amino_acid": "H", "name": "His E7, the distal histidine, sits over the bound oxygen"},
+    {"residue": 67, "amino_acid": "V", "name": "Val E11, narrows the pocket above the iron"},
+    {"residue": 88, "amino_acid": "L", "name": "Leu F4, packs under the heme"},
+    {"residue": 92, "amino_acid": "H", "name": "His F8, the proximal histidine, bonded to the iron"}
+   ]
+  },
+  "alpha1_beta1_interface": {
+   "what": "Residues in the tight packing contact between this chain and the alpha chain beside it. This contact barely moves when haemoglobin binds oxygen.",
+   "source": "perutz-1970",
+   "residues": [
+    {"residue": 112, "amino_acid": "C", "name": "Cys G14, buried in the packing contact"},
+    {"residue": 116, "amino_acid": "H", "name": "His G18, buried in the packing contact"}
+   ]
+  },
+  "alpha1_beta2_interface": {
+   "what": "Residues in the sliding contact with the other alpha chain. This contact changes shape when oxygen binds, so it carries the cooperative switch.",
+   "source": "perutz-1970",
+   "residues": [
+    {"residue": 35, "amino_acid": "Y", "name": "Tyr C1, at the sliding contact"},
+    {"residue": 37, "amino_acid": "W", "name": "Trp C3, at the sliding contact"},
+    {"residue": 97, "amino_acid": "H", "name": "His FG4, at the sliding contact"},
+    {"residue": 99, "amino_acid": "D", "name": "Asp G1, hydrogen bonds across the contact"},
+    {"residue": 102, "amino_acid": "N", "name": "Asn G4, hydrogen bonds across the contact"},
+    {"residue": 145, "amino_acid": "Y", "name": "Tyr HC2, docks into a pocket at the contact"}
+   ]
+  }
+ },
+ "limits": "A residue list is not a prediction. Being next to the heme or in an interface does not mean every change there causes disease, and a change elsewhere can still be harmful. The lists are short on purpose: only residues whose role is stated plainly in the cited papers are included, so they are not a complete contact map. Each amino_acid here is checked against the pinned translation by heldout.structure_disagreements."
+}
