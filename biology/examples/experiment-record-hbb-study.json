@@ -1,0 +1,67 @@
+{
+  "record_type": "human-reviewed experiment record",
+  "status": "filled in from a computational run that was carried out; no physical experiment has been run",
+  "study": "HBB sequence, mass, and charge comparison (examples/hbb-study.json)",
+  "question": "Does the c.20A>T substitution change exactly one residue of the beta-globin chain, and do the mass and charge of the translated chain move by the predicted amounts?",
+  "hypothesis_source": "Claude Haiku through the Claude CLI, recorded in examples/hypothesis.json and challenged by the skeptic pass in the same file. An AI proposal is not evidence; it only fixed what to look for before the run.",
+  "controls": [
+    {
+      "name": "c.21G>A synonymous substitution",
+      "kind": "negative",
+      "why_it_is_there": "It changes a DNA base without changing any residue, so mass, charge and the residue difference count must all stay at zero. Any movement would mean the pipeline, not the substitution, produced the result."
+    },
+    {
+      "name": "c.20A>T, the textbook Glu to Val change at codon 7",
+      "kind": "positive",
+      "why_it_is_there": "The expected answer is known from the genetic code before the run: one residue differs, average mass falls by about 30 Da and estimated charge rises by about 1. A pipeline that cannot reproduce it cannot be trusted on anything else."
+    },
+    {
+      "name": "UniProt P68871 sequence cross-check",
+      "kind": "positive",
+      "why_it_is_there": "The translated reference is compared with NCBI's own protein annotation and with a separately downloaded UniProt snapshot. Agreement checks the input and the translation step. It is a source cross-check, not an independent measurement."
+    }
+  ],
+  "measurements": [
+    {
+      "quantity": "residues that differ from the translated reference chain",
+      "unit": "count of residues",
+      "method": "position by position comparison of the reference and mutant translations of the annotated CDS, standard genetic code",
+      "instrument": "none, computation only",
+      "lab_partner": "none needed, there is no physical measurement"
+    },
+    {
+      "quantity": "average molecular mass of the unprocessed 147-residue chain",
+      "unit": "dalton (Da)",
+      "method": "Biopython ProtParam molecular weight, average isotopic masses, initiator methionine kept, no heme, no tetramer, no post-translational modifications",
+      "instrument": "none, computation only",
+      "lab_partner": "none needed, there is no physical measurement"
+    },
+    {
+      "quantity": "estimated net charge of the same chain at pH 7",
+      "unit": "elementary charge (e)",
+      "method": "Biopython ProtParam charge at pH 7 with its own pKa estimates. Only the difference between reference and mutant is meaningful.",
+      "instrument": "none, computation only",
+      "lab_partner": "none needed, there is no physical measurement"
+    }
+  ],
+  "outcomes": {
+    "predeclared": "Written in examples/hypothesis.json before the run: exactly one differing residue for c.20A>T, a mass shift near -30 Da, a charge shift of about +1, and no change at all in the synonymous control. More or fewer than one differing residue, a mass shift far from -30 Da, or any change in the control counts as a fail.",
+    "observed": "c.20A>T: one differing residue (Glu to Val at encoded position 7), mass 15968.2234 Da, mass change -29.983 Da, estimated charge change +0.99719 e. c.21G>A control: no differing residues, mass change 0.0 Da, charge change 0.0 e. The translated reference matched both the NCBI annotation and the UniProt snapshot. Every predeclared limit was met, so the predeclared outcome passed.",
+    "observed_by": "uv run evidna.py study, Python 3.13 with Biopython 1.88, on the pinned input files. The complete output is committed as examples/hbb-study.json."
+  },
+  "provenance": {
+    "raw_data_location": "biology/data/hbb.gb, SHA-256 c114b998f526a13ce7029a484f7d2679de9bc9f50a533d6e86ce5e644ca6c5d9, and biology/data/hbb-uniprot.fasta, SHA-256 a976e8ef07b298781398d4a66d52ddf13b796e991baa7e4e499732ecc6689107. Both fingerprints are repeated in the run output.",
+    "sample_source": "No physical sample. NCBI GenBank transcript NM_000518.5 and UniProt entry P68871, both public reference records, downloaded by hand with the fetch commands.",
+    "date_started": "2026-10-13, the day both input files were downloaded",
+    "date_finished": "Not stamped in the output file. The run output is dated by its commit in Git history for examples/hbb-study.json.",
+    "software_versions": "Python 3.13, Biopython 1.88, evidna.py from this repository at the commit that holds examples/hbb-study.json"
+  },
+  "limits": "This record covers a computation, not a laboratory experiment. The numbers are sequence-derived estimates, so they say nothing about folding, oxygen binding, expression or disease risk. Two databases agreeing is a source cross-check, not independent experimental validation. The charge model ignores heme and post-translational changes, and only charge differences are meaningful. The hypothesis came from a model, and the clinical meaning of c.20A>T comes from the wider literature, not from this run.",
+  "human_signoff": {
+    "reviewer": "nulljosh, repository owner, who holds the run output in this repository. Every number, date and fingerprint above was read back against examples/hbb-study.json and examples/hypothesis.json before this record was committed.",
+    "qualified_lab_partner": null,
+    "approved_to_run_physical_steps": false,
+    "date": "2026-12-23"
+  },
+  "simulated_commands_only": true
+}

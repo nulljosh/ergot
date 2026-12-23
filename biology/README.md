@@ -113,6 +113,10 @@ Four negatives cannot show specificity, so the spec declares a second source of 
 
 The second gene is insulin (INS, transcript NM_000207.3). Its data is not pinned yet. `uv run genes.py fetch INS` downloads the NCBI and ClinVar records, then `uv run genes.py INS` compares the engine with every single-base protein change ClinVar states for that transcript. ClinVar sets the expected answers, so none are written here. `uv run genes.py HBB` runs the same check on 446 beta-globin changes.
 
-## Experiment record template
+## Experiment record
 
-`examples/experiment-record.json` is a blank, human-reviewed record with controls, units, outcomes, provenance and a sign-off section. No experiment has been run. It sets simulated commands only and records no physical authorization. Filling it in needs a named reviewer and a qualified lab partner; no instrument code is included.
+`examples/experiment-record.json` is the blank record: controls, units, outcomes, provenance and a sign-off section, with nothing filled in.
+
+`examples/experiment-record-hbb-study.json` is the same record filled in for a run that was actually carried out, the HBB mass and charge study in `examples/hbb-study.json`. It names three controls, including the synonymous c.21G>A negative control; gives each measurement a unit (residue count, daltons, elementary charge at pH 7); quotes the outcome that `examples/hypothesis.json` predeclared next to what the run observed; and lists provenance down to the SHA-256 of both input files. The measurements are computational, so the instrument is "none" and no lab partner is named.
+
+Both records set simulated commands only and record no physical authorization. A physical step would need a qualified lab partner and a dated sign-off; no instrument code is included.
