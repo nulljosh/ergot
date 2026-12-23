@@ -1,0 +1,43 @@
+{
+  "record_type": "human-reviewed experiment record",
+  "status": "template, no experiment has been run",
+  "study": "",
+  "question": "",
+  "hypothesis_source": "Name the person or model that proposed the idea. An AI proposal is not evidence.",
+  "controls": [
+    {
+      "name": "",
+      "kind": "negative or positive",
+      "why_it_is_there": ""
+    }
+  ],
+  "measurements": [
+    {
+      "quantity": "",
+      "unit": "",
+      "method": "",
+      "instrument": "",
+      "lab_partner": ""
+    }
+  ],
+  "outcomes": {
+    "predeclared": "Write the outcome and the pass or fail limit before any data is collected.",
+    "observed": "",
+    "observed_by": ""
+  },
+  "provenance": {
+    "raw_data_location": "",
+    "sample_source": "",
+    "date_started": "",
+    "date_finished": "",
+    "software_versions": ""
+  },
+  "limits": "Describe what this record does not show.",
+  "human_signoff": {
+    "reviewer": null,
+    "qualified_lab_partner": null,
+    "approved_to_run_physical_steps": false,
+    "date": null
+  },
+  "simulated_commands_only": true
+}

@@ -92,7 +92,7 @@ def residue_tree(max_level=20):
         raise ValueError('Use an integer level from one through 24.')
     levels, open_classes = [], [0, 1]
     for level in range(1, max_level + 1):
-        modulus, still_open, closed = 2 ** level, [], {}
+        modulus, still_open, closed, open_steps = 2 ** level, [], {}, {}
         for r in open_classes:
             a, b, k0, steps = modulus, r, 1 if r < 2 else 0, 0
             start = modulus * k0 + r
@@ -104,6 +104,7 @@ def residue_tree(max_level=20):
                     break
             else:
                 still_open.append(r)
+                open_steps[r] = steps
         levels.append({'level': level, 'modulus': modulus, 'open': len(still_open),
                        'closed': len(closed), 'open_fraction': len(still_open) / modulus,
                        'closed_steps': dict(sorted({str(v): list(closed.values()).count(v)
@@ -113,6 +114,7 @@ def residue_tree(max_level=20):
             open_classes = still_open + [r + modulus for r in still_open]
             open_classes.sort()
         levels[-1]['_open'], levels[-1]['_closed'] = still_open, closed
+        levels[-1]['_open_steps'] = open_steps
     return levels
 
 
@@ -153,10 +155,38 @@ def tree_report(max_level=20):
     return report
 
 
+def longest_open(level=20, top=10):
+    """Open classes mod 2^level with the longest forced prefixes, and the binary digits
+    they share. A prefix is the number of ordinary steps before the affine map has no
+    factor of two left. Open classes are not counterexamples; nothing here is a result
+    until it is read from this output."""
+    if type(level) is not int or not 1 <= level <= 24:
+        raise ValueError('Use an integer level from one through 24.')
+    if type(top) is not int or not 1 <= top <= 1000:
+        raise ValueError('Use an integer top count from one through 1000.')
+    steps = residue_tree(level)[-1]['_open_steps']
+    ranked = sorted(steps.items(), key=lambda kv: (-kv[1], kv[0]))
+    chosen = [r for r, _ in ranked[:top]]
+
+    def ones_by_position(residues):
+        return [sum((r >> (level - 1 - i)) & 1 for r in residues) for i in range(level)]
+
+    return {'level': level, 'open': len(steps), 'longest_prefix': ranked[0][1],
+            'classes_at_longest': sum(1 for _, s in ranked if s == ranked[0][1]),
+            'top': [{'residue': r, 'steps': steps[r], 'binary': format(r, f'0{level}b')}
+                    for r in chosen],
+            'ones_in_top': ones_by_position(chosen),
+            'ones_in_all_open': ones_by_position(steps),
+            'limits': 'Counts from one residue tree. Open classes are not counterexamples.'}
+
+
 if __name__ == '__main__':
     import sys
     if sys.argv[1:] == ['tree']:
         print(json.dumps([(l['modulus'], l['open']) for l in tree_report()['levels']]))
+        raise SystemExit
+    if sys.argv[1:] == ['open']:
+        print(json.dumps(longest_open(), indent=2))
         raise SystemExit
     report = run()
     print(json.dumps({'suite': report['suite'], 'seconds': report['seconds'],

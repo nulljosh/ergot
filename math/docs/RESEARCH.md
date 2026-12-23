@@ -144,6 +144,20 @@ Lean 4.35.0 checked the universally quantified exact three-step lemma for 4k+1 w
 
 The downloadable Noema.lean and proof-check.json identify exactly what was checked. Lean verification of one lemma is not verification of the Python corpus, the entire whitepaper, other written arguments, or a termination theorem.
 
+## One tiny class: starts that leave remainder 2 when divided by 3
+
+Claim level: written proof, with a finite check in `tests/test_descent.py`. This is known elementary algebra, not a new result.
+
+A search that checks starts in increasing order can skip any start that a smaller start already passes through. For every k >= 0,
+
+`2k+1 → 6k+4 → 3k+2`.
+
+The start 2k+1 is odd, so the first step is 3(2k+1)+1 = 6k+4. That is even, so the second step halves it to 3k+2. Since 2k+1 is smaller than 3k+2 by k+1, a smaller start always reaches 3k+2 in two ordinary steps. If every smaller start reaches one, so does 3k+2, and one start in three needs no run of its own.
+
+This differs from first descent. It does not say that 3k+2 falls below itself quickly: 11 = 3 x 3 + 2 takes eight steps to do so. It says that 7 already passes through 11. The tests follow the two steps for the first 10,000 values of k. They also search forward from every odd start below 30,000, and the numbers below 30,000 reached by one odd step and its halving are exactly those with remainder 2.
+
+Skipping by remainder modulo 3 is recalled as one of the methods in Barina's work. The 2025 paper was not opened for this note, so that link still needs checking against its text. The argument above does not depend on it.
+
 ## DPLL on pigeonhole: 2 h! - 1
 
 Claim level: written proof, machine-checked to six holes. It covers one branching order, the first literal of the first clause, on the clause order `tiny.py` emits.

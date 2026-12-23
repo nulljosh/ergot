@@ -42,7 +42,9 @@ document.querySelector('#download').addEventListener('click', () => {
   if (!reports.length) return;
   const r = reports[Number(document.querySelector('#variant').value)];
   const url = URL.createObjectURL(new Blob([JSON.stringify(r,null,2)], {type:'application/json'}));
-  const a = document.createElement('a'); a.href = url; a.download = `evidna-${r.variant.replace(/[^a-z0-9]/gi,'')}.json`; a.click(); URL.revokeObjectURL(url);
+  const a = document.createElement('a'); a.href = url; a.download = `evidna-${r.variant.replace(/[^a-z0-9]/gi,'')}.json`; a.click();
+  // Safari can start the download after click() returns, so keep the link alive for a while.
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 });
 const ua = navigator.userAgent;
 const device = /iPhone|iPad/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : 'browser';
