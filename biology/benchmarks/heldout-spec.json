@@ -19,5 +19,16 @@
     "declared": "2026-10-26, after the v0 run; labels for these records were already pinned but never scored",
     "change": "Also accept NM_000518.4 titles. Its CDS is byte-identical to NM_000518.5, so c. positions and protein changes agree.",
     "rule": "predictor_v0, the labels, the 70/30 split by VCV accession and the metric are unchanged. Reported next to the v0 inputs, never instead of them."
+  },
+  "benign_frequency_set": {
+    "declared": "2026-12-22, before any population frequency data was fetched",
+    "why": "The ClinVar held-out set has only four negatives, so it cannot show specificity. This set adds benign labels that come from population frequency instead of ClinVar submitter assertions.",
+    "source": "gnomAD allele frequencies for single-base HBB coding substitutions on NM_000518.5, fetched by an explicit fetch command and pinned in data/.",
+    "threshold": "Benign if the allele frequency is at least 5 percent in any continental population group. This is the stand-alone benign rule BA1 in Richards et al., Genetics in Medicine, 2015 (PMID 25741868). The citation is written from memory and must be checked against the paper before the first run.",
+    "exclusions": "Drop any variant that ClinVar classifies as Pathogenic, Likely pathogenic or Pathogenic/Likely pathogenic. Drop the common haemoglobin variants that cause disease in two copies: c.20A>T (HbS), c.19G>A (HbC) and c.79G>A (HbE). Drop any variant that does not map to exactly one NM_000518.5 coding substitution. Count every drop and report the counts.",
+    "mapping": "Map each gnomAD genomic position to its NM_000518.5 c. coordinate with data/hbb.gb. Consequence and predictor_v0 come from evidna.analyze and predict, exactly as for the ClinVar set.",
+    "score": "Every variant in this set is labeled 0. Report the share predicted 0 (specificity), with counts. Sensitivity is undefined without positives, so do not report balanced accuracy for this set.",
+    "rule": "Declared here before fetching. predictor_v0 is unchanged. Do not merge these labels into the ClinVar held-out set, and do not move variants between sets after seeing scores. Report it next to the ClinVar held-out result, never instead of it.",
+    "limits": "Common variants are usually benign, but a high frequency does not measure harm, and the 5 percent cut-off is a convention. Frequency data also reflects which populations were sequenced. This is a proxy for benign labels, not a clinical truth set."
   }
 }
