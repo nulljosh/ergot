@@ -118,6 +118,19 @@ class ResidueTreeTests(unittest.TestCase):
         self.assertEqual(len(report['ones_in_top']), 8)
         self.assertEqual(len(report['ones_in_all_open']), 8)
 
+    def test_longest_open_mod_2_20(self):
+        # Written argument in docs/RESEARCH.md: twenty ones is alone at 40 steps, and the
+        # 39-step classes end in a run of 2 to 19 ones then a zero, one class per run length.
+        report = longest_open(20, 20)
+        self.assertEqual(report['longest_prefix'], 40)
+        self.assertEqual(report['classes_at_longest'], 1)
+        self.assertEqual(report['top'][0]['binary'], '1' * 20)
+        second = report['top'][1:19]
+        self.assertTrue(all(t['steps'] == 39 for t in second))
+        runs = sorted(len(t['binary']) - len(t['binary'].rstrip('1')) for t in second)
+        self.assertEqual(runs, list(range(2, 20)))
+        self.assertLess(report['top'][19]['steps'], 39)
+
     def test_closed_classes_descend_numerically(self):
         for level in residue_tree(12):
             m = level['modulus']

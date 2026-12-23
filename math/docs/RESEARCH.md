@@ -158,6 +158,19 @@ This differs from first descent. It does not say that 3k+2 falls below itself qu
 
 Skipping by remainder modulo 3 is recalled as one of the methods in Barina's work. The 2025 paper was not opened for this note, so that link still needs checking against its text. The argument above does not depend on it.
 
+## Longest forced prefixes among open classes mod 2^20
+
+Claim level: written argument, with a check in `tests/test_descent.py`. This is known algebra about Collatz parity patterns, not a new result.
+
+In `descent.py tree`, the forced prefix of a class mod 2^m ends after exactly m halvings. Each odd step is followed by a halving, so a prefix has m + j steps, where j is the number of odd steps, at most m. Read the prefix as m moves, each either "odd step then halve" or "halve". Each of the 2^m patterns belongs to exactly one remainder mod 2^m (Terras, 1976). A start ends in exactly k ones in binary when its pattern begins with k "odd then halve" moves followed by a plain halving: write it as 2^k q - 1 with q odd, and after those k moves it is 3^k q - 1, which is even.
+
+The class closes once the multiplier 3^i / 2^h is at most one (i odd steps, h halvings) and the value is below the start. With at most one plain halving, that happens only if the plain halving comes first (an even start) or second (4k + 1, which falls in three steps). So mod 2^20:
+
+- One class has the longest prefix, 40 steps: 2^20 - 1, twenty ones in binary.
+- Exactly 18 classes have 39 steps. Each ends in a run of ones followed by a zero, with one class for each run length from 2 to 19.
+
+So the shared pattern is a long run of ones at the low end: each low one forces one more odd step before the next plain halving. The digits above the run follow no simple rule found here. Open classes are not counterexamples.
+
 ## DPLL on pigeonhole: 2 h! - 1
 
 Claim level: written proof, machine-checked to six holes. It covers one branching order, the first literal of the first clause, on the clause order `tiny.py` emits.
