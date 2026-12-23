@@ -52,20 +52,17 @@ static int compare(const Set *s, int i, int j, Set *out) {
     return changed;
 }
 
-// Try every relabelling p that sends each channel i into may[i].
-static int place(const Set *a, const Set *b, const unsigned *may, int i, unsigned used, int *p) {
-    if (i == n) {
-        for (int x = 0; x < 1 << n; x++) {
-            if (!has(b, x)) continue;
-            int y = 0;
-            for (int c = 0; c < n; c++) y |= (x >> c & 1) << p[c];
-            if (!has(a, y)) return 0;
-        }
-        return 1;
-    }
+// Try every relabelling that sends each channel i into may[i], giving up on a partial one as soon as it fails.
+// image[x] is where the vector x goes. Placing channel i settles every x whose highest one is on i.
+static int place(const Set *a, const Set *b, const unsigned *may, int i, unsigned used, uint16_t *image) {
+    if (i == n) return 1;
     for (unsigned left = may[i] & ~used; left; left &= left - 1) {
-        p[i] = __builtin_ctz(left);
-        if (place(a, b, may, i + 1, used | 1u << p[i], p)) return 1;
+        int to = __builtin_ctz(left), x = 1 << i;
+        for (; x < 2 << i; x++) {
+            image[x] = image[x - (1 << i)] | 1 << to;
+            if (has(b, x) && !has(a, image[x])) break;
+        }
+        if (x == 2 << i && place(a, b, may, i + 1, used | 1u << to, image)) return 1;
     }
     return 0;
 }
@@ -73,7 +70,8 @@ static int place(const Set *a, const Set *b, const unsigned *may, int i, unsigne
 // Some relabelling maps b's outputs into a's. It keeps the number of ones, so each test below is necessary.
 static int subsumes(const Set *a, const Set *b) {
     unsigned may[MAXN];
-    int p[MAXN];
+    uint16_t image[1 << MAXN];
+    image[0] = 0;  // the all-zero vector stays put, and the count test below covers it
     for (int i = 0; i < n; i++) may[i] = (1u << n) - 1;
     for (int k = 0; k <= n; k++) {
         if (b->count[k] > a->count[k]) return 0;
@@ -83,7 +81,7 @@ static int subsumes(const Set *a, const Set *b) {
                 if (b->where[v][k] >> i & 1) may[i] &= a->where[v][k];
         }
     }
-    return place(a, b, may, 0, 0, p);
+    return place(a, b, may, 0, 0, image);
 }
 
 static int by_size(const void *x, const void *y) { return ((const Set *)x)->size - ((const Set *)y)->size; }
