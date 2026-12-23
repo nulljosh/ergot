@@ -6,6 +6,7 @@ import sys
 import urllib.parse
 import urllib.request
 
+from Bio import SeqIO
 from Bio.Align import substitution_matrices
 
 from evidna import analyze
@@ -66,6 +67,20 @@ def score(pairs):
             'specificity': specificity, 'balanced_accuracy': balanced}
 
 
+def predict_all():
+    """Predict the effect class (1 = pathogenic-like, 0 = benign-like) of every HBB coding substitution.
+    Nothing here reads a label; scoring happens only in run(), on held-out ClinVar records."""
+    record = SeqIO.read(GENBANK, 'genbank')
+    cds = str(next(f for f in record.features if f.type == 'CDS').extract(record.seq)).upper()
+    predictions = {}
+    for pos, old in enumerate(cds, 1):
+        for new in 'ACGT':
+            if new != old:
+                variant = f'c.{pos}{old}>{new}'
+                predictions[variant] = predict(analyze(GENBANK, variant))
+    return predictions
+
+
 def run(title=TITLE, suite_name='hbb-heldout-v1'):
     records = json.loads(DATA.read_text())['records']
     labeled, disagreements, skipped = [], [], 0
@@ -92,7 +107,11 @@ def run(title=TITLE, suite_name='hbb-heldout-v1'):
         return {'predictor_v0': score([(y, p) for _, y, p, _ in rows]),
                 'majority_class': score([(y, majority) for _, y, _, _ in rows]),
                 'non_synonymous_is_1': score([(y, int(c != 'synonymous')) for _, y, _, c in rows])}
+    everything = predict_all()
     return {'suite': suite_name, 'records': len(records), 'skipped': skipped,
+            'all_substitutions': {'n': len(everything), 'predicted_1': sum(everything.values()),
+                                  'predicted_0': len(everything) - sum(everything.values()),
+                                  'scored_against': 'held-out ClinVar records only'},
             'labeled': len(labeled), 'engine_disagreements': disagreements,
             'held_out_from_accession': f'VCV{held_out[0][0]:09d}' if held_out else None,
             'development': suite(development), 'held_out': suite(held_out),
