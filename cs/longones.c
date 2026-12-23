@@ -1,5 +1,7 @@
 /* Ones left by each long 5-state halter (halters-5.json): read "step machine" lines, run each from blank to its
    --- row, print "step steps ones-before-the-halting-write machine". The halting row then writes 0 or 1.
+   steps is -1 unless the machine is a leaf of the tree walk: first move right, new states reached in the order
+   B, C, D, E, and every defined row used. Distinct leaves stand for disjoint sets of machines.
 
        cc -O2 -o longones longones.c && python3 platypus.py   (platypus.py feeds it) */
 #include <stdio.h>
@@ -17,11 +19,18 @@ int main(void) {
         }
         memset(tape, 0, sizeof tape);
         long pos = 1 << 26, t = 0, ones = 0; int q = 0;
+        int used[5][2] = {{0}}, k = 1, bad = 0;  /* k: states reached so far */
         while (def[q][tape[pos]]) {
             int s = tape[pos], *e = tr[q][s];
+            if (!used[q][s]) {
+                used[q][s] = 1;
+                if ((!t && !e[1]) || e[2] > k) bad = 1;
+                if (e[2] == k) k++;
+            }
             ones += e[0] - s; tape[pos] = e[0]; pos += e[1] ? 1 : -1; q = e[2]; t++;
         }
-        printf("%ld %ld %ld %s\n", step, t + 1, ones - tape[pos], m);
+        for (q = 0; q < 5; q++) for (int s = 0; s < 2; s++) if (def[q][s] && !used[q][s]) bad = 1;
+        printf("%ld %ld %ld %s\n", step, bad ? -1 : t + 1, ones - tape[pos], m);
     }
     return 0;
 }

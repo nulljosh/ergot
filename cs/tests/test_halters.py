@@ -1,3 +1,5 @@
+import json
+import math
 import os
 import subprocess
 import sys
@@ -50,6 +52,28 @@ class HaltersTests(unittest.TestCase):
                                          (4, 107, 11140566368, 23076152576, 79)):
             out = subprocess.run([exe, str(n), str(cap)], capture_output=True, text=True, check=True).stdout.split()
             self.assertEqual((int(out[1]), int(out[3]), int(out[5])), (halt, steps, rts))
+
+    def test_long_halters_fill_the_gap(self):  # 5 states past step 2000, using nothing from halters.c
+        exe = os.path.join(self.dir, 'longones')
+        subprocess.run(['cc', '-O2', '-o', exe, os.path.join(HERE, 'longones.c')], check=True)
+        with open(os.path.join(HERE, 'halters-5.json')) as f:
+            longs = json.load(f)['long_halters']
+        out = subprocess.run([exe], input=''.join('%d %s\n' % (s, m) for s, m, _ in longs),
+                             capture_output=True, text=True, check=True).stdout.splitlines()
+        self.assertEqual(len(out), len(longs))
+        self.assertEqual(len({m for _, m, _ in longs}), len(longs))
+        for line, (step, m, weight) in zip(out, longs):
+            self.assertEqual(int(line.split()[1]), step, m)  # halts there, and is a leaf of the tree
+            self.assertGreater(step, 2000)
+            rows = [r[i:i + 3] for r in m.split('_') for i in (0, 3)]
+            used = [r for r in rows if r != '---']
+            states = len({'A'} | {r[2] for r in used})
+            # 4 halting rows, 24 choices per unreached row, 2 mirrors, and the ways to name the new states
+            self.assertEqual(weight, 4 * 24 ** (9 - len(used)) * 2 * math.perm(4, states - 1), m)
+        # A004147(5) and the step sum, less the recorded `./plainwalk 5 2000` run (not rerun here: 14 minutes).
+        # A004147(5) is OEIS's figure, so this is a subtraction, not a second direct count past step 2000.
+        self.assertEqual(sum(w for _, _, w in longs), 26751695615616 - 26751695551680)
+        self.assertEqual(sum(s * w for s, _, w in longs), 64068865333248 - 64014052916160)
 
     def test_python_agrees(self):
         for n, m, cap in ((2, 2, 6), (3, 2, 21), (2, 3, 38)):

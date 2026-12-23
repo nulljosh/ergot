@@ -48,6 +48,7 @@ import FarCerts.Small6
 import FarCerts.Small7
 import FarCerts.Small8
 import FarCerts.Small9
+import FarCerts.Symmetry
 import FarCerts.Translated
 import FarCerts.Translated1
 import FarCerts.Translated10
