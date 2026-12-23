@@ -108,3 +108,7 @@ The first three scored cycles agree: 1,332 substitutions, 256 protein annotation
 ## Second gene
 
 The second gene is insulin (INS, transcript NM_000207.3). Its data is not pinned yet. `uv run genes.py fetch INS` downloads the NCBI and ClinVar records, then `uv run genes.py INS` compares the engine with every single-base protein change ClinVar states for that transcript. ClinVar sets the expected answers, so none are written here. `uv run genes.py HBB` runs the same check on 446 beta-globin changes.
+
+## Experiment record template
+
+`examples/experiment-record.json` is a blank, human-reviewed record with controls, units, outcomes, provenance and a sign-off section. No experiment has been run. It sets simulated commands only and records no physical authorization. Filling it in needs a named reviewer and a qualified lab partner; no instrument code is included.
