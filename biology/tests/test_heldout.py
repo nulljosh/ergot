@@ -52,6 +52,9 @@ class HeldOutTests(unittest.TestCase):
 
     def test_v1_is_scored_beside_v0_on_the_same_split(self):
         report = run()
+        # The scored output must say the same about its source as the declared spec.
+        for key in ('source', 'to_check_against'):
+            self.assertEqual(report['predictor_v1'][key], SPEC['predictor_v1'][key])
         for part in ('development', 'held_out'):
             v0, v1 = report[part]['predictor_v0'], report[part]['predictor_v1']
             self.assertEqual((v1['n'], v1['positives'], v1['negatives']),

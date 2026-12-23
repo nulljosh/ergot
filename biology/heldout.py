@@ -22,11 +22,13 @@ NEGATIVE = {'Benign', 'Likely benign', 'Benign/Likely benign'}
 THREE = {'Ala': 'A', 'Arg': 'R', 'Asn': 'N', 'Asp': 'D', 'Cys': 'C', 'Gln': 'Q', 'Glu': 'E',
          'Gly': 'G', 'His': 'H', 'Ile': 'I', 'Leu': 'L', 'Lys': 'K', 'Met': 'M', 'Phe': 'F',
          'Pro': 'P', 'Ser': 'S', 'Thr': 'T', 'Trp': 'W', 'Tyr': 'Y', 'Val': 'V', 'Ter': '*'}
-# Structure facts for predictor v1, in mature beta-globin numbering (initiator methionine removed).
+# Structure residues for predictor v1, in mature beta-globin numbering (initiator methionine removed).
 # Each position carries the residue the reference protein must have there, so a numbering slip fails a test.
-# Source: Perutz, "Stereochemistry of cooperative effects in haemoglobin", Nature 228:726-739 (1970),
-# doi:10.1038/228726a0. The lists are written from memory and are declared in benchmarks/heldout-spec.json
-# before scoring; any correction after a score is predictor v2, never a quiet edit of v1.
+# The lists are written from memory and have no checked source yet. They are declared in
+# benchmarks/heldout-spec.json before scoring; any correction after a score is predictor v2, never a quiet edit of v1.
+STRUCTURE_SOURCE = 'None yet. The residue lists are written from memory and have not been checked against any paper.'
+STRUCTURE_CHECK = ('Perutz, Stereochemistry of cooperative effects in haemoglobin, '
+                   'Nature 228:726-739 (1970), doi:10.1038/228726a0')
 STRUCTURE = {
     'heme_pocket': {42: 'F', 63: 'H', 67: 'V', 71: 'F', 88: 'L', 92: 'H', 96: 'L', 98: 'V', 141: 'L'},
     'alpha1_beta2_interface': {35: 'Y', 36: 'P', 37: 'W', 40: 'R', 99: 'D', 101: 'E', 102: 'N', 145: 'Y'},
@@ -139,8 +141,7 @@ def run(title=TITLE, suite_name='hbb-heldout-v1'):
             'predictor_v1': {
                 'rule': 'predictor_v0, plus every missense change at a declared structure residue predicted 1.',
                 'residues': STRUCTURE, 'numbering': 'mature beta-globin, initiator methionine removed',
-                'source': 'Perutz, Stereochemistry of cooperative effects in haemoglobin, '
-                          'Nature 228:726-739 (1970), doi:10.1038/228726a0',
+                'source': STRUCTURE_SOURCE, 'to_check_against': STRUCTURE_CHECK,
                 'declared': 'benchmarks/heldout-spec.json, before this score'},
             'labeled': len(labeled), 'engine_disagreements': disagreements,
             'held_out_from_accession': f'VCV{held_out[0][0]:09d}' if held_out else None,

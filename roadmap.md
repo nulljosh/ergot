@@ -27,7 +27,7 @@
 ## Next
 
 - [ ] **Biology:** the held-out set has only four negatives. Declare, before fetching, a second source of benign labels (common HBB variants by population frequency, cited threshold) and score v0 on it.
-- [x] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split. Declared in `biology/benchmarks/heldout-spec.json` and run by `biology/heldout.py`; the residue lists are written from memory and still need checking against Perutz 1970, and any correction after a score is v2.
+- [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split. The rule is declared in `biology/benchmarks/heldout-spec.json` and run by `biology/heldout.py`. Left: the residue lists are written from memory and have no checked source, so this stays open until the next item is done.
 - [ ] **Biology:** read Perutz, Nature 228:726-739 (1970) and check the predictor v1 residue lists against it. Any change there is predictor v2, scored next to v0 and v1.
 - [ ] **Biology:** add a second public gene, but only with expected cases someone else specified. The check is ready (`biology/genes.py`, insulin, expected cases from ClinVar). Left: run `uv run genes.py fetch INS`, commit the two data files and add INS to `tests/test_genes.py`.
 

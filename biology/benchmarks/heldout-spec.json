@@ -23,14 +23,16 @@
   "predictor_v1": {
     "declared": "2026-12-22, before predictor v1 was scored",
     "rule": "predictor_v0, plus one change: a missense substitution at a residue in the lists below is predicted 1 even when BLOSUM62(reference, mutant) is above -2. Stop gained, stop lost, start-codon change and synonymous keep their v0 values.",
-    "why": "v0 only sees how unlike each other two amino acids are. These residues hold the heme in place or form the contacts between the alpha and beta chains, so a change there can matter even when the two amino acids are chemically similar.",
+    "why": "v0 only sees how unlike each other two amino acids are. The lists are meant to name the residues that hold the heme in place or form the contacts between the alpha and beta chains, where a change can matter even when the two amino acids are chemically similar.",
     "numbering": "Mature beta-globin numbering, with the initiator methionine removed, which is one less than the codon position evidna.analyze reports. Each position carries the residue the reference protein must have there, and a test checks it.",
     "heme_pocket": {"42": "F", "63": "H", "67": "V", "71": "F", "88": "L", "92": "H", "96": "L", "98": "V", "141": "L"},
     "alpha1_beta2_interface": {"35": "Y", "36": "P", "37": "W", "40": "R", "99": "D", "101": "E", "102": "N", "145": "Y"},
     "alpha1_beta1_interface": {"30": "R", "112": "C", "116": "H", "119": "G", "122": "F", "125": "P"},
-    "source": "Perutz, Stereochemistry of cooperative effects in haemoglobin, Nature 228:726-739 (1970), doi:10.1038/228726a0. The residue lists are written from memory and must be checked against the paper. They are declared here before the first v1 score, so any correction after a score is predictor v2, never a quiet edit of v1.",
+    "source": "None yet. The residue lists are written from memory and have not been checked against any paper.",
+    "to_check_against": "Perutz, Stereochemistry of cooperative effects in haemoglobin, Nature 228:726-739 (1970), doi:10.1038/228726a0",
+    "corrections": "The lists are declared here before the first v1 score, so any correction after a score is predictor v2, never a quiet edit of v1.",
     "scoring": "The labels, the 70/30 split by VCV accession and the metric are unchanged. v1 is reported next to v0 on the same development and held-out sets, never instead of it.",
-    "limits": "Residue positions read off a published structure are not a measurement of this variant's effect. v1 can only predict 1 more often than v0, so sensitivity can only rise and specificity can only fall, and the held-out set has four negatives."
+    "limits": "The residue lists have no checked source yet, and a position in a structure is not a measurement of this variant's effect. v1 can only predict 1 more often than v0, so sensitivity can only rise and specificity can only fall, and the held-out set has four negatives."
   },
   "benign_frequency_set": {
     "declared": "2026-12-22, before any population frequency data was fetched",
