@@ -39,7 +39,7 @@ function render() {
 Promise.all(['results.json', 'study.json'].map(url => fetch(url).then(r => { if (!r.ok) throw new Error('Results unavailable'); return r.json(); }))).then(([data, comparison]) => { reports = data; study = comparison; render(); }).catch(() => {
   // The page ships with the first variant's codons, so go back to it and lock the menu: no other choice would match them.
   const menu = document.querySelector('#variant'); menu.value = '0'; menu.disabled = true;
-  document.querySelector('#length').textContent = '—';
+  document.querySelector('#length').textContent = 'Not loaded';
   document.querySelector('#consequence').textContent = 'Not loaded';
   document.querySelector('#finding-title').textContent = 'Results did not load.';
   document.querySelector('#finding').textContent = 'Could not load results. Reload the page or run the Python analysis locally.';
