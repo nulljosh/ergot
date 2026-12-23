@@ -22,6 +22,16 @@ NEGATIVE = {'Benign', 'Likely benign', 'Benign/Likely benign'}
 THREE = {'Ala': 'A', 'Arg': 'R', 'Asn': 'N', 'Asp': 'D', 'Cys': 'C', 'Gln': 'Q', 'Glu': 'E',
          'Gly': 'G', 'His': 'H', 'Ile': 'I', 'Leu': 'L', 'Lys': 'K', 'Met': 'M', 'Phe': 'F',
          'Pro': 'P', 'Ser': 'S', 'Thr': 'T', 'Trp': 'W', 'Tyr': 'Y', 'Val': 'V', 'Ter': '*'}
+# Structure facts for predictor v1, in mature beta-globin numbering (initiator methionine removed).
+# Each position carries the residue the reference protein must have there, so a numbering slip fails a test.
+# Source: Perutz, "Stereochemistry of cooperative effects in haemoglobin", Nature 228:726-739 (1970),
+# doi:10.1038/228726a0. The lists are written from memory and are declared in benchmarks/heldout-spec.json
+# before scoring; any correction after a score is predictor v2, never a quiet edit of v1.
+STRUCTURE = {
+    'heme_pocket': {42: 'F', 63: 'H', 67: 'V', 71: 'F', 88: 'L', 92: 'H', 96: 'L', 98: 'V', 141: 'L'},
+    'alpha1_beta2_interface': {35: 'Y', 36: 'P', 37: 'W', 40: 'R', 99: 'D', 101: 'E', 102: 'N', 145: 'Y'},
+    'alpha1_beta1_interface': {30: 'R', 112: 'C', 116: 'H', 119: 'G', 122: 'F', 125: 'P'},
+}
 
 
 def fetch(gene='HBB', path=DATA):
@@ -54,6 +64,19 @@ def predict(report, blosum=substitution_matrices.load('BLOSUM62')):
     if consequence == 'missense':
         return int(blosum[report['reference_amino_acid']][report['mutant_amino_acid']] <= -2)
     return 1
+
+
+def structure_site(report):
+    """Name the declared structure group the changed residue sits in, or None."""
+    mature = report['codon_position'] - 1
+    return next((name for name, group in STRUCTURE.items() if mature in group), None)
+
+
+def predict_v1(report):
+    """v1: predictor v0, plus every missense change at a declared structure residue predicted 1."""
+    if report['consequence'] == 'missense' and structure_site(report):
+        return 1
+    return predict(report)
 
 
 def score(pairs):
@@ -98,20 +121,27 @@ def run(title=TITLE, suite_name='hbb-heldout-v1'):
             actual = (report['reference_amino_acid'], report['codon_position'], report['mutant_amino_acid'])
             if expected and expected != actual:
                 disagreements.append({'accession': r['accession'], 'title': r['title'], 'engine': actual})
-        labeled.append((int(r['accession'][3:]), label, predict(report), report['consequence']))
+        labeled.append((int(r['accession'][3:]), label, predict(report), predict_v1(report), report['consequence']))
     labeled.sort()
     cut = int(len(labeled) * 0.7)
     development, held_out = labeled[:cut], labeled[cut:]
-    majority = int(sum(y for _, y, _, _ in development) * 2 >= len(development))
+    majority = int(sum(y for _, y, _, _, _ in development) * 2 >= len(development))
     def suite(rows):
-        return {'predictor_v0': score([(y, p) for _, y, p, _ in rows]),
-                'majority_class': score([(y, majority) for _, y, _, _ in rows]),
-                'non_synonymous_is_1': score([(y, int(c != 'synonymous')) for _, y, _, c in rows])}
+        return {'predictor_v0': score([(y, p) for _, y, p, _, _ in rows]),
+                'predictor_v1': score([(y, p) for _, y, _, p, _ in rows]),
+                'majority_class': score([(y, majority) for _, y, _, _, _ in rows]),
+                'non_synonymous_is_1': score([(y, int(c != 'synonymous')) for _, y, _, _, c in rows])}
     everything = predict_all()
     return {'suite': suite_name, 'records': len(records), 'skipped': skipped,
             'all_substitutions': {'n': len(everything), 'predicted_1': sum(everything.values()),
                                   'predicted_0': len(everything) - sum(everything.values()),
                                   'scored_against': 'held-out ClinVar records only'},
+            'predictor_v1': {
+                'rule': 'predictor_v0, plus every missense change at a declared structure residue predicted 1.',
+                'residues': STRUCTURE, 'numbering': 'mature beta-globin, initiator methionine removed',
+                'source': 'Perutz, Stereochemistry of cooperative effects in haemoglobin, '
+                          'Nature 228:726-739 (1970), doi:10.1038/228726a0',
+                'declared': 'benchmarks/heldout-spec.json, before this score'},
             'labeled': len(labeled), 'engine_disagreements': disagreements,
             'held_out_from_accession': f'VCV{held_out[0][0]:09d}' if held_out else None,
             'development': suite(development), 'held_out': suite(held_out),
