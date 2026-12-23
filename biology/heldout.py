@@ -13,7 +13,9 @@ from evidna import analyze
 
 ROOT = Path(__file__).resolve().parent
 DATA, GENBANK = ROOT / 'data/clinvar-hbb.json', ROOT / 'data/hbb.gb'
+FREQUENCIES = ROOT / 'data/gnomad-hbb.json'
 EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
+GNOMAD = 'https://gnomad.broadinstitute.org/api'
 TITLE = re.compile(r'NM_000518\.5\(HBB\):(c\.[1-9]\d*[ACGT]>[ACGT])(?: \(p\.(\w+)\))?$')
 # inputs v1 also takes NM_000518.4 titles: its CDS is byte-identical to .5 (checked 2026-10-26), so c. positions agree
 TITLE_V1 = re.compile(r'NM_000518\.[45]\(HBB\):(c\.[1-9]\d*[ACGT]>[ACGT])(?: \(p\.(\w+)\))?$')
@@ -22,6 +24,10 @@ NEGATIVE = {'Benign', 'Likely benign', 'Benign/Likely benign'}
 THREE = {'Ala': 'A', 'Arg': 'R', 'Asn': 'N', 'Asp': 'D', 'Cys': 'C', 'Gln': 'Q', 'Glu': 'E',
          'Gly': 'G', 'His': 'H', 'Ile': 'I', 'Leu': 'L', 'Lys': 'K', 'Met': 'M', 'Phe': 'F',
          'Pro': 'P', 'Ser': 'S', 'Thr': 'T', 'Trp': 'W', 'Tyr': 'Y', 'Val': 'V', 'Ter': '*'}
+# benign_frequency_set in benchmarks/heldout-spec.json, declared 2026-12-22 before any frequency data was fetched
+CODING = re.compile(r'c\.[1-9]\d*[ACGT]>[ACGT]')
+BENIGN_FREQUENCY = 0.05
+TWO_COPIES = {'c.20A>T': 'HbS', 'c.19G>A': 'HbC', 'c.79G>A': 'HbE'}
 
 
 def fetch(gene='HBB', path=DATA):
@@ -44,6 +50,41 @@ def fetch(gene='HBB', path=DATA):
     rows.sort(key=lambda r: r['accession'])
     path.write_text(json.dumps({'source': EUTILS, 'query': f'{gene}[gene]',
                                 'records': rows}, indent=1) + '\n')
+    return len(rows)
+
+
+def fetch_frequencies(path=FREQUENCIES, dataset='gnomad_r4'):
+    """Pin public gnomAD allele frequencies for HBB. Run by hand; tests never touch the network.
+    Check the field names against the current gnomAD GraphQL schema before trusting a first run."""
+    query = ('query HBB($dataset: DatasetId!) {'
+             ' gene(gene_symbol: "HBB", reference_genome: GRCh38) {'
+             ' variants(dataset: $dataset) { variant_id hgvsc transcript_id'
+             ' exome { populations { id ac an } } genome { populations { id ac an } } } } }')
+    body = json.dumps({'query': query, 'variables': {'dataset': dataset}}).encode()
+    request = urllib.request.Request(GNOMAD, body, {'Content-Type': 'application/json'})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        payload = json.load(response)
+    if payload.get('errors'):
+        raise ValueError(f'gnomAD returned errors: {payload["errors"]}')
+    rows = []
+    for variant in payload['data']['gene']['variants']:
+        counts = {}
+        for source in ('exome', 'genome'):
+            # ids with an underscore are subgroups or sexes; 'remaining' is not a continental group
+            for group in (variant.get(source) or {}).get('populations') or []:
+                if '_' not in group['id'] and group['id'] != 'remaining':
+                    ac, an = counts.get(group['id'], (0, 0))
+                    counts[group['id']] = (ac + group['ac'], an + group['an'])
+        frequency, population = max(((ac / an, name) for name, (ac, an) in counts.items() if an),
+                                    default=(None, None))
+        rows.append({'variant_id': variant['variant_id'], 'hgvsc': variant.get('hgvsc'),
+                     'transcript_id': variant.get('transcript_id'),
+                     'max_group_frequency': frequency, 'population': population})
+    rows.sort(key=lambda r: r['variant_id'])
+    path.write_text(json.dumps(
+        {'source': GNOMAD, 'dataset': dataset, 'gene': 'HBB', 'reference_genome': 'GRCh38',
+         'frequency': 'allele frequency in each continental ancestry group, exome and genome counts summed',
+         'records': rows}, indent=1) + '\n')
     return len(rows)
 
 
@@ -79,6 +120,50 @@ def predict_all():
                 variant = f'c.{pos}{old}>{new}'
                 predictions[variant] = predict(analyze(GENBANK, variant))
     return predictions
+
+
+def benign_frequency(rows=None, threshold=BENIGN_FREQUENCY):
+    """Score predictor_v0 on common HBB coding substitutions. Every label here is 0 and comes from
+    population frequency, not from a ClinVar assertion, so only specificity is defined."""
+    if rows is None:
+        rows = json.loads(FREQUENCIES.read_text())['records']
+    pathogenic = {match[1] for r in json.loads(DATA.read_text())['records']
+                  if (match := TITLE_V1.match(r['title'])) and r['classification'] in POSITIVE}
+    kept, dropped = [], {'below_threshold': 0, 'not_one_coding_substitution': 0,
+                         'disease_in_two_copies': 0, 'clinvar_pathogenic': 0}
+    for r in rows:
+        frequency = r.get('max_group_frequency')
+        if frequency is None or frequency < threshold:
+            dropped['below_threshold'] += 1
+            continue
+        match = CODING.fullmatch(r.get('hgvsc') or '')
+        try:
+            report = analyze(GENBANK, match[0]) if match else None
+        except ValueError:
+            report = None
+        if report is None:
+            dropped['not_one_coding_substitution'] += 1
+            continue
+        if match[0] in TWO_COPIES:  # named before ClinVar so these three stay visible in the counts
+            dropped['disease_in_two_copies'] += 1
+            continue
+        if match[0] in pathogenic:
+            dropped['clinvar_pathogenic'] += 1
+            continue
+        kept.append({'variant': match[0], 'consequence': report['consequence'],
+                     'predictor_v0': predict(report), 'max_group_frequency': frequency,
+                     'population': r.get('population')})
+    kept.sort(key=lambda v: v['variant'])
+    predicted_0 = sum(1 for v in kept if v['predictor_v0'] == 0)
+    return {'set': 'hbb-benign-frequency-v1', 'source': 'gnomAD allele frequencies pinned in data/gnomad-hbb.json',
+            'threshold': threshold, 'threshold_source': 'stand-alone benign rule BA1, Richards et al., Genetics in Medicine, 2015',
+            'candidates': len(rows), 'n': len(kept), 'dropped': dropped, 'label': 0,
+            'predicted_0': predicted_0, 'predicted_1': len(kept) - predicted_0,
+            'specificity': predicted_0 / len(kept) if kept else None, 'variants': kept,
+            'limits': 'Common variants are usually benign, but frequency does not measure harm and the 5 percent '
+                      'cut-off is a convention. Frequency data also reflects which populations were sequenced. '
+                      'Sensitivity and balanced accuracy are undefined here because the set has no positives. '
+                      'Report this next to the ClinVar held-out result, never instead of it.'}
 
 
 def run(title=TITLE, suite_name='hbb-heldout-v1'):
@@ -123,8 +208,17 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['fetch']:
         print(fetch(), 'records pinned')
         raise SystemExit
+    if sys.argv[1:] == ['fetch-frequencies']:
+        print(fetch_frequencies(), 'gnomAD records pinned')
+        raise SystemExit
     for name, report in (('heldout-latest.json', run()), ('heldout-inputs-v1-latest.json', run(TITLE_V1, 'hbb-heldout-inputs-v1'))):
         (ROOT / 'benchmarks' / name).write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps({k: report[k] for k in ('suite', 'labeled', 'held_out_from_accession')} |
                          {'engine_disagreements': len(report['engine_disagreements']),
                           'held_out': {k: v['balanced_accuracy'] for k, v in report['held_out'].items()}}, indent=1))
+    if FREQUENCIES.exists():
+        benign = benign_frequency()
+        (ROOT / 'benchmarks/heldout-benign-frequency-latest.json').write_text(json.dumps(benign, indent=2) + '\n')
+        print(json.dumps({k: benign[k] for k in ('set', 'n', 'dropped', 'predicted_0', 'specificity')}, indent=1))
+    else:
+        print('The benign frequency set is not pinned yet. Run: uv run heldout.py fetch-frequencies')
