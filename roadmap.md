@@ -27,7 +27,7 @@
 ## Next
 
 - [ ] **Biology:** the held-out set has only four negatives. The second source of benign labels is declared before fetching (`benign_frequency_set` in `biology/benchmarks/heldout-spec.json`) and the scoring is written (`benign_frequency` in `biology/heldout.py`). Left: run `uv run heldout.py fetch-frequencies`, check the gnomAD query and the BA1 citation, commit the pinned file, and record the score.
-- [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split.
+- [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split. The residues and their sources are pinned (`biology/data/hbb-structure.json`), the rule is declared (`predictor_v1` in `biology/benchmarks/heldout-spec.json`) and `uv run heldout.py` now scores v1 beside v0 on the same split. Left: check the two citations against the papers, then run it and record the score.
 - [ ] **Biology:** add a second public gene, but only with expected cases someone else specified. The check is ready (`biology/genes.py`, insulin, expected cases from ClinVar). Left: run `uv run genes.py fetch INS`, commit the two data files and add INS to `tests/test_genes.py`.
 
 Fieldbook entries for the studies:

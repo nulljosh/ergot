@@ -14,6 +14,7 @@ from evidna import analyze
 ROOT = Path(__file__).resolve().parent
 DATA, GENBANK = ROOT / 'data/clinvar-hbb.json', ROOT / 'data/hbb.gb'
 FREQUENCIES = ROOT / 'data/gnomad-hbb.json'
+STRUCTURE = ROOT / 'data/hbb-structure.json'
 EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 GNOMAD = 'https://gnomad.broadinstitute.org/api'
 TITLE = re.compile(r'NM_000518\.5\(HBB\):(c\.[1-9]\d*[ACGT]>[ACGT])(?: \(p\.(\w+)\))?$')
@@ -95,6 +96,36 @@ def predict(report, blosum=substitution_matrices.load('BLOSUM62')):
     if consequence == 'missense':
         return int(blosum[report['reference_amino_acid']][report['mutant_amino_acid']] <= -2)
     return 1
+
+
+def structure_facts(path=STRUCTURE):
+    """Published beta-globin structure facts with a source for each group of residues."""
+    return json.loads(path.read_text())
+
+
+def structure_codons(facts=None):
+    """Codon positions of the cited structure residues. Mature beta-globin numbering drops the
+    initiator methionine, so the codon position is the residue number plus one."""
+    return {r['residue'] + 1 for group in (facts or structure_facts())['groups'].values()
+            for r in group['residues']}
+
+
+def structure_disagreements(facts=None):
+    """Every residue in the facts file must match the amino acid in the pinned translation."""
+    facts = facts or structure_facts()
+    mature = analyze(GENBANK, 'c.20A>T')['reference_protein'][1:]  # drop the initiator methionine
+    return [{'group': name, 'residue': r['residue'], 'facts_say': r['amino_acid'],
+             'translation_says': mature[r['residue'] - 1] if r['residue'] <= len(mature) else None}
+            for name, group in facts['groups'].items() for r in group['residues']
+            if r['residue'] > len(mature) or mature[r['residue'] - 1] != r['amino_acid']]
+
+
+def predict_v1(report, residues=structure_codons()):
+    """predictor_v1: predictor_v0, plus every missense at a cited structure residue is 1.
+    The residue lists come from the structure literature, never from a label in this benchmark."""
+    if report['consequence'] == 'missense' and report['codon_position'] in residues:
+        return 1
+    return predict(report)
 
 
 def score(pairs):
@@ -183,17 +214,26 @@ def run(title=TITLE, suite_name='hbb-heldout-v1'):
             actual = (report['reference_amino_acid'], report['codon_position'], report['mutant_amino_acid'])
             if expected and expected != actual:
                 disagreements.append({'accession': r['accession'], 'title': r['title'], 'engine': actual})
-        labeled.append((int(r['accession'][3:]), label, predict(report), report['consequence']))
+        labeled.append((int(r['accession'][3:]), label, predict(report), predict_v1(report),
+                        report['consequence']))
     labeled.sort()
     cut = int(len(labeled) * 0.7)
     development, held_out = labeled[:cut], labeled[cut:]
-    majority = int(sum(y for _, y, _, _ in development) * 2 >= len(development))
+    majority = int(sum(y for _, y, _, _, _ in development) * 2 >= len(development))
     def suite(rows):
-        return {'predictor_v0': score([(y, p) for _, y, p, _ in rows]),
-                'majority_class': score([(y, majority) for _, y, _, _ in rows]),
-                'non_synonymous_is_1': score([(y, int(c != 'synonymous')) for _, y, _, c in rows])}
+        return {'predictor_v0': score([(y, p) for _, y, p, _, _ in rows]),
+                'predictor_v1': score([(y, q) for _, y, _, q, _ in rows]),
+                'majority_class': score([(y, majority) for _, y, _, _, _ in rows]),
+                'non_synonymous_is_1': score([(y, int(c != 'synonymous')) for _, y, _, _, c in rows])}
     everything = predict_all()
+    facts = structure_facts()
     return {'suite': suite_name, 'records': len(records), 'skipped': skipped,
+            'structure_facts': {'file': 'data/hbb-structure.json',
+                                'residues': sum(len(g['residues']) for g in facts['groups'].values()),
+                                'groups': {name: sorted(r['residue'] for r in g['residues'])
+                                           for name, g in facts['groups'].items()},
+                                'sources': [s['citation'] for s in facts['sources']],
+                                'disagreements': structure_disagreements(facts)},
             'all_substitutions': {'n': len(everything), 'predicted_1': sum(everything.values()),
                                   'predicted_0': len(everything) - sum(everything.values()),
                                   'scored_against': 'held-out ClinVar records only'},
@@ -201,7 +241,9 @@ def run(title=TITLE, suite_name='hbb-heldout-v1'):
             'held_out_from_accession': f'VCV{held_out[0][0]:09d}' if held_out else None,
             'development': suite(development), 'held_out': suite(held_out),
             'limits': 'ClinVar classifications are submitter assertions, not measurements. '
-                      'Balanced accuracy on one gene says nothing about other genes.'}
+                      'Balanced accuracy on one gene says nothing about other genes. '
+                      'predictor_v1 uses published residue positions, not a structure measured here, '
+                      'and its citations are still marked unchecked in the facts file.'}
 
 
 if __name__ == '__main__':

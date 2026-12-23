@@ -1,5 +1,7 @@
 import unittest
-from heldout import TITLE_V1, benign_frequency, predict_all, run, score
+from evidna import analyze
+from heldout import (GENBANK, TITLE_V1, benign_frequency, predict, predict_all, predict_v1, run,
+                     score, structure_codons, structure_disagreements)
 
 
 class HeldOutTests(unittest.TestCase):
@@ -14,6 +16,30 @@ class HeldOutTests(unittest.TestCase):
         self.assertEqual(report['engine_disagreements'], [])
         self.assertEqual(report['labeled'], 134)
         self.assertEqual(report['held_out']['predictor_v0']['n'], 41)
+
+    def test_structure_facts_match_the_pinned_translation(self):
+        self.assertEqual(structure_disagreements(), [])
+        self.assertEqual(run()['structure_facts']['disagreements'], [])
+
+    def test_predictor_v1_scores_next_to_v0_on_the_same_split(self):
+        report = run()
+        for part in ('development', 'held_out'):
+            self.assertEqual(report[part]['predictor_v1']['n'], report[part]['predictor_v0']['n'])
+            self.assertEqual(report[part]['predictor_v1']['positives'],
+                             report[part]['predictor_v0']['positives'])
+
+    def test_predictor_v1_calls_structure_missense_pathogenic(self):
+        # c.278A>G turns the proximal histidine into arginine: mature residue 92, codon 93 here
+        report = analyze(GENBANK, 'c.278A>G')
+        self.assertEqual((report['consequence'], report['codon_position']), ('missense', 93))
+        self.assertIn(93, structure_codons())
+        self.assertEqual(predict(report), 0)
+        self.assertEqual(predict_v1(report), 1)
+
+    def test_predictor_v1_leaves_synonymous_changes_at_0(self):
+        report = analyze(GENBANK, 'c.279C>T')
+        self.assertEqual((report['consequence'], report['codon_position']), ('synonymous', 93))
+        self.assertEqual(predict_v1(report), 0)
 
     def test_every_substitution_gets_a_prediction(self):
         predictions = predict_all()
