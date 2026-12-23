@@ -29,6 +29,13 @@
 - [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split.
 - [ ] **Biology:** add a second public gene, but only with expected cases someone else specified.
 
+Fieldbook entries for the studies:
+
+- Math, Collatz residue tree (`math/descent.py`): [Differential equations and dynamics](https://fieldbook.jaybulb.com/#differential-equations-and-dynamics)
+- Math, Robin's inequality (`math/robin.py`): [Arithmetic and number theory](https://fieldbook.jaybulb.com/#arithmetic-and-number-theory)
+- Biology, HBB substitutions and held-out benchmark (`biology/`): [Genetics](https://fieldbook.jaybulb.com/#genetics)
+- Biology, beta-globin substitutions (`biology/`): [Molecular biology](https://fieldbook.jaybulb.com/#molecular-biology)
+
 ## Later
 
 - [ ] **Math:** read Barina's 2025 verification methods and reproduce one tiny congruence-class example before trusting any literature lead.
