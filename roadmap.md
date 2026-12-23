@@ -21,13 +21,14 @@
 
 ## Now
 
-- [ ] **Biology:** review `benchmarks/latest.json`, then read the two annotations no one-base change explains and the original Hb Bristol paper.
+- [x] **Biology:** review `benchmarks/latest.json` and the two annotations no one-base change explains (Hb Edmonton and Hb Bristol). Written up in `biology/WHITEPAPER.md`.
+- [ ] **Biology:** read the original Hb Bristol paper (Rees and colleagues, Blood 1996, PMID 8704193) in full and check the whitepaper's account against it.
 
 ## Next
 
 - [ ] **Biology:** the held-out set has only four negatives. Declare, before fetching, a second source of benign labels (common HBB variants by population frequency, cited threshold) and score v0 on it.
 - [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split.
-- [ ] **Biology:** add a second public gene, but only with expected cases someone else specified.
+- [ ] **Biology:** add a second public gene, but only with expected cases someone else specified. The check is ready (`biology/genes.py`, insulin, expected cases from ClinVar). Left: run `uv run genes.py fetch INS`, commit the two data files and add INS to `tests/test_genes.py`.
 
 Fieldbook entries for the studies:
 
