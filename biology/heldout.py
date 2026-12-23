@@ -31,6 +31,9 @@ BENIGN_FREQUENCY = 0.05
 # gnomAD ids; founder groups (asj, fin, ami), mid, remaining, sexes and subgroups never set the frequency
 CONTINENTAL = {'afr', 'amr', 'eas', 'nfe', 'sas'}
 TWO_COPIES = {'c.20A>T': 'HbS', 'c.19G>A': 'HbC', 'c.79G>A': 'HbE'}
+# gnomAD's MANE Select transcript for HBB, whose coding sequence is the one in NM_000518.5.
+# Written from memory: check it against data/gnomad-hbb.json before trusting the first score.
+TRANSCRIPT = 'ENST00000335295'
 
 
 def fetch(gene='HBB', path=DATA):
@@ -165,12 +168,16 @@ def benign_frequency(rows=None, threshold=BENIGN_FREQUENCY):
         rows = json.loads(FREQUENCIES.read_text())['records']
     pathogenic = {match[1] for r in json.loads(DATA.read_text())['records']
                   if (match := TITLE_V1.match(r['title'])) and r['classification'] in POSITIVE}
-    kept, dropped = [], {'below_threshold': 0, 'not_one_coding_substitution': 0,
+    kept, dropped = [], {'below_threshold': 0, 'other_transcript': 0,
+                         'not_one_coding_substitution': 0,
                          'disease_in_two_copies': 0, 'clinvar_pathogenic': 0}
     for r in rows:
         frequency = r.get('max_group_frequency')
         if frequency is None or frequency < threshold:
             dropped['below_threshold'] += 1
+            continue
+        if (r.get('transcript_id') or '').split('.')[0] != TRANSCRIPT:
+            dropped['other_transcript'] += 1  # c. coordinates only count on the declared transcript
             continue
         match = CODING.fullmatch(r.get('hgvsc') or '')
         try:
@@ -192,7 +199,7 @@ def benign_frequency(rows=None, threshold=BENIGN_FREQUENCY):
     kept.sort(key=lambda v: v['variant'])
     predicted_0 = sum(1 for v in kept if v['predictor_v0'] == 0)
     return {'set': 'hbb-benign-frequency-v1', 'source': 'gnomAD allele frequencies pinned in data/gnomad-hbb.json',
-            'threshold': threshold, 'threshold_source': 'stand-alone benign rule BA1, Richards et al., Genetics in Medicine, 2015',
+            'transcript': TRANSCRIPT, 'threshold': threshold, 'threshold_source': 'stand-alone benign rule BA1, Richards et al., Genetics in Medicine, 2015',
             'candidates': len(rows), 'n': len(kept), 'dropped': dropped, 'label': 0,
             'predicted_0': predicted_0, 'predicted_1': len(kept) - predicted_0,
             'specificity': predicted_0 / len(kept) if kept else None, 'variants': kept,

@@ -1,7 +1,7 @@
 import unittest
 from evidna import analyze
-from heldout import (GENBANK, TITLE_V1, benign_frequency, max_group_frequency, predict, predict_all,
-                     predict_v1, run, score, structure_codons, structure_disagreements)
+from heldout import (GENBANK, TITLE_V1, TRANSCRIPT, benign_frequency, max_group_frequency, predict,
+                     predict_all, predict_v1, run, score, structure_codons, structure_disagreements)
 
 
 class HeldOutTests(unittest.TestCase):
@@ -56,8 +56,13 @@ class HeldOutTests(unittest.TestCase):
                 {'hgvsc': 'c.20A>C', 'max_group_frequency': 0.004, 'population': 'nfe'},
                 {'hgvsc': 'c.315+16G>C', 'max_group_frequency': 0.2, 'population': 'amr'},
                 {'hgvsc': 'c.21C>T', 'max_group_frequency': 0.09, 'population': 'mid'}]
+        for row in rows:
+            row['transcript_id'] = f'{TRANSCRIPT}.4'
+        rows.append({'hgvsc': 'c.21G>A', 'transcript_id': 'ENST00000000000.1',
+                     'max_group_frequency': 0.31, 'population': 'afr'})
         report = benign_frequency(rows)
-        self.assertEqual(report['dropped'], {'below_threshold': 1, 'not_one_coding_substitution': 2,
+        self.assertEqual(report['dropped'], {'below_threshold': 1, 'other_transcript': 1,
+                                            'not_one_coding_substitution': 2,
                                             'disease_in_two_copies': 1, 'clinvar_pathogenic': 1})
         self.assertEqual([v['variant'] for v in report['variants']], ['c.21G>A'])
         self.assertEqual(report['n'], 1)
