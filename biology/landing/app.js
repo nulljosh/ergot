@@ -21,7 +21,7 @@ const names = {E:'Glutamate', V:'Valine', G:'Glycine'};
 function render() {
   const r = reports[Number(document.querySelector('#variant').value)];
   document.querySelector('#length').textContent = `${r.cds_bases} bases`;
-  document.querySelector('#protein-length').textContent = `${r.protein_residues} aa`;
+  document.querySelector('#protein-length').textContent = `${r.protein_residues} amino acids`;
   document.querySelector('#gc').textContent = `${r.gc_percent}%`;
   document.querySelector('#consequence').textContent = r.consequence;
   const measured = study.variants.find(v => v.variant === r.variant);
