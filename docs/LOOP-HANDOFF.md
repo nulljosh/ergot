@@ -37,7 +37,7 @@ Between tests, one tick each: start an unstarted field from `ledger/fields.json`
 1. Test 2 (harvest part done, see above).
 2. If T2b comes back unclear for lack of pairs: the same comparison on full texts from the PMC open access set, where tables hold many more count and percentage pairs.
 3. The trial against non-trial gap seen after test 1 (3.62% against 2.52%), tested inside the same journals so impact factor cannot explain it.
-4. Plank as a second prover on more claims (it runs in CI since 2026-12-21): the percentage rounding rule, then a Collatz step bound. Rattle is untried.
+4. Plank as a second prover (it runs in CI since 2026-12-21): the Collatz step bounds and the percentage rounding rule (totals up to 100) are written. Rattle is untried.
 5. The rest of the 3.0 list: the claims ledger (PR #59), and the Mac app listing all 92 fields.
 
 **Needs Joshua.** The lab's strongest candidate is still the link between the triangular magnet count and Wendt's determinant. It waits on two paywalled papers (Blakeley and Millane 2006 is one) that someone with library access has to read. Three OEIS slots are free and need his sign-in.
