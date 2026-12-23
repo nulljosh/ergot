@@ -70,7 +70,9 @@ def analyze(path, variant):
         'mutant_codon': changed[index*3:index*3+3],
         'reference_amino_acid': before, 'mutant_amino_acid': after,
         'consequence': consequence,
-        'lesson': 'Coding DNA is read in triplets. A codon specifies an amino acid or a stop. Positions here include the initiator methionine; HBB Glu7 is traditionally called beta-globin Glu6 after that methionine is removed.',
+        'lesson': 'Coding DNA is read in triplets. A codon specifies an amino acid or a stop. Positions here include the initiator methionine'
+                  + ('; HBB Glu7 is traditionally called beta-globin Glu6 after that methionine is removed.'
+                     if record.id.startswith('NM_000518.') else '.'),
         'limits': 'Sequence consequence only. No measured structure, function, disease risk, or experimental result. Mutant codons are a translation, not a confirmed expressed protein.',
     }
 

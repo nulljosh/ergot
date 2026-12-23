@@ -27,7 +27,7 @@
 
 - [ ] **Biology:** the held-out set has only four negatives. Declare, before fetching, a second source of benign labels (common HBB variants by population frequency, cited threshold) and score v0 on it.
 - [ ] **Biology:** predictor v1 from structure facts with sources (heme pocket and alpha1-beta1/beta2 interface residues from a cited paper), scored next to v0 on the same split.
-- [ ] **Biology:** add a second public gene, but only with expected cases someone else specified.
+- [ ] **Biology:** add a second public gene, but only with expected cases someone else specified. The check is ready (`biology/genes.py`, insulin, expected cases from ClinVar). Left: run `uv run genes.py fetch INS`, commit the two data files and add INS to `tests/test_genes.py`.
 
 ## Later
 

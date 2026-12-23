@@ -24,14 +24,14 @@ THREE = {'Ala': 'A', 'Arg': 'R', 'Asn': 'N', 'Asp': 'D', 'Cys': 'C', 'Gln': 'Q',
          'Pro': 'P', 'Ser': 'S', 'Thr': 'T', 'Trp': 'W', 'Tyr': 'Y', 'Val': 'V', 'Ter': '*'}
 
 
-def fetch():
-    """Pin the public ClinVar HBB summaries. Run by hand; tests never touch the network."""
+def fetch(gene='HBB', path=DATA):
+    """Pin one gene's public ClinVar summaries. Run by hand; tests never touch the network."""
     def get(endpoint, **params):
         params.update(db='clinvar', retmode='json')
         body = urllib.parse.urlencode(params).encode()
         with urllib.request.urlopen(EUTILS + endpoint, body, timeout=60) as response:
             return json.load(response)
-    ids = get('esearch.fcgi', term='HBB[gene]', retmax=5000)['esearchresult']['idlist']
+    ids = get('esearch.fcgi', term=f'{gene}[gene]', retmax=5000)['esearchresult']['idlist']
     rows = []
     for i in range(0, len(ids), 300):
         result = get('esummary.fcgi', id=','.join(ids[i:i + 300]))['result']
@@ -42,7 +42,7 @@ def fetch():
                          'review_status': d['germline_classification'].get('review_status', ''),
                          'protein_change': d.get('protein_change', '')})
     rows.sort(key=lambda r: r['accession'])
-    DATA.write_text(json.dumps({'source': EUTILS, 'query': 'HBB[gene]',
+    path.write_text(json.dumps({'source': EUTILS, 'query': f'{gene}[gene]',
                                 'records': rows}, indent=1) + '\n')
     return len(rows)
 
