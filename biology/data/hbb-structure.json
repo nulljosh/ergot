@@ -6,14 +6,14 @@
   {
    "id": "perutz-1970",
    "citation": "Perutz, M. F. Stereochemistry of cooperative effects in haemoglobin. Nature 228, 726-739 (1970).",
-   "checked": false,
-   "note": "Citation written from memory. Check it against the paper before quoting it anywhere outside this file."
+   "checked": true,
+   "note": "Checked 2026-12-23 against PubMed 5528785, which gives Nature 228, 726-39 (21 November 1970). Crossref (doi 10.1038/228726a0) gives 726-734 and the longer title 'Stereochemistry of Cooperative Effects in Haemoglobin: Haem-Haem Interaction and the Problem of Allostery'. The sources disagree on the last page, so quote the PubMed range or check a copy of the issue. Only the citation was checked here, not the residue assignments inside the paper."
   },
   {
    "id": "fermi-1984",
    "citation": "Fermi, G., Perutz, M. F., Shaanan, B. and Fourme, R. The crystal structure of human deoxyhaemoglobin at 1.74 A resolution. Journal of Molecular Biology 175, 159-174 (1984).",
-   "checked": false,
-   "note": "Citation written from memory. Check it against the paper before quoting it anywhere outside this file."
+   "checked": true,
+   "note": "Checked 2026-12-23 against PubMed 6726807: Journal of Molecular Biology 175, 159-174 (15 May 1984), authors Fermi, Perutz, Shaanan and Fourme, doi 10.1016/0022-2836(84)90472-8. Every field matches. Only the citation was checked here, not the residue assignments inside the paper."
   }
  ],
  "groups": {
@@ -21,31 +21,83 @@
    "what": "Residues that line the pocket holding the heme group, where oxygen binds.",
    "source": "fermi-1984",
    "residues": [
-    {"residue": 42, "amino_acid": "F", "name": "Phe CD1, packs against the heme ring"},
-    {"residue": 63, "amino_acid": "H", "name": "His E7, the distal histidine, sits over the bound oxygen"},
-    {"residue": 67, "amino_acid": "V", "name": "Val E11, narrows the pocket above the iron"},
-    {"residue": 88, "amino_acid": "L", "name": "Leu F4, packs under the heme"},
-    {"residue": 92, "amino_acid": "H", "name": "His F8, the proximal histidine, bonded to the iron"}
+    {
+     "residue": 42,
+     "amino_acid": "F",
+     "name": "Phe CD1, packs against the heme ring"
+    },
+    {
+     "residue": 63,
+     "amino_acid": "H",
+     "name": "His E7, the distal histidine, sits over the bound oxygen"
+    },
+    {
+     "residue": 67,
+     "amino_acid": "V",
+     "name": "Val E11, narrows the pocket above the iron"
+    },
+    {
+     "residue": 88,
+     "amino_acid": "L",
+     "name": "Leu F4, packs under the heme"
+    },
+    {
+     "residue": 92,
+     "amino_acid": "H",
+     "name": "His F8, the proximal histidine, bonded to the iron"
+    }
    ]
   },
   "alpha1_beta1_interface": {
    "what": "Residues in the tight packing contact between this chain and the alpha chain beside it. This contact barely moves when haemoglobin binds oxygen.",
    "source": "perutz-1970",
    "residues": [
-    {"residue": 112, "amino_acid": "C", "name": "Cys G14, buried in the packing contact"},
-    {"residue": 116, "amino_acid": "H", "name": "His G18, buried in the packing contact"}
+    {
+     "residue": 112,
+     "amino_acid": "C",
+     "name": "Cys G14, buried in the packing contact"
+    },
+    {
+     "residue": 116,
+     "amino_acid": "H",
+     "name": "His G18, buried in the packing contact"
+    }
    ]
   },
   "alpha1_beta2_interface": {
    "what": "Residues in the sliding contact with the other alpha chain. This contact changes shape when oxygen binds, so it carries the cooperative switch.",
    "source": "perutz-1970",
    "residues": [
-    {"residue": 35, "amino_acid": "Y", "name": "Tyr C1, at the sliding contact"},
-    {"residue": 37, "amino_acid": "W", "name": "Trp C3, at the sliding contact"},
-    {"residue": 97, "amino_acid": "H", "name": "His FG4, at the sliding contact"},
-    {"residue": 99, "amino_acid": "D", "name": "Asp G1, hydrogen bonds across the contact"},
-    {"residue": 102, "amino_acid": "N", "name": "Asn G4, hydrogen bonds across the contact"},
-    {"residue": 145, "amino_acid": "Y", "name": "Tyr HC2, docks into a pocket at the contact"}
+    {
+     "residue": 35,
+     "amino_acid": "Y",
+     "name": "Tyr C1, at the sliding contact"
+    },
+    {
+     "residue": 37,
+     "amino_acid": "W",
+     "name": "Trp C3, at the sliding contact"
+    },
+    {
+     "residue": 97,
+     "amino_acid": "H",
+     "name": "His FG4, at the sliding contact"
+    },
+    {
+     "residue": 99,
+     "amino_acid": "D",
+     "name": "Asp G1, hydrogen bonds across the contact"
+    },
+    {
+     "residue": 102,
+     "amino_acid": "N",
+     "name": "Asn G4, hydrogen bonds across the contact"
+    },
+    {
+     "residue": 145,
+     "amino_acid": "Y",
+     "name": "Tyr HC2, docks into a pocket at the contact"
+    }
    ]
   }
  },

@@ -3,23 +3,37 @@
   "declared": "2026-10-26, before ClinVar labels were fetched",
   "inputs": "ClinVar records for HBB whose title is a single NM_000518.5 coding substitution c.<pos><ref>><alt>. Consequence is recomputed by evidna.analyze and must agree with ClinVar's protein change.",
   "labels": {
-    "1": ["Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic"],
-    "0": ["Benign", "Likely benign", "Benign/Likely benign"],
+    "1": [
+      "Pathogenic",
+      "Likely pathogenic",
+      "Pathogenic/Likely pathogenic"
+    ],
+    "0": [
+      "Benign",
+      "Likely benign",
+      "Benign/Likely benign"
+    ],
     "excluded": "every other classification, including uncertain and conflicting"
   },
   "split": "Sort labeled records by VCV accession number. The highest 30 percent (newest) are held out; the rest are development. Scores on the held-out set are the headline.",
   "predictor_v0": {
-    "stop gained": 1, "stop lost": 1, "start-codon change": 1, "synonymous": 0,
+    "stop gained": 1,
+    "stop lost": 1,
+    "start-codon change": 1,
+    "synonymous": 0,
     "missense": "1 if BLOSUM62(reference, mutant) <= -2, else 0"
   },
-  "baselines": ["majority class of the development set", "every non-synonymous change predicted 1"],
+  "baselines": [
+    "majority class of the development set",
+    "every non-synonymous change predicted 1"
+  ],
   "metric": "balanced accuracy, with the confusion matrix and counts",
   "rule": "Do not change predictor_v0 or the split after seeing labels. Any new predictor is v1 and is scored on the same held-out set, reported next to v0.",
   "predictor_v1": {
     "declared": "2026-12-23",
     "change": "predictor_v0, plus: a missense change at one of the cited structure residues is 1, whatever BLOSUM62 says. Everything else, including every synonymous change, is unchanged from v0.",
     "facts": "data/hbb-structure.json holds the residue positions in mature beta-globin numbering, in three groups with a source for each: the heme pocket, the alpha1-beta1 packing interface, and the alpha1-beta2 sliding interface. Codon position is the residue number plus one, because mature numbering drops the initiator methionine.",
-    "sources": "Perutz, Nature 228, 726-739 (1970) for the two interfaces and Fermi, Perutz, Shaanan and Fourme, Journal of Molecular Biology 175, 159-174 (1984) for the heme pocket. Both citations are written from memory and are marked unchecked in the facts file until someone checks them against the papers.",
+    "sources": "Perutz, Nature 228, 726-739 (1970) for the two interfaces and Fermi, Perutz, Shaanan and Fourme, Journal of Molecular Biology 175, 159-174 (1984) for the heme pocket. Both citations were checked against PubMed on 2026-12-23 and are marked checked in the facts file; PubMed and Crossref disagree on the last page of the Perutz paper (739 against 734). Only the citations were checked, not the residue assignments inside the papers.",
     "checks": "Every residue in the facts file carries its expected amino acid, and each run checks it against the pinned translation. Any mismatch is reported as a structure_facts disagreement.",
     "rule": "The residue lists come from the structure literature and no held-out label was consulted in choosing them. predictor_v0, the labels, the 70/30 split by VCV accession and the metric are unchanged. v1 is reported next to v0 on the same split, never instead of it.",
     "limits": "Residue positions are published structural facts, not a structure measured here. A residue being in a pocket or an interface does not mean every change there causes disease, and the lists are short on purpose, so they are not a complete contact map."

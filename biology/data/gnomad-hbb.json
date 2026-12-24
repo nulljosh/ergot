@@ -1,0 +1,6085 @@
+{
+ "source": "https://gnomad.broadinstitute.org/api",
+ "dataset": "gnomad_r4",
+ "gene": "HBB",
+ "reference_genome": "GRCh38",
+ "frequency": "allele frequency in each continental ancestry group, exome and genome counts summed",
+ "records": [
+  {
+   "variant_id": "11-5225526-T-A",
+   "hgvsc": "c.*72A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0571539723617666e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225526-T-C",
+   "hgvsc": "c.*72A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0571539723617666e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225527-C-T",
+   "hgvsc": "c.*71G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.247819126790681e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225528-C-T",
+   "hgvsc": "c.*70G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.261215629522431e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225529-C-T",
+   "hgvsc": "c.*69G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0129762254479887e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225530-C-CA",
+   "hgvsc": "c.*67_*68insT",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225530-C-T",
+   "hgvsc": "c.*68G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225531-C-A",
+   "hgvsc": "c.*67G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.020801237320187e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225531-C-G",
+   "hgvsc": "c.*67G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0069337457733957e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225531-C-T",
+   "hgvsc": "c.*67G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225532-A-G",
+   "hgvsc": "c.*66T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3851547965462958e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225533-G-A",
+   "hgvsc": "c.*65C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225533-G-C",
+   "hgvsc": "c.*65C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0001232741617357002,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225533-G-GT",
+   "hgvsc": "c.*64dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5473812920317912e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225533-G-T",
+   "hgvsc": "c.*65C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.79038779726065e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225536-T-C",
+   "hgvsc": "c.*62A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.4765763144347204e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225536-TAGTAG-T",
+   "hgvsc": "c.*57_*61del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225537-A-C",
+   "hgvsc": "c.*61T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.63771817384516e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225537-A-G",
+   "hgvsc": "c.*61T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225538-G-T",
+   "hgvsc": "c.*60C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.586900459212532e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225538-GT-G",
+   "hgvsc": "c.*59del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225539-T-C",
+   "hgvsc": "c.*59A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.640615986460829e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225540-A-C",
+   "hgvsc": "c.*58T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.240243738518751e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225540-A-T",
+   "hgvsc": "c.*58T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225541-G-C",
+   "hgvsc": "c.*57C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.740724762726488e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225541-G-T",
+   "hgvsc": "c.*57C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.289812420107613e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225542-T-A",
+   "hgvsc": "c.*56A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3067226524727548e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225542-T-C",
+   "hgvsc": "c.*56A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.001828940290478752,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225543-T-C",
+   "hgvsc": "c.*55A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225544-G-C",
+   "hgvsc": "c.*54C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3372677340189317e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225544-G-T",
+   "hgvsc": "c.*54C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225545-G-A",
+   "hgvsc": "c.*53C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.18511497008408e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225545-G-T",
+   "hgvsc": "c.*53C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.3350008337502086e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225547-C-T",
+   "hgvsc": "c.*51G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1636025133814289e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225548-T-C",
+   "hgvsc": "c.*50A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.163440059568131e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225549-T-C",
+   "hgvsc": "c.*49A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225550-A-G",
+   "hgvsc": "c.*48T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00016518368425689367,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225551-G-A",
+   "hgvsc": "c.*47C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.0066145520144318e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225551-G-C",
+   "hgvsc": "c.*47C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225553-G-A",
+   "hgvsc": "c.*45C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8091066812118844e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225553-G-T",
+   "hgvsc": "c.*45C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225554-A-G",
+   "hgvsc": "c.*44T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.033015672282191e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225555-A-G",
+   "hgvsc": "c.*43T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225556-C-A",
+   "hgvsc": "c.*42G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.248846438192031e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225556-C-T",
+   "hgvsc": "c.*42G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.01906811380621e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225558-A-C",
+   "hgvsc": "c.*40T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9941912689382597e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225559-A-G",
+   "hgvsc": "c.*39T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225561-G-C",
+   "hgvsc": "c.*37C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.01092484528242e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225563-A-G",
+   "hgvsc": "c.*35T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9911462072266092e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225564-C-A",
+   "hgvsc": "c.*34G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9909672788179698e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225564-C-T",
+   "hgvsc": "c.*34G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.685981724983285e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225565-C-A",
+   "hgvsc": "c.*33G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.2948929159802305e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225565-C-G",
+   "hgvsc": "c.*33G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5200342724661055e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225570-A-C",
+   "hgvsc": "c.*28T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2359359627940255e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225571-T-C",
+   "hgvsc": "c.*27A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.639510067736847e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225573-G-C",
+   "hgvsc": "c.*25C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7994187877315626e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225575-A-G",
+   "hgvsc": "c.*23T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.995701853654324e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225576-A-G",
+   "hgvsc": "c.*22T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994957426866498e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225576-AT-A",
+   "hgvsc": "c.*21del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994957426866498e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225577-T-C",
+   "hgvsc": "c.*21A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.497519168426696e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225579-G-C",
+   "hgvsc": "c.*19C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.542789845590159e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225580-G-T",
+   "hgvsc": "c.*18C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00015114873035066505,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225581-A-G",
+   "hgvsc": "c.*17T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2359359627940255e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225584-G-A",
+   "hgvsc": "c.*14C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0001763490703884718,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225584-G-T",
+   "hgvsc": "c.*14C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.469810100535011e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225585-C-T",
+   "hgvsc": "c.*13G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1595278402634447e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225587-A-G",
+   "hgvsc": "c.*11T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6688729349595664e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225588-G-A",
+   "hgvsc": "c.*10C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993549826064746e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225589-A-G",
+   "hgvsc": "c.*9T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225590-A-C",
+   "hgvsc": "c.*8T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993226301949372e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225592-G-A",
+   "hgvsc": "c.*6C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.237424595029332e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225592-G-C",
+   "hgvsc": "c.*6C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986970238759042e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225592-G-T",
+   "hgvsc": "c.*6C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986970238759042e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225593-C-A",
+   "hgvsc": "c.*5G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993743951707193e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225593-C-T",
+   "hgvsc": "c.*5G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.686395080707149e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225594-G-A",
+   "hgvsc": "c.*4C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.3387432598366345e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225596-G-A",
+   "hgvsc": "c.*2C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993420413625392e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225597-C-T",
+   "hgvsc": "c.*1G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986355550679254e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225598-T-C",
+   "hgvsc": "c.444A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9870362626202283e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225599-T-C",
+   "hgvsc": "c.443A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5192724341210258e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225601-G-A",
+   "hgvsc": "c.441C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993274829082812e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225607-C-T",
+   "hgvsc": "c.435G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.627092789515968e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225610-G-A",
+   "hgvsc": "c.432C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.004837162198177069,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225611-T-C",
+   "hgvsc": "c.431A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.519018590357197e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225612-G-A",
+   "hgvsc": "c.430C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0169508761879258e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225613-G-A",
+   "hgvsc": "c.429C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225615-C-T",
+   "hgvsc": "c.427G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3186792802819512e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225616-C-A",
+   "hgvsc": "c.426G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3728612469385854e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225616-C-T",
+   "hgvsc": "c.426G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.986857825567503e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225622-A-G",
+   "hgvsc": "c.420T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993048373607202e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225626-G-A",
+   "hgvsc": "c.416C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993355708802337e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225628-C-T",
+   "hgvsc": "c.414G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.31862551879246e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225630-C-T",
+   "hgvsc": "c.412G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225631-A-C",
+   "hgvsc": "c.411T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.194852802305231e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225632-C-T",
+   "hgvsc": "c.410G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.3390282968499735e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225635-G-A",
+   "hgvsc": "c.407C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.11518931577361e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225637-C-T",
+   "hgvsc": "c.405G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225638-A-C",
+   "hgvsc": "c.404T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9870362626202283e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225638-A-G",
+   "hgvsc": "c.404T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00021357253457205403,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225638-A-T",
+   "hgvsc": "c.404T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225640-C-G",
+   "hgvsc": "c.402G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00534434860136719,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225640-C-T",
+   "hgvsc": "c.402G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.455136772698922e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225642-C-A",
+   "hgvsc": "c.400G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3347214436347134e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225643-T-C",
+   "hgvsc": "c.399A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993032198652484e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225645-T-G",
+   "hgvsc": "c.397A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.986857825567503e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225645-TCTGATAGGCAGCCTGCA-T",
+   "hgvsc": "c.380_396del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225648-G-C",
+   "hgvsc": "c.394C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993420413625392e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225653-G-A",
+   "hgvsc": "c.389C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0002132707739063208,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225654-C-T",
+   "hgvsc": "c.388G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5195263290501386e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225655-A-T",
+   "hgvsc": "c.387T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.496677854401168e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225657-C-T",
+   "hgvsc": "c.385G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.478180216110931e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225658-C-G",
+   "hgvsc": "c.384G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6699417952688632e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225658-C-T",
+   "hgvsc": "c.384G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993598356689709e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225660-G-A",
+   "hgvsc": "c.382C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.544502617801048e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225661-C-T",
+   "hgvsc": "c.381G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994051334447396e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225662-A-C",
+   "hgvsc": "c.380T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.159366522132307e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225662-A-G",
+   "hgvsc": "c.380T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.4895588590500865e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225662-A-T",
+   "hgvsc": "c.380T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2359359627940255e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225663-C-G",
+   "hgvsc": "c.379G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993663065004398e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225664-T-A",
+   "hgvsc": "c.378A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.49669403054874e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225665-G-A",
+   "hgvsc": "c.377C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.478099566396921e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225666-G-C",
+   "hgvsc": "c.376C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994067513068381e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225666-G-GT",
+   "hgvsc": "c.375dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994067513068381e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225666-G-T",
+   "hgvsc": "c.376C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994067513068381e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225667-T-C",
+   "hgvsc": "c.375A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7987132005763077e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225667-T-G",
+   "hgvsc": "c.375A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7987132005763077e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225668-G-C",
+   "hgvsc": "c.374C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.4699829481978009e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225668-G-T",
+   "hgvsc": "c.374C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3187868107406205e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225670-G-A",
+   "hgvsc": "c.372C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.478099566396921e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225670-G-T",
+   "hgvsc": "c.372C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.5975622917910824e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225671-G-A",
+   "hgvsc": "c.371C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993727774250238e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225671-G-T",
+   "hgvsc": "c.371C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.356031032770185e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225677-T-A",
+   "hgvsc": "c.365A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993226301949372e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225678-C-A",
+   "hgvsc": "c.364G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986420252709204e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225678-C-G",
+   "hgvsc": "c.364G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.005028546332894159,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225678-C-T",
+   "hgvsc": "c.364G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00013350421873331198,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225679-T-G",
+   "hgvsc": "c.363A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2360359554581637e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225682-G-T",
+   "hgvsc": "c.360C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.5973940477518084e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225683-C-G",
+   "hgvsc": "c.359G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.987214720994145e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225683-C-T",
+   "hgvsc": "c.359G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00015651551739558178,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225685-A-G",
+   "hgvsc": "c.357T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5423901178991043e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225686-A-C",
+   "hgvsc": "c.356T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986226148015849e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225686-A-G",
+   "hgvsc": "c.356T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.3898247630088763e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225687-A-C",
+   "hgvsc": "c.355T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225689-T-C",
+   "hgvsc": "c.353A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3354700854700855e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225692-T-C",
+   "hgvsc": "c.350A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993242477602329e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225697-C-G",
+   "hgvsc": "c.345G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225697-C-T",
+   "hgvsc": "c.345G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6980358299158214e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225699-G-T",
+   "hgvsc": "c.343C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0001511715797430083,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225700-C-G",
+   "hgvsc": "c.342G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2359359627940255e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225701-A-T",
+   "hgvsc": "c.341T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00022277668864729993,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225702-C-T",
+   "hgvsc": "c.340G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1593396401409756e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225703-A-G",
+   "hgvsc": "c.339T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.545359340227778e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225704-C-A",
+   "hgvsc": "c.338G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993291004910337e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225707-A-G",
+   "hgvsc": "c.335T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225708-C-T",
+   "hgvsc": "c.334G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993210126354602e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225709-C-A",
+   "hgvsc": "c.333G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.798625849850714e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225709-C-T",
+   "hgvsc": "c.333G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.519399375188955e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225710-A-G",
+   "hgvsc": "c.332T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.82392667631452e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225711-G-A",
+   "hgvsc": "c.331C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9870362626202283e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225711-G-C",
+   "hgvsc": "c.331C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.547930853850184e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225714-C-T",
+   "hgvsc": "c.328G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986355550679254e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225715-G-A",
+   "hgvsc": "c.327C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.45573229960344e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225717-T-G",
+   "hgvsc": "c.325A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0001926782273603083,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225718-G-A",
+   "hgvsc": "c.324C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.000932910413945678,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225718-G-GC",
+   "hgvsc": "c.323dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0046988466467324e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225721-C-G",
+   "hgvsc": "c.321G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993096898820465e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225721-C-T",
+   "hgvsc": "c.321G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993096898820465e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225726-G-GC",
+   "hgvsc": "c.316-1dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.1584519582555392e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225726-GC-G",
+   "hgvsc": "c.316-1del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993517472605745e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225727-C-A",
+   "hgvsc": "c.316-1G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986549658165625e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225727-C-CCTGAAGTTCTCAGGATCCACGTGCAGCTTGTCACAG",
+   "hgvsc": "c.316-2_316-1insCTGTGACAAGCTGCACGTGGATCCTGAGAACTTCAG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.19461986326625e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225727-C-T",
+   "hgvsc": "c.316-1G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7986549658165625e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225728-T-C",
+   "hgvsc": "c.316-2A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00026670222696359517,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225728-T-G",
+   "hgvsc": "c.316-2A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.671368274830368e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225728-T-TGAA",
+   "hgvsc": "c.316-3_316-2insTTC",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.1585451405752524e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225729-G-A",
+   "hgvsc": "c.316-3C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.000525478948635e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225729-G-T",
+   "hgvsc": "c.316-3C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0048057669203045e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225730-T-TTCTCA",
+   "hgvsc": "c.316-5_316-4insTGAGA",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8887541777443597e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225732-G-GATCCAC",
+   "hgvsc": "c.316-7_316-6insGTGGAT",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.6189612744463154e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225733-G-A",
+   "hgvsc": "c.316-7C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.396042542399404e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225733-G-GTGCAGCTTGTCAC",
+   "hgvsc": "c.316-8_316-7insGTGACAAGCTGCA",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.892975987049196e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225733-G-T",
+   "hgvsc": "c.316-7C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00012015058873788481,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225736-G-A",
+   "hgvsc": "c.316-10C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.995005972683965e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225737-A-G",
+   "hgvsc": "c.316-11T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.987214720994145e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225738-A-G",
+   "hgvsc": "c.316-12T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00012014096539940197,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225740-A-C",
+   "hgvsc": "c.316-14T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.796832610661534e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225741-T-C",
+   "hgvsc": "c.316-15A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.095505375415569e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225744-G-A",
+   "hgvsc": "c.316-18C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1593934053703102e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225745-A-T",
+   "hgvsc": "c.316-19T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00044929799307911545,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225746-G-A",
+   "hgvsc": "c.316-20C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1593934053703102e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225746-G-C",
+   "hgvsc": "c.316-20C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.996187415773195e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225747-G-A",
+   "hgvsc": "c.316-21C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7993637449797751e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225748-T-C",
+   "hgvsc": "c.316-22A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.4703287655119684e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225750-T-C",
+   "hgvsc": "c.316-24A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00015117919774239064,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225750-T-G",
+   "hgvsc": "c.316-24A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.6956136171338366e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225751-G-C",
+   "hgvsc": "c.316-25C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.799674618828916e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225753-A-C",
+   "hgvsc": "c.316-27T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.4127780726728754e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225753-A-G",
+   "hgvsc": "c.316-27T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.4698533086397977e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225754-C-G",
+   "hgvsc": "c.316-28G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.006731308598445e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225754-C-T",
+   "hgvsc": "c.316-28G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.667777962993832e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225755-A-G",
+   "hgvsc": "c.316-29T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.998810357270769e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225755-A-T",
+   "hgvsc": "c.316-29T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.998810357270769e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225756-T-G",
+   "hgvsc": "c.316-30A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.2919545999515e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225757-G-A",
+   "hgvsc": "c.316-31C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.785416209092906e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225762-G-A",
+   "hgvsc": "c.316-36C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00018335166850018335,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5225763-C-A",
+   "hgvsc": "c.316-37G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.001919948801365297,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225764-A-C",
+   "hgvsc": "c.316-38T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5200342724661055e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225765-A-G",
+   "hgvsc": "c.316-39T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.504618134511501e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225767-A-G",
+   "hgvsc": "c.316-41T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225767-AG-A",
+   "hgvsc": "c.316-42del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1044354126170702e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225768-G-A",
+   "hgvsc": "c.316-42C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00022684881786560468,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225769-G-A",
+   "hgvsc": "c.316-43C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.025775810559797e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225769-G-C",
+   "hgvsc": "c.316-43C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.025775810559797e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225769-G-T",
+   "hgvsc": "c.316-43C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.025792103515005e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225770-G-A",
+   "hgvsc": "c.316-44C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225770-G-T",
+   "hgvsc": "c.316-44C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225771-C-G",
+   "hgvsc": "c.316-45G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.017504348213887525,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225772-C-G",
+   "hgvsc": "c.316-46G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8103577810082606e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225773-T-G",
+   "hgvsc": "c.316-47A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.4774506115632714e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225773-TA-T",
+   "hgvsc": "c.316-48del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.175136847166075e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225775-G-C",
+   "hgvsc": "c.316-49C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.062042366860474e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225775-G-T",
+   "hgvsc": "c.316-49C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225776-C-A",
+   "hgvsc": "c.316-50G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.063455061577114e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225776-C-G",
+   "hgvsc": "c.316-50G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5232135647961242e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225776-C-T",
+   "hgvsc": "c.316-50G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1622501162250117e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225779-G-A",
+   "hgvsc": "c.316-53C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.5486645046095545e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225779-G-T",
+   "hgvsc": "c.316-53C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225780-G-A",
+   "hgvsc": "c.316-54C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.165392504195413e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225781-A-T",
+   "hgvsc": "c.316-55T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5285728734702136e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5225782-C-A",
+   "hgvsc": "c.316-56G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.159404785239436e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225782-C-T",
+   "hgvsc": "c.316-56G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.159404785239436e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225783-T-A",
+   "hgvsc": "c.316-57A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225786-G-T",
+   "hgvsc": "c.316-60C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225790-A-C",
+   "hgvsc": "c.316-64T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8832037061448938e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225793-C-G",
+   "hgvsc": "c.316-67G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.744395682599929e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5225795-A-G",
+   "hgvsc": "c.316-69T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.703782340280595e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225796-G-C",
+   "hgvsc": "c.316-70C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0032528770193805865,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5225796-G-T",
+   "hgvsc": "c.316-70C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.739146694923178e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5225799-T-A",
+   "hgvsc": "c.316-73A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.908720863406301e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226484-A-G",
+   "hgvsc": "c.*72T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 4.1997396161437994e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226484-A-T",
+   "hgvsc": "c.*72T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226485-A-C",
+   "hgvsc": "c.*71T>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226486-A-T",
+   "hgvsc": "c.*70T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226487-C-G",
+   "hgvsc": "c.*69G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.4125452352231604e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226487-C-T",
+   "hgvsc": "c.*69G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226487-CTG-C",
+   "hgvsc": "c.*67_*68del",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.4125452352231604e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226488-T-A",
+   "hgvsc": "c.*68A>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.00011765936307064791,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226488-T-C",
+   "hgvsc": "c.*68A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226489-G-A",
+   "hgvsc": "c.*67C>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226489-G-T",
+   "hgvsc": "c.*67C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226490-T-A",
+   "hgvsc": "c.*66A>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226490-T-C",
+   "hgvsc": "c.*66A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.3464386697185943e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226491-A-T",
+   "hgvsc": "c.*65T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226492-C-A",
+   "hgvsc": "c.*64G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226492-C-T",
+   "hgvsc": "c.*64G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 3.4899141481119564e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226493-C-A",
+   "hgvsc": "c.*63G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.6483050847457626e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226494-C-A",
+   "hgvsc": "c.*62G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.000243883654660745,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226494-C-G",
+   "hgvsc": "c.*62G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.2835652307850284e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226494-C-T",
+   "hgvsc": "c.*62G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.2877570363044463e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226495-T-C",
+   "hgvsc": "c.*61A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.2672183290459113e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226496-G-A",
+   "hgvsc": "c.*60C>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.1742195729196591,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226496-G-T",
+   "hgvsc": "c.*60C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.2362284154518662e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226497-T-C",
+   "hgvsc": "c.*59A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.4500736247124226e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226499-A-T",
+   "hgvsc": "c.*57T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226500-C-T",
+   "hgvsc": "c.*56G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226501-T-G",
+   "hgvsc": "c.*55A>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.469810100535011e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226503-A-C",
+   "hgvsc": "c.*53T>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.47778201848711027,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226503-A-G",
+   "hgvsc": "c.*53T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226503-A-T",
+   "hgvsc": "c.*53T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226505-C-T",
+   "hgvsc": "c.*51G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.284669865204478e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226506-C-G",
+   "hgvsc": "c.*50G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.1198283527100965e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226506-C-T",
+   "hgvsc": "c.*50G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.1627366169015394e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226507-C-A",
+   "hgvsc": "c.*49G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.0997688285922298e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226507-C-G",
+   "hgvsc": "c.*49G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0008767960176490553,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226508-C-A",
+   "hgvsc": "c.*48G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226508-C-T",
+   "hgvsc": "c.*48G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0002671015266960947,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226511-C-A",
+   "hgvsc": "c.*45G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226511-C-T",
+   "hgvsc": "c.*45G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 3.16302216224195e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226512-C-G",
+   "hgvsc": "c.*44G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226512-C-T",
+   "hgvsc": "c.*44G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.269426289034132e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226514-A-C",
+   "hgvsc": "c.*42T>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.4138263976054843e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226514-A-G",
+   "hgvsc": "c.*42T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 4.551143474798043e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226515-T-C",
+   "hgvsc": "c.*41A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.048525471365711e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226515-T-G",
+   "hgvsc": "c.*41A>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.2019808644646378e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226516-G-T",
+   "hgvsc": "c.*40C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.0215819400658308e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226517-A-T",
+   "hgvsc": "c.*39T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226519-A-C",
+   "hgvsc": "c.*37T>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 9.927745865590235e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226519-A-G",
+   "hgvsc": "c.*37T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.7546691642333755e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226521-G-T",
+   "hgvsc": "c.*35C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 6.369426751592356e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226522-A-G",
+   "hgvsc": "c.*34T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226523-A-C",
+   "hgvsc": "c.*33T>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 9.734406454300854e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226523-A-G",
+   "hgvsc": "c.*33T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226524-C-A",
+   "hgvsc": "c.*32G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 3.1379440190787e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226525-T-C",
+   "hgvsc": "c.*31A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 9.595952810942458e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226527-A-T",
+   "hgvsc": "c.*29T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.363215006270789e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226529-C-G",
+   "hgvsc": "c.*27G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.8993568777611901e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226529-C-T",
+   "hgvsc": "c.*27G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.1762215060340164e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226530-C-G",
+   "hgvsc": "c.*26G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.669449081803005e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226530-C-T",
+   "hgvsc": "c.*26G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.1754472576815479e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226532-T-C",
+   "hgvsc": "c.*24A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 3.5263479905987564e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226532-T-G",
+   "hgvsc": "c.*24A>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.3545363422100615e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226533-A-G",
+   "hgvsc": "c.*23T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.8710229069334496e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226534-G-T",
+   "hgvsc": "c.*22C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226539-G-C",
+   "hgvsc": "c.*17C>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.4700261664657632e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226539-G-T",
+   "hgvsc": "c.*17C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226540-A-T",
+   "hgvsc": "c.*16T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226541-A-T",
+   "hgvsc": "c.*15T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.2381378692927485e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226542-G-T",
+   "hgvsc": "c.*14C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 9.200867825853334e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226543-G-A",
+   "hgvsc": "c.*13C>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.1659360134315828e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226544-G-T",
+   "hgvsc": "c.*12C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 9.159622916643768e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226545-G-A",
+   "hgvsc": "c.*11C>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.829196909388902e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226545-G-T",
+   "hgvsc": "c.*11C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.6861502095197165e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226546-A-T",
+   "hgvsc": "c.*10T>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.1642527825641502e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226551-A-C",
+   "hgvsc": "c.*5T>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0025339245824025605,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226551-A-G",
+   "hgvsc": "c.*5T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 9.064145142343335e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226554-C-T",
+   "hgvsc": "c.*2G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.9992202027472856e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226555-A-C",
+   "hgvsc": "c.*1T>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.4699397324709688e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226557-C-T",
+   "hgvsc": "c.335G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 5.0413389796329905e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226558-A-G",
+   "hgvsc": "c.334T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.2369362920544022e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226559-A-G",
+   "hgvsc": "c.333T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.336648220921218e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226561-C-A",
+   "hgvsc": "c.331G>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.236636099306643e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226561-C-G",
+   "hgvsc": "c.331G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.8771824443376581,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226561-C-T",
+   "hgvsc": "c.331G>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.5200342724661055e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226562-G-A",
+   "hgvsc": "c.330C>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.994011976047904e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226562-G-T",
+   "hgvsc": "c.330C>A",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226563-T-C",
+   "hgvsc": "c.329A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.160092807424594e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226563-T-TCC",
+   "hgvsc": "c.327_328dup",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.00011181679935593523,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226566-C-G",
+   "hgvsc": "c.326G>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 2.5448875753498796e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226567-A-G",
+   "hgvsc": "c.325T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.159635410626899e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226568-T-A",
+   "hgvsc": "c.324A>T",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 8.999247662895382e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226568-T-C",
+   "hgvsc": "c.324A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 1.7998495325790764e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226569-A-G",
+   "hgvsc": "c.323T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 3.478906231880697e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226570-G-A",
+   "hgvsc": "c.315+7C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.200875626476179e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226570-G-C",
+   "hgvsc": "c.322C>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226572-C-T",
+   "hgvsc": "c.315+5G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.6666666666666667e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226573-T-C",
+   "hgvsc": "c.319A>G",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 5.9359460541222605e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226574-C-T",
+   "hgvsc": "c.315+3G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.999134283281948e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226576-C-A",
+   "hgvsc": "c.315+1G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.413127413127413e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226576-C-G",
+   "hgvsc": "c.315+1G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.997223456841219e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226576-C-T",
+   "hgvsc": "c.315+1G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00016020934020453392,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226577-C-A",
+   "hgvsc": "c.315G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993841017671099e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226577-C-G",
+   "hgvsc": "c.315G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.39630461060266e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226577-C-T",
+   "hgvsc": "c.315G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.7966982007048784e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226578-C-G",
+   "hgvsc": "c.314G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226578-C-T",
+   "hgvsc": "c.314G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.5974199304258985e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226582-A-C",
+   "hgvsc": "c.310T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994536718397245e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226583-G-T",
+   "hgvsc": "c.309C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.4138263976054843e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226586-C-T",
+   "hgvsc": "c.306G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.627493554767946e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226589-A-C",
+   "hgvsc": "c.303T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.4779382781886896e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226589-A-G",
+   "hgvsc": "c.303T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.993161599919422e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226592-A-T",
+   "hgvsc": "c.300T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992935150146045e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226595-C-T",
+   "hgvsc": "c.297G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226596-A-C",
+   "hgvsc": "c.296T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992854277990709e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226597-C-T",
+   "hgvsc": "c.295G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.798587030029209e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226598-G-A",
+   "hgvsc": "c.294C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.33527823158737e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226600-G-A",
+   "hgvsc": "c.292C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226601-C-T",
+   "hgvsc": "c.291G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.597148180922165e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226606-T-C",
+   "hgvsc": "c.286A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.340026166128214e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226607-G-A",
+   "hgvsc": "c.285C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.228561240862899e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226610-A-G",
+   "hgvsc": "c.282T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.194270482987349e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226613-G-A",
+   "hgvsc": "c.279C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.5971417111962834e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226616-C-A",
+   "hgvsc": "c.276G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226616-C-T",
+   "hgvsc": "c.276G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7985773253356595e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226617-A-C",
+   "hgvsc": "c.275T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.986857825567503e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226618-G-A",
+   "hgvsc": "c.274C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0050583831000980475,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226619-C-G",
+   "hgvsc": "c.273G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.194283422392567e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226621-C-T",
+   "hgvsc": "c.271G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226622-A-C",
+   "hgvsc": "c.270T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226625-C-T",
+   "hgvsc": "c.267G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992854277990709e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226627-G-A",
+   "hgvsc": "c.265C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.669870511280203e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226627-G-GC",
+   "hgvsc": "c.264_265insG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.228163992869875e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226627-G-T",
+   "hgvsc": "c.265C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992870452305412e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226629-G-A",
+   "hgvsc": "c.263C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.697875692679584e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226629-G-T",
+   "hgvsc": "c.263C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992918975598614e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226629-GT-G",
+   "hgvsc": "c.262del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.228163992869875e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226630-T-A",
+   "hgvsc": "c.262A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226630-T-G",
+   "hgvsc": "c.262A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.966061189519375e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226631-G-A",
+   "hgvsc": "c.261C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.228064702998975e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226632-G-A",
+   "hgvsc": "c.260C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6978611356916238e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226633-C-A",
+   "hgvsc": "c.259G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2284619155858625e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226633-C-T",
+   "hgvsc": "c.259G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992918975598614e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226637-G-A",
+   "hgvsc": "c.255C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.227965421976651e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226637-G-T",
+   "hgvsc": "c.255C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.798587030029209e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226639-T-C",
+   "hgvsc": "c.253A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992838103734187e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226640-G-A",
+   "hgvsc": "c.252C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992854277990709e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226640-GC-G",
+   "hgvsc": "c.251del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226641-C-T",
+   "hgvsc": "c.251G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1593396401409756e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226642-C-A",
+   "hgvsc": "c.250G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992854277990709e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226642-C-T",
+   "hgvsc": "c.250G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992854277990709e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226643-C-T",
+   "hgvsc": "c.249G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.4779382781886896e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226644-T-A",
+   "hgvsc": "c.248A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226644-T-C",
+   "hgvsc": "c.248A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.5287852272584203e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226646-G-A",
+   "hgvsc": "c.246C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.5971417111962834e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226646-G-C",
+   "hgvsc": "c.246C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00016668889185224696,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226646-G-T",
+   "hgvsc": "c.246C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.001894277054733464,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226648-G-A",
+   "hgvsc": "c.244C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226649-G-A",
+   "hgvsc": "c.243C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6656714826464785e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226651-T-C",
+   "hgvsc": "c.241A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6653872807718962e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226652-G-A",
+   "hgvsc": "c.240C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.66588467382901e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226653-T-G",
+   "hgvsc": "c.239A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992854277990709e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226658-G-A",
+   "hgvsc": "c.234C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6978562833972127e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226658-G-T",
+   "hgvsc": "c.234C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226660-G-A",
+   "hgvsc": "c.232C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992870452305412e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226660-G-GCTTTATGGCATCTCCCA",
+   "hgvsc": "c.231_232insTGGGAGATGCCATAAAG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226661-A-G",
+   "hgvsc": "c.231T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992838103734187e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226662-G-C",
+   "hgvsc": "c.230C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226662-G-T",
+   "hgvsc": "c.230C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992838103734187e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226663-C-T",
+   "hgvsc": "c.229G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.47436082133505e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226667-G-A",
+   "hgvsc": "c.225C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226669-C-A",
+   "hgvsc": "c.223G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226669-C-T",
+   "hgvsc": "c.223G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.0846681999766105e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226670-A-C",
+   "hgvsc": "c.222T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226670-A-G",
+   "hgvsc": "c.222T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2359359627940255e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226672-C-T",
+   "hgvsc": "c.220G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0001201698400405907,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226674-C-CT",
+   "hgvsc": "c.217dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.0377833753148616e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226674-C-T",
+   "hgvsc": "c.218G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992805755395683e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226675-T-A",
+   "hgvsc": "c.217A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226675-T-C",
+   "hgvsc": "c.217A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9870362626202283e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226676-A-G",
+   "hgvsc": "c.216T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.6948836547115224e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226678-A-G",
+   "hgvsc": "c.214T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2359359627940255e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226680-G-A",
+   "hgvsc": "c.212C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992918975598614e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226682-A-T",
+   "hgvsc": "c.210T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00019342359767891682,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226683-C-G",
+   "hgvsc": "c.209G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226683-C-T",
+   "hgvsc": "c.209G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.667111229661243e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226684-C-G",
+   "hgvsc": "c.208G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992886626678298e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226684-C-T",
+   "hgvsc": "c.208G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00034668515654168224,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226685-G-A",
+   "hgvsc": "c.207C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.000527120430916715,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226685-G-C",
+   "hgvsc": "c.207C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226685-G-T",
+   "hgvsc": "c.207C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.333222225925803e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226688-C-G",
+   "hgvsc": "c.204G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992789581313703e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226691-T-C",
+   "hgvsc": "c.201A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6660268202298114e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226694-C-G",
+   "hgvsc": "c.198G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7985611510791366e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226698-C-T",
+   "hgvsc": "c.194G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226699-C-T",
+   "hgvsc": "c.193G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992821929535844e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226700-A-G",
+   "hgvsc": "c.192T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7985676207468373e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226701-T-G",
+   "hgvsc": "c.191A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.869969040247678e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226703-A-G",
+   "hgvsc": "c.189T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5188916876574308e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226704-G-A",
+   "hgvsc": "c.188C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.45632798573975e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226705-C-T",
+   "hgvsc": "c.187G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.2589995989186991e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226706-C-A",
+   "hgvsc": "c.186G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5188916876574308e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226706-C-G",
+   "hgvsc": "c.186G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992870452305412e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226706-C-T",
+   "hgvsc": "c.186G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992870452305412e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226709-C-T",
+   "hgvsc": "c.183G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.6948807820857882e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226710-A-G",
+   "hgvsc": "c.182T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992838103734187e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226711-C-A",
+   "hgvsc": "c.181G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992838103734187e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226711-C-T",
+   "hgvsc": "c.181G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992838103734187e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226712-C-T",
+   "hgvsc": "c.180G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0004391936404760859,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226716-G-A",
+   "hgvsc": "c.176C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226716-G-C",
+   "hgvsc": "c.176C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226717-G-T",
+   "hgvsc": "c.175C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7985611510791366e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226718-G-A",
+   "hgvsc": "c.174C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226719-T-C",
+   "hgvsc": "c.173A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.342879277642722e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226721-G-A",
+   "hgvsc": "c.171C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.911067545891998e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226722-C-T",
+   "hgvsc": "c.170G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.455930843953302e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226723-C-T",
+   "hgvsc": "c.169G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.541933795629989e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226727-A-G",
+   "hgvsc": "c.165T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00013364814897313672,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226729-C-T",
+   "hgvsc": "c.163G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.243227582210633e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226730-A-G",
+   "hgvsc": "c.162T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992805755395683e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226732-C-T",
+   "hgvsc": "c.160G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.4779382781886896e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226733-A-G",
+   "hgvsc": "c.159T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6703695791497543e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226734-T-C",
+   "hgvsc": "c.158A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992821929535844e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226735-C-T",
+   "hgvsc": "c.157G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3349352556401015e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226736-A-G",
+   "hgvsc": "c.156T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00013911753112754759,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226736-A-T",
+   "hgvsc": "c.156T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226737-G-A",
+   "hgvsc": "c.155C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992821929535844e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226737-G-T",
+   "hgvsc": "c.155C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2272707024811794e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226738-G-C",
+   "hgvsc": "c.154C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226738-G-T",
+   "hgvsc": "c.154C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6978417266187052e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226739-A-G",
+   "hgvsc": "c.153T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226740-G-C",
+   "hgvsc": "c.152C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.666666666666667e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226741-T-A",
+   "hgvsc": "c.151A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.229157378510923e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226743-G-A",
+   "hgvsc": "c.149C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.546216286986122e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226745-C-CAGAT",
+   "hgvsc": "c.143_146dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.4779382781886896e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226745-C-T",
+   "hgvsc": "c.147G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7985611510791366e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226748-A-G",
+   "hgvsc": "c.144T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.685719932365665e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226749-T-TC",
+   "hgvsc": "c.142dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.986857825567503e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226750-C-T",
+   "hgvsc": "c.142G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992805755395683e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226751-C-G",
+   "hgvsc": "c.141G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1593396401409756e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226752-C-T",
+   "hgvsc": "c.140G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992789581313703e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226756-AG-A",
+   "hgvsc": "c.135del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226760-C-T",
+   "hgvsc": "c.132G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992805755395683e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226761-T-G",
+   "hgvsc": "c.131A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.4160425223483932e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226762-CAAAG-C",
+   "hgvsc": "c.126_129del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0012031013278673915,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226763-A-G",
+   "hgvsc": "c.129T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226769-C-A",
+   "hgvsc": "c.123G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.55307994757536e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226769-C-T",
+   "hgvsc": "c.123G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992870452305412e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226770-C-T",
+   "hgvsc": "c.122G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.7118184437551905e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226771-T-C",
+   "hgvsc": "c.121A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992870452305412e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226774-G-A",
+   "hgvsc": "c.118C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0002332866759981337,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226777-T-TC",
+   "hgvsc": "c.114dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.992886626678298e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226778-C-T",
+   "hgvsc": "c.114G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.406970586819429e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226779-CA-C",
+   "hgvsc": "c.112del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226781-A-T",
+   "hgvsc": "c.111T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226783-G-T",
+   "hgvsc": "c.109C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226784-G-A",
+   "hgvsc": "c.108C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.557436517533252e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226784-G-T",
+   "hgvsc": "c.108C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.496516099326242e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226786-A-G",
+   "hgvsc": "c.106T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2359359627940255e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226790-C-A",
+   "hgvsc": "c.102G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.6949727109393538e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226793-C-T",
+   "hgvsc": "c.99G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.227965421976651e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226796-C-A",
+   "hgvsc": "c.96G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.000666755567409e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226796-C-T",
+   "hgvsc": "c.96G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0041643309041405e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226796-CAGCCTAAGGGTGGGAAAATAGACCA-C",
+   "hgvsc": "c.93-22_95del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.15931275939623e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226798-G-A",
+   "hgvsc": "c.94C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.00427122263748e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226798-GCCTAAGGGTGGGAAAATAGACCAATAGGCAGAGAGAGTCAGTGCCTATCAGAAACCCAAGAGTCTTCTCTGTCTCCACATGCCCAGTTTCTATTGGTCTCCTTAAACCTGTCTTGTAACCTTGATACCAA-G",
+   "hgvsc": "c.92+2_93del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994569079189985e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226799-C-A",
+   "hgvsc": "c.93G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.390462628625676e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226799-C-G",
+   "hgvsc": "c.93G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.318733044264614e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226799-C-T",
+   "hgvsc": "c.93G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0050196245961604e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226800-C-G",
+   "hgvsc": "c.93-1G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.1957753282684117e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226801-T-C",
+   "hgvsc": "c.93-2A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994957426866498e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226801-T-TGCCCAGGGCCTCACCACC",
+   "hgvsc": "c.93-3_93-2insGGTGGTGAGGCCCTGGGC",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226801-T-TGCCCAGGGCCTCACCACCAACTTCATCCACGTTC",
+   "hgvsc": "c.93-3_93-2insGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGC",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226801-T-TGCCCAGGGCCTCACCACCAACTTCATCCACGTTCACCTTGCCCC",
+   "hgvsc": "c.93-3_93-2insGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGC",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.3969841652484595e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226802-A-C",
+   "hgvsc": "c.93-3T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3188943511733605e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226802-A-G",
+   "hgvsc": "c.93-3T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0039505645570296e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226803-A-ACTTCATCCAC",
+   "hgvsc": "c.93-5_93-4insGTGGATGAAG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226804-G-A",
+   "hgvsc": "c.93-5C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7996778576634783e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226805-G-A",
+   "hgvsc": "c.93-6C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.997207266864365e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226806-G-T",
+   "hgvsc": "c.93-7C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.99848645457834e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226807-T-TG",
+   "hgvsc": "c.93-9dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00015072813282626844,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226808-G-A",
+   "hgvsc": "c.93-9C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0060892556686166e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226812-A-G",
+   "hgvsc": "c.93-13T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.009252502319883e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226812-AAATAGACC-A",
+   "hgvsc": "c.93-21_93-14del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1599313320651417e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226813-A-G",
+   "hgvsc": "c.93-14T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.0421015479251755e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226814-A-C",
+   "hgvsc": "c.93-15T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.014368904033028e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226814-A-G",
+   "hgvsc": "c.93-15T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00013090718680455556,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226815-T-C",
+   "hgvsc": "c.93-16A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0105879521937915e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226816-A-G",
+   "hgvsc": "c.93-17T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.0413389796329905e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226817-G-A",
+   "hgvsc": "c.93-18C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.209557867470719e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226817-G-C",
+   "hgvsc": "c.93-18C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.01980026554292e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226818-A-C",
+   "hgvsc": "c.93-19T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0100518633374324e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226818-A-G",
+   "hgvsc": "c.93-19T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1601197243555535e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226819-C-G",
+   "hgvsc": "c.93-20G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.018092096363725e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226820-C-G",
+   "hgvsc": "c.93-21G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.035121323609133e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226820-C-T",
+   "hgvsc": "c.93-21G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.000131935104952248,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226821-A-G",
+   "hgvsc": "c.93-22T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.518940687999682e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226821-AAT-A",
+   "hgvsc": "c.93-24_93-23del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6745119015779622e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226822-A-G",
+   "hgvsc": "c.93-23T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.01875400726650994,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226823-T-A",
+   "hgvsc": "c.93-24A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1606583254021681e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226823-T-C",
+   "hgvsc": "c.93-24A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.0018340058021274e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226824-A-G",
+   "hgvsc": "c.93-25T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5224498032489155e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226826-G-A",
+   "hgvsc": "c.93-27C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.693261224599074e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226826-G-T",
+   "hgvsc": "c.93-27C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.48423962277299e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226827-C-G",
+   "hgvsc": "c.93-28G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.0164944036844645e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226827-CAGAG-C",
+   "hgvsc": "c.93-32_93-29del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5230862390876522e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226828-A-G",
+   "hgvsc": "c.93-29T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.7200768875066868e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226829-G-C",
+   "hgvsc": "c.93-30C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.022634020756792e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226829-GAGAGAGTC-G",
+   "hgvsc": "c.93-38_93-31del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.127218826896819e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226830-A-T",
+   "hgvsc": "c.93-31T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1636025133814289e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226831-G-A",
+   "hgvsc": "c.93-32C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.07503602789303e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226831-G-C",
+   "hgvsc": "c.93-32C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.07503602789303e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226833-G-A",
+   "hgvsc": "c.93-34C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.0218783996131996e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226833-G-C",
+   "hgvsc": "c.93-34C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.667667267026883e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226834-A-T",
+   "hgvsc": "c.93-35T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.165093790050099e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226835-G-A",
+   "hgvsc": "c.93-36C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0001340901980065257,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226835-G-C",
+   "hgvsc": "c.93-36C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.16514809032228e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226837-C-T",
+   "hgvsc": "c.93-38G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00018773802499597703,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226838-A-T",
+   "hgvsc": "c.93-39T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1657185489135503e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226839-G-A",
+   "hgvsc": "c.93-40C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00030896210800432545,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226839-G-C",
+   "hgvsc": "c.93-40C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1655283339937993e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226839-G-T",
+   "hgvsc": "c.93-40C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.176921876864062e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226840-T-G",
+   "hgvsc": "c.93-41A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.545661166416655e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226841-G-A",
+   "hgvsc": "c.93-42C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.1098741926374e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226841-G-C",
+   "hgvsc": "c.93-42C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.1098741926374e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226841-G-T",
+   "hgvsc": "c.93-42C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226842-C-CCTATTGGT",
+   "hgvsc": "c.93-44_93-43insACCAATAG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1630882318732699e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226842-C-G",
+   "hgvsc": "c.93-43G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.107932645016503e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226845-A-G",
+   "hgvsc": "c.93-46T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.402012635564793e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226845-A-T",
+   "hgvsc": "c.93-46T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.7317776770055346e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226847-C-T",
+   "hgvsc": "c.93-48G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8311262158678073e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226848-A-G",
+   "hgvsc": "c.93-49T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226853-C-T",
+   "hgvsc": "c.93-54G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226854-C-G",
+   "hgvsc": "c.93-55G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00017678255745433118,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226854-C-T",
+   "hgvsc": "c.93-55G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.825680385437643e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226854-CCAA-C",
+   "hgvsc": "c.93-58_93-56del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3692627889144485e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226858-G-A",
+   "hgvsc": "c.93-59C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2390398996910124e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226860-G-C",
+   "hgvsc": "c.93-61C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.170525929662066e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226860-G-T",
+   "hgvsc": "c.93-61C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.170542749402081e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226862-C-G",
+   "hgvsc": "c.93-63G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2058012573067168e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226863-T-C",
+   "hgvsc": "c.93-64A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.145649963051575e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226863-T-G",
+   "hgvsc": "c.93-64A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2390398996910124e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226865-C-A",
+   "hgvsc": "c.92+65G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.233139794551139e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226865-C-G",
+   "hgvsc": "c.92+65G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.147724777893243e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226865-C-T",
+   "hgvsc": "c.92+65G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8295449555786486e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226867-C-T",
+   "hgvsc": "c.92+63G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.160143118076077e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226869-G-A",
+   "hgvsc": "c.92+61C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.802932060618737e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226869-G-C",
+   "hgvsc": "c.92+61C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.182972564951164e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226872-T-G",
+   "hgvsc": "c.92+58A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226872-T-TA",
+   "hgvsc": "c.92+57_92+58insT",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226873-C-A",
+   "hgvsc": "c.92+57G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2063365987114996e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226873-C-CCAGAAACCCAAGAGTCTTCTCTGTCTA",
+   "hgvsc": "c.92+56_92+57insTAGACAGAGAAGACTCTTGGGTTTCTG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226873-C-T",
+   "hgvsc": "c.92+57G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1031682993557498e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226874-C-G",
+   "hgvsc": "c.92+56G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00019159911569638908,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226877-A-G",
+   "hgvsc": "c.92+53T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.667834150572067e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226878-T-A",
+   "hgvsc": "c.92+52A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0002210693863113836,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226879-G-A",
+   "hgvsc": "c.92+51C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8397605367685341e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226879-G-T",
+   "hgvsc": "c.92+51C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226880-C-T",
+   "hgvsc": "c.92+50G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5270393207318306e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226882-C-T",
+   "hgvsc": "c.92+48G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.714413607878246e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226883-A-C",
+   "hgvsc": "c.92+47T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00012863568474760643,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226884-G-A",
+   "hgvsc": "c.92+46C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.0349013657056145e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226884-G-C",
+   "hgvsc": "c.92+46C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1647680946723508e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226885-T-C",
+   "hgvsc": "c.92+45A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00013425221516155016,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226886-T-C",
+   "hgvsc": "c.92+44A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.153234295338258e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226887-T-G",
+   "hgvsc": "c.92+43A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00020703933747412008,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226889-T-C",
+   "hgvsc": "c.92+41A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1643070044709389e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226890-A-C",
+   "hgvsc": "c.92+40T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6860059092130003e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226890-A-G",
+   "hgvsc": "c.92+40T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7221544841458458e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226891-T-C",
+   "hgvsc": "c.92+39A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00017855548611731096,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226892-T-C",
+   "hgvsc": "c.92+38A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226893-G-A",
+   "hgvsc": "c.92+37C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.32021550714453e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226893-G-C",
+   "hgvsc": "c.92+37C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.164903778947859e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226893-G-T",
+   "hgvsc": "c.92+37C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.0281007751937984e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226894-G-A",
+   "hgvsc": "c.92+36C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2374367924106146e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226894-G-GCATTCTAT",
+   "hgvsc": "c.92+35_92+36insATAGAATG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.131069193416135e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226894-G-T",
+   "hgvsc": "c.92+36C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.135525114469297e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226895-T-C",
+   "hgvsc": "c.92+35A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1634129883426018e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226896-C-T",
+   "hgvsc": "c.92+34G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1632776511097669e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226898-C-T",
+   "hgvsc": "c.92+32G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8186083645073116e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226898-CCTT-C",
+   "hgvsc": "c.92+29_92+31del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.093041822536558e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226900-T-C",
+   "hgvsc": "c.92+30A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1618180128264709e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226900-T-G",
+   "hgvsc": "c.92+30A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.543646119617851e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226902-A-G",
+   "hgvsc": "c.92+28T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00014305836781406813,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226904-A-G",
+   "hgvsc": "c.92+26T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0001667722891164404,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226905-C-A",
+   "hgvsc": "c.92+25G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1616020815909303e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226905-C-G",
+   "hgvsc": "c.92+25G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.810731481196459e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226905-C-T",
+   "hgvsc": "c.92+25G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.4121960632960248e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226906-C-A",
+   "hgvsc": "c.92+24G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.521686503933831e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226906-C-G",
+   "hgvsc": "c.92+24G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.047628526087027e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226908-G-A",
+   "hgvsc": "c.92+22C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.521686503933831e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226908-G-C",
+   "hgvsc": "c.92+22C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.16138623060485e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226908-G-T",
+   "hgvsc": "c.92+22C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.3343336334233605e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226909-T-C",
+   "hgvsc": "c.92+21A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.703130694843261e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226910-C-T",
+   "hgvsc": "c.92+20G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.033488950236316e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226911-T-G",
+   "hgvsc": "c.92+19A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.030976248532466e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226912-T-C",
+   "hgvsc": "c.92+18A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.027878087534306e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226913-G-A",
+   "hgvsc": "c.92+17C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1605775033656747e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226913-G-T",
+   "hgvsc": "c.92+17C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226914-TA-T",
+   "hgvsc": "c.92+15del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226915-A-G",
+   "hgvsc": "c.92+15T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.023576801466873e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226916-A-G",
+   "hgvsc": "c.92+14T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9950880555888343e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226916-A-T",
+   "hgvsc": "c.92+14T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226917-C-G",
+   "hgvsc": "c.92+13G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.015571695432351e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226917-C-T",
+   "hgvsc": "c.92+13G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226918-C-G",
+   "hgvsc": "c.92+12G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226920-T-G",
+   "hgvsc": "c.92+10A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.010388978492201e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226923-T-C",
+   "hgvsc": "c.92+7A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1598775169342118e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226924-A-C",
+   "hgvsc": "c.92+6T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.007126438438093e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226924-A-G",
+   "hgvsc": "c.92+6T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.468703585826438e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226925-C-A",
+   "hgvsc": "c.92+5G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9904306220095695e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226925-C-G",
+   "hgvsc": "c.92+5G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.004854902133081435,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226925-C-T",
+   "hgvsc": "c.92+5G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.236335987118705e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226926-C-A",
+   "hgvsc": "c.92+4G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5201612903225806e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226926-C-T",
+   "hgvsc": "c.92+4G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.337099862829515e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226927-A-T",
+   "hgvsc": "c.92+3T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0182729073218913e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226928-A-C",
+   "hgvsc": "c.92+2T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.004125690391337e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226928-A-G",
+   "hgvsc": "c.92+2T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3354700854700855e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226929-C-A",
+   "hgvsc": "c.92+1G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00045021302762770674,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226929-C-T",
+   "hgvsc": "c.92+1G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00011661224761777837,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226930-C-G",
+   "hgvsc": "c.92G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0006588628028023631,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226930-C-T",
+   "hgvsc": "c.92G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.958135219761104e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226932-G-A",
+   "hgvsc": "c.90C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.479229002852968e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226932-G-T",
+   "hgvsc": "c.90C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6674491184080665e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226934-C-A",
+   "hgvsc": "c.88G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.228064702998975e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226934-C-T",
+   "hgvsc": "c.88G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.989357885926103e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226935-C-A",
+   "hgvsc": "c.87G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.631710605533838e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226935-C-G",
+   "hgvsc": "c.87G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226935-C-T",
+   "hgvsc": "c.87G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.989894157746816e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226936-A-AG",
+   "hgvsc": "c.85dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.519780275160006e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226937-G-A",
+   "hgvsc": "c.85C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.2720617916735923e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226938-G-A",
+   "hgvsc": "c.84C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.999004710079065e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226938-G-T",
+   "hgvsc": "c.84C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.666944490748458e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226939-G-A",
+   "hgvsc": "c.83C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5195263290501386e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226939-G-C",
+   "hgvsc": "c.83C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226939-G-T",
+   "hgvsc": "c.83C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226940-C-A",
+   "hgvsc": "c.82G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6699417952688632e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226943-C-CA",
+   "hgvsc": "c.78dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226943-C-T",
+   "hgvsc": "c.79G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.002580149319279754,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226944-A-C",
+   "hgvsc": "c.78T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.4411958195148087e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226945-C-T",
+   "hgvsc": "c.77G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00020669698222405952,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226946-C-G",
+   "hgvsc": "c.76G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 7.361601884570082e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226947-A-T",
+   "hgvsc": "c.75T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00014687424893849974,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226952-C-A",
+   "hgvsc": "c.70G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.4974948953432935e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226953-T-A",
+   "hgvsc": "c.69A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1593934053703102e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226954-T-C",
+   "hgvsc": "c.68A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.519399375188955e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226954-T-G",
+   "hgvsc": "c.68A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.293735315430052e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226954-T-TCTGCAAGGCTA",
+   "hgvsc": "c.67_68insTAGCCTTGCAG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226955-C-A",
+   "hgvsc": "c.67G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9886431560071728e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226955-C-G",
+   "hgvsc": "c.67G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0005379295202546932,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226955-C-T",
+   "hgvsc": "c.67G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.228561240862899e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226955-CATCCACGTTCACCT-C",
+   "hgvsc": "c.53_66del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.410597194860184e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226956-A-G",
+   "hgvsc": "c.66T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.4707612660312978e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226956-A-T",
+   "hgvsc": "c.66T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226958-C-G",
+   "hgvsc": "c.64G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994811792558053e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226961-C-G",
+   "hgvsc": "c.61G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.994779430018817e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226961-C-T",
+   "hgvsc": "c.61G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.332777870354941e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226962-G-A",
+   "hgvsc": "c.60C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226962-G-T",
+   "hgvsc": "c.60C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.332942336914505e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226966-A-C",
+   "hgvsc": "c.56T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.5977823269736535e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226968-C-G",
+   "hgvsc": "c.54G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226968-C-T",
+   "hgvsc": "c.54G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226969-T-G",
+   "hgvsc": "c.53A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1593934053703102e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226970-T-A",
+   "hgvsc": "c.52A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0004011052678491844,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226970-TG-T",
+   "hgvsc": "c.51del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00023055134707858507,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226972-C-T",
+   "hgvsc": "c.50G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.52712741969938e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226973-C-T",
+   "hgvsc": "c.49G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.332888948140248e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226974-C-T",
+   "hgvsc": "c.48G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3348639773607069e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226974-CCACA-C",
+   "hgvsc": "c.44_47del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226975-C-T",
+   "hgvsc": "c.47G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0005380003952655965,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226975-CA-C",
+   "hgvsc": "c.46del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1594471755866803e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226976-A-AC",
+   "hgvsc": "c.45dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.519399375188955e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226977-C-G",
+   "hgvsc": "c.45G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1594471755866803e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226977-C-T",
+   "hgvsc": "c.45G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0002525141627508673,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226978-A-C",
+   "hgvsc": "c.44T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7996130831871147e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226978-A-G",
+   "hgvsc": "c.44T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.239515677728976e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226981-G-A",
+   "hgvsc": "c.41C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.865292002984467e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226982-C-A",
+   "hgvsc": "c.40G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1594202898550725e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226983-A-AAG",
+   "hgvsc": "c.38_39insCT",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226984-G-A",
+   "hgvsc": "c.38C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.999652613409123e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226985-TA-T",
+   "hgvsc": "c.36del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2361359570661896e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5226986-A-G",
+   "hgvsc": "c.36T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226988-C-T",
+   "hgvsc": "c.34G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.011322669372713e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226989-G-A",
+   "hgvsc": "c.33C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.2283625991621356e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5226989-G-C",
+   "hgvsc": "c.33C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226989-G-T",
+   "hgvsc": "c.33C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0002306070455943073,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226990-G-A",
+   "hgvsc": "c.32C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.9916831209238317e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226991-C-T",
+   "hgvsc": "c.31G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.599744418146312e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226992-A-C",
+   "hgvsc": "c.30T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.4121960632960248e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226993-G-C",
+   "hgvsc": "c.29C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.000009000009e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226994-A-AC",
+   "hgvsc": "c.27dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.002185420281578774,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226994-A-T",
+   "hgvsc": "c.28T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.799998560001152e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226995-C-T",
+   "hgvsc": "c.27G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3351847895748772e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5226995-CTT-C",
+   "hgvsc": "c.25_26del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.478502852372339e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5226997-TCTC-T",
+   "hgvsc": "c.22_24del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.484354849657232e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5226999-T-C",
+   "hgvsc": "c.23A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.708407871198568e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5227000-C-A",
+   "hgvsc": "c.22G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227001-CT-C",
+   "hgvsc": "c.20del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6712255582861418e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227002-T-A",
+   "hgvsc": "c.20A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.04948737117530838,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227002-T-G",
+   "hgvsc": "c.20A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.018417412038865e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227003-C-A",
+   "hgvsc": "c.19G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3198626641302833e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227003-C-T",
+   "hgvsc": "c.19G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.014519056261343012,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227003-CAG-C",
+   "hgvsc": "c.17_18del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0003185413005272408,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227004-A-ACT",
+   "hgvsc": "c.17_18insAG",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227004-A-G",
+   "hgvsc": "c.18T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.015490415632139e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227005-G-T",
+   "hgvsc": "c.17C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227006-G-A",
+   "hgvsc": "c.16C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.1972709894311265e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227006-G-C",
+   "hgvsc": "c.16C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1902231668437832e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227007-A-T",
+   "hgvsc": "c.15T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3204009652868016e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227007-AGT-A",
+   "hgvsc": "c.13_14del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227008-G-A",
+   "hgvsc": "c.14C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.024130525023914e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227008-G-C",
+   "hgvsc": "c.14C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.024130525023914e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227008-G-T",
+   "hgvsc": "c.14C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227011-A-G",
+   "hgvsc": "c.11T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227012-G-A",
+   "hgvsc": "c.10C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00028979045920641996,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227012-G-T",
+   "hgvsc": "c.10C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227013-A-AT",
+   "hgvsc": "c.8dup",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227013-A-C",
+   "hgvsc": "c.9T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227013-A-G",
+   "hgvsc": "c.9T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.871015190415062,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227013-A-T",
+   "hgvsc": "c.9T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8083673155691384e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227014-T-C",
+   "hgvsc": "c.8A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.7346214007824663e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227015-G-A",
+   "hgvsc": "c.7C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227015-G-T",
+   "hgvsc": "c.7C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227016-C-A",
+   "hgvsc": "c.6G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.383459908224085e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227016-C-T",
+   "hgvsc": "c.6G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.119245072415925e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227017-A-C",
+   "hgvsc": "c.5T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227017-A-G",
+   "hgvsc": "c.5T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.576651075064717e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227017-AC-A",
+   "hgvsc": "c.4del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227018-C-A",
+   "hgvsc": "c.4G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227018-C-T",
+   "hgvsc": "c.4G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 8.220799719396703e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227020-A-C",
+   "hgvsc": "c.2T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5225770647293274e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227020-A-G",
+   "hgvsc": "c.2T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.0290179923668747e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227020-A-T",
+   "hgvsc": "c.2T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227021-T-C",
+   "hgvsc": "c.1A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227021-T-G",
+   "hgvsc": "c.1A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.8415358408913034e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227021-TG-T",
+   "hgvsc": "c.-1del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227022-G-A",
+   "hgvsc": "c.-1C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.3275300251373243e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227022-G-T",
+   "hgvsc": "c.-1C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227023-G-A",
+   "hgvsc": "c.-2C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.236335987118705e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5227023-G-T",
+   "hgvsc": "c.-2C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227024-T-C",
+   "hgvsc": "c.-3A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.192917041278036e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227024-T-G",
+   "hgvsc": "c.-3A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227025-G-A",
+   "hgvsc": "c.-4C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6966534530647466e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227025-G-T",
+   "hgvsc": "c.-4C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227026-T-C",
+   "hgvsc": "c.-5A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227027-C-G",
+   "hgvsc": "c.-6G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.7471887732638186e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227027-CTGTT-C",
+   "hgvsc": "c.-10_-7del",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.00015159171298635674,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227029-G-A",
+   "hgvsc": "c.-8C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.3193184332816994e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227029-G-C",
+   "hgvsc": "c.-8C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.67562828755114e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227029-G-T",
+   "hgvsc": "c.-8C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227030-T-G",
+   "hgvsc": "c.-9A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5292124032576257e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227031-T-A",
+   "hgvsc": "c.-10A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.238638907544213e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5227031-T-C",
+   "hgvsc": "c.-10A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.360885539772062e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227032-T-G",
+   "hgvsc": "c.-11A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.8267207259387974e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227033-G-A",
+   "hgvsc": "c.-12C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.7179082977740332e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227033-G-C",
+   "hgvsc": "c.-12C>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.677656180838561e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227033-G-T",
+   "hgvsc": "c.-12C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227034-A-G",
+   "hgvsc": "c.-13T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227035-G-A",
+   "hgvsc": "c.-14C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227035-G-T",
+   "hgvsc": "c.-14C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227036-G-T",
+   "hgvsc": "c.-15C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227037-T-C",
+   "hgvsc": "c.-16A>G",
+   "transcript_id": "ENST00000380315",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227039-G-A",
+   "hgvsc": "c.-18C>T",
+   "transcript_id": "ENST00000380315",
+   "max_group_frequency": 3.217710277366626e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227039-G-C",
+   "hgvsc": "c.-18C>G",
+   "transcript_id": "ENST00000380315",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227039-G-T",
+   "hgvsc": "c.-18C>A",
+   "transcript_id": "ENST00000380315",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227040-C-G",
+   "hgvsc": "c.-18-1G>C",
+   "transcript_id": "ENST00000380315",
+   "max_group_frequency": 9.987236311993273e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227040-C-T",
+   "hgvsc": "c.-18-1G>A",
+   "transcript_id": "ENST00000380315",
+   "max_group_frequency": 9.987236311993273e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227042-A-G",
+   "hgvsc": "c.-21T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 5.94883997620464e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227042-A-T",
+   "hgvsc": "c.-21T>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227043-G-A",
+   "hgvsc": "c.-22C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.017354024957729e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227043-G-T",
+   "hgvsc": "c.-22C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.017358165011425e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227044-T-A",
+   "hgvsc": "c.-23A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227045-G-A",
+   "hgvsc": "c.-24C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 9.621138796472506e-07,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227045-G-T",
+   "hgvsc": "c.-24C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1941439182250245e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227046-A-G",
+   "hgvsc": "c.-25T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227048-C-A",
+   "hgvsc": "c.-27G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 6.2292746840200415e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227050-C-A",
+   "hgvsc": "c.-29G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.988103190508e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227050-C-G",
+   "hgvsc": "c.-29G>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0661685527188363e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227050-C-T",
+   "hgvsc": "c.-29G>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1370872373328482e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227051-A-G",
+   "hgvsc": "c.-30T>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.0618709741816692e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227052-G-A",
+   "hgvsc": "c.-31C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.37417487155832e-05,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227052-G-T",
+   "hgvsc": "c.-31C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 3.3889114816320995e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227053-T-C",
+   "hgvsc": "c.-32A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227053-T-G",
+   "hgvsc": "c.-32A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 4.813246053138236e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227055-G-T",
+   "hgvsc": "c.-34C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227057-G-T",
+   "hgvsc": "c.-36C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1123965471211177e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227059-C-A",
+   "hgvsc": "c.-38G>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227060-A-C",
+   "hgvsc": "c.-39T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.5834452826289138e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227061-G-A",
+   "hgvsc": "c.-40C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1611407976108366e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227061-G-T",
+   "hgvsc": "c.-40C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.1611461906276923e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227063-A-C",
+   "hgvsc": "c.-42T>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.2616577173079252e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227064-G-T",
+   "hgvsc": "c.-43C>A",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227069-T-C",
+   "hgvsc": "c.-48A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.6136957658128594e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227070-G-A",
+   "hgvsc": "c.-49C>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 2.626526340119402e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227071-T-A",
+   "hgvsc": "c.-50A>T",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 1.3114547705478733e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227071-T-C",
+   "hgvsc": "c.-50A>G",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227071-T-G",
+   "hgvsc": "c.-50A>C",
+   "transcript_id": "ENST00000335295",
+   "max_group_frequency": 0.0009613786882521898,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227072-A-G",
+   "hgvsc": "c.-51T>C",
+   "transcript_id": "ENST00000485743",
+   "max_group_frequency": 0.001364256480218281,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227074-G-T",
+   "hgvsc": "c.-53C>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227075-C-A",
+   "hgvsc": "c.-54G>T",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227075-C-T",
+   "hgvsc": "c.-54G>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227076-A-C",
+   "hgvsc": "c.-55T>G",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.2712295332045153e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227076-A-G",
+   "hgvsc": "c.-55T>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227077-A-G",
+   "hgvsc": "c.-56T>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 3.760765190357398e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227078-T-C",
+   "hgvsc": "c.-57A>G",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 3.828308040978209e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227080-G-A",
+   "hgvsc": "c.-59C>T",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 2.63838319877579e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227080-G-T",
+   "hgvsc": "c.-59C>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227081-A-G",
+   "hgvsc": "c.-60T>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 2.565286542506798e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227083-G-A",
+   "hgvsc": "c.-62C>T",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227084-G-T",
+   "hgvsc": "c.-63C>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227086-TCTGCCCTGACTTTTATGCCCAGCCCTGGCTC-T",
+   "hgvsc": "c.-96_-66del",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227087-C-G",
+   "hgvsc": "c.-66G>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.3053467000835421e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227089-G-A",
+   "hgvsc": "c.-68C>T",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227089-G-T",
+   "hgvsc": "c.-68C>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227089-GC-G",
+   "hgvsc": "c.-69del",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227090-C-A",
+   "hgvsc": "c.-69G>T",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.5237863042086977e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227090-C-T",
+   "hgvsc": "c.-69G>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.5237863042086977e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227091-C-G",
+   "hgvsc": "c.-70G>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 2.6656714826464785e-05,
+   "population": "eas"
+  },
+  {
+   "variant_id": "11-5227091-C-T",
+   "hgvsc": "c.-70G>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 2.786920425061103e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227092-C-A",
+   "hgvsc": "c.-71G>T",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227092-C-G",
+   "hgvsc": "c.-71G>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.5645534764378246e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227092-C-T",
+   "hgvsc": "c.-71G>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.5449264615004327e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227094-G-A",
+   "hgvsc": "c.-73C>T",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.6526194017517765e-06,
+   "population": "nfe"
+  },
+  {
+   "variant_id": "11-5227094-G-T",
+   "hgvsc": "c.-73C>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.335291761249833e-05,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227095-A-G",
+   "hgvsc": "c.-74T>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.7241973861167628e-05,
+   "population": "amr"
+  },
+  {
+   "variant_id": "11-5227096-C-G",
+   "hgvsc": "c.-75G>C",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0001731465449393987,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227096-C-T",
+   "hgvsc": "c.-75G>A",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 1.5740594994490792e-05,
+   "population": "afr"
+  },
+  {
+   "variant_id": "11-5227096-CT-C",
+   "hgvsc": "c.-76del",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 0.0,
+   "population": "sas"
+  },
+  {
+   "variant_id": "11-5227096-CTT-C",
+   "hgvsc": "c.-77_-76del",
+   "transcript_id": "ENST00000647020",
+   "max_group_frequency": 2.4133603629693987e-05,
+   "population": "afr"
+  }
+ ]
+}
