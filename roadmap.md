@@ -28,7 +28,7 @@
 
 - [x] **Biology:** the held-out set has only four negatives. The second source of benign labels was declared before fetching (`benign_frequency_set` in `biology/benchmarks/heldout-spec.json`), and the gnomAD data is now pinned (`biology/data/gnomad-hbb.json`, 868 rows, 2026-12-23). The declared transcript and the BA1 threshold were checked against gnomAD's own schema and Richards et al. (PMC4544753). Only one variant clears 5 percent, the synonymous c.9T>C, which v0 calls benign: specificity 1 of 1. A set of one measures nothing, so HBB specificity is still open; a gene with commoner variants would be the way to show it.
 - [x] **Biology:** predictor v1 from structure facts with sources, scored next to v0 on the same split. Both citations were checked against PubMed on 2026-12-23 (Fermi 1984 matches exactly; PubMed and Crossref differ on the last page of Perutz 1970, noted in the facts file). On the same held-out records v1 scores 0.75 balanced accuracy against v0's 0.67, both baselines 0.50.
-- [ ] **Biology:** add a second public gene, but only with expected cases someone else specified. The check is ready (`biology/genes.py`, insulin, expected cases from ClinVar). Left: run `uv run genes.py fetch INS`, commit the two data files and add INS to `tests/test_genes.py`.
+- [x] **Biology:** add a second public gene, but only with expected cases someone else specified. Insulin (INS, NM_000207.3) is pinned (`biology/data/ins.gb`, `biology/data/clinvar-ins.json`, 255 records, 2026-12-23) and checked by `biology/genes.py`: 117 stated protein changes, no disagreements, with a test in `tests/test_genes.py`. ClinVar set every expected answer.
 
 Fieldbook entries for the studies:
 
