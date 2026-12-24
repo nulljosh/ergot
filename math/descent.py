@@ -118,6 +118,30 @@ def residue_tree(max_level=20):
     return levels
 
 
+def skipped_residues(k):
+    """{m: (a, b)}: each class 3^k n + m that the smaller start a n + b passes through, for every n >= 0.
+
+    Runs the map backwards on whole classes. A value x comes from 2x, and also from (2x - 1)/3 when x leaves 2 on
+    division by 3 (that start is odd, and one odd step and its halving give x). Only k of the second kind can be read off
+    a remainder mod 3^k, and each shrinks the multiplier by 2/3 at most, so a branch too big to get back below is dropped.
+    """
+    if type(k) is not int or not 1 <= k <= 8:
+        raise ValueError('Use an integer power of three from one through eight.')
+    size, found = 3**k, {}
+    for m in range(size):
+        todo = [(size, m, k)]  # multiplier, constant, odd steps still readable
+        while todo:
+            a, b, left = todo.pop()
+            if a < size:
+                found[m] = (a, b)
+                break
+            if left and b % 3 == 2:
+                todo.append((2*a // 3, (2*b - 1) // 3, left - 1))
+            if 2*a * 2**left < size * 3**left:
+                todo.append((2*a, 2*b, left))
+    return found
+
+
 def run():
     started = time.monotonic()
     report = {'suite': 'first-descent-v3', 'status': 'complete',
