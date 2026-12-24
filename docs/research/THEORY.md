@@ -151,7 +151,32 @@ A further search found Holzwarth, Gonzalez-Marquez and Kobak, "Most biomedical p
 
 The guess now goes forward only if T2a, T2b and T2c are all "for", and is dropped if any is "against". A "for" on T2b alone is not to be read as showing that rewording is harmless. T2c mixes wording with the passing of time, which is what T2a is there to judge.
 
-Result: not run yet.
+**Result, 2026-12-23. The guess stays a guess: one unclear, two for, none against.** All 315 files, 8.0 million abstracts from 2020 to 2025 (`medicine/slips/result.json`).
+
+| | Compared | Ratio | 95% interval | Band | Verdict |
+|---|---|---|---|---|---|
+| T2a | 2024 and 2025 (1,268 of 37,746 pairs) against 2020 and 2021 (1,270 of 34,589) | 0.915 | 0.829 to 1.010 | 0.87 to 1.15 | unclear |
+| T2b | marked against unmarked abstracts, 2024 and 2025, within journal | 0.999 | 0.774 to 1.289 | 0.75 to 1.33 | for |
+| T2c | marked abstracts of 2024 and 2025 against all of 2020 and 2021, within journal | 1.010 | 0.775 to 1.316 | 0.75 to 1.33 | for |
+
+- The plain pair-level ratio agrees with T2b (1.010, 0.796 to 1.282). For T2c it gives 0.924 (0.729 to 1.171), which leans the other way but does not contradict it.
+- Hand read, done before the verdict was run and before the key was opened: 3 of 20 flags from marked abstracts and 2 of 20 from unmarked were not real fractions. The limit was a gap of 4.
+- `slips.py` changed after the tag in two ways: it refuses to show an outcome before every file is in, and it prints the tables that are shown but not judged. The comparisons, bands and verdict rules are the tagged ones.
+
+Shown, not judged:
+
+| Year | Marked abstracts | Slip rate | Trials alone |
+|---|---|---|---|
+| 2020 | 5.4% | 3.70% | 3.65% |
+| 2021 | 5.8% | 3.65% | 2.82% |
+| 2022 | 6.0% | 3.60% | 2.52% |
+| 2023 | 8.3% | 3.31% | 2.15% |
+| 2024 | 18.1% | 3.49% | 2.53% |
+| 2025 | 24.7% | 3.23% | 2.44% |
+
+By number of marker words in 2024 and 2025: none, 1,160 of 34,561 pairs; one, 93 of 2,766; two, 11 of 340; three or more, 4 of 79.
+
+Seen after the fact, so a guess for a new test and not a result: the rate may be falling slowly, from 3.70% in 2020 to 3.23% in 2025. The mix of journals and authors changes too, so this alone would not say why. A next test would need years outside this one.
 
 ## Before calling any of it new
 
