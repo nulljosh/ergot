@@ -15,6 +15,11 @@ class GeneTests(unittest.TestCase):
         self.assertEqual(report['disagreements'], [])
         self.assertEqual(report['checked'], 446)
 
+    def test_engine_agrees_with_every_stated_ins_protein_change(self):
+        report = genes.check('INS')
+        self.assertEqual(report['disagreements'], [])
+        self.assertEqual(report['checked'], 117)
+
     def test_wrong_expected_cases_are_reported(self):
         titles = ['NM_000518.5(HBB):c.20A>T (p.Glu7Val)', 'NM_000518.5(HBB):c.20A>T (p.Glu7Lys)',
                   'NM_000518.5(HBB):c.20C>T (p.Glu7Val)']

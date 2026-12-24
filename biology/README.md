@@ -111,7 +111,7 @@ Four negatives cannot show specificity, so the spec declares a second source of 
 
 ## Second gene
 
-The second gene is insulin (INS, transcript NM_000207.3). Its data is not pinned yet. `uv run genes.py fetch INS` downloads the NCBI and ClinVar records, then `uv run genes.py INS` compares the engine with every single-base protein change ClinVar states for that transcript. ClinVar sets the expected answers, so none are written here. `uv run genes.py HBB` runs the same check on 446 beta-globin changes.
+The second gene is insulin (INS, transcript NM_000207.3), pinned on 2026-12-23: 255 ClinVar records in `data/clinvar-ins.json` and the NCBI record in `data/ins.gb`. `uv run genes.py INS` compares the engine with every single-base protein change ClinVar states for that transcript: 117 changes checked, no disagreements. ClinVar sets the expected answers, so none are written here, and agreement on protein changes says nothing about disease or function. `uv run genes.py fetch INS` refreshes the two files by hand, and `uv run genes.py HBB` runs the same check on 446 beta-globin changes.
 
 ## Experiment record
 
