@@ -1,0 +1,30 @@
+{
+  "set": "hbb-benign-frequency-v1",
+  "source": "gnomAD allele frequencies pinned in data/gnomad-hbb.json",
+  "transcript": "ENST00000335295",
+  "threshold": 0.05,
+  "threshold_source": "stand-alone benign rule BA1, Richards et al., Genetics in Medicine, 2015",
+  "candidates": 868,
+  "n": 1,
+  "dropped": {
+    "below_threshold": 864,
+    "other_transcript": 3,
+    "not_one_coding_substitution": 0,
+    "disease_in_two_copies": 0,
+    "clinvar_pathogenic": 0
+  },
+  "label": 0,
+  "predicted_0": 1,
+  "predicted_1": 0,
+  "specificity": 1.0,
+  "variants": [
+    {
+      "variant": "c.9T>C",
+      "consequence": "synonymous",
+      "predictor_v0": 0,
+      "max_group_frequency": 0.871015190415062,
+      "population": "afr"
+    }
+  ],
+  "limits": "Common variants are usually benign, but frequency does not measure harm and the 5 percent cut-off is a convention. Frequency data also reflects which populations were sequenced. Sensitivity and balanced accuracy are undefined here because the set has no positives. Report this next to the ClinVar held-out result, never instead of it."
+}

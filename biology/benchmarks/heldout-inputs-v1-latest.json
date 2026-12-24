@@ -2,6 +2,42 @@
   "suite": "hbb-heldout-inputs-v1",
   "records": 1972,
   "skipped": 1838,
+  "structure_facts": {
+    "file": "data/hbb-structure.json",
+    "residues": 13,
+    "groups": {
+      "heme_pocket": [
+        42,
+        63,
+        67,
+        88,
+        92
+      ],
+      "alpha1_beta1_interface": [
+        112,
+        116
+      ],
+      "alpha1_beta2_interface": [
+        35,
+        37,
+        97,
+        99,
+        102,
+        145
+      ]
+    },
+    "sources": [
+      "Perutz, M. F. Stereochemistry of cooperative effects in haemoglobin. Nature 228, 726-739 (1970).",
+      "Fermi, G., Perutz, M. F., Shaanan, B. and Fourme, R. The crystal structure of human deoxyhaemoglobin at 1.74 A resolution. Journal of Molecular Biology 175, 159-174 (1984)."
+    ],
+    "disagreements": []
+  },
+  "all_substitutions": {
+    "n": 1332,
+    "predicted_1": 356,
+    "predicted_0": 976,
+    "scored_against": "held-out ClinVar records only"
+  },
   "labeled": 134,
   "engine_disagreements": [],
   "held_out_from_accession": "VCV000478852",
@@ -17,6 +53,18 @@
       "sensitivity": 0.5064935064935064,
       "specificity": 0.75,
       "balanced_accuracy": 0.6282467532467533
+    },
+    "predictor_v1": {
+      "n": 93,
+      "positives": 77,
+      "negatives": 16,
+      "tp": 48,
+      "tn": 10,
+      "fp": 6,
+      "fn": 29,
+      "sensitivity": 0.6233766233766234,
+      "specificity": 0.625,
+      "balanced_accuracy": 0.6241883116883117
     },
     "majority_class": {
       "n": 93,
@@ -56,6 +104,18 @@
       "specificity": 0.75,
       "balanced_accuracy": 0.6722972972972974
     },
+    "predictor_v1": {
+      "n": 41,
+      "positives": 37,
+      "negatives": 4,
+      "tp": 28,
+      "tn": 3,
+      "fp": 1,
+      "fn": 9,
+      "sensitivity": 0.7567567567567568,
+      "specificity": 0.75,
+      "balanced_accuracy": 0.7533783783783784
+    },
     "majority_class": {
       "n": 41,
       "positives": 37,
@@ -81,5 +141,5 @@
       "balanced_accuracy": 0.5
     }
   },
-  "limits": "ClinVar classifications are submitter assertions, not measurements. Balanced accuracy on one gene says nothing about other genes."
+  "limits": "ClinVar classifications are submitter assertions, not measurements. Balanced accuracy on one gene says nothing about other genes. predictor_v1 uses published residue positions, not a structure measured here, and its citations are still marked unchecked in the facts file."
 }
