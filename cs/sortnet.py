@@ -5,6 +5,7 @@ A comparator network sorts every input if and only if it sorts every 0/1 input (
 network one comparator at a time, keep only the set of outputs it can still produce, and drop a candidate whose
 output set is, up to a relabelling of channels, a superset of another's (it can never finish sooner).
 sortnet.c is the same search in C, for larger n.
+sortbound.cpp is a different search, from lower bounds, that settles n = 8 and 9.
 """
 from itertools import permutations
 

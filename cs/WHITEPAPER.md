@@ -44,7 +44,7 @@ On a ring of n cells rule 110 is a map on 2^n configurations, so one walk finds 
 
 ## Sorting networks
 
-`sortnet.py` finds the fewest comparators that sort n inputs by searching over the sets of 0-1 vectors a network can still output. It gets 0, 1, 3, 5, 9, 12 and 16 for n = 1 to 7, matching OEIS A003075. A reproduction.
+`sortnet.py` finds the fewest comparators that sort n inputs by searching over the sets of 0-1 vectors a network can still output. It gets 0, 1, 3, 5, 9, 12 and 16 for n = 1 to 7. `sortbound.cpp` adds 19 for 8 and 25 for 9, in under half a minute, with a bound from the path each lone 1 takes. All match OEIS A003075. A reproduction.
 
 ## Limits
 

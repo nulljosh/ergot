@@ -29,6 +29,17 @@ class SortnetTests(unittest.TestCase):
             found = [int(subprocess.run([exe, str(n)], check=True, capture_output=True).stdout) for n in range(1, 8)]
         self.assertEqual(found, [0, 1, 3, 5, 9, 12, 16])  # OEIS A003075
 
+    def test_bounds_search_reaches_nine(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = os.path.join(tmp, 'sortbound')
+            source = Path(sortnet.__file__).with_name('sortbound.cpp')
+            subprocess.run(['c++', '-O2', '-std=c++17', '-o', exe, str(source)], check=True)
+            run = lambda *a: subprocess.run([exe, *map(str, a)], check=True, capture_output=True, text=True).stdout
+            self.assertEqual([int(run(n)) for n in range(1, 10)], [0, 1, 3, 5, 9, 12, 16, 19, 25])  # OEIS A003075
+            # The path rule does the heavy lifting, so check it against plain search where that is quick.
+            self.assertEqual([int(run(n, 'nopaths')) for n in range(1, 7)], [0, 1, 3, 5, 9, 12])
+            self.assertIn(' 0 disagreements', run('check', 5, 200))
+
 
 if __name__ == "__main__":
     unittest.main()
