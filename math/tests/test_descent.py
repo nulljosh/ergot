@@ -1,5 +1,5 @@
 import unittest
-from descent import first_descent, accelerated_check, study, residue_tree, longest_open
+from descent import first_descent, accelerated_check, study, residue_tree, longest_open, skipped_residues
 
 
 class DescentTests(unittest.TestCase):
@@ -83,6 +83,51 @@ class ModuloThreeTests(unittest.TestCase):
         limit = 30000
         reached = {(3*s + 1) // 2 for s in range(1, limit, 2)}
         self.assertEqual({n for n in reached if n < limit}, {n for n in range(1, limit) if n % 3 == 2})
+
+
+class SkippedResidueTests(unittest.TestCase):
+    # Table 1 of Barina, J Supercomput 81, 810 (2025), doi 10.1007/s11227-025-07337-0, read 2026-12-23.
+    # It prints the residues up to 27 and only percentages after that (45.9533 for 729 is 45.95336, cut short).
+    RESIDUES = {1: [2], 2: [2, 4, 5, 8], 3: [2, 4, 5, 8, 11, 13, 14, 17, 20, 22, 23, 26]}
+    PERCENT = {1: 33.3333, 2: 44.4444, 3: 44.4444, 4: 45.6790, 5: 45.6790, 6: 45.9533}
+
+    def test_matches_the_paper(self):
+        for k, residues in self.RESIDUES.items():
+            self.assertEqual(sorted(skipped_residues(k)), residues)
+        for k, percent in self.PERCENT.items():
+            self.assertAlmostEqual(100*len(skipped_residues(k))/3**k, percent, delta=0.0001)
+
+    def test_the_smaller_start_really_passes_through(self):
+        # Runs the ordinary map forward, one step at a time, with no use of the backward search.
+        for k in range(1, 6):
+            for m, (a, b) in skipped_residues(k).items():
+                for n in range(40):
+                    source, target = a*n + b, 3**k*n + m
+                    self.assertTrue(0 < source < target)
+                    value = source
+                    for _ in range(4*k):
+                        value = 3*value + 1 if value % 2 else value // 2
+                        if value == target:
+                            break
+                    self.assertEqual(value, target)
+
+    def test_the_other_classes_mod_9_cannot_be_skipped(self):
+        # Each has a member that no smaller start reaches on its way to one.
+        reached = lambda target: any(target in self.orbit(s) for s in range(1, target))
+        self.assertEqual({n % 9 for n in (1, 3, 6, 7, 9) if not reached(n)}, set(range(9)) - {2, 4, 5, 8})
+
+    @staticmethod
+    def orbit(n):
+        seen = {n}
+        while n != 1:
+            n = 3*n + 1 if n % 2 else n // 2
+            seen.add(n)
+        return seen
+
+    def test_rejects_bad_input(self):
+        for bad in (0, 9, 2.0, True):
+            with self.assertRaises(ValueError):
+                skipped_residues(bad)
 
 
 class ResidueTreeTests(unittest.TestCase):

@@ -36,7 +36,7 @@ P vs NP asks whether every problem whose answer is quick to check is also quick 
 Last reviewed: October 14, 2026. Update this file after each completed study or source review, not with background automation.
 
 - [x] Reproduce one tiny congruence-class example (2026-12-22): every start 3k+2 is reached from the smaller start 2k+1, so a search can skip it. Written proof in `docs/RESEARCH.md`, finite check in `tests/test_descent.py`.
-- [ ] Read Barina's 2025 verification methods and check that example against the paper's own text.
+- [x] Read Barina's 2025 verification methods and check that example against the paper's own text (2026-12-23): it is his equation (5), and `skipped_residues` gives every row of his Table 1.
 - [ ] Review the 2025 paradoxical-Collatz preprint, pin its map convention and select one reproducible statement.
 - [ ] Read the 2025 missing-string/algebrization preprint after the basic complexity barriers.
 - [ ] Recheck primary sources for later progress before promoting any literature lead.

@@ -156,7 +156,26 @@ The start 2k+1 is odd, so the first step is 3(2k+1)+1 = 6k+4. That is even, so t
 
 This differs from first descent. It does not say that 3k+2 falls below itself quickly: 11 = 3 x 3 + 2 takes eight steps to do so. It says that 7 already passes through 11. The tests follow the two steps for the first 10,000 values of k. They also search forward from every odd start below 30,000, and the numbers below 30,000 reached by one odd step and its halving are exactly those with remainder 2.
 
-Skipping by remainder modulo 3 is recalled as one of the methods in Barina's work. The 2025 paper was not opened for this note, so that link still needs checking against its text. The argument above does not depend on it.
+### Checked against Barina's paper, December 23, 2026
+
+Source: David Barina, "Improved verification limit for the convergence of the Collatz conjecture", The Journal of Supercomputing 81, 810 (2025), [doi 10.1007/s11227-025-07337-0](https://doi.org/10.1007/s11227-025-07337-0), read in the [copy his university hosts](https://www.fit.vut.cz/research/publication-file/c197809/298514/s11227-025-07337-0.pdf). Section 3 (methods) and Table 1 were read in full.
+
+The example is the paper's own. Section 3.2 gives it as equation (5), 2n+1 → (3(2n+1)+1)/2 = 3n+2, notes that 3n+2 > 2n+1, and skips the class because numbers are tested in ascending order. One convention differs: the paper's map T joins an odd step to its halving, so it counts one step where this note counts two.
+
+The paper then sieves by higher powers of three and prints the result in Table 1. `skipped_residues` in `descent.py` works the classes out again by running the map backwards, and agrees with every row:
+
+| Modulus | Classes skipped | Share | In the paper |
+| ---: | ---: | ---: | --- |
+| 3 | 1 | 33.3333% | same residue |
+| 9 | 4 (2, 4, 5, 8) | 44.4444% | same residues |
+| 27 | 12 | 44.4444% | same residues |
+| 81 | 37 | 45.6790% | same share, residues not printed |
+| 243 | 111 | 45.6790% | same share, residues not printed |
+| 729 | 335 | 45.9534% | 45.9533, cut rather than rounded |
+
+The tests take the smaller start named for each class up to 243 and run the ordinary map forward from it to the skipped number. They also find a member of each other class modulo 9 that no smaller start reaches.
+
+The rest of the paper's method, for anyone planning a larger run. The 2^k sieve (section 3.3) drops a class when its forced prefix ends below the start, which is what `descent.py tree` counts, or when it joins the path of a lower number within k steps, which Ergot does not do. The 2^71 limit is the paper's own result from years of supercomputer time. Nothing here checks it.
 
 ## Longest forced prefixes among open classes mod 2^20
 
