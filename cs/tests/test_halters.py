@@ -82,6 +82,25 @@ class HaltersTests(unittest.TestCase):
         self.assertEqual(longcheck.compare(out, longs, 3000), [])
         self.assertEqual(longcheck.compare(out, longs[:2], 3000), [2500])  # walked, not listed
         self.assertEqual(longcheck.compare(out, longs, 9000), [9000])  # listed, not walked
+        split = 't 2001 1\nt 2500 4\nt 2001 2\n'  # longwalk prints one line per leaf
+        self.assertEqual(longcheck.compare(split, longs, 3000), [])
+
+    def test_longwalk_cuts_no_halter(self):  # its rules, tried from the first steps on: counts must not move
+        exe = os.path.join(self.dir, 'longwalk')
+        subprocess.run(['cc', '-O2', '-o', exe, os.path.join(HERE, 'longwalk.c')], check=True)
+        for n, cap, age, halt, steps in ((2, 6, 256, 9784, 13504), (3, 21, 1, 7571840, 13141792),
+                                         (4, 107, 256, 11140566368, 23076152576),
+                                         (4, 3000, 1, 11140566368, 23076152576),
+                                         (4, 3000, 5, 11140566368, 23076152576),
+                                         (4, 5000, 256, 11140566368, 23076152576)):
+            out = subprocess.run([exe, str(n), str(cap), str(age)], capture_output=True, text=True,
+                                 check=True).stdout.split()
+            self.assertEqual((int(out[1]), int(out[3])), (halt, steps), (n, cap, age))
+            if cap >= 3000:  # both rules fired, and they settle more runs than they leave to the cap
+                loops, closed, capped = int(out[7]), int(out[9]), int(out[11])
+                self.assertGreater(loops, 0)
+                self.assertGreater(closed, 0)
+                self.assertGreater(loops + closed, capped)
 
     def test_python_agrees(self):
         for n, m, cap in ((2, 2, 6), (3, 2, 21), (2, 3, 38)):
