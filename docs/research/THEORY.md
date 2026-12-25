@@ -176,6 +176,10 @@ Shown, not judged:
 
 By number of marker words in 2024 and 2025: none, 1,160 of 34,561 pairs; one, 93 of 2,766; two, 11 of 340; three or more, 4 of 79.
 
+Run again on 2026-12-24 by a second session that had not seen this result. It read the 40 flags blind and committed its calls (`medicine/slips/blind-read.json`) before opening the key, and picked the same five. Its `result.json` is identical, byte for byte. This checks the running of the test, not the test: the data, the code and the kind of reader are the same.
+
+To fix before any test 3: the check does not know a thousands comma, so "3,550/75001" was read as 550/75001. It was left alone here because the check could not change during the test.
+
 Seen after the fact, so a guess for a new test and not a result: the rate may be falling slowly, from 3.70% in 2020 to 3.23% in 2025. The mix of journals and authors changes too, so this alone would not say why. A next test would need years outside this one.
 
 ## Before calling any of it new
