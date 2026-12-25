@@ -420,7 +420,11 @@ theorem sum_first4 (f : Nat → Nat) (a : Nat) (hh : ∀ c, c < 4 → f c = a) (
   have e16 := m 18 16 (by decide)
   have e17 := m 19 17 (by decide)
   rw [show List.range 20 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] by decide]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, e16, e17, e12, e13, e0, e1, e2, e3, e4, e5,
+    e6, e7, e8, e9, e14, e15, e18, e19]
+  generalize f 10 = x
+  generalize f 11 = y
+  clear m r2 r3 hh hm h2 h3 e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e12 e13 e14 e15 e16 e17 e18 e19
   omega
 
 /-- Both weights at the root of the 4-state tree. The 4 halting first rules finish at once, the 4 that stay in state
