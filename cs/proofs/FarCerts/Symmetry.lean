@@ -389,41 +389,49 @@ theorem Sm_halt_first (b B : Nat) (w : Nat → Nat) (c : Nat) (hc : c < 4) (p : 
 /-- The weighted count of the 4-state tables whose first rule is choice c. -/
 def first4 (B : Nat) (w : Nat → Nat) (c : Nat) : Nat := Sm 20 (F B w) ((List.replicate 8 none).set 0 (some c))
 
-/-- Both weights at the root of the 4-state tree. The 4 halting first rules finish at once, the 4 that stay in state
-0 never halt, and the other 12 count the same as going right to state 1 while writing 0 (choice 10) or 1 (choice 11). -/
-theorem first_rule4 (B : Nat) (w : Nat → Nat) :
-    Sm 20 (F B w) (List.replicate 8 none) = 4 * (w 1 * 20 ^ 7) + 6 * (first4 B w 10 + first4 B w 11) := by
-  have hh : ∀ c, c < 4 → first4 B w c = w 1 * 20 ^ 7 := fun c hc =>
-    Sm_halt_first 20 B w c hc (List.replicate 7 none)
-  have hm : ∀ c d, mir c = d → first4 B w d = first4 B w c := by
-    intro c d h; subst h; exact first_move_mirror4 B w 8 c
-  have h2 : ∀ c d, ren 1 2 c = d → first4 B w d = first4 B w c := by
-    intro c d h; subst h; exact (first_move_rename4 B w c).1
-  have h3 : ∀ c d, ren 1 3 c = d → first4 B w d = first4 B w c := by
-    intro c d h; subst h; exact (first_move_rename4 B w c).2
+/-- A halting first rule finishes at step 1, so choices 0 to 3 all count the same. -/
+theorem first4_halt (B : Nat) (w : Nat → Nat) (c : Nat) (hc : c < 4) : first4 B w c = w 1 * 20 ^ 7 := by
+  have h := Sm_halt_first 20 B w c hc (List.replicate 7 none)
+  rw [show nones (List.replicate 7 none) = 7 from rfl] at h
+  exact h
+
+/-- Adding up 20 choices when the first 4 agree, 6 and 7 are 0, and mirroring or renaming changes nothing. The counts
+are any function f here: with the real ones in place, Lean ran out of time unfolding them. -/
+theorem sum_first4 (f : Nat → Nat) (a : Nat) (hh : ∀ c, c < 4 → f c = a) (e6 : f 6 = 0) (e7 : f 7 = 0)
+    (hm : ∀ c, f (mir c) = f c) (h2 : ∀ c, f (ren 1 2 c) = f c) (h3 : ∀ c, f (ren 1 3 c) = f c) :
+    ((List.range 20).map f).sum = 4 * a + 6 * (f 10 + f 11) := by
+  have m : ∀ c d, mir c = d → f d = f c := fun c d h => h ▸ hm c
+  have r2 : ∀ c d, ren 1 2 c = d → f d = f c := fun c d h => h ▸ h2 c
+  have r3 : ∀ c d, ren 1 3 c = d → f d = f c := fun c d h => h ▸ h3 c
   have e0 := hh 0 (by decide)
   have e1 := hh 1 (by decide)
   have e2 := hh 2 (by decide)
   have e3 := hh 3 (by decide)
-  have e6 : first4 B w 6 = 0 := Sm_right_loop 20 B w ((List.replicate 8 none).set 0 (some 6)) 0 rfl
-  have e7 : first4 B w 7 = 0 := Sm_right_loop 20 B w ((List.replicate 8 none).set 0 (some 7)) 1 rfl
-  have e4 := hm 6 4 (by decide)
-  have e5 := hm 7 5 (by decide)
-  have e8 := hm 10 8 (by decide)
-  have e9 := hm 11 9 (by decide)
-  have e14 := h2 10 14 (by decide)
-  have e15 := h2 11 15 (by decide)
-  have e12 := hm 14 12 (by decide)
-  have e13 := hm 15 13 (by decide)
-  have e18 := h3 10 18 (by decide)
-  have e19 := h3 11 19 (by decide)
-  have e16 := hm 18 16 (by decide)
-  have e17 := hm 19 17 (by decide)
-  rw [Sm_split 20 (List.replicate 8 none) _ 0 rfl]
-  show ((List.range 20).map (first4 B w)).sum = _
+  have e4 := m 6 4 (by decide)
+  have e5 := m 7 5 (by decide)
+  have e8 := m 10 8 (by decide)
+  have e9 := m 11 9 (by decide)
+  have e14 := r2 10 14 (by decide)
+  have e15 := r2 11 15 (by decide)
+  have e12 := m 14 12 (by decide)
+  have e13 := m 15 13 (by decide)
+  have e18 := r3 10 18 (by decide)
+  have e19 := r3 11 19 (by decide)
+  have e16 := m 18 16 (by decide)
+  have e17 := m 19 17 (by decide)
   rw [show List.range 20 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] by decide]
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
   omega
+
+/-- Both weights at the root of the 4-state tree. The 4 halting first rules finish at once, the 4 that stay in state
+0 never halt, and the other 12 count the same as going right to state 1 while writing 0 (choice 10) or 1 (choice 11). -/
+theorem first_rule4 (B : Nat) (w : Nat → Nat) :
+    Sm 20 (F B w) (List.replicate 8 none) = 4 * (w 1 * 20 ^ 7) + 6 * (first4 B w 10 + first4 B w 11) :=
+  (Sm_split 20 (List.replicate 8 none) (F B w) 0 rfl).trans
+    (sum_first4 (first4 B w) (w 1 * 20 ^ 7) (first4_halt B w)
+      (Sm_right_loop 20 B w ((List.replicate 8 none).set 0 (some 6)) 0 rfl)
+      (Sm_right_loop 20 B w ((List.replicate 8 none).set 0 (some 7)) 1 rfl)
+      (first_move_mirror4 B w 8) (fun c => (first_move_rename4 B w c).1) (fun c => (first_move_rename4 B w c).2))
 
 end Count
 end FAR
