@@ -8,6 +8,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
+import longcheck  # noqa: E402
 import runtimes  # noqa: E402
 
 
@@ -74,6 +75,13 @@ class HaltersTests(unittest.TestCase):
         # A004147(5) is OEIS's figure, so this is a subtraction, not a second direct count past step 2000.
         self.assertEqual(sum(w for _, _, w in longs), 26751695615616 - 26751695551680)
         self.assertEqual(sum(s * w for s, _, w in longs), 64068865333248 - 64014052916160)
+
+    def test_longcheck_compare(self):  # made-up output: only steps past 2000 and up to the cap are compared
+        out = 'halters 14\nt 5  7\nt 2001  3\nt 2500  4\n'
+        longs = [[2001, 'a', 1], [2001, 'b', 2], [2500, 'c', 4], [9000, 'd', 8]]
+        self.assertEqual(longcheck.compare(out, longs, 3000), [])
+        self.assertEqual(longcheck.compare(out, longs[:2], 3000), [2500])  # walked, not listed
+        self.assertEqual(longcheck.compare(out, longs, 9000), [9000])  # listed, not walked
 
     def test_python_agrees(self):
         for n, m, cap in ((2, 2, 6), (3, 2, 21), (2, 3, 38)):
