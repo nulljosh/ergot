@@ -15,20 +15,14 @@
 
 3.0 is "every field": Ergot covers Fieldbook's 92 fields, not 11 lanes. It ships when all of these hold.
 
-- [x] Test 2 of the guess, tagged `predeclared/test-2`: does the slip rate move with the year or with AI wording? Ran 2026-12-23: two for, one unclear, so it stays a guess. Rules and result in THEORY.md, code in `medicine/slips.py`.
 - [ ] The Mac app lists the 92 fields and their questions.
-- [x] A second prover beside Lean: Plank contracts checked by `plank prove` (Z3), for claims about whole numbers and true or false. First use 2026-12-21: the 256 syllogisms (`philosophy/solver.py`). It runs in CI too. The Collatz step bounds are written for k below 2^50 (`math/plank_descent.py`) and tested under Plank by the philosophy CI job, which does not start on a change under `math/` alone. The percentage rounding rule is written for totals up to 100 (`medicine/plank_percent.py`) and runs in the same job, which does not start on a change under `medicine/` alone either.
 
 ## Now
 
-- [x] **Biology:** review `benchmarks/latest.json` and the two annotations no one-base change explains (Hb Edmonton and Hb Bristol). Written up in `biology/WHITEPAPER.md`.
 - [ ] **Biology:** read the original Hb Bristol paper (Rees and colleagues, Blood 1996, PMID 8704193) in full and check the whitepaper's account against it.
 
 ## Next
 
-- [x] **Biology:** the held-out set has only four negatives. The second source of benign labels was declared before fetching (`benign_frequency_set` in `biology/benchmarks/heldout-spec.json`), and the gnomAD data is now pinned (`biology/data/gnomad-hbb.json`, 868 rows, 2026-12-23). The declared transcript and the BA1 threshold were checked against gnomAD's own schema and Richards et al. (PMC4544753). Only one variant clears 5 percent, the synonymous c.9T>C, which v0 calls benign: specificity 1 of 1. A set of one measures nothing, so HBB specificity is still open; a gene with commoner variants would be the way to show it.
-- [x] **Biology:** predictor v1 from structure facts with sources, scored next to v0 on the same split. Both citations were checked against PubMed on 2026-12-23 (Fermi 1984 matches exactly; PubMed and Crossref differ on the last page of Perutz 1970, noted in the facts file). On the same held-out records v1 scores 0.75 balanced accuracy against v0's 0.67, both baselines 0.50.
-- [x] **Biology:** add a second public gene, but only with expected cases someone else specified. Insulin (INS, NM_000207.3) is pinned (`biology/data/ins.gb`, `biology/data/clinvar-ins.json`, 255 records, 2026-12-23) and checked by `biology/genes.py`: 117 stated protein changes, no disagreements, with a test in `tests/test_genes.py`. ClinVar set every expected answer.
 
 Fieldbook entries for the studies:
 
@@ -39,7 +33,6 @@ Fieldbook entries for the studies:
 
 ## Later
 
-- [x] **Math:** read Barina's 2025 verification methods and check the tiny congruence-class example (3k+2) against the paper (2026-12-23). It is his equation (5), and all six rows of his Table 1 come out the same (`math/docs/RESEARCH.md`).
 - [ ] **Biology:** test the workbench on Safari, Android hardware and a screen reader. `biology/tests/test_page.py` checks the page's source for names, headings, contrast and phone zoom. Still open: trying it by hand on each.
 - [ ] **Biology:** a human-reviewed experiment record (controls, units, outcomes, provenance). The blank template is `biology/examples/experiment-record.json` and a filled record for the committed HBB mass and charge study is `biology/examples/experiment-record-hbb-study.json`. Both set simulated commands only, record no physical authorization and name no lab partner. No instrument code. Left open until the repository owner signs off the filled record.
 
@@ -74,7 +67,6 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 - [ ] **Math:** binary patterns in the longest-surviving residues mod 2^20.
 - [ ] **CS:** PP(182) and on: the first open n, with 221, 222, 227, 228, 231, 232 and 246 to 251 behind it. Known through 181, with 188 closed. The straddle search (witnesses come in adjacent pairs, so run `nbhd.c` depth 2 from the machines printing the two counts either side of a hole) closed 177, 178 and 188, but it closes no remaining hole below 260, so 182 needs a different lever. A lower bound of 7 needs the 6-state halters, out of reach.
-- [x] **CS:** sorting networks at n = 8 (19), then 9 (25), with permutation symmetry and subsumption pruning (`cs/sortbound.cpp`, 2026-12-23; a path bound does most of the work).
 - [ ] **CS:** machine-check R(4) = 79 and A004147(4) in Lean. BB(4) = 107 is not yet proved in Lean here, and the 4-state tree is far larger. The symmetry weights are written in `cs/proofs/FarCerts/Symmetry.lean`, and `first_rule4` there cuts the count to two first rules. `tree4` in `cs/proofs/FarCerts/CountSym.lean` uses the weights below the first rule. Still open: BB(4) as its step bound, and the replay in pieces.
 - [ ] **CS:** an independent count of the 5-state halters past step 2000 that does not use halters.c deciders (now only argued complete by A004147(5) minus the two-program count to 2000). The program is written (`cs/longwalk.c`, with its own rules for runs that never halt). Still open: run `python3 cs/longcheck.py 47176870` in full and record the result.
 - [ ] **Biology:** after the held-out benchmark, predict the effect class of every HBB substitution and score it only against held-out ClinVar records.
