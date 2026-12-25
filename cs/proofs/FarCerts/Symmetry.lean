@@ -2,7 +2,8 @@
 The two symmetry weights are sound. The counting tree may try only right moves first and count each twice: flipping
 every move of a table (`mir` on each choice) keeps whether and when it halts, so both halves of the sum over
 completions are equal. It may also try one unused state and count it once for each: swapping two states other than
-the start state (`renT`) keeps whether and when a table halts. No tree here uses either weight yet.
+the start state (`renT`) keeps whether and when a table halts. `first_rule4` uses both at the root of the 4-state
+tree: of the 20 first rules, only 2 are left to search. No tree here is replayed with either weight yet.
 -/
 import FarCerts.CountSum
 
@@ -349,6 +350,80 @@ theorem first_move_rename4 (B : Nat) (w : Nat → Nat) (c : Nat) :
       (by simp) (by decide) 0 (by simp) (by decide) c,
     fresh_state_rename 20 B w 1 3 4 (by omega) (by omega) (by omega) (by omega) ren_perm4.2.1 (List.replicate 8 none)
       (by simp) (by decide) 0 (by simp) (by decide) c⟩
+
+/-- A machine whose first rule moves right and stays in state 0 reads a fresh blank cell forever. -/
+theorem run_right_loop {M : Machine} {v : Nat} (h : M.get 0 0 = some (v, true, 0)) :
+    ∀ (j : Nat) (L : List Nat), ∃ L', run M j ⟨0, L, 0, []⟩ = some ⟨0, L', 0, []⟩
+  | 0, L => ⟨L, rfl⟩
+  | j + 1, L => by
+    have hs : step M ⟨0, L, 0, []⟩ = some ⟨0, v :: L, 0, []⟩ := by
+      unfold step
+      simp only [h] <;> rfl
+    obtain ⟨L', hL⟩ := run_right_loop h j (v :: L)
+    exact ⟨L', by simp only [run]; rw [hs]; exact hL⟩
+
+/-- So no completion of such a table halts. -/
+theorem Sm_right_loop (b B : Nat) (w : Nat → Nat) (p : List (Option Nat)) (v : Nat)
+    (h : (mach p).get 0 0 = some (v, true, 0)) : Sm b (F B w) p = 0 := by
+  rw [Sm_congr p _ (fun _ => 0), Sm_const, Nat.zero_mul]
+  intro t ht
+  refine F_zero fun j _ => ?_
+  obtain ⟨L, hL⟩ := run_right_loop h j []
+  exact not_halt_ext (ext_compl ht) hL fun hn => by cases h.symm.trans hn
+
+/-- When the first rule halts, every completion halts on step 1. -/
+theorem Sm_halt_first (b B : Nat) (w : Nat → Nat) (c : Nat) (hc : c < 4) (p : List (Option Nat)) :
+    Sm b (F B w) (some c :: p) = w 1 * b ^ nones p := by
+  refine (Sm_congr _ _ (fun _ => w 1) fun t ht => ?_).trans (Sm_const b (w 1) (some c :: p))
+  refine F_halt (k := 0) (haltsAt_of (c := blank) rfl ?_) (Nat.zero_le _)
+  have hg : t.getD 0 none = some c := compl_getD _ t ht 0 c rfl
+  show (mach t).get 0 0 = none
+  rw [get_mach]; unfold look
+  rw [if_pos (show 0 < 2 by omega)]
+  show (t.getD 0 none).bind ruleAt = none
+  rw [hg]
+  show ruleAt c = none
+  unfold ruleAt
+  exact if_pos hc
+
+/-- The weighted count of the 4-state tables whose first rule is choice c. -/
+def first4 (B : Nat) (w : Nat → Nat) (c : Nat) : Nat := Sm 20 (F B w) ((List.replicate 8 none).set 0 (some c))
+
+/-- Both weights at the root of the 4-state tree. The 4 halting first rules finish at once, the 4 that stay in state
+0 never halt, and the other 12 count the same as going right to state 1 while writing 0 (choice 10) or 1 (choice 11). -/
+theorem first_rule4 (B : Nat) (w : Nat → Nat) :
+    Sm 20 (F B w) (List.replicate 8 none) = 4 * (w 1 * 20 ^ 7) + 6 * (first4 B w 10 + first4 B w 11) := by
+  have hh : ∀ c, c < 4 → first4 B w c = w 1 * 20 ^ 7 := fun c hc =>
+    Sm_halt_first 20 B w c hc (List.replicate 7 none)
+  have hm : ∀ c d, mir c = d → first4 B w d = first4 B w c := by
+    intro c d h; subst h; exact first_move_mirror4 B w 8 c
+  have h2 : ∀ c d, ren 1 2 c = d → first4 B w d = first4 B w c := by
+    intro c d h; subst h; exact (first_move_rename4 B w c).1
+  have h3 : ∀ c d, ren 1 3 c = d → first4 B w d = first4 B w c := by
+    intro c d h; subst h; exact (first_move_rename4 B w c).2
+  have e0 := hh 0 (by decide)
+  have e1 := hh 1 (by decide)
+  have e2 := hh 2 (by decide)
+  have e3 := hh 3 (by decide)
+  have e6 : first4 B w 6 = 0 := Sm_right_loop 20 B w ((List.replicate 8 none).set 0 (some 6)) 0 rfl
+  have e7 : first4 B w 7 = 0 := Sm_right_loop 20 B w ((List.replicate 8 none).set 0 (some 7)) 1 rfl
+  have e4 := hm 6 4 (by decide)
+  have e5 := hm 7 5 (by decide)
+  have e8 := hm 10 8 (by decide)
+  have e9 := hm 11 9 (by decide)
+  have e14 := h2 10 14 (by decide)
+  have e15 := h2 11 15 (by decide)
+  have e12 := hm 14 12 (by decide)
+  have e13 := hm 15 13 (by decide)
+  have e18 := h3 10 18 (by decide)
+  have e19 := h3 11 19 (by decide)
+  have e16 := hm 18 16 (by decide)
+  have e17 := hm 19 17 (by decide)
+  rw [Sm_split 20 (List.replicate 8 none) _ 0 rfl]
+  show ((List.range 20).map (first4 B w)).sum = _
+  rw [show List.range 20 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] by decide]
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  omega
 
 end Count
 end FAR
