@@ -4,22 +4,12 @@
 
 Joshua's loop toward 3.0 and toward a theory that survives: Fieldbook's 92 fields, one question each (`ledger/fields.json`), and one guess at a time in `docs/research/THEORY.md`. On 2026-12-21 he said to keep going until there is a breakthrough and to strengthen the loop. The 3.0 list is in `roadmap.md` under "Toward 3.0".
 
-Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclear, 4 too small), and a later search showed its base rate was published in 2018. Test 2 is written down and tagged `predeclared/test-2` (amended the same night, before any outcome, as `predeclared/test-2-amended`); its harvest was stopped cleanly for the restart, with 219 of 315 files done and no outcome read.
+Where it stands: test 1 is finished and inconclusive (4 for, 0 against, 2 unclear, 4 too small), and a later search showed its base rate was published in 2018. Test 2 ran on 2026-12-23 over all 315 files and is finished: the year unclear (0.915, 0.829 to 1.010), both wording comparisons for, so the guess stays a guess. Result in THEORY.md and `medicine/slips/result.json`; the harvest is in `~/.cache/ergot/slips` on the iMac and can be deleted once nobody wants to rerun it.
 
 **Pick up here, in order.**
 
-1. Finish the harvest (about 35 seconds a file, 96 left, resumable, one background job, nothing heavy beside it). The files were moved to `~/.cache/ergot/slips`, which survives a restart; the old scratchpad copy does not.
-
-   ```sh
-   cd ~/Documents/Josh/Code/ergot/medicine; D=~/.cache/ergot/slips
-   nice -n 20 python3 slips.py harvest $D && python3 slips.py power $D
-   ```
-
-   It skips the files already done. `analyse` and `blind` refuse to run until all 315 are there, so a part harvest cannot show an outcome.
-
-2. `python3 slips.py analyse $D`, then `python3 slips.py blind $D <keyfile>` and the hand read of 40 flags before opening the key. Verdict by the rule in THEORY.md.
-3. Write it up: ledger row, `ledger/simple.json`, the result line in THEORY.md, the landing's `#idea` paragraph. Then `sh scripts/check.sh`, push, green CI.
-4. `./deploy.sh` (about 7 minutes). The live site is behind `main`: it still says 28 of 92 fields and lacks the new `#idea` sentence. Everything up to 4a7e18f is pushed and green.
+1. `./deploy.sh` (about 7 minutes), so the live page says what the ledger says about test 2.
+2. Pick test 3 or an unstarted field, best first from the queue below.
 
 **The theory cycle.** Every guess goes through these in order. Each step exists because skipping it cost a tick.
 
@@ -36,8 +26,8 @@ Between tests, one tick each: start an unstarted field from `ledger/fields.json`
 
 **Queue, best first.**
 
-1. Test 2 (harvest part done, see above).
-2. If T2b comes back unclear for lack of pairs: the same comparison on full texts from the PMC open access set, where tables hold many more count and percentage pairs.
+1. Is the slip rate falling? Test 2 saw 3.70% in 2020 and 3.23% in 2025 after the fact. A test needs years outside 2020 to 2025 and a rule for the changing mix of journals.
+2. A finer look at wording (test 2 can only rule out a change of about a third): the same comparison on full texts from the PMC open access set, where tables hold many more count and percentage pairs.
 3. The trial against non-trial gap seen after test 1 (3.62% against 2.52%), tested inside the same journals so impact factor cannot explain it.
 4. Plank as a second prover (it runs in CI since 2026-12-21): the Collatz step bounds and the percentage rounding rule (totals up to 100) are written. Rattle is untried.
 5. The rest of the 3.0 list: the claims ledger (PR #59), and the Mac app listing all 92 fields.

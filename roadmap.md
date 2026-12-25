@@ -15,7 +15,7 @@
 
 3.0 is "every field": Ergot covers Fieldbook's 92 fields, not 11 lanes. It ships when all of these hold.
 
-- [ ] Test 2 of the guess, tagged `predeclared/test-2`: does the slip rate move with the year or with AI wording? Rules in THEORY.md, code in `medicine/slips.py`.
+- [x] Test 2 of the guess, tagged `predeclared/test-2`: does the slip rate move with the year or with AI wording? Ran 2026-12-23: two for, one unclear, so it stays a guess. Rules and result in THEORY.md, code in `medicine/slips.py`.
 - [ ] The Mac app lists the 92 fields and their questions.
 - [x] A second prover beside Lean: Plank contracts checked by `plank prove` (Z3), for claims about whole numbers and true or false. First use 2026-12-21: the 256 syllogisms (`philosophy/solver.py`). It runs in CI too. The Collatz step bounds are written for k below 2^50 (`math/plank_descent.py`) and tested under Plank by the philosophy CI job, which does not start on a change under `math/` alone. The percentage rounding rule is written for totals up to 100 (`medicine/plank_percent.py`) and runs in the same job, which does not start on a change under `medicine/` alone either.
 

@@ -1,0 +1,222 @@
+{
+ "files": 315,
+ "abstracts_with_pairs": 49571,
+ "pairs_dropped_as_notation": 228,
+ "years": [
+  {
+   "year": 2019,
+   "abstracts": 35534,
+   "marked_share": 0.0513,
+   "pairs": 286,
+   "flagged": 11,
+   "rate": 0.03846,
+   "se": 0.01264,
+   "trials": {
+    "pairs": 13,
+    "flagged": 0,
+    "rate": 0.0,
+    "se": 0.0
+   }
+  },
+  {
+   "year": 2020,
+   "abstracts": 961358,
+   "marked_share": 0.0538,
+   "pairs": 13340,
+   "flagged": 494,
+   "rate": 0.03703,
+   "se": 0.00215,
+   "trials": {
+    "pairs": 1341,
+    "flagged": 49,
+    "rate": 0.03654,
+    "se": 0.01037
+   }
+  },
+  {
+   "year": 2021,
+   "abstracts": 1359930,
+   "marked_share": 0.0575,
+   "pairs": 21249,
+   "flagged": 776,
+   "rate": 0.03652,
+   "se": 0.00166,
+   "trials": {
+    "pairs": 2054,
+    "flagged": 58,
+    "rate": 0.02824,
+    "se": 0.00498
+   }
+  },
+  {
+   "year": 2022,
+   "abstracts": 1403396,
+   "marked_share": 0.0605,
+   "pairs": 20640,
+   "flagged": 742,
+   "rate": 0.03595,
+   "se": 0.0016,
+   "trials": {
+    "pairs": 2024,
+    "flagged": 51,
+    "rate": 0.0252,
+    "se": 0.00533
+   }
+  },
+  {
+   "year": 2023,
+   "abstracts": 1341502,
+   "marked_share": 0.083,
+   "pairs": 19385,
+   "flagged": 641,
+   "rate": 0.03307,
+   "se": 0.00155,
+   "trials": {
+    "pairs": 1861,
+    "flagged": 40,
+    "rate": 0.02149,
+    "se": 0.00388
+   }
+  },
+  {
+   "year": 2024,
+   "abstracts": 1390029,
+   "marked_share": 0.1807,
+   "pairs": 18376,
+   "flagged": 642,
+   "rate": 0.03494,
+   "se": 0.00178,
+   "trials": {
+    "pairs": 2016,
+    "flagged": 51,
+    "rate": 0.0253,
+    "se": 0.00451
+   }
+  },
+  {
+   "year": 2025,
+   "abstracts": 1577506,
+   "marked_share": 0.2475,
+   "pairs": 19370,
+   "flagged": 626,
+   "rate": 0.03232,
+   "se": 0.00162,
+   "trials": {
+    "pairs": 2131,
+    "flagged": 52,
+    "rate": 0.0244,
+    "se": 0.00635
+   }
+  },
+  {
+   "year": 2026,
+   "abstracts": 160079,
+   "marked_share": 0.2635,
+   "pairs": 2130,
+   "flagged": 66,
+   "rate": 0.03099,
+   "se": 0.00432,
+   "trials": {
+    "pairs": 207,
+    "flagged": 3,
+    "rate": 0.01449,
+    "se": 0.00845
+   }
+  }
+ ],
+ "marker_words": {
+  "0": {
+   "flagged": 1160,
+   "pairs": 34561
+  },
+  "1": {
+   "flagged": 93,
+   "pairs": 2766
+  },
+  "2": {
+   "flagged": 11,
+   "pairs": 340
+  },
+  "3": {
+   "flagged": 0,
+   "pairs": 51
+  },
+  "4": {
+   "flagged": 4,
+   "pairs": 22
+  },
+  "5": {
+   "flagged": 0,
+   "pairs": 6
+  }
+ },
+ "T2a_time": {
+  "ratio": 0.9149,
+  "interval": [
+   0.8286,
+   1.0103
+  ],
+  "top": [
+   1268,
+   37746
+  ],
+  "bottom": [
+   1270,
+   34589
+  ],
+  "verdict": "unclear"
+ },
+ "T2b_marked_against_unmarked": {
+  "within_journal": {
+   "ratio": 0.9986,
+   "interval": [
+    0.7737,
+    1.2888
+   ]
+  },
+  "strata_with_both": 771,
+  "crude": {
+   "ratio": 1.0103,
+   "interval": [
+    0.7961,
+    1.2821
+   ],
+   "top": [
+    108,
+    3185
+   ],
+   "bottom": [
+    1160,
+    34561
+   ]
+  },
+  "verdict": "for"
+ },
+ "T2c_marked_against_before": {
+  "within_journal": {
+   "ratio": 1.0099,
+   "interval": [
+    0.7751,
+    1.3159
+   ]
+  },
+  "strata_with_both": 752,
+  "crude": {
+   "ratio": 0.9235,
+   "interval": [
+    0.7285,
+    1.1707
+   ],
+   "top": [
+    108,
+    3185
+   ],
+   "bottom": [
+    1270,
+    34589
+   ]
+  },
+  "verdict": "for"
+ },
+ "guess": "stays a guess"
+}

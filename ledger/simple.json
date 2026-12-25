@@ -560,6 +560,10 @@
   "text": "A syllogism is a tiny argument with two starting lines and one ending line. An old example says all men are mortal, and Socrates is a man, so Socrates is mortal. There are 256 shapes of this kind of argument. The lab tried every shape against every kind of world there could be. Only 15 shapes always work. Nine more work only when every group has someone in it. A second program used the old rule book and got the same answer. Logic books have listed these same shapes for hundreds of years, so this is known work, done again."
  },
  "2026-12-21-medicine-1": {
+  "len": 409,
+  "text": "Papers often print a count and a percentage side by side, like 21 of 29, then 72 in 100. Sometimes the two do not agree. We guessed this happens equally often in every kind of science. We wrote the guess down first, then checked ten kinds. Four of them fitted the guess, and none went against it. Two were too close to call. The last four had too few numbers to check. We had said that eight must fit. Only four did, so the guess is not proved. It is not proved wrong either."
+ },
+ "2026-12-21-medicine-2": {
   "len": 550,
   "text": "Papers often print a count and a percentage side by side, like 21 of 29, then 72 in 100. We checked whether the two agree in about 90,000 research summaries. They were about the heart, the lungs and the gut. Around 3 or 4 times in 100 the two do not agree. We had guessed ahead of time where the answer would land. Our guess was between about 1 and 5 in 100 in every field. That is because slips like this come from typing, not from the science. Two fields landed inside that range. One was too close to the edge to call. Seven more fields to go."
  },
@@ -570,5 +574,9 @@
  "2026-12-21-math-1": {
   "len": 380,
   "text": "Draw a shape with straight sides, then cut it into triangles by joining its corners. A square can be cut 2 ways, and a shape with five sides can be cut 5 ways. With 13 sides there are 58,786 ways. The lab listed every one. A second program started with one cutting. It moved one line at a time until nothing new turned up. Both lists were the same. The counts match numbers known for a very long time. So this is a warm-up, not a discovery."
+ },
+ "2026-12-23-medicine-1": {
+  "len": 690,
+  "text": "Papers often print a count next to a percentage, like 21 of 29, then 72 in 100. In about 3 or 4 pairs out of 100, the two do not agree. Many people now ask an AI to tidy up their writing. We wanted to know if that changed how often this goes wrong. We checked 8 million short summaries. The ones that sound like an AI helped had as many slips as the rest. The slips may be going down a little each year, but the numbers are too close to call. We wrote the rules down first, so this one stays a guess."
  }
 }
