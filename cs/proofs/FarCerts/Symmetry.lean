@@ -182,7 +182,7 @@ theorem renT_set (x y n : Nat) (p : List (Option Nat)) (e c : Nat) (hl : p.lengt
       rw [List.getElem?_set_ne h, getElem?_renT x y p i hi, List.getD_eq_getElem?_getD,
         List.getElem?_set_ne (Ne.symm h'), ← List.getD_eq_getElem?_getD]
       all_goals rfl
-  ·rw [List.getElem?_eq_none, List.getElem?_eq_none]
+  · rw [List.getElem?_eq_none, List.getElem?_eq_none]
     all_goals (simp only [length_renT, List.length_set]; exact Nat.le_of_not_lt hi)
 
 theorem lt_of_none {p : List (Option Nat)} {e : Nat} (h : p.getD e (some 0) = none) :
