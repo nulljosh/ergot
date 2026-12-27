@@ -137,7 +137,7 @@ struct Welcome: View {
     }
 
     var intro: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 24) {
             MarkView(size: 80)
             (Text("Every claim, ").foregroundColor(.white) + Text("checked.").foregroundColor(aqua)).font(.system(size: pt(44), weight: .bold)).tracking(-1.2)
             copy("Ergot is a lab that asks exact questions in twelve fields. This app is its ledger: every result, and how it was checked.")
@@ -150,20 +150,20 @@ struct Welcome: View {
             heading("See how sure we are")
             VStack(alignment: .leading, spacing: 16) {
                 kind("Proved", Color(hex: 0x2ECC40), "It covers every case. A computer checked it, or it is written out in full.")
-                kind("Candidate", Color(hex: 0xFF851B), "It looks new. Nobody outside the lab has confirmed it yet.")
-                kind("Reproduced", Color(hex: 0xF07FFF), "It matches a published result.")
-                kind("Observed", aqua, "It held in the cases we ran, and only those.")
+                kind("May be new", Color(hex: 0xFF851B), "We found no match in print. Nobody outside the lab has confirmed it yet.")
+                kind("Matches known work", Color(hex: 0xF07FFF), "Someone published it first, and we got the same answer.")
+                kind("Seen in our checks", aqua, "It held in the cases we ran, and only those.")
             }
             .frame(maxWidth: 440)
         }
     }
 
     var reports: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 24) {
             Image(systemName: "checkmark.seal").font(.system(size: pt(56), weight: .light)).foregroundStyle(aqua).accessibilityHidden(true)
             heading("Follow what we report")
             copy("When we find an error in a public record, we report it. The app checks whether it has been fixed each time you open it.")
-            copy("It only reads public pages and collects nothing about you.")
+            copy("It only reads public pages. You need no account to read any of it.")
         }
         .multilineTextAlignment(.center)
     }

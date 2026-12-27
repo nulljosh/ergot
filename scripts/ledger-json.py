@@ -120,6 +120,17 @@ def ids(text):
     return out
 
 
+def plain(out):
+    """Put the everyday title and explanation from ledger/simple.json on each row. `len` guards against an id that now
+    names another row: such a row keeps its technical title until someone writes it a plain one."""
+    simple = json.loads((ROOT / 'ledger' / 'simple.json').read_text())
+    for r in out:
+        note = simple.get(r['id'])
+        if note and note['len'] == len(r['claim'].encode('utf-16-le')) // 2:
+            r['title'], r['plain'] = note['title'], note['text']
+    return out
+
+
 def rows():
     out = []
     for name in FILES:
@@ -139,7 +150,7 @@ def rows():
         base = f"{r['date']}-{r['lane']}"
         seen[base] = seen.get(base, 0) + 1
         r['id'] = f'{base}-{seen[base]}'
-    return out
+    return plain(out)
 
 
 def proofs():

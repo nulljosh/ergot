@@ -5,7 +5,7 @@
   {
    "date": "2026-12-26",
    "lane": "cs",
-   "title": "Every halting 5-state 2-symbol machine counted again, all the way to step 47,176,870",
+   "title": "A second count of the five-card machines that stop gives the same answer",
    "claim": "Every halting 5-state 2-symbol machine counted again, all the way to step 47,176,870, by a program that shares no code with the first (`cs/longwalk.c`). It finds the same 333 long leaves standing for 63,936 machines, the same number of machines at every step past 2,000, and the same totals: 26,751,695,615,616 halting machines and 64,068,865,333,248 steps, the fifth term of A386859",
    "level": "computed (two programs with different rules for runs that never halt; neither set of rules is machine-checked)",
    "kind": "observed",
@@ -25,12 +25,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-26-cs-1"
+   "id": "2026-12-26-cs-1",
+   "plain": "Picture a tiny machine that follows a short list of rules and either stops or runs for ever. When the rules fit on five cards, there are trillions of these machines. The lab had counted how many stop and added up all their steps. But one program can be wrong in a way nobody notices. So a second program, written separately, did the whole count again. It took over four hours. Both got the same answer at every step, so the count is much harder to doubt. It still rests on a fact other people proved: which machine runs the longest before it stops."
   },
   {
    "date": "2026-12-23",
    "lane": "medicine",
-   "title": "Test 2 of the same-mistake guess",
+   "title": "Papers that sound AI-written slip on their numbers about as often as the rest",
    "claim": "Test 2 of the same-mistake guess: how often a printed fraction and its percentage disagree has not clearly moved since 2020, with the year or with AI wording. Of three comparisons fixed beforehand, two came out for and one unclear, so it stays a guess. By year: 1,268 of 37,746 pairs in 2024 and 2025 against 1,270 of 34,589 in 2020 and 2021, 3.36% against 3.67%, a ratio of 0.915 (0.829 to 1.010); the band was 0.87 to 1.15, so unclear. Abstracts of 2024 and 2025 with a marker word of AI rewording against those without, inside the same journal: 0.999 (0.774 to 1.289), for. The same marked abstracts against all of 2020 and 2021: 1.010 (0.775 to 1.316), for; both bands were 0.75 to 1.33",
    "level": "observed (a planned test over 8.0 million PubMed abstracts from 2020 to 2025; rules tagged `predeclared/test-2-amended` before any outcome was read)",
    "kind": "observed",
@@ -50,12 +51,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-23-medicine-1"
+   "id": "2026-12-23-medicine-1",
+   "plain": "Papers often print a count next to a percentage, like 21 of 29, then 72 in 100. In about 3 or 4 pairs out of 100, the two do not agree. Many people now ask an AI to tidy up their writing. We wanted to know if that changed how often this goes wrong. We checked 8 million short summaries. The ones that sound like an AI helped had as many slips as the rest. The slips may be going down a little each year, but the numbers are too close to call. We wrote the rules down first, so this one stays a guess."
   },
   {
    "date": "2026-12-21",
    "lane": "cs",
-   "title": "The small swap tables inside AES and DES keep what their designers printed",
+   "title": "The secret tables inside two famous codes do what their makers promised",
    "claim": "The small swap tables inside AES and DES keep what their designers printed. AES: the table in FIPS 197 follows its own rule for all 256 bytes, no input change gives the same output change for more than 4 of 256 inputs, and no XOR of output bits leans more than 16 of 256 from even. DES: all eight tables keep design rules S-3 to S-7 as Coppersmith listed them in 1994, with exactly 8 of 32 pairs at worst; the largest lean is 20 of 64, in S5 (`cs/sboxes.py`, 3 seconds)",
    "level": "reproduced (exhaustive, so complete for these nine tables)",
    "kind": "literature",
@@ -64,12 +66,13 @@
    "status": "known; first cs result for the Cryptography field. It says nothing about the full ciphers",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-12-21-cs-1"
+   "id": "2026-12-21-cs-1",
+   "plain": "Your bank and your phone scramble messages with a standard recipe called AES. An older one is called DES. Inside each is a small table that swaps one number for another. If the table had a pattern, a spy could use it. So the designers set rules for a good table. We tried every input to see if the tables keep those rules. All nine tables did, except for one DES rule we could not read in the old scan. A second method gave the same numbers. This was already known. It does not prove the whole recipe is safe."
   },
   {
    "date": "2026-12-21",
    "lane": "math",
-   "title": "Every way to cut a polygon into triangles, listed for 3 to 13 sides",
+   "title": "Every way to cut a shape into triangles, up to 13 sides",
    "claim": "Every way to cut a polygon into triangles, listed for 3 to 13 sides: 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796 and 58786. Turned and mirrored copies counted once: 1, 1, 1, 3, 4, 12, 27, 82, 228, 733 and 2282. The two most different cuttings of a polygon with 3 to 11 sides are 0, 1, 2, 4, 5, 7, 9, 11 and 12 swaps of one line apart (`math/triangulations.py`, under two minutes)",
    "level": "reproduced (exhaustive for these sizes)",
    "kind": "literature",
@@ -94,12 +97,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-21-math-1"
+   "id": "2026-12-21-math-1",
+   "plain": "Draw a shape with straight sides, then cut it into triangles by joining its corners. A square can be cut 2 ways, and a shape with five sides can be cut 5 ways. With 13 sides there are 58,786 ways. The lab listed every one. A second program started with one cutting. It moved one line at a time until nothing new turned up. Both lists were the same. The counts match numbers known for a very long time. So this is a warm-up, not a discovery."
   },
   {
    "date": "2026-12-21",
    "lane": "medicine",
-   "title": "Test 1 of the same-mistake guess, all ten fields: 4 for, 0 against, 2 unclear, 4 with too few pairs to test",
+   "title": "Do all sciences make number slips equally often? Not proved either way",
    "claim": "Test 1 of the same-mistake guess, all ten fields: 4 for, 0 against, 2 unclear, 4 with too few pairs to test. The rule set beforehand needed 8 for, so the guess does not go forward and is not refuted. For: cardiovascular 3.33%, digestive 3.50%, zoology 3.18%, integumentary 3.21%. Unclear: respiratory 4.42%, nervous system 4.58%. Too few pairs: psychology 175, nutrition 139, public health 291, agriculture 13",
    "level": "observed (a planned test that came back short; intervals allow for clustering within abstracts)",
    "kind": "observed",
@@ -114,12 +118,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-21-medicine-1"
+   "id": "2026-12-21-medicine-1",
+   "plain": "Papers often print a count and a percentage side by side, like 21 of 29, then 72 in 100. Sometimes the two do not agree. We guessed this happens equally often in every kind of science. We wrote the guess down first, then checked ten kinds. Four of them fitted the guess, and none went against it. Two were too close to call. The last four had too few numbers to check. We had said that eight must fit. Only four did, so the guess is not proved. It is not proved wrong either."
   },
   {
    "date": "2026-12-21",
    "lane": "medicine",
-   "title": "Fraction against percentage in non-trial PubMed abstracts",
+   "title": "About 3 or 4 in 100 papers' counts don't match the percentage beside them",
    "claim": "Fraction against percentage in non-trial PubMed abstracts, the first three fields of test 1 of the same-mistake guess (prediction committed in b88ffdf before any download). Abstracts from 2024, 2023 and 2022 by major MeSH topic, about 30,000 a field. Cardiovascular: 34 of 1,021 printed pairs do not match, 3.33% (2.22 to 4.98). Digestive: 35 of 1,001, 3.50% (2.47 to 4.94). Respiratory: 35 of 791, 4.42% (3.17 to 6.14). Against the predicted band of 1.26% to 5.04%: two for, one unclear, none against. All three sit above the trial baseline of 2.52%",
    "level": "observed (three fields, one check; the intervals allow for pairs in one abstract going wrong together)",
    "kind": "observed",
@@ -134,12 +139,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-21-medicine-2"
+   "id": "2026-12-21-medicine-2",
+   "plain": "Papers often print a count and a percentage side by side, like 21 of 29, then 72 in 100. We checked whether the two agree in about 90,000 research summaries. They were about the heart, the lungs and the gut. Around 3 or 4 times in 100 the two do not agree. We had guessed ahead of time where the answer would land. Our guess was between about 1 and 5 in 100 in every field. That is because slips like this come from typing, not from the science. Two fields landed inside that range. One was too close to the edge to call. Seven more fields to go."
   },
   {
    "date": "2026-12-21",
    "lane": "philosophy",
-   "title": "All 256 classical syllogisms decided by trying every world",
+   "title": "Of 256 classic argument shapes, only 15 always work",
    "claim": "All 256 classical syllogisms decided by trying every world. Three groups cut the world into 8 regions, so 256 worlds cover every case, and a form is valid when no world makes its premises true and its conclusion false. 15 forms are valid in every world and 24 when each group has at least one member; the extra 9 (AAI-1, EAO-1, EAO-2, AEO-2, AAI-3, EAO-3, AAI-4, EAO-4, AEO-4) fail only when a group is empty (`philosophy/syllogisms.py`, under a second)",
    "level": "reproduced (exhaustive, so complete for these 256 forms)",
    "kind": "literature",
@@ -148,12 +154,13 @@
    "status": "first study of the philosophy lane; a known result. Which convention is right for \"all\" is not something the count settles",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-12-21-philosophy-1"
+   "id": "2026-12-21-philosophy-1",
+   "plain": "A syllogism is a tiny argument with two starting lines and one ending line. An old example says all men are mortal, and Socrates is a man, so Socrates is mortal. There are 256 shapes of this kind of argument. The lab tried every shape against every kind of world there could be. Only 15 shapes always work. Nine more work only when every group has someone in it. A second program used the old rule book and got the same answer. Logic books have listed these same shapes for hundreds of years, so this is known work, done again."
   },
   {
    "date": "2026-12-13",
    "lane": "physics",
-   "title": "The four determinants in step 4 of the triangular ground-state proof match a separate count for n = 2 to 8",
+   "title": "One step of our magnet formula checks out a second way",
    "claim": "The four determinants in step 4 of the triangular ground-state proof match a separate count for every n from 2 to 8. `torus_check.py matrices` builds each n^2 by n^2 matrix K(s, t) from the bond list and takes its exact determinant, with no closed form. A row-by-row count with no determinant finds the same four crossing-parity classes at every size, and the class (n mod 2, n mod 2) always has the opposite sign to the other three. Twice that class is 2,620,800 at n = 7 and 906,124,242 at n = 8, equal to the transfer-matrix ground-state counts",
    "level": "observed (n = 2 to 8)",
    "kind": "observed",
@@ -162,12 +169,13 @@
    "status": "extends the 2026-10-29 check from n = 6; seven sizes, not a proof",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-12-13-physics-1"
+   "id": "2026-12-13-physics-1",
+   "plain": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. In a triangle they cannot all get their wish. The lab has a formula for how many best arrangements there are. One step of it sorts the arrangements into four groups. The lab counted those groups a second way, for seven grid sizes. Both ways matched every time. That is a good check, not a proof for every size."
   },
   {
    "date": "2026-12-10",
    "lane": "math",
-   "title": "Robin's inequality sigma(n) < e^gamma n ln ln n holds for every n from 5041 to 10,000,000",
+   "title": "A rule tied to a famous unsolved puzzle holds for every number up to ten million",
    "claim": "First Riemann-track study. Robin's inequality sigma(n) < e^gamma n ln ln n holds for every n from 5041 to 10,000,000, checked one n at a time (`math/robin.py 10000000`, 9 s, 200 MB). Exactly 27 n at or below 5040 fail it, the 27 terms of OEIS A067698. Past 5040 the closest approach is 10080 at 0.98582 of the bound, then 55440 at 0.98325, and nothing up to 10^7 gets nearer; 16 of the 25 closest are superabundant (A004394). No case came within 1e-9 of the line, so no float verdict needed a decimal re-decision",
    "level": "reproduced (observed, finite)",
    "kind": "literature",
@@ -187,12 +195,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-10-math-1"
+   "id": "2026-12-10-math-1",
+   "plain": "Take a number and add up everything that divides it. For 6 that is 1, 2, 3 and 6. Robin's rule says this total never gets too big once you pass 5,040. The lab tested every number from there up to ten million, and the rule held each time. Below that, exactly 27 numbers break it, the same 27 others had listed. If the rule held forever, it would settle a famous puzzle, the Riemann hypothesis. This check cannot do that, because numbers never end."
   },
   {
    "date": "2026-12-10",
    "lane": "math",
-   "title": "Lagarias's criterion sigma(n) <= H_n + exp(H_n) ln H_n holds for every n from 2 to 10,000,000, strictly",
+   "title": "A second rule tied to the same puzzle also holds up to ten million",
    "claim": "Riemann track, second study. Lagarias's criterion sigma(n) <= H_n + exp(H_n) ln H_n holds for every n from 2 to 10,000,000 (`math/lagarias.py`, 29 s, 360 MB), strictly. The integer gap a(n) = floor(bound) - sigma(n) is OEIS A057641, and all 20,000 terms of its b-file match. a(n) = 0 only at 1, 2, 4, 6, 12 and a(n) <= 2 only at those plus 3, 8, 24, 60; the tightest n is 12 at 0.98864 of the bound, then 120, 60, 2520 and 5040. 14 cases whose floor sat within 1e-6 of an integer were re-decided in decimal",
    "level": "reproduced (observed, finite)",
    "kind": "literature",
@@ -207,12 +216,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-10-math-2"
+   "id": "2026-12-10-math-2",
+   "plain": "Take a number and add up everything that divides it. Lagarias's rule gives a limit that this total should never pass. The lab tested every number from 2 to ten million, and the rule held each time. The number 12 comes closest to the limit. The results also match a published list of 20,000 values. This repeats known work. It does not prove the rule for every number."
   },
   {
    "date": "2026-12-10",
    "lane": "math",
-   "title": "Riemann track, third study: the first 1,000 zeros of zeta on the critical line, from scratch",
+   "title": "The first 1,000 points of the Riemann puzzle, found from scratch",
    "claim": "Riemann track, third study: the first 1,000 zeros of zeta on the critical line, from scratch (`math/zeta.py`, 3 s). zeta(1/2+it) by Euler-Maclaurin, theta by its asymptotic series, zeros as sign changes of Z(t) on 12 points per Gram interval refined to 1e-10. All 1,000 match Odlyzko's table (largest difference 5.1e-10, his 9-decimal rounding), none missing, none extra; Im(e^{i theta} zeta) stays below 1e-11. Gram's law fails at 42 of the Gram points g_0 to g_998, first at 126 and 134, exactly the 42 terms of OEIS A114856 in that range. Tightest pair: zeros 922 and 923 (t = 1329.04, 1329.21) at 0.138 of the mean spacing",
    "level": "reproduced (observed, finite; a sign-change scan is not a rigorous count, Turing's method would be)",
    "kind": "literature",
@@ -227,12 +237,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-10-math-3"
+   "id": "2026-12-10-math-3",
+   "plain": "The Riemann hypothesis is a famous puzzle about special points, called zeros, that seem to sit on one line. The lab found the first 1,000 of them from scratch. All 1,000 matched a trusted table, with none missing and none extra. A simple guess about where they fall goes wrong at 42 places. Those matched a published list too. This repeats known work and is not a proof."
   },
   {
    "date": "2026-12-10",
    "lane": "math",
-   "title": "Riemann track, fourth study: the first 10,000 zeros of zeta",
+   "title": "The first 10,000 points of the Riemann puzzle, all where they should be",
    "claim": "Riemann track, fourth study: the first 10,000 zeros of zeta (`math/zeta.py 10000 zeros1 b114856.txt`, 419 s, niced). All 10,000 match Odlyzko's table (largest difference 2.9e-9, his rounding), none missing, none extra; Im(e^{i theta} zeta) below 1.2e-10. Gram's law fails at 824 of g_0 to g_9999, exactly the 824 terms of A114856 in range. Lehmer's pair (zeros 6709, 6710, t = 7005.063 and 7005.101) is the closest at 0.042 of the mean spacing and is caught by ordinary sign changes on the 12-per-Gram-interval grid; a golden-section search of 5,026 dips in |Z| found no pair hidden inside one grid step. Correction: the first run of this study claimed three hidden pairs; code review found the grid points drifted toward each Gram point, leaving steps up to 0.17 wide, and the corrected uniform grid needs no dip search",
    "level": "reproduced (observed, finite; the dip search is a heuristic, Turing's method would make the count rigorous)",
    "kind": "literature",
@@ -247,12 +258,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-12-10-math-4"
+   "id": "2026-12-10-math-4",
+   "plain": "The Riemann hypothesis is a famous puzzle about special points, called zeros, that seem to sit on one line. The lab found the first 10,000 of them. All of them matched a trusted table, with none missing and none extra. The lab's first try wrongly claimed three hidden pairs. A review caught the mistake, and it was fixed. This repeats known work and is not a proof."
   },
   {
    "date": "2026-12-10",
    "lane": "math",
-   "title": "Riemann track, fifth study: Turing's method makes the zero counts exact",
+   "title": "We checked that none of those 10,000 Riemann points were missed",
    "claim": "Riemann track, fifth study: Turing's method makes the zero counts exact. By Brent's Theorem 3.2 (Math. Comp. 33, 1979, read from the scanned paper), K consecutive Gram blocks satisfying Rosser's rule just past g_m, with K >= 0.0061 ln^2 g_p + 0.08 ln g_p, give N(g_m) <= m + 1; the sign changes found give N(g_m) >= m + 1. Result: N(g_999 = 1420.097) = 1000 (one block, K needed 0.90) and N(g_9999 = 9878.056) = 10000 (two blocks, K needed 1.25). So every zero of zeta with 0 < t < 9878.1 is on the critical line and simple",
    "level": "machine-checked in floating point (the signs used have |Z| >= 2.5e-5 against an estimated, not bounded, error of 1e-10; interval arithmetic would make it a proof)",
    "kind": "observed",
@@ -261,12 +273,13 @@
    "status": "interval arithmetic for Z at the grid points",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-12-10-math-5"
+   "id": "2026-12-10-math-5",
+   "plain": "Finding 10,000 special points, called zeros, does not show you found them all. A method named after Alan Turing can. The lab used it and got exactly 10,000, so none were missed in that stretch. Every one sits on the line where the Riemann hypothesis says it should. The computer worked with rounded numbers, and the size of its rounding error is an estimate. It says nothing about the points further along."
   },
   {
    "date": "2026-11-24",
    "lane": "medicine",
-   "title": "Ages posted in the wrong unit: mostly a negative",
+   "title": "Odd ages in medical studies are mostly not months typed as years",
    "claim": "Ages posted in the wrong unit: mostly a negative. Re-fetched 2026-11-24: 396 baseline age means in 157 trials sit outside the trial's own age limits. Reading them as months, weeks or days does not beat decoy factors: against an unflagged arm of the same trial, months fit 3 groups and /10 and /24 fit 3 each; among the 24 trials whose limits are posted in months, weeks or days, `registry.py units` (mean inside and SD under the Bhatia-Davis cap, both converted) fits 15 in the limits' own unit, but /10 and /24 fit 13 each, because infant age windows are wide. Only narrow windows separate them, and there three trials fit months and nothing else of 12 factors bar one: NCT00847145 (365 to 394 days, 12.3 \"years\"), NCT00984295 (12 to 15 months, 12.4), NCT06026124 (48 to 71 months, 59.13); all three re-fetched live and match. The SD rule also removed a false lead: NCT03071575's 26.5 (SD 5.4) fits as weeks but no SD of 5.4 weeks fits a 14-day window, so it reads as the mothers' ages. Most other flags are adolescent trials whose means of 30 to 50 are parents.",
    "level": "observed (3 cases); the rule itself has no signal over decoys",
    "kind": "observed",
@@ -296,12 +309,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-11-24-medicine-1"
+   "id": "2026-11-24-medicine-1",
+   "plain": "Some medical studies posted an average age outside their own age limits. Had someone typed months or days as years? Mostly, no. Those guesses fit no better than random ones. In just three studies of babies and small children, months was almost the only guess that fit. Those three may be worth telling the website about."
   },
   {
    "date": "2026-11-08",
    "lane": "chemistry",
-   "title": "Alcohols counted with and without stereoisomers",
+   "title": "How many different alcohols can you build with up to 100 carbons?",
    "claim": "Alcohols counted with and without stereoisomers. Letting a carbon's three slots only rotate (the group C3 in place of S3) gives A000625, and a centroid formula under A4 gives stereo alkanes, A000628. Observed, reproduced from the literature: all three match their OEIS b-files, A000598 and A000625 to 100 carbons and A000628 over its 38 published terms, and explicit trees agree to 12 carbons for the two alcohol series. At 100 carbons stereoisomers multiply the alcohol count about 3.6 million times.",
    "level": "reproduced",
    "kind": "literature",
@@ -326,12 +340,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-11-08-chemistry-1"
+   "id": "2026-11-08-chemistry-1",
+   "plain": "An alcohol is a small chain of carbon atoms with an extra piece attached. The same atoms can be joined in many ways. The lab counted the ways for up to 100 carbons. Then it counted again, telling apart copies that differ only in how they sit in space. With 100 carbons, that makes about 3.6 million times as many. Both counts match published lists, so this repeats known work."
   },
   {
    "date": "2026-11-08",
    "lane": "statistics",
-   "title": "Three people sharing a birthday",
+   "title": "It takes 88 people before three probably share a birthday",
    "claim": "Three people sharing a birthday. A direct count over how many dates hold a pair and a one-person-at-a-time Markov chain agree as exact fractions for every group up to 120. The smallest group past a half is 88 at 0.51107, and 87 falls short at 0.49945. Observed, reproduced from the literature: 88 is the published value.",
    "level": "reproduced",
    "kind": "literature",
@@ -340,12 +355,13 @@
    "status": "",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-11-08-statistics-1"
+   "id": "2026-11-08-statistics-1",
+   "plain": "How many people do you need before three of them probably share a birthday? The answer is 88. With 88 people the chance is just over half, and with 87 it is just under. The lab worked it out exactly in two different ways, and they agreed. It matches the published answer."
   },
   {
    "date": "2026-11-08",
    "lane": "math",
-   "title": "Pigeonhole formulas up to 6 holes are unsatisfiable under DPLL, confirmed by exhaustive assignment to 3 holes",
+   "title": "How long a computer takes to see that seven pigeons won't fit in six holes",
    "claim": "Pigeonhole formulas up to 6 holes are unsatisfiable under DPLL, confirmed by exhaustive assignment to 3 holes. With this branching order the search takes 1, 3, 11, 47, 239 and 1439 nodes, which is 2 h! - 1 at every size tried. Observed only, for one branching order, not a theorem. Largest prime gaps in five disjoint windows of 90,000 starting at 10^3, 10^5, 10^6, 10^7 and 10^8: 72 at 31397, 86 at 155921, 90 at 1053863, 120 at 10052071, 168 at 100058683, each with both ends proved prime and every number between proved composite by trial division.",
    "level": "observed",
    "kind": "observed",
@@ -354,12 +370,13 @@
    "status": "open",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-11-08-math-1"
+   "id": "2026-11-08-math-1",
+   "plain": "You cannot put seven pigeons in six holes with only one in each. A computer can find that out by trying choices one by one. The lab counted the steps it needs, from one hole up to six. They grew fast, from 1 to 1,439, in a neat pattern. The lab also looked for big gaps between prime numbers, and the widest it saw was 168. These are checks of some cases, not proofs of a rule."
   },
   {
    "date": "2026-11-08",
    "lane": "math",
-   "title": "DPLL on pigeonhole takes 2 h! - 1 nodes for the first-literal order",
+   "title": "An exact count of the steps the pigeon puzzle takes, for any size",
    "claim": "DPLL on pigeonhole takes 2 h! - 1 nodes for the first-literal order: written induction, T(h) = h T(h-1) + h - 1, checked to six holes. Other orders break it (shortest clause gives 63 at four holes, last clause 121). Whether it is the minimum over all orders stays open.",
    "level": "written",
    "kind": "written",
@@ -368,12 +385,13 @@
    "status": "open",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-11-08-math-2"
+   "id": "2026-11-08-math-2",
+   "plain": "You cannot put seven pigeons in six holes with only one in each. A computer can find that out by trying choices one by one. The lab wrote a proof of exactly how many steps this takes, for any number of holes. It only works for one way of ordering the choices. Other orders took more steps. Whether some order takes fewer is still an open question."
   },
   {
    "date": "2026-10-29",
    "lane": "physics",
-   "title": "Step 4 of the triangular ground-state proof, its weakest link",
+   "title": "The weakest step in our magnet formula passed its first check",
    "claim": "Step 4 of the triangular ground-state proof, its weakest link, now has an independent machine check for n = 2 to 6. `torus_check.py` enumerates every perfect matching of the dual honeycomb torus, classifies each by crossing parity, and finds the four P(s, t) determinants reproduce the four class counts exactly, with the class (n mod 2, n mod 2) positive and the other three negative, and 2 N(n mod 2, n mod 2) equal to the transfer-matrix count. At n = 5 and 6 that count is 3630 and 263640, the values Krawczyk published, so matchings to parity classes to a published number closes end to end",
    "level": "observed (n = 2 to 6; uses none of the closed form)",
    "kind": "observed",
@@ -382,12 +400,13 @@
    "status": "five sizes, not a proof; the Wendt bridge still waits on two papers that block scripts",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-29-physics-1"
+   "id": "2026-10-29-physics-1",
+   "plain": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. The lab has a formula for how many best arrangements there are, and one step needed a check. So it listed the arrangements one at a time, for five grid sizes. The step was right every time. For two sizes the totals also matched numbers someone else had published. Five sizes is not a proof."
   },
   {
    "date": "2026-10-29",
    "lane": "cs",
-   "title": "A bounded negative on PP(182)",
+   "title": "No tiny machine found yet that prints exactly 182 marks",
    "claim": "A bounded negative on PP(182). The machines printing 181 or 183, the only counts a 182-printer could sit beside, number exactly 10, and that set is closed three ways: depth 1 over all 22,258 machines the searches have ever printed, and depth 2 over all 146 known witnesses in three chunks, each return the same 10 and nothing else. Depth 2 from those 10 gives no 182, flipping all 10 halting writes gives no 182, and depth 3 from the first of them gives no 182",
    "level": "observed (searches as stated)",
    "kind": "observed",
@@ -396,12 +415,13 @@
    "status": "182 is structurally thinner than 178, whose straddle set held 52; depth 3 on the remaining 9 is the last space near it",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-29-cs-1"
+   "id": "2026-10-29-cs-1",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. Can one print exactly 182 marks and then stop? The lab has not found one. It looked close to the ten machines that print 181 or 183, changing a few rules at a time. None of them printed 182. That does not make it impossible. It only means the answer was not hiding there."
   },
   {
    "date": "2026-10-29",
    "lane": "cs",
-   "title": "The straddle method, run against every open n below 260, closes none of them",
+   "title": "A search trick that worked before finds none of the missing numbers",
    "claim": "The straddle method, run against every open n below 260, closes none of them. For each of 221, 222, 227, 228, 231, 232, 246, 248 and 251, the machines printing the counts either side were collected from a depth-2 sweep of all 146 witnesses and searched two changes out asking for that hole alone: all empty. 182 separately survives depth 3 from five of its ten straddlers and a 4,000,000-step random walk over 76 witnesses",
    "level": "observed (searches as stated)",
    "kind": "observed",
@@ -410,12 +430,13 @@
    "status": "the method that closed 177, 178 and 188 is not a general key; the remaining holes resist it, which is weak evidence they are structural rather than unfound",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-29-cs-2"
+   "id": "2026-10-29-cs-2",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab hunts for ones that print an exact number of marks and then stop. One trick had worked: start from machines that print slightly more or slightly fewer marks. Here the lab tried it on every number still missing below 260. It found none of them. So the trick is not a key that opens every lock."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Lean 4 proves the weighted tree counts every table, then Count3.lean machine-checks A004147(3) = 7,571,840",
+   "title": "Exactly 7,571,840 three-card machines stop, now proved and checked by computer",
    "claim": "Lean 4 proves the weighted tree counts every table (`CountTree.lean`: where a partial table first reaches an undefined entry, 4 halting choices finish every completion there, the rest are children), then `Count3.lean` machine-checks A004147(3) = 7,571,840, A386859(3) = 13,141,792 and that the 3-state halting times are exactly 1 to 21 (R(3) = 21). The 16^6 tables are never listed; one kernel pass needed 12 GB, so `count_lean.py` cuts the tree into 182 pieces read back in tree order",
    "level": "machine-checked (propext, Quot.sound only)",
    "kind": "machine-checked",
@@ -435,12 +456,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-cs-1"
+   "id": "2026-10-28-cs-1",
+   "plain": "Picture a pretend computer so small that its rules fit on three cards. There are more than 16 million of them. Some stop and some run forever. A proof-checking program called Lean has now proved that exactly 7,571,840 of them stop. None of those runs longer than 21 steps. The numbers were already known. Having a program check the proof is the new part."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Paper check of every flagged trial in the SD-labelled-but-fits-SE set",
+   "title": "13 of 14 papers we read confirm a wrong label in the study's posted results",
    "claim": "Paper check of every flagged trial in the SD-labelled-but-fits-SE set (second pass, the 74 not in the first sample): 40 have a PMC paper, 14 print the flagged arm values with the spread named, 13 say SE; the 14th (NCT04581200) says SD but prints an interval unlike the registry's. Both passes: 15 of 16 say SE",
    "level": "observed (all 14 read by hand)",
    "kind": "observed",
@@ -455,12 +477,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-1"
+   "id": "2026-10-28-medicine-1",
+   "plain": "Medical studies report how much people differ from each other. They also report how sure they are about the average. Those two numbers are easy to mix up. Some studies on a public website seemed to have the wrong label. The lab read 14 of the papers behind them, and 13 showed the label was wrong. With an earlier batch, that makes 15 out of 16."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "The 5-state ones spectrum",
+   "title": "Every number of marks a five-card machine can print before it stops",
    "claim": "The 5-state ones spectrum: halting 5-state 2-symbol machines leave exactly 130 distinct ones counts, all of 0 to 73, then gaps to 4,098; 74 is the smallest count no 5-state machine prints. With 6-state witnesses for the gaps, PP(n) (OEIS A399346, Placid Platypus) is determined for n = 1..117, where OEIS has 37",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -480,12 +503,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-cs-2"
+   "id": "2026-10-28-cs-2",
+   "plain": "Picture a pretend computer so small that its rules fit on five cards. The lab worked out every number of marks such a machine can print before it stops. There are exactly 130 different totals. Every number from 0 to 73 is there, but 74 is not. The lab then found the fewest cards needed for each total from 1 to 117. The public list stopped at 37. Nobody outside the lab has confirmed this yet."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Reverse SD/SE check against papers",
+   "title": "One study had the same label mix-up the other way round",
    "claim": "Reverse SD/SE check against papers: of the 60 SE-labelled intervals that fit SDs (29 trials), 12 trials have a PMC paper and 1 prints the flagged values with the spread named; it says SD (NCT01367860, 'mean±standard deviation')",
    "level": "observed (one of one)",
    "kind": "observed",
@@ -500,12 +524,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-2"
+   "id": "2026-10-28-medicine-2",
+   "plain": "Medical studies report how much people differ, and how sure they are about the average. Those two are easy to mix up. Here the lab looked for studies that swapped them the less common way round. Only one paper gave enough detail to check, and it showed the label was wrong. One case is too few to say how often this happens."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Placid Platypus pushed from n = 117 to n = 130",
+   "title": "The smallest machine for every number of marks, now up to 130",
    "claim": "Placid Platypus pushed from n = 117 to n = 130: keeping 200 5-state machines per ones count as bases, `sixstate.c` finds 6-state witnesses for every gap up to 130 (131 open)",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -514,12 +539,13 @@
    "status": "candidate, OEIS draft updated",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-cs-3"
+   "id": "2026-10-28-cs-3",
+   "plain": "Picture a pretend computer so small that its rules fit on a few cards. How many cards does it need to print an exact number of marks and then stop? The lab had answers for 1 to 117 marks. Now it has them up to 130. Every machine was run again to make sure. Nobody outside the lab has confirmed this yet."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "A394183 (longest halting run of a 2-state machine on an n-cell circular tape) extended from 19 to 27 terms",
+   "title": "The longest a two-card machine can run on a ring of up to 27 squares",
    "claim": "A394183 (longest halting run of a 2-state machine on an n-cell circular tape) extended from 19 to 27 terms: a(20..27) = 174, 253, 213, 300, 256, 351, 303, 406; even n from 14 to 26 fit (n^2 - 3n + 8)/2, odd n fit the entry's (n+1)(n+2)/2",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -534,12 +560,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-cs-4"
+   "id": "2026-10-28-cs-4",
+   "plain": "Picture a tiny pretend computer walking around a ring of squares. Its rules fit on two cards. How long can it run before it stops? The lab found the longest run for rings of 20 to 27 squares. On the biggest ring it is 406 steps. The public list stopped at 19 squares. A second program checked each record run, but nobody outside the lab has yet."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Baseline age against each trial's own eligibility limits (Bhatia-Davis)",
+   "title": "28 groups in medical studies have ages more spread out than their own rules allow",
    "claim": "Baseline age against each trial's own eligibility limits (Bhatia-Davis): of 77,561 age groups with both limits, 28 SDs in 24 trials are wider than the whole age range (4 equal the group size, 8 repeat the mean, 7 exceed twice the mean); 199 more SDs in 138 trials exceed the cap and 387 means in 154 trials fall outside, not read (caregiver groups, enrolment outside limits)",
    "level": "observed (wide rows listed; 3 re-fetched live)",
    "kind": "observed",
@@ -548,12 +575,13 @@
    "status": "new observation, small",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-3"
+   "id": "2026-10-28-medicine-3",
+   "plain": "If a study only takes people aged 20 to 30, their ages cannot be spread wider than that. The lab checked 77,561 groups of people in medical studies. In 28 groups, the posted spread was wider than the whole age range allowed. That looks like a typing mistake. A few hundred more looked odd, but nobody has read those yet. Some may have simple reasons."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Rule 110 cycle lengths on rings of 22 to 34 cells",
+   "title": "Every way a simple on-off pattern can repeat, on rings of up to 34 squares",
    "claim": "Rule 110 cycle lengths on rings of 22 to 34 cells (A332717 rows, A332718 counts 10, 3, 11, 7, 8, 9, 15, 7, 14, 5, 12, 9, 12), where OEIS stopped at 21",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -578,12 +606,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-cs-5"
+   "id": "2026-10-28-cs-5",
+   "plain": "Rule 110 is a simple game played on a ring of squares. Each square turns on or off depending on itself and its two neighbours. Sooner or later the pattern has to repeat. The lab found every possible repeat length for rings of 22 to 34 squares. The public list stopped at 21. A second program agreed on the rings it tried. Nobody outside the lab has confirmed it yet."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Age brackets against each trial's own age limits",
+   "title": "123 studies list people in age groups their own rules don't allow",
    "claim": "Age brackets against each trial's own age limits: 123 trials post participants in a bracket (<=18, 18 to 65, >=65) their limits cannot reach; in 16 the whole sample sits there (NCT03194503: ages 22 to 70, all 1,512 posted as <=18; 12 pediatric trials post every child as 18 to 65)",
    "level": "observed (16 whole-sample rows listed, 2 re-fetched live; partial flags not read, mostly dyads)",
    "kind": "observed",
@@ -598,12 +627,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-4"
+   "id": "2026-10-28-medicine-4",
+   "plain": "Each medical study says which ages can join. The lab found 123 studies that list people in an age group their own rules do not allow. In 16 of them, everyone is in the wrong group. One study of people aged 22 to 70 listed all 1,512 of them as 18 or under. Most of the smaller slips have not been read one by one."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "SD-as-SE report readied for the NLM help desk (KA-03685 route)",
+   "title": "A list of 15 wrongly labelled studies, ready to send",
    "claim": "SD-as-SE report readied for the NLM help desk (KA-03685 route): 15 paper-confirmed trials as NCT, outcome and PMID rows; three re-fetched live, still SD-labelled and fitting the SE width",
    "level": "observed (live API, papers read earlier)",
    "kind": "observed",
@@ -612,12 +642,13 @@
    "status": "Joshua submits the form, since it takes his name and email",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-5"
+   "id": "2026-10-28-medicine-5",
+   "plain": "The lab found 15 medical studies with a wrong label on a public website. The label says the number shows how much people differ. It really shows how sure the study is about the average. Each study's own paper confirms it. This entry is the list, made ready to send to the people who run the website."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "SD-as-SE report sent to the NLM help desk (15 paper-confirmed trials)",
+   "title": "We reported 15 wrongly labelled studies to the website that hosts them",
    "claim": "SD-as-SE report sent to the NLM help desk (15 paper-confirmed trials); A399346 b-file for n = 1..130 uploaded and back in review",
    "level": "sent",
    "kind": "note",
@@ -632,12 +663,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-6"
+   "id": "2026-10-28-medicine-6",
+   "plain": "The lab sent its list of 15 wrongly labelled medical studies to the people who run the website. It also sent a longer list of its tiny pretend computers to a public library of number patterns. Both are waiting for an answer."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(131) = 6 (A399346): 0RB0LB_1RC1RB_1LD0RF_1LB1LD_0RZ1RA_0RB1RE halts in 9,481 steps with 131 ones",
+   "title": "Found: a tiny machine that prints exactly 131 marks and stops",
    "claim": "PP(131) = 6 (A399346): 0RB0LB_1RC1RB_1LD0RF_1LB1LD_0RZ1RA_0RB1RE halts in 9,481 steps with 131 ones, found by a random walk over 6-state machines seeded with 5-state halters; 131 is outside the complete 5-state ones spectrum",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -652,12 +684,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-cs-6"
+   "id": "2026-10-28-cs-6",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 131 marks and then stops, after 9,481 steps. No machine with five cards can print 131. So six cards is the smallest that works. The lab ran it again to be sure, but nobody outside has confirmed it yet."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Sign-slip report drafted for the NLM help desk",
+   "title": "Two studies seem to have a plus or minus sign wrong",
    "claim": "Sign-slip report drafted for the NLM help desk: NCT00288912 and NCT03192176, where the trial's paper prints the limit with the sign the p-value needs; NCT04636528 noted for the sponsor",
    "level": "observed (live API, papers read earlier)",
    "kind": "observed",
@@ -682,12 +715,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-7"
+   "id": "2026-10-28-medicine-7",
+   "plain": "Two medical studies seem to have a plus or minus sign wrong in their posted results. Each study's own paper prints the other sign. That one fits the rest of the result. The lab wrote a note to tell the website. It spotted a third odd case, which is one for that study's own team."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(132) = 6 and PP(133) = 6 from a second 6-state walk round; PP known for n = 1..133",
+   "title": "Machines found for exactly 132 and 133 marks",
    "claim": "PP(132) = 6 and PP(133) = 6 from a second 6-state walk round; PP known for n = 1..133",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -696,12 +730,13 @@
    "status": "PP(134) next",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-cs-7"
+   "id": "2026-10-28-cs-7",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 132 marks and stops, and another that prints 133. It now knows the fewest cards needed for every number of marks from 1 to 133. Each machine was run again as a check. Nobody outside the lab has confirmed this yet."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Sign-slip report sent to the NLM help desk (NCT00288912, NCT03192176, NCT04636528 noted)",
+   "title": "We reported two studies with a wrong plus or minus sign",
    "claim": "Sign-slip report sent to the NLM help desk (NCT00288912, NCT03192176, NCT04636528 noted)",
    "level": "sent",
    "kind": "note",
@@ -726,12 +761,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-8"
+   "id": "2026-10-28-medicine-8",
+   "plain": "The lab wrote to the people who run a medical website. Two studies there have a plus or minus sign that looks wrong. It also mentioned a third odd case. It is waiting for an answer."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Adverse-event counts over 80,546 studies: 28 serious totals in 26 trials exceed the sum of their terms",
+   "title": "In 26 studies the total of serious problems is bigger than its parts",
    "claim": "Adverse-event counting orders over 80,546 studies with results: no term breaks a per-cell order (the registry enforces them), but 28 serious totals in 26 trials exceed the sum of their terms and 6 group counts in 3 trials exceed those at risk (588 of 214, NCT00329160)",
    "level": "observed",
    "kind": "observed",
@@ -746,12 +782,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-9"
+   "id": "2026-10-28-medicine-9",
+   "plain": "Medical studies list the health problems people had, with totals. The lab checked the adding up in 80,546 studies. Almost all of it was fine. In 26 studies, the total of serious problems was bigger than the parts added together. In three studies a count was bigger than the group itself, such as 588 people out of 214. The website may not be checking those totals."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Kepler's third law over 5,609 planets in the NASA Exoplanet Archive composite table",
+   "title": "5,609 planets tested against Kepler's law, and 55 miss badly",
    "claim": "Kepler's third law over 5,609 planets in the NASA Exoplanet Archive composite table: median a^3/(M P^2) = 1.000, interquartile range 0.014 dex; 324 planets give exactly 1 (a derived from the law); 55 miss by more than 2x, 41 of them with a, P and stellar mass from one reference (13 from Stassun et al. 2017, which re-derived stellar masses)",
    "level": "observed",
    "kind": "observed",
@@ -760,12 +797,13 @@
    "status": "first study of the lane, reproduces the law",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-astronomy-1"
+   "id": "2026-10-28-astronomy-1",
+   "plain": "Planets far from their star take longer to go around it. Kepler's law says exactly how much longer. The lab tested it on 5,609 planets, and a typical one fits almost perfectly. But 55 miss by more than double. For 324 planets the fit is perfect only because their distance was worked out from the law itself. This repeats a known law, and the odd cases still need a closer look."
   },
   {
    "date": "2026-10-28",
    "lane": "information",
-   "title": "A(n, d) for n = 3 to 7 by exhaustive maximum-clique search reproduces the published table",
+   "title": "The most code words you can have and still catch mistakes, up to seven digits",
    "claim": "A(n, d) for n = 3 to 7 by exhaustive maximum-clique search reproduces the published table (A(7,3) = 16, A(7,4) = 8)",
    "level": "reproduced",
    "kind": "literature",
@@ -774,12 +812,13 @@
    "status": "A(8,3) = 20 running; a C search for n = 9, 10 next",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-information-1"
+   "id": "2026-10-28-information-1",
+   "plain": "Computers send messages as words made of 0s and 1s. If every word differs from the others in enough places, small mistakes can be spotted and fixed. The lab found the longest possible lists of such words, for words of three to seven digits. With seven digits and at least three differences, the most is 16 words. Every answer matches the published table."
   },
   {
    "date": "2026-10-28",
    "lane": "earth",
-   "title": "Gutenberg-Richter on USGS global M4.5+ events 2020 to 2025 (45,844 rows)",
+   "title": "Big earthquakes are rarer by a steady rule, if you measure them the usual way",
    "claim": "Gutenberg-Richter on USGS global M4.5+ events 2020 to 2025 (45,844 rows): moment-magnitude b = 1.03 +- 0.02 above M5.5 and 1.00 +- 0.04 above M6.0, the textbook global value; mb gives 2 to 2.7 because larger events hand off to Mw",
    "level": "reproduced",
    "kind": "literature",
@@ -788,12 +827,13 @@
    "status": "next: catalog rows that contradict themselves",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-earth-1"
+   "id": "2026-10-28-earth-1",
+   "plain": "Small earthquakes are common and big ones are rare. A known rule says each step up in size makes them about ten times rarer. The lab checked it on 45,844 earthquakes from 2020 to 2025. For the bigger ones, measured the usual way, the rule held. With another way of measuring, it did not. That is because the biggest quakes get moved to the first scale."
   },
   {
    "date": "2026-10-28",
    "lane": "earth",
-   "title": "USGS M4.5+ catalog 2020 to 2025 checked for rows that contradict themselves",
+   "title": "45,844 earthquake records checked for impossible entries, and none found",
    "claim": "USGS M4.5+ catalog 2020 to 2025 checked for rows that contradict themselves (depth above Everest, coordinates out of range, update before origin, gap outside 0 to 360, negative errors): none in 45,844 rows",
    "level": "observed (null)",
    "kind": "observed",
@@ -802,12 +842,13 @@
    "status": "baseline for later catalog checks",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-earth-2"
+   "id": "2026-10-28-earth-2",
+   "plain": "The lab searched a list of 45,844 earthquakes for entries that cannot be true. Examples would be a place that is not on the map, or a quake starting higher than Mount Everest. It found none. The list is clean on everything the lab checked."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Outcome counts against their own denominators over 80,750 studies with results",
+   "title": "79 studies count more people than they studied",
    "claim": "Outcome counts against their own denominators over 80,750 studies with results: 274 participant counts in 79 trials exceed the number analysed, 62 percentages of participants in 11 trials pass 100 (NCT03037385: counts under a percentage label)",
    "level": "observed",
    "kind": "observed",
@@ -822,12 +863,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-10"
+   "id": "2026-10-28-medicine-10",
+   "plain": "A study cannot count more people than it has. The lab checked that in 80,750 medical studies. In 79 of them, 274 counts were bigger than the number of people studied. In 11 studies, some shares came out above one hundred percent. The website catches most slips like this, but not all of them."
   },
   {
    "date": "2026-10-28",
    "lane": "medicine",
-   "title": "Participant flow conservation over 80,750 studies",
+   "title": "Nearly every study accounts for everyone who dropped out",
    "claim": "Participant flow conservation over 80,750 studies: no period has more completers than starters or completed plus not completed apart from started; only 11 cells in 4 trials list leaving reasons that do not sum to those who left (NCT04347239 reads as reasons shifted one group over)",
    "level": "observed (mostly null)",
    "kind": "observed",
@@ -842,12 +884,13 @@
     }
    ],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-medicine-11"
+   "id": "2026-10-28-medicine-11",
+   "plain": "In a medical study, everyone who starts must either finish or leave. The lab checked that in 80,750 studies. Every stage added up. In only four studies, the reasons for leaving did not add up to the number who left. So this part of the website is in very good shape."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "XO-6 b, Kepler ratio 3.46",
+   "title": "Why the planet XO-6 b seems to break Kepler's law",
    "claim": "XO-6 b, Kepler ratio 3.46: Crouzet et al. 2017 print a = 0.0815 au as a/R* x R* (9.08 x 1.93 solar radii) beside P = 3.765 d and M* = 1.47, where the law gives 0.054 au; the archive copies the paper faithfully, and the tension is the paper's own (transit density against spectroscopic radius)",
    "level": "observed (paper read)",
    "kind": "observed",
@@ -856,12 +899,13 @@
    "status": "the other single-source outliers next",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-astronomy-2"
+   "id": "2026-10-28-astronomy-2",
+   "plain": "Kepler's law ties a planet's distance to the length of its year. The planet XO-6 b seems to break it. Its listed distance is about one and a half times too big. The lab read the paper it came from. The planet list had copied the number correctly. The clash is inside the paper, where two ways of measuring the star do not agree."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "How Kepler outliers arise",
+   "title": "Why some planets seem to break Kepler's law",
    "claim": "How Kepler outliers arise: 16 of 55 have a = (a/R*) R* within 3% (orbit size from transit shape and stellar radius, wrong when they disagree); KOI-2513.01's default archive solution (Cañas et al. 2023) lists a = 0.5000 au and a/R* = 100.000 where every KOI table gives 0.141 au and the law gives 0.135",
    "level": "observed",
    "kind": "observed",
@@ -870,12 +914,13 @@
    "status": "read Cañas et al. 2023 for KOI-2513.01",
    "ids": [],
    "file": "ledger/part-4.md",
-   "id": "2026-10-28-astronomy-3"
+   "id": "2026-10-28-astronomy-3",
+   "plain": "Why do 55 planets seem to break Kepler's law, which ties distance to the length of a year? For 16 of them the lab found the reason. Their distance was worked out from the star's size and the way the planet dims its light. When those two disagree, the distance comes out wrong. One more had a listed distance over three times what other tables give."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(n) (A399346) known for n = 1 to 176, up from 135",
+   "title": "The smallest machine for every number of marks, now up to 176",
    "claim": "PP(n) (A399346) known for n = 1 to 176, up from 135: the sixth-state extender now also starts from 5-state machines with 25 to 39 ones, which reach 136 (0RB0LB_1RC1LB_1RD0RE_1RE0RF_1LE1LA_0RZ0LB, 21,800 steps) and fill every gap to 176",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -890,12 +935,13 @@
     }
    ],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-cs-8"
+   "id": "2026-10-28-cs-8",
+   "plain": "Picture a pretend computer so small that its rules fit on a few cards. How many cards does it need to print an exact number of marks and then stop? The lab now has the answer for every number from 1 to 176. Before this it had reached 135. The public list stops at 37. Every machine was run again, but nobody outside the lab has confirmed them."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "M sin i above M in the archive composite table",
+   "title": "99 planets are listed with a minimum weight above their real weight",
    "claim": "M sin i above M in the archive composite table: 99 of 440 planets with both, 96 from different papers, 8 beyond 2 sigma (GJ 876 b: 760.9 +- 1.0 against 723.2 +- 1.4)",
    "level": "observed",
    "kind": "observed",
@@ -904,12 +950,13 @@
    "status": "a composite-table caveat; same-source pairs within 6%",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-4"
+   "id": "2026-10-28-astronomy-4",
+   "plain": "One way of weighing a planet only tells you the least it could weigh. So that number should never be bigger than the planet's real weight. In one big planet list it was bigger for 99 planets out of 440. Nearly always, the two numbers came from different papers. Only 8 were clearly off. The lesson is to be careful when mixing numbers from different places."
   },
   {
    "date": "2026-10-28",
    "lane": "information",
-   "title": "A(8,3) = 20 by the same exhaustive maximum-clique search, with a 20-word code printed and checked pair by pair",
+   "title": "Eight-digit code words that can fix a mistake: 20 is the most",
    "claim": "A(8,3) = 20 by the same exhaustive maximum-clique search (`codes.py 8 3`, 4.2 hours in Python), with a 20-word code printed and checked pair by pair",
    "level": "reproduced",
    "kind": "literature",
@@ -918,12 +965,13 @@
    "status": "reproduced; Python is the limit, a C search for n = 9, 10 next",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-information-2"
+   "id": "2026-10-28-information-2",
+   "plain": "Computers send messages as words made of 0s and 1s. If every word differs from the others in enough places, mistakes can be fixed. With eight digits and at least three differences, how many words can you have? The answer is 20. The computer took over four hours to try everything. It matches the published table."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "KOI-2513.01 traced: Cañas et al. 2023 (arXiv:2302.07713, Table 9) print a = 0.5",
+   "title": "A planet that seemed to break Kepler's law was just a weak measurement",
    "claim": "KOI-2513.01 traced: Cañas et al. 2023 (arXiv:2302.07713, Table 9) print a = 0.5 (+0.2, -0.4) au for this grazing brown dwarf, so the archive's 0.5000 au copies the paper; Kepler's law (0.135 au) lies inside the lower error",
    "level": "literature",
    "kind": "literature",
@@ -932,12 +980,13 @@
    "status": "closed: weak fit made default, not an archive error",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-5"
+   "id": "2026-10-28-astronomy-5",
+   "plain": "Kepler's law ties a planet's distance to the length of its year. One object in a planet list seemed to break it. The lab read the paper behind it. The list had copied the distance correctly. But the paper says that number is very unsure, and the distance from Kepler's law fits inside its margin. So it was a weak measurement, not a copying mistake."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Oddo et al. 2023 (arXiv:2301.08162v3) Table 14",
+   "title": "One paper puts 8 of its 10 planets farther out than Kepler's law does",
    "claim": "Oddo et al. 2023 (arXiv:2301.08162v3) Table 14: 9 of 10 printed a values equal (a/R*) R*, and the fitted a/R* exceeds Kepler's law from the table's own P and M* in 8 of 10, by 4.2, 4.7 and 4.3 sigma for TOI-118 b, TOI-198 b and TOI-518.01 (TOI-262 b 2.2); a errors are 10x tighter than a/R*'s; TOI-455 b prints a = 0.022 au where both routes give 0.037",
    "level": "observed",
    "kind": "observed",
@@ -946,12 +995,13 @@
    "status": "open note: a whole-paper bias, cause unread",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-6"
+   "id": "2026-10-28-astronomy-6",
+   "plain": "One paper measured ten planets and how far each sits from its star. Kepler's law gives another way to work that out. In 8 of the 10, the paper puts the planet further away than the law does. Three of those are so far off that chance is unlikely. One more planet's printed distance looks too small. The lab does not know why yet."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Per-paper transit fits against Kepler's law",
+   "title": "117 planet papers tested against Kepler's law, and a few run off",
    "claim": "Per-paper transit fits against Kepler's law (`kepler.py papers`): over 16,946 archive solutions, most of 117 papers with 5+ planets sit within 0.03 dex; Hedges 2019 -0.121, Pelaez-Torres 2024 +0.087, Oddo 2023 +0.082, Q1-Q8 KOI table -0.079 over 2,308 planets, Dressing and Charbonneau 2013 -0.074",
    "level": "observed",
    "kind": "observed",
@@ -960,12 +1010,13 @@
    "status": "open note",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-7"
+   "id": "2026-10-28-astronomy-7",
+   "plain": "Kepler's law ties a planet's distance to the length of its year. The lab used it to test 117 papers that each measured five or more planets. Most papers fit the law closely. A few were off overall, some too near and some too far. The lab has not found out why, so this is a question and not an answer."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "K2-285 (Palle et al. 2019, arXiv:1808.00575)",
+   "title": "Four planets disagree about the star they share",
    "claim": "K2-285 (Palle et al. 2019, arXiv:1808.00575): orbits fixed circular, one light-curve stellar density 1.782 g/cm^3, yet the printed a/R* of c, d, e imply 4.2, 5.8, 10.5 g/cm^3; only b matches; the printed a (au) = a/R* R* puts c, d, e 21, 34, 63 percent past Kepler's law with the paper's own M*",
    "level": "observed",
    "kind": "observed",
@@ -974,12 +1025,13 @@
    "status": "open note: likely an a/R*-impact degeneracy left unconstrained",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-8"
+   "id": "2026-10-28-astronomy-8",
+   "plain": "Four planets circle a star called K2-285. Each planet's path tells you how tightly packed the star is. It is one star, so all four should agree. In one paper they do not. One planet gives the right answer, and the other three give bigger and bigger ones. The lab thinks two measurements got mixed up with each other, but that is only a likely reason."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Multibody density check archive-wide",
+   "title": "Planets that share a star almost always agree about it: only 5 of 387 clearly don't",
    "claim": "Multibody density check archive-wide (`kepler.py densities`): of 387 paper-star pairs with 2+ circular planets, 5 imply stellar densities apart by >1.5x and >3 sigma; K2-285 (Palle 2019) widest at 29.6 sigma, then Kepler-210 (Ioannidis 2014, 5.3, the paper's own eccentricity argument), Kepler-49 and Kepler-82 (Ofir 2025, 5.1, 3.4), K2-5 (Kruse 2019, 3.1)",
    "level": "observed",
    "kind": "observed",
@@ -988,12 +1040,13 @@
    "status": "open note: Ofir 2025 and Kruse 2019 unread",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-9"
+   "id": "2026-10-28-astronomy-9",
+   "plain": "When several planets circle one star, each can tell you how tightly packed that star is. They should all agree. The lab checked 387 cases, and only 5 clearly disagreed. The worst was a star called K2-285. One paper explains its own difference. Two of the other papers had not been read yet."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Density splits read: Ofir 2025 (arXiv:2410.11401) adopts per-planet KOI a/R* for Kepler-49 and -82",
+   "title": "Why planets of the same star disagreed in two papers",
    "claim": "Density splits read: Ofir 2025 (arXiv:2410.11401) adopts per-planet KOI a/R* for Kepler-49 and -82, so their split is expected; Kruse 2019 (arXiv:1907.10806, Table 7) fits K2-5 b and c alone, and b's a/R* 5.42 implies 0.09 g/cm^3 against c's 3.4",
    "level": "literature",
    "kind": "literature",
@@ -1002,12 +1055,13 @@
    "status": "closed for Ofir; K2-5 b's fit is the outlier",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-10"
+   "id": "2026-10-28-astronomy-10",
+   "plain": "The lab read two papers where planets of the same star disagreed about that star. In the first, the numbers had been taken from an older table one planet at a time. So a clash was expected. The second is about a star called K2-5. One of its planets gives a very strange answer, and its neighbour does not. That one measurement looks like the odd one out."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(177) search finds 6-state witnesses for nine other values from 179 to 189, none for 177",
+   "title": "Machines found for nine more numbers, but not for 177",
    "claim": "PP(177) search: nbhd.c (every 1- and 2-transition change of 65 six-state seeds, cap 100,000, then 27 more seeds from its finds) gives 6-state witnesses for 179, 180, 181, 183 to 187, 189; nothing for 177, 178, 182, 188",
    "level": "computed (each rerun by platypus.sim)",
    "kind": "observed",
@@ -1016,12 +1070,13 @@
    "status": "PP still known to 176; the first gaps may need a wider search or are a 6-state hole",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-cs-9"
+   "id": "2026-10-28-cs-9",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for nine more numbers, between 179 and 189. It found nothing for 177, 178, 182 or 188. Those might need a wider search, or might not exist at all."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Erratum search for Oddo 2023 (AJ 165, 134) and Palle 2019 (K2-285): none found by web search",
+   "title": "We found no published corrections for two odd planet papers",
    "claim": "Erratum search for Oddo 2023 (AJ 165, 134) and Palle 2019 (K2-285): none found by web search",
    "level": "literature",
    "kind": "literature",
@@ -1030,12 +1085,13 @@
    "status": "both stay open notes",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-11"
+   "id": "2026-10-28-astronomy-11",
+   "plain": "Scientists sometimes publish corrections to their papers. The lab had found odd planet numbers in two papers, so it searched the web for corrections. It found none. It did not look through the journals' own lists, so a correction could still exist."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Hedges 2019 (arXiv:1907.08244) read",
+   "title": "A paper's three stars don't match their own size and weight",
    "claim": "Hedges 2019 (arXiv:1907.08244) read: each system shares one fitted stellar density (K2-43 0.80, K2-168 1.24, K2-198 1.13 g/cm^3), 6.3x, 1.75x and 2.3x below the M and R its own table quotes; its \"consistent with literature\" line does not hold for K2-198 b (25.86 vs Mayo's 42.0) or K2-43 b (8.0 vs Dressing's 13.5)",
    "level": "observed",
    "kind": "observed",
@@ -1044,12 +1100,13 @@
    "status": "open note",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-12"
+   "id": "2026-10-28-astronomy-12",
+   "plain": "One paper measured planets around three stars. It also says how tightly packed each star is. But the weight and size of the same stars, in the same paper, give a different answer. The difference runs from almost double to more than six times. The paper says it agrees with earlier work, yet two of its planets do not. The lab has left this as an open question."
   },
   {
    "date": "2026-10-28",
    "lane": "astronomy",
-   "title": "Q1-Q8 KOI shortfall split",
+   "title": "Why an early Kepler list put planets too close to their stars",
    "claim": "Q1-Q8 KOI shortfall split: same 2,297 planets as DR25, its fitted a/R* is 0.038 dex lower and its stars move the law 0.016 dex up; Q1-Q12, Q1-Q16, DR24 and DR25 sit within 0.007 dex of the law",
    "level": "observed",
    "kind": "observed",
@@ -1058,12 +1115,13 @@
    "status": "open note",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-astronomy-13"
+   "id": "2026-10-28-astronomy-13",
+   "plain": "An early planet list from the Kepler telescope put planets a little too close to their stars. The lab compared it with a later list of the same 2,297 planets. Part of the difference came from the distances being measured too short. Part came from new facts about the stars. Four later lists all fit Kepler's law closely."
   },
   {
    "date": "2026-10-28",
    "lane": "physics",
-   "title": "NUBASE2020 vs ENSDF ground states",
+   "title": "Two big tables of atom lifetimes clearly disagree on only 22 of 2,775",
    "claim": "NUBASE2020 vs ENSDF ground states (`nubase.py`, 2,775 nuclides): all Pu isotopes agree; 22 half-lives differ >2x and >5 sigma, mostly flagged isomer order or newer data; 138Pm's ground and isomer are reversed against the 2017 ENSDF NUBASE cites, with no `&` or `*` flag",
    "level": "observed",
    "kind": "observed",
@@ -1072,12 +1130,13 @@
    "status": "open: 249No, 277Mt, 271Ds",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-physics-1"
+   "id": "2026-10-28-physics-1",
+   "plain": "Some atoms fall apart over time. Two big tables say how long that takes for each kind. The lab compared them for 2,775 kinds of atom. Only 22 clearly disagreed, mostly where one table had newer facts. One kind, called promethium-138, has its two forms swapped between the tables with no warning. Three more still need a closer look."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Extender chunks 3 to 8 over lower.txt lines 6001 to 18000",
+   "title": "Machines found for seven more numbers between 191 and 200",
    "claim": "Extender chunks 3 to 8 over lower.txt lines 6001 to 18000: no 177, 178, 182 or 188; first 6-state witnesses for 191, 194, 195, 196, 198, 199 and 200 (chunks 7, 8 and 10; chunk 7 killed at 20 minutes)",
    "level": "computed (each rerun by platypus.sim)",
    "kind": "observed",
@@ -1086,12 +1145,13 @@
    "status": "177, 178, 182, 188 still open",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-cs-10"
+   "id": "2026-10-28-cs-10",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for seven new numbers between 191 and 200. Four stubborn numbers were still missing: 177, 178, 182 and 188."
   },
   {
    "date": "2026-10-28",
    "lane": "biology",
-   "title": "Anthropic's ART (post 2026-09-23, bioRxiv 2026.10.05.755809)",
+   "title": "What we read about a strange virus protein that AI helpers found",
    "claim": "Anthropic's ART (post 2026-09-23, bioRxiv 2026.10.05.755809): a phage reverse transcriptase beside a ~200-nt repeat array, found by ~950 agents over 15.8B proteins. The wet-lab result is small-RNA sequencing showing the array is expressed during Staphylococcus phage SA1 infection; the authors state the RT is not shown to be active and the function is unknown. No gene editing claimed, no data or code released, provisional patent filed",
    "level": "literature",
    "kind": "literature",
@@ -1100,12 +1160,13 @@
    "status": "no Ergot work follows: our own enzyme search is out of scope",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-biology-1"
+   "id": "2026-10-28-biology-1",
+   "plain": "The company Anthropic reported an unusual protein. About 950 AI helpers had found it by searching 15.8 billion proteins. It comes from a virus that attacks bacteria. One lab test showed that the code beside it is switched on during an attack. The authors say they have not shown that the protein works, and do not know what it does. Ergot only read their report and is not following it up."
   },
   {
    "date": "2026-10-28",
    "lane": "physics",
-   "title": "IAEA LiveChart ground_states",
+   "title": "A public table of atoms lists the same decay twice for five of them",
    "claim": "IAEA LiveChart `ground_states`: the `nuclides=all` export names one decay mode twice for 48Ca, 70Zn, 100Mo, 198Pt and 223Ra, where the single-nuclide query names it once; for 48Ca (2B- 78 and 74) and 223Ra (14C 8.9e-8 and 7.7e-8) the repeat carries a different branching ratio",
    "level": "observed",
    "kind": "observed",
@@ -1114,12 +1175,13 @@
    "status": "candidate report to IAEA NDS, needs Joshua's go-ahead",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-physics-2"
+   "id": "2026-10-28-physics-2",
+   "plain": "A public table lists the ways atoms can fall apart. If you download the whole table, five kinds of atom list the same way twice. If you ask for one atom at a time, it appears only once. For two of them, the copy even has a different number. The lab may tell the people who run the table, but has not done so yet."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Depth-2 neighbourhood of the 17 witnesses nearest 177, window 177 to 300",
+   "title": "Small changes to 17 known machines give 25 new numbers",
    "claim": "Depth-2 neighbourhood of the 17 witnesses nearest 177 (`nbhd.c`, now with a DEPTH argument), window 177 to 300: 25 new first 6-state witnesses, 193 197 201 202 203 208 213 214 218 219 220 223 224 225 226 229 230 249 250 252 253 254 258 259 260",
    "level": "computed (each rerun by platypus.sim)",
    "kind": "observed",
@@ -1128,12 +1190,13 @@
    "status": "a second round seeded from these 25 adds nothing, so the set is closed under one more depth-2 step",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-cs-11"
+   "id": "2026-10-28-cs-11",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. It started from 17 known machines and changed up to two rules at a time. That gave machines for 25 new numbers, between 193 and 260. Doing the same again from those 25 found nothing more."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "The 175 and 176 witnesses are rigid",
+   "title": "The machines for 175 and 176 marks are a dead end",
    "claim": "The 175 and 176 witnesses are rigid: every halting machine within two transition changes prints 175 or 176, and a depth-3 sweep of the 175 seed finds nothing in 177 to 188",
    "level": "computed",
    "kind": "observed",
@@ -1142,12 +1205,13 @@
    "status": "177, 178, 182, 188 and 192 still open; that family is a dead end",
    "ids": [],
    "file": "ledger/part-5.md",
-   "id": "2026-10-28-cs-12"
+   "id": "2026-10-28-cs-12",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab took its machines that print 175 and 176 marks and changed a few rules at a time. Every changed machine that stopped still printed 175 or 176. So this family is a dead end for finding the missing numbers, such as 177."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Depth-2 harvest over the first 40 of 122 distinct known 6-state witnesses, window 177 to 500",
+   "title": "A machine for exactly 192 marks, with four smaller numbers still missing",
    "claim": "Depth-2 harvest over the first 40 of 122 distinct known 6-state witnesses, window 177 to 500: one new first witness, 192 (1RB1LB_1LC0LB_1RD1RC_1LB1RE_0RA1RF_0RC1RZ, 39,632 steps)",
    "level": "computed (rerun by platypus.sim)",
    "kind": "observed",
@@ -1156,12 +1220,13 @@
    "status": "177, 178, 182 and 188 are the only gaps left below 204",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-13"
+   "id": "2026-10-28-cs-13",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 192 marks and then stops, after 39,632 steps. Below 204, only four numbers were still missing after this: 177, 178, 182 and 188."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(177) = 6, closing the first open term",
+   "title": "Found: a tiny machine that prints exactly 177 marks and stops",
    "claim": "PP(177) = 6, closing the first open term: the depth-2 harvest over seeds 41 to 80 of the 122-seed pool gives 0RB0LB_1RC1RB_1LD0RF_1LB1LD_1LZ1RA_0LA1RE, 17,003 steps, 177 ones, plus first witnesses for 206, 215, 216, 239 and 240. 177 is outside the complete 5-state ones spectrum, so no machine under 6 states prints it",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -1176,12 +1241,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-14"
+   "id": "2026-10-28-cs-14",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab finally found one that prints exactly 177 marks and then stops. It takes 17,003 steps. No machine with five cards or fewer can do it, so six is the smallest. The lab ran it again to check. Nobody outside the lab has confirmed it yet."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Reseeding the depth-2 search from those six witnesses, with the step cap raised from 50,000 to 100,000",
+   "title": "Letting machines run twice as long turns up five new numbers",
    "claim": "Reseeding the depth-2 search from those six witnesses, with the step cap raised from 50,000 to 100,000, gives first witnesses for 217, 241, 256, 257 and 303. 256 and 257 need 59,257 steps, which is why the earlier cap missed them",
    "level": "computed (each rerun by platypus.sim)",
    "kind": "observed",
@@ -1190,12 +1256,13 @@
    "status": "the open n below 260 are now 178, 182, 188, 204, 205, 209 to 212, 221, 222, 227, 228, 231 to 238, 242 to 248, 251 and 255",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-15"
+   "id": "2026-10-28-cs-15",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This time it let each machine run twice as long before giving up. That found five new numbers, including 256 and 257. Those two need 59,257 steps, so the old limit had cut them off."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "Raising the neighbourhood search's step cap to 200,000 over the first 25 of 134 known 6-state witnesses gives 19 first witnesses",
+   "title": "Letting machines run four times as long turns up 19 new numbers",
    "claim": "Raising the neighbourhood search's step cap to 200,000 over the first 25 of 134 known 6-state witnesses gives 19 first witnesses: 236, 237, 238, 255, 280, 281, 282, 308 to 311, 322, 323, 369, 370 and 407 to 410. The largest halt near 192,000 steps, so the earlier 50,000 cap could not have seen them",
    "level": "computed (each rerun from blank by platypus.sim)",
    "kind": "observed",
@@ -1204,12 +1271,13 @@
    "status": "step cap, not seed count, is the binding constraint; 178, 182, 188, 204, 205 still open",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-16"
+   "id": "2026-10-28-cs-16",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. It let each machine run for up to 200,000 steps, four times longer than before. That gave machines for 19 new numbers. The slowest took about 192,000 steps. So waiting longer helped more than starting from more machines."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "CAP-200,000 chunk 1 (seeds 26 to 50)",
+   "title": "Machines found for nine more numbers, up to 569 marks",
    "claim": "CAP-200,000 chunk 1 (seeds 26 to 50): first 6-state witnesses for 204, 205, 211, 302, 338, 339, 503, 542 and 569. The open n below 260 drop from 34 this evening to 23",
    "level": "computed (each rerun from blank by platypus.sim)",
    "kind": "observed",
@@ -1218,12 +1286,13 @@
    "status": "178, 182 and 188 are the only open n below 204",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-17"
+   "id": "2026-10-28-cs-17",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for nine new numbers, from 204 up to 569. Below 260, the list of missing numbers shrank from 34 to 23 in one evening."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "CAP-200,000 chunk 2 plus a halt-flip pass",
+   "title": "Machines found for 15 more numbers, five of them by one neat trick",
    "claim": "CAP-200,000 chunk 2 plus a halt-flip pass: first 6-state witnesses for 210, 234, 235, 301, 319, 320, 321, 324, 325, 326, 405, 406, 504, 543 and 570. The flip pass is cheap and new: witnesses come in pairs because the halting transition writes 0 or 1, so rewriting that one symbol on all 4,026 machines the searches had already printed, not just the first per ones count, gives five more",
    "level": "computed (each rerun from blank by platypus.sim)",
    "kind": "observed",
@@ -1232,12 +1301,13 @@
    "status": "20 open n below 260; 178, 182 and 188 still the only ones under 209",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-18"
+   "id": "2026-10-28-cs-18",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for 15 new numbers. A neat trick gave five of them. The last thing a machine does is print a mark or leave a blank. Swap that, and the total changes by one."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "CAP-200,000 chunk 3: first 6-state witnesses for 233, 261, 297 and 298",
+   "title": "Machines found for 233, 261, 297 and 298 marks",
    "claim": "CAP-200,000 chunk 3: first 6-state witnesses for 233, 261, 297 and 298. A million-step depth-2 probe aimed only at 178, 182 and 188, seeded from the three witnesses nearest them, returns nothing new",
    "level": "computed (each rerun from blank by platypus.sim)",
    "kind": "observed",
@@ -1246,12 +1316,13 @@
    "status": "19 open n below 260; the three holes survive a cap 50 times larger than any witness near them needs",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-19"
+   "id": "2026-10-28-cs-19",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab looks for ones that print an exact number of marks and then stop. This search found machines for four new numbers: 233, 261, 297 and 298. It also hunted for 178, 182 and 188, letting machines run for a million steps. Those three stayed missing."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(188) = 6, the second of the three stubborn holes",
+   "title": "Found: a tiny machine that prints exactly 188 marks and stops",
    "claim": "PP(188) = 6, the second of the three stubborn holes: 0RB0RA_1LC0RD_0LD1RZ_1LE0LA_1RA0LF_1LC1RE halts in 43,786 steps with 188 ones. Found by changing the seed pool, not the search. Every sweep so far seeded from the 134 first witnesses; the searches had actually printed 4,339 distinct halting machines, and one depth-1 pass over all of them gives 188, 209, 212, 242 to 245 and 17 more, plus 361 from the CAP-200,000 sweep",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -1266,12 +1337,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-20"
+   "id": "2026-10-28-cs-20",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab found one that prints exactly 188 marks and then stops, after 43,786 steps. Long searches had missed it. What worked was starting from all 4,339 machines it had ever found, not just 134 of them. Nobody outside the lab has confirmed it yet."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "The 6-state printable set is almost all adjacent pairs",
+   "title": "The numbers these machines can print nearly always come in pairs",
    "claim": "The 6-state printable set is almost all adjacent pairs: 142 of the 145 witnesses at or above 130 sit next to another witness, which follows from the halting transition writing a 0 or a 1 on one cell and so carrying a sibling one count away. Around 178 every machine in hand pairs as 176 with 177 or 179 with 180, two pairs straddling the hole",
    "level": "observed (over the 145 witnesses held)",
    "kind": "observed",
@@ -1280,12 +1352,13 @@
    "status": "reframes 178 and 182 as counts no machine straddles rather than searches not yet run far enough",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-21"
+   "id": "2026-10-28-cs-21",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab noticed that the totals these machines print nearly always come in pairs, one apart. That makes sense, because the last move either prints a mark or leaves a blank. Near 178, every pair was 176 with 177, or 179 with 180. So 178 sat in the gap. This was seen in the machines it had, and is not a rule for all of them."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "The parity account of the 178 hole holds up under a direct test",
+   "title": "Why 178 was so hard to find: the pairs idea holds up",
    "claim": "The parity account of the 178 hole holds up under a direct test. Depth-1 sweeps over 11,200 machines in the window 176 to 187 turn up 94 machines printing 177, 346 printing 179, plus 176, 180 and 187, and flipping every one of their halting writes yields only counts already known. Every 177-printer found pairs with 176, every 179-printer with 180",
    "level": "observed (94 and 346 machines respectively)",
    "kind": "observed",
@@ -1294,12 +1367,13 @@
    "status": "178 needs a machine whose halting write lands on the other parity; a depth-2 search of the 52 distinct straddling machines is the next test",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-22"
+   "id": "2026-10-28-cs-22",
+   "plain": "Why was it so hard to find a tiny pretend computer that prints exactly 178 marks? The lab thought it was because totals come in pairs. It tested that on 94 machines that print 177 and 346 that print 179. Changing the last move of each gave only totals it already had. 177 always paired with 176, and 179 with 180. The idea held up."
   },
   {
    "date": "2026-10-28",
    "lane": "cs",
-   "title": "PP(178) = 6, closing the last hole below 182",
+   "title": "Found: a tiny machine that prints exactly 178 marks and stops",
    "claim": "PP(178) = 6, closing the last hole below 182: 0LD0LB_1RC1RB_1RA0RF_1LB1LD_0LZ0LB_0LB0RE halts in 18,774 steps with exactly 178 ones. The parity account found it. Since the printable set is adjacent pairs, a 178-printer has to sit beside a 177 or a 179, so the search was pointed at the 52 distinct machines printing those two counts and asked for 178 alone, two transition changes out. 178 is outside the complete 5-state ones spectrum, so no machine under 6 states prints it",
    "level": "candidate (computed)",
    "kind": "candidate",
@@ -1314,12 +1388,13 @@
     }
    ],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-cs-23"
+   "id": "2026-10-28-cs-23",
+   "plain": "Picture a pretend computer so small that its rules fit on six cards. The lab finally found one that prints exactly 178 marks and then stops, after 18,774 steps. It knew that totals come in pairs, so it searched close to machines that print 177 or 179. No smaller machine can do it. The lab now has answers for 1 to 181. Nobody outside has confirmed them yet."
   },
   {
    "date": "2026-10-28",
    "lane": "ai",
-   "title": "First AI-lane study, over all 182 SWE-bench Verified submissions",
+   "title": "Outsiders can't check most scores on a well-known AI coding test",
    "claim": "First AI-lane study, over all 182 SWE-bench Verified submissions. Only 13 publish a results file listing every task, and 6 of those 13 do not cover the 500: short by 1, 4, 4, 8 and 19 tasks, and SWE-agent + GPT-4 (1106) carrying 502 entries over 495 distinct tasks, with 5 repeats masking 5 tasks it never attempted. Of the rest, 122 publish only exception lists, so a task attempted and failed appears nowhere and coverage cannot be recovered, and 47 publish no results file at that path",
    "level": "observed (live files, 2026-10-28)",
    "kind": "observed",
@@ -1328,12 +1403,13 @@
    "status": "no score is disputed, the one measurable gap is 0.23 points; the claim is that for 169 of 182 entries the published files cannot say which tasks were attempted",
    "ids": [],
    "file": "ledger/ledger.md",
-   "id": "2026-10-28-ai-1"
+   "id": "2026-10-28-ai-1",
+   "plain": "AI programs that write code are scored on a test of 500 tasks. The lab looked at all 182 public entries. Only 13 share a file listing every task, and 6 of those miss some tasks. For the other 169, you cannot tell which tasks were tried and failed. The lab is not saying any score is wrong. It is saying that outsiders cannot check most of them."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "Halting machines from blank with 2 states",
+   "title": "How many two-card machines stop when they can write more symbols",
    "claim": "Halting machines from blank with 2 states: 16,525,080 with 3 symbols (24,319,536 steps, 27 runtimes) and 54,440,511,648 with 4 symbols (84,150,017,280 steps, 155 runtimes), same convention as A004147",
    "level": "computed (tree walk to the proved caps 38 and 3,932,964)",
    "kind": "observed",
@@ -1348,12 +1424,13 @@
     }
    ],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-cs-1"
+   "id": "2026-10-27-cs-1",
+   "plain": "Picture a pretend computer so small that its rules fit on two cards. The lab counted how many of them stop. If they can write three different symbols, about 16.5 million stop. With four symbols, more than 54 billion do. A second program agreed on the three-symbol count. There was no outside count to compare with."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "ClinicalTrials.gov outcome analyses (329,322)",
+   "title": "61 study results seem to have a plus or minus sign wrong",
    "claim": "ClinicalTrials.gov outcome analyses (329,322): 61 difference CIs in 52 trials have a limit with the wrong sign, shown by a flip that makes the CI symmetric about its estimate and agree with the posted p, e.g. -21.6 (-23.52, 19.58), p < 0.0001",
    "level": "observed (unit-tested)",
    "kind": "observed",
@@ -1362,12 +1439,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-medicine-1"
+   "id": "2026-10-27-medicine-1",
+   "plain": "A medical study gives a result and a range around it. The result should sit in the middle of that range. In 61 results, one end of the range seems to have the wrong plus or minus sign. Flip the sign, and everything fits. Two papers printed it the flipped way, which backs this up. A few others may just be luck."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "The runtime spectrum: distinct halting times from blank number 1, 6, 21, 79 and 1,207 for 1 to 5 states",
+   "title": "How many different stopping times tiny machines have",
    "claim": "The runtime spectrum: distinct halting times from blank number 1, 6, 21, 79 and 1,207 for 1 to 5 states (2 symbols); the second-longest 5-state runtime is 23,554,764",
    "level": "computed (same tree walk as A386859(5))",
    "kind": "observed",
@@ -1382,12 +1460,13 @@
     }
    ],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-cs-2"
+   "id": "2026-10-27-cs-2",
+   "plain": "Picture a pretend computer so small that its rules fit on a few cards. Some of them stop, and the lab counted how many different stopping times there are. With one card there is 1. With two there are 6, then 21, then 79. With five cards there are 1,207. This may be a new number pattern, but nobody outside the lab has confirmed it."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "A386859(5) = 64,068,865,333,248",
+   "title": "Add up every step the five-card machines take before stopping: 64 trillion",
    "claim": "A386859(5) = 64,068,865,333,248: the sum of halting times over all 26,751,695,615,616 halting 5-state 2-symbol machines (`halters.c`, `halters-5.json`), a new fifth term; OEIS lists four",
    "level": "computed (tree walk to the S(5) cap; four cuts argued and unit-tested, not machine-checked)",
    "kind": "observed",
@@ -1412,12 +1491,13 @@
     }
    ],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-cs-3"
+   "id": "2026-10-27-cs-3",
+   "plain": "Picture every pretend computer whose rules fit on five cards. Almost 27 trillion of them stop. The lab added up how many steps they all take before stopping. The answer is about 64 trillion. The public list had this total for one to four cards, so this is the next one. The program takes shortcuts that were tested but not proved. Nobody outside has confirmed it yet."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "ClinicalTrials.gov Total SDs against bounds that hold for any arm sizes",
+   "title": "407 totals in medical studies can't be right",
    "claim": "ClinicalTrials.gov Total SDs against bounds that hold for any arm sizes: 407 of 70,923 Totals (296 trials) cannot be right, with the Total mean inside the arms; 24 print 0, 42 look like a standard error, 3 repeat the mean, 3 the head count",
    "level": "observed (count-free bound, unit-tested)",
    "kind": "observed",
@@ -1432,12 +1512,13 @@
     }
    ],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-medicine-2"
+   "id": "2026-10-27-medicine-2",
+   "plain": "Medical studies post how spread out their people are, for each group and for everyone together. The groups put limits on what the overall number can be. The lab checked 70,923 of them, and 407 cannot be right. Some say there is no spread at all. Others look like a different kind of number typed in the wrong place."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "BB(2,3) = 38 proved in full in Lean 4",
+   "title": "38 steps is the limit for a two-card, three-symbol machine, now proved",
    "claim": "BB(2,3) = 38 proved in full in Lean 4 (`FAR.bb23`): the BB(3) tree replay generalized to any alphabet, state count up to 3 and step bound, then run over 431 cyclers, 3,440 translated cyclers and 332 FAR certificates",
    "level": "machine-checked (Lean kernel, propext and Quot.sound only)",
    "kind": "machine-checked",
@@ -1452,12 +1533,13 @@
     }
    ],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-cs-4"
+   "id": "2026-10-27-cs-4",
+   "plain": "Picture a pretend computer whose rules fit on two cards and which can write three symbols. What is the longest it can run and still stop? The answer is 38 steps. A proof-checking program called Lean has now confirmed that, going through every case. The answer was already known. This is a second, separate check of it."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "ClinicalTrials.gov baseline head counts (79,533 trials)",
+   "title": "Head counts in medical studies add up, all 435,201 of them",
    "claim": "ClinicalTrials.gov baseline head counts (79,533 trials): 0 of 435,201 count cells miss the sum of the arms; sex, age group, race and ethnicity add past the arm size in 49 rows of 22 trials, 41 of them exactly double (crossover layout)",
    "level": "observed",
    "kind": "observed",
@@ -1466,12 +1548,13 @@
    "status": "null result",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-medicine-3"
+   "id": "2026-10-27-medicine-3",
+   "plain": "Medical studies list how many people are in each group, and the total. The lab checked 435,201 of those totals, and every one was right. In 22 studies, the counts for things like age or sex came to more than the group's size. Most were exactly double, because in some studies each person is counted twice. So there was no real problem to report."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "Every decider here, run over bbchallenge's open lists for BB(2,5) and BB(6), settles none of them",
+   "title": "Our tests solve none of the puzzle machines nobody else can settle",
    "claim": "Every decider here (cycle and translated runs to 200,000 steps, backward width 12, closed tape, blocks to 6, n-grams to 5, direct FAR to 5 states) over bbchallenge's open lists: BB(2,5) last 37 (Oct 9 2026) and BB(6) 623 (Oct 24 2026), 20 s and 5 s per decider: 0 decided",
    "level": "observed",
    "kind": "observed",
@@ -1480,12 +1563,13 @@
    "status": "null result",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-cs-5"
+   "id": "2026-10-27-cs-5",
+   "plain": "For some tiny pretend computers, nobody knows whether they ever stop. There are public lists of these puzzles. The lab ran every test it has on two of them, with 37 and 623 machines. It solved none. That is worth knowing, because it suggests new ideas are needed."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "ClinicalTrials.gov baseline Totals against their arms (55,075 trials, 71,214 Totals)",
+   "title": "234 studies average their groups as if they were all the same size",
    "claim": "ClinicalTrials.gov baseline Totals against their arms (55,075 trials, 71,214 Totals): 0 outside the arm means; 328 Totals in 234 trials equal the plain average of unequal arms (about 27 expected by luck), 168 with an averaged SD outside every pooled SD; 134 in 107 trials stay clear with arms at least twofold apart and no missing-data note",
    "level": "observed (seeded random 10 read by hand: 10 fit, 4 clear)",
    "kind": "observed",
@@ -1494,12 +1578,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-medicine-4"
+   "id": "2026-10-27-medicine-4",
+   "plain": "When one group is bigger than another, the overall average should lean towards the bigger group. In 234 medical studies, the posted average ignores that. It treats the groups as if they were the same size. Luck alone would explain only about 27 of the 328 cases. The lab counts 134 of them as clear."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "Hazard ratios against the two medians printed before them in 235,860 trial abstracts",
+   "title": "Survival times in 323 comparisons show no clear mistakes",
    "claim": "Hazard ratios against the two medians printed before them in 235,860 trial abstracts: 323 pairs, 1 flagged (a misread), 0 clear mismatches; direction cannot be checked since the reference arm is rarely stated",
    "level": "observed (every flag read)",
    "kind": "observed",
@@ -1508,12 +1593,13 @@
    "status": "null result",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-27-medicine-5"
+   "id": "2026-10-27-medicine-5",
+   "plain": "Some studies measure how long patients go before something happens. They print a typical time for each group, and a number comparing them. The lab checked whether these fit together, in 323 cases. Only one looked wrong, and that was the computer misreading it. So no clear mistakes were found. The lab could not check which group the number favoured."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "Every leaf of the 2- and 3-state trees settled in Lean 4",
+   "title": "Every two- and three-card machine sorted, and each case checked by computer",
    "claim": "Every leaf of the 2- and 3-state trees settled in Lean 4: FAR certificates (at most 10 DFA states) found for all 92 machines busy.py settles by its tape deciders and checked by the existing soundness theorem; all 1,791 halting branches checked by running (`haltsAt`), with the longest 3-state halter at 20 steps then a halt (BB(3) = 21 among listed halters); 5,478 leaves in all",
    "level": "machine-checked (Lean 4.35.0 kernel, propext and Quot.sound only; enumeration completeness not yet proved)",
    "kind": "machine-checked",
@@ -1522,12 +1608,13 @@
    "status": "reproduced in a second proof assistant",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-cs-6"
+   "id": "2026-10-27-cs-6",
+   "plain": "Picture a pretend computer so small that its rules fit on two or three cards. The lab's own program had sorted all of them into ones that stop and ones that never do. A proof-checking program called Lean then confirmed all 5,478 cases. At this point it had not yet proved that the list of cases was complete."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "Printed Cohen's d against the mean ± SD pair right before it, over 235,860 trial abstracts",
+   "title": "62 \"how big is the difference\" numbers checked, with no clear mistakes",
    "claim": "Printed Cohen's d against the mean ± SD pair right before it, over 235,860 trial abstracts: 62 compared (pooled SD, either SD alone, up to a quarter small-sample shrink, every rounding; change, baseline, adjusted and SE sentences skipped), 14 more than 1.5x outside that range, all read by hand: 0 clear, 4 fit ± read as a standard error, 4 within-subject designs, 1 parse, 5 open in 3 abstracts (PMIDs 30990762, 30155761, 36452984)",
    "level": "observed",
    "kind": "observed",
@@ -1536,12 +1623,13 @@
    "status": "not a candidate",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-medicine-6"
+   "id": "2026-10-27-medicine-6",
+   "plain": "Studies sometimes print a number that says how big a difference is. It can be checked against the averages printed beside it. The lab checked 62 of these, and 14 looked wrong. After reading them all, none was a clear mistake. Nine had a good reason, and five could not be settled."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "BB(3) = 21 proved in full in Lean 4",
+   "title": "21 steps is the limit for a three-card machine, now proved",
    "claim": "BB(3) = 21 proved in full in Lean 4: a checker replays busy.py's 3-state tree (5,417 nodes) with its two symmetries proved (mirror image, swapping states 1 and 2), every halt found within 20 steps, every other node matched to a machine already proved never to halt; `FAR.bb3` states that a 3-state machine halts on step 21 and none takes longer",
    "level": "machine-checked (Lean 4.35.0 kernel, propext and Quot.sound only)",
    "kind": "machine-checked",
@@ -1550,12 +1638,13 @@
    "status": "reproduced in a second proof assistant",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-cs-7"
+   "id": "2026-10-27-cs-7",
+   "plain": "Picture a pretend computer so small that its rules fit on three cards. What is the longest it can run and still stop? The answer is 21 steps. A proof-checking program called Lean has now proved it in full, going through every case. The answer was already known. This is a second, separate check of it."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "Fewest comparators that sort n inputs, by breadth-first search over 0-1 output sets",
+   "title": "The fewest comparisons that always sort a list, for up to seven things",
    "claim": "Fewest comparators that sort n inputs, by breadth-first search over 0-1 output sets: 0, 1, 3, 5, 9, 12, 16 for n = 1 to 7",
    "level": "computed (exhaustive over distinct output sets)",
    "kind": "observed",
@@ -1570,12 +1659,13 @@
     }
    ],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-cs-8"
+   "id": "2026-10-27-cs-8",
+   "plain": "Say you want to sort some things by comparing two at a time, following a fixed plan. How few comparisons can always do it? For two things it is 1, for three it is 3, and for four it is 5. For seven things it is 16. The lab's computer tried every plan that mattered. The answers match what was already known."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "ClinicalTrials.gov baseline tables",
+   "title": "165 totals in medical studies are too big to fit their own groups",
    "claim": "ClinicalTrials.gov baseline tables: of 165 Total SDs too wide for their arms, 71 in 42 trials fit exactly once each arm spread is read as a standard error (SD = SE times root n); decoy factors 0.5, 0.7, 1.4 and 2 fit 3, 12, 7 and 4, shuffled Totals 7; one linked paper (PMID 21803011, NCT01786109) labels the same table Mean ± SEM",
    "level": "observed (decoy test, one paper read)",
    "kind": "observed",
@@ -1595,12 +1685,13 @@
     }
    ],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-medicine-7"
+   "id": "2026-10-27-medicine-7",
+   "plain": "Medical studies report how much people differ, and how sure they are about the average. Those two are easy to mix up. The lab found 165 overall numbers too big to fit their groups. If the groups' numbers were really the other kind, 71 of them fit perfectly. Random guesses fit far fewer. One paper confirmed the mix-up in its own table."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "BB(2) = 6 proved in full in Lean 4",
+   "title": "6 steps is the limit for a two-card machine, now proved",
    "claim": "BB(2) = 6 proved in full in Lean 4: `FAR.bb2` replays the 2-state tree with its 2-state cycles and translated cyclers (no FAR certificate needed), and a champion halts on step 6",
    "level": "machine-checked (Lean 4.35.0 kernel, propext and Quot.sound only)",
    "kind": "machine-checked",
@@ -1609,12 +1700,13 @@
    "status": "reproduced in a second proof assistant",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-cs-9"
+   "id": "2026-10-27-cs-9",
+   "plain": "Picture a pretend computer so small that its rules fit on two cards. What is the longest it can run and still stop? The answer is 6 steps. A proof-checking program called Lean has now proved it in full, going through every case. The answer was already known. This is a second, separate check of it."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "ClinicalTrials.gov outcome tables, 101,234 analysed",
+   "title": "97 studies seem to have the wrong label on how spread out their results are",
    "claim": "ClinicalTrials.gov outcome tables, 101,234 analysed: of 7,921 two-arm 95% intervals whose width fits the arms either way, 304 in 97 trials are labelled SD but fit standard errors, and 63 of 16,911 labelled SE fit SDs; the SD-labelled ones spike right on the SE prediction (291, 45, 81, then 264, then 21, 6 in halvings)",
    "level": "observed (label against the interval width, three trials re-fetched live)",
    "kind": "observed",
@@ -1623,12 +1715,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-medicine-8"
+   "id": "2026-10-27-medicine-8",
+   "plain": "Medical studies report how much people differ, and how sure they are about the average. Those two are easy to mix up. The lab checked the labels on thousands of posted results. In 97 studies, 304 were labelled as the first kind but fit the second. The opposite mix-up was rarer, with 63. Most of these have not been checked against the studies' own papers."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "A004147(2) = 9,784 and A386859(2) = 13,504 machine-checked",
+   "title": "Exactly 9,784 two-card machines stop, now proved",
    "claim": "A004147(2) = 9,784 and A386859(2) = 13,504 machine-checked: `Count2.lean` lists all 20,736 two-state tables (12 choices per entry), and BB(2) proves a six-step search finds every halt",
    "level": "machine-checked (Lean 4.35.0 kernel, propext and Quot.sound only)",
    "kind": "machine-checked",
@@ -1648,12 +1741,13 @@
     }
    ],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-cs-10"
+   "id": "2026-10-27-cs-10",
+   "plain": "Picture a pretend computer so small that its rules fit on two cards. There are 20,736 of them. A proof-checking program called Lean went through them all and proved that exactly 9,784 stop. Added together, those take 13,504 steps. The numbers were already known, and two other programs agree."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "ClinicalTrials.gov superiority analyses whose 95% interval and exact P clash about zero",
+   "title": "60 study results that seem to argue with themselves have a good reason",
    "claim": "ClinicalTrials.gov superiority analyses whose 95% interval and exact P clash about zero: 60 P values equal one minus the one-sided P for the other direction (decoy readings fit 2 or fewer); 17 are labelled Bayesian or one-sided, and of 43 unlabelled ones (26 trials) two of three read live say one-sided only in a comment",
    "level": "observed, explained",
    "kind": "observed",
@@ -1662,12 +1756,13 @@
    "status": "not a candidate (a missing field, not an error)",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-medicine-9"
+   "id": "2026-10-27-medicine-9",
+   "plain": "Some medical results seemed to argue with themselves. One number said there was a real difference, and another said there was not. The lab found the reason for 60 of them. The study had only asked whether things got better, not whether they changed either way. That is allowed. The website just has no clear place to say so."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "Paper check of the SD-labelled spreads that fit standard errors, seeded sample of 20 of 97 trials",
+   "title": "Only 3 of 20 papers could settle a suspected label mix-up, and 2 confirmed it",
    "claim": "Paper check of the SD-labelled spreads that fit standard errors, seeded sample of 20 of 97 trials: of 3 papers that label the flagged spread, 2 say SE (PMIDs 40032809, 40892413) and 1 says SD, a false flag from mixed units (arms in logMAR, difference in lines, PMID 23755872); 14 have no PMC full text",
    "level": "observed (quotes read in the stored full text)",
    "kind": "observed",
@@ -1682,12 +1777,13 @@
     }
    ],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-medicine-10"
+   "id": "2026-10-27-medicine-10",
+   "plain": "The lab thought 97 medical studies had mixed up two kinds of number. It picked 20 at random and looked for their papers. Only three papers could answer the question. Two agreed there was a mix-up. The third was a false alarm, caused by two different units. Most of the rest could not be read for free."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "Runtime spectrum second count",
+   "title": "A second program gets the same stopping times",
    "claim": "Runtime spectrum second count: `runtimes.py`, a plain Python tree walk with no deciders and no code shared with halters.c, gives 1, 6, 21, 79 distinct halting times for n = 1 to 4 (2 symbols, cap = proved BB(n)), with the same A004147 and A386859 terms; first missing time at n = 4 is 72 (A337805)",
    "level": "computed (two independent programs agree)",
    "kind": "observed",
@@ -1712,12 +1808,13 @@
     }
    ],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-cs-11"
+   "id": "2026-10-27-cs-11",
+   "plain": "Picture a pretend computer so small that its rules fit on a few cards. The lab had counted their different stopping times. For one to four cards there are 1, 6, 21 and 79. Now a second, simpler program got the same answers. It shares no code with the first. That makes a mistake much less likely."
   },
   {
    "date": "2026-10-27",
    "lane": "cs",
-   "title": "5-state halting times up to step 2000 recounted by plainwalk.c",
+   "title": "A second program matches the five-card count up to 2,000 steps",
    "claim": "5-state halting times up to step 2000 recounted by plainwalk.c, a decider-free C walk sharing no code with halters.c: same 26,751,695,551,680 machines, 64,014,052,916,160 steps, 919 runtimes, max 1992, first gap 427; with A004147(5) (Ligocki) this proves the 333-leaf long-halter list complete by weight, so A386859(5) = 64,068,865,333,248 and 1,207 runtimes rest on two programs plus an outside count",
    "level": "computed (two independent programs and an outside count agree)",
    "kind": "observed",
@@ -1737,12 +1834,13 @@
     }
    ],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-cs-12"
+   "id": "2026-10-27-cs-12",
+   "plain": "Picture every pretend computer whose rules fit on five cards. The lab had counted how long they run before stopping. A second program, sharing no code, has now redone the part up to 2,000 steps. It matched exactly, across almost 27 trillion machines. With a count from outside the lab, this backs up the full total too."
   },
   {
    "date": "2026-10-27",
    "lane": "medicine",
-   "title": "SD-label check rerun with a scale rule",
+   "title": "A stricter check still finds 292 likely label mix-ups",
    "claim": "SD-label check rerun with a scale rule (skip when the estimate exceeds 3 times the arm difference, which caught the mixed-units false flag): 292 SD-labelled intervals in 90 trials fit standard errors, of 7,685; 60 of 16,878 SE-labelled fit SDs; spike 268, 38, 65, then 256, then 13, 3",
    "level": "observed",
    "kind": "observed",
@@ -1751,12 +1849,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-27-medicine-11"
+   "id": "2026-10-27-medicine-11",
+   "plain": "The lab had found medical results where two kinds of number were mixed up. One turned out to be a false alarm, caused by two different units. So it added a rule to skip those and ran the check again. That left 292 likely mix-ups in 90 studies. The opposite mix-up showed up 60 times."
   },
   {
    "date": "2026-10-26",
    "lane": "math",
-   "title": "Lean checks 32k+11 and 32k+23 first descent in 8 steps",
+   "title": "Two families of numbers always drop within eight steps of the halve-or-triple puzzle",
    "claim": "Lean checks 32k+11 and 32k+23 first descent in 8 steps",
    "level": "machine-checked",
    "kind": "machine-checked",
@@ -1765,12 +1864,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-math-1"
+   "id": "2026-10-26-math-1",
+   "plain": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. The lab looked at numbers that leave 11 or 23 when divided by 32. Each one drops below where it started after eight steps. A proof-checking program confirmed it for all of them. This was known, and the big puzzle is still open."
   },
   {
    "date": "2026-10-26",
    "lane": "math",
-   "title": "Mod-64 split resolves none of 7, 15, 27, 31",
+   "title": "Splitting the stubborn numbers in half doesn't settle them",
    "claim": "Mod-64 split resolves none of 7, 15, 27, 31",
    "level": "written",
    "kind": "written",
@@ -1779,12 +1879,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-math-2"
+   "id": "2026-10-26-math-2",
+   "plain": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. Some groups of numbers are easy to settle, and some are stubborn. The lab split four stubborn groups in half to see if that helped. It did not settle any of them. That was already known."
   },
   {
    "date": "2026-10-26",
    "lane": "math",
-   "title": "Open classes mod 2^m, m = 1..20",
+   "title": "How many groups of numbers are still open in the halve-or-triple puzzle",
    "claim": "Open classes mod 2^m, m = 1..20",
    "level": "observed",
    "kind": "observed",
@@ -1799,12 +1900,13 @@
     }
    ],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-math-3"
+   "id": "2026-10-26-math-3",
+   "plain": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. The lab sorted all numbers into groups, then kept splitting the groups in two, 20 times. Each time it counted the groups not yet known to drop. The counts match a published list."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Busy Beaver maxima for 1 to 4 states: 1, 6, 21, 107 steps; 1, 4, 6, 13 ones",
+   "title": "The longest that machines with one to four rule cards can run and still stop",
    "claim": "Busy Beaver maxima for 1 to 4 states: 1, 6, 21, 107 steps; 1, 4, 6, 13 ones",
    "level": "observed (holdouts undecided)",
    "kind": "observed",
@@ -1813,12 +1915,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-1"
+   "id": "2026-10-26-cs-1",
+   "plain": "Picture a pretend computer so small that its rules fit on a few cards. What is the longest it can run and still stop? The lab found 1, 6, 21 and 107 steps, for one to four cards. The most marks they print are 1, 4, 6 and 13. These match the known answers. At this point some machines had not been settled, so it was not yet a proof."
   },
   {
    "date": "2026-10-26",
    "lane": "biology",
-   "title": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50 for both baselines",
+   "title": "A simple old rule for spotting harmful gene changes beats guessing, a little",
    "claim": "Predeclared BLOSUM62 rule scores 0.67 balanced accuracy on 28 held-out ClinVar HBB records vs 0.50 for both baselines",
    "level": "observed",
    "kind": "observed",
@@ -1827,12 +1930,13 @@
    "status": "baseline set, not a finding",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-biology-1"
+   "id": "2026-10-26-biology-1",
+   "plain": "Tiny changes in a gene can be harmless or can make people ill. The lab tested a simple, older rule for telling which is which. It used 28 changes in one gene for blood. The rule scored 0.67, where plain guessing scores 0.50. With only 28 changes, that is a small test. It is a starting point to beat, not a discovery."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Exact Ising energy counts on L x L tori, L = 2..10 (2^100 states at L = 10)",
+   "title": "Tiny magnets on a square grid flip near the temperature theory predicts",
    "claim": "Exact Ising energy counts on L x L tori, L = 2..10 (2^100 states at L = 10); heat-capacity peak falls 2.511 to 2.345 toward Onsager's 2.269",
    "level": "observed (exact counts)",
    "kind": "observed",
@@ -1841,12 +1945,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-physics-1"
+   "id": "2026-10-26-physics-1",
+   "plain": "Picture tiny magnets on a square grid, each pointing up or down. The lab counted every possible arrangement, for grids up to ten by ten. The magnets change most at one special temperature. As the grids grew, the answer moved from 2.51 down to 2.35. That is heading towards the known value of 2.27. This repeats known work."
   },
   {
    "date": "2026-10-26",
    "lane": "chemistry",
-   "title": "Alkane isomer counts for 1 to 100 carbons",
+   "title": "How many ways can you join up to 100 carbon atoms?",
    "claim": "Alkane isomer counts for 1 to 100 carbons",
    "level": "observed (exact counts)",
    "kind": "observed",
@@ -1861,12 +1966,13 @@
     }
    ],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-chemistry-1"
+   "id": "2026-10-26-chemistry-1",
+   "plain": "Alkanes are made of carbon and hydrogen, like the gas in a camping stove. The same number of carbons can be joined in different ways. The lab counted all the ways, for 1 to 100 carbons. As a check, it drew out every shape for up to 12 carbons. The two counts agreed. This repeats known work."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Translated-cycler decider proves 3,027 of 3,119 three-state holdouts and 500,893 of 521,462 four-state holdouts never halt",
+   "title": "A test for sliding patterns shows half a million machines never stop",
    "claim": "Translated-cycler decider proves 3,027 of 3,119 three-state holdouts and 500,893 of 521,462 four-state holdouts never halt; 92 and 20,569 remain",
    "level": "observed",
    "kind": "observed",
@@ -1875,12 +1981,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-2"
+   "id": "2026-10-26-cs-2",
+   "plain": "Some tiny pretend computers never stop, because they repeat the same moves while sliding along. The lab built a test that spots this. With three rule cards, it settled 3,027 of the 3,119 puzzling machines. With four, it settled 500,893 of 521,462. Thousands were run again as a check, and none stopped. This repeats known work."
   },
   {
    "date": "2026-10-26",
    "lane": "math",
-   "title": "Classes closing at each level of the residue tree, m = 1..24",
+   "title": "How fast groups of numbers get settled in the halve-or-triple puzzle",
    "claim": "Classes closing at each level of the residue tree, m = 1..24: 1, 1, 1, 2, 3, 7, 12, 30, 85, 173, 476, 961, 2652, 8045, 17637, 51033; open counts to m = 24 also match",
    "level": "observed",
    "kind": "observed",
@@ -1905,12 +2012,13 @@
     }
    ],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-math-4"
+   "id": "2026-10-26-math-4",
+   "plain": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always get down to 1. The lab sorted numbers into groups and kept splitting them in two, 24 times. Each time it counted how many groups were settled for good. The counts match published lists. The big puzzle is still open."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "ISIS-2 from its printed counts: odds reductions 25% (streptokinase), 23% (aspirin), 42% (both, 95% 34 to 50)",
+   "title": "A famous aspirin study's numbers hold up when we redo the sums",
    "claim": "ISIS-2 from its printed counts: odds reductions 25% (streptokinase), 23% (aspirin), 42% (both, 95% 34 to 50)",
    "level": "observed (arithmetic on published counts)",
    "kind": "observed",
@@ -1925,12 +2033,13 @@
     }
    ],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-medicine-1"
+   "id": "2026-10-26-medicine-1",
+   "plain": "A large study once tested two medicines for heart attacks: aspirin and one that breaks up clots. The lab redid the sums from the numbers in the paper. The odds of dying fell by about 25 percent with the clot medicine. With aspirin they fell by about 23 percent, and with both by about 42. That matches what the study reported."
   },
   {
    "date": "2026-10-26",
    "lane": "statistics",
-   "title": "Birthday problem: 23 people, P = 0.507297; coupon collector: 14.7 rolls for a die, 224.96 draws for 50 coupons",
+   "title": "23 people for a shared birthday, 15 rolls to see every side of a die",
    "claim": "Birthday problem: 23 people, P = 0.507297; coupon collector: 14.7 rolls for a die, 224.96 draws for 50 coupons",
    "level": "observed (exact fractions)",
    "kind": "observed",
@@ -1939,12 +2048,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-statistics-1"
+   "id": "2026-10-26-statistics-1",
+   "plain": "In a room of 23 people, the chance that two share a birthday is just over half. To see all six sides of a die, you need about 15 rolls on average. To collect a full set of 50 cards, you need about 225. The lab worked these out exactly, then checked them by pretend play on a computer. They match the known answers."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Backward reasoning plus two closed-tape deciders cut 3-state holdouts 92 to 4 and 4-state 20,569 to 1,539",
+   "title": "New tests cut the unsolved machines from 20,569 to 1,539",
    "claim": "Backward reasoning plus two closed-tape deciders cut 3-state holdouts 92 to 4 and 4-state 20,569 to 1,539 (run 23 s); maxima unchanged",
    "level": "observed",
    "kind": "observed",
@@ -1953,12 +2063,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-3"
+   "id": "2026-10-26-cs-3",
+   "plain": "Some tiny pretend computers never stop, but showing that is hard. The lab added new tests, including one that works backwards from the stop. With three rule cards, the puzzling machines went from 92 to 4. With four cards, they went from 20,569 to 1,539. The machines run again as a check never stopped. This repeats known work."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "BB(3) = 21 steps and Sigma(3) = 6 ones, decided by this code",
+   "title": "The longest a three-card machine can run and still stop is 21 steps",
    "claim": "BB(3) = 21 steps and Sigma(3) = 6 ones, decided by this code: every 3-state machine halts within 21 steps or is proved never to halt (0 holdouts). 4-state holdouts 1,539 to 643",
    "level": "machine-decided (sound deciders, Python)",
    "kind": "observed",
@@ -1967,12 +2078,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-4"
+   "id": "2026-10-26-cs-4",
+   "plain": "Picture a pretend computer so small that its rules fit on three cards. What is the longest it can run and still stop? The answer is 21 steps, and the most marks it can print is 6. The lab's own program settled every single machine. With four cards, 643 were still puzzling. The three-card answer was already known."
   },
   {
    "date": "2026-10-26",
    "lane": "biology",
-   "title": "Inputs v1 (NM_000518.4 titles too, identical CDS) grow the labeled set 93 to 134 and the held-out set 28 to 41",
+   "title": "The gene rule scores the same on a bigger test: steady, but weak",
    "claim": "Inputs v1 (NM_000518.4 titles too, identical CDS) grow the labeled set 93 to 134 and the held-out set 28 to 41; v0 unchanged scores 0.67 again (sensitivity 0.59, specificity 0.75)",
    "level": "observed",
    "kind": "observed",
@@ -1981,12 +2093,13 @@
    "status": "baseline held, not a finding",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-biology-2"
+   "id": "2026-10-26-biology-2",
+   "plain": "Tiny changes in a gene can be harmless or can make people ill. The lab had tested a simple rule for telling which is which. Here it tried the same rule on more changes, 41 instead of 28. The score stayed at 0.67, where plain guessing gives 0.50. So the rule held steady, but it is still a weak one."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Wider block n-gram deciders cut 4-state holdouts 643 to 41 (32 counter-like, 7 square-root growth, 2 other)",
+   "title": "A stronger test cuts the unsolved four-card machines from 643 to 41",
    "claim": "Wider block n-gram deciders cut 4-state holdouts 643 to 41 (32 counter-like, 7 square-root growth, 2 other); run 24 s; maxima still 107 steps, 13 ones",
    "level": "machine-decided (sound deciders, Python)",
    "kind": "observed",
@@ -1995,12 +2108,13 @@
    "status": "reproduced, 41 to go",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-5"
+   "id": "2026-10-26-cs-5",
+   "plain": "Some tiny pretend computers never stop, but showing that is hard. With four rule cards, the lab still had 643 puzzling machines. A stronger test cut that to 41. Every machine it settled was run again for 100,000 steps, and none stopped. This repeats known work."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Ground states of the triangular Ising antiferromagnet on L x L tori, L = 2..9",
+   "title": "How many ways can frustrated magnets settle on a triangle grid?",
    "claim": "Ground states of the triangular Ising antiferromagnet on L x L tori, L = 2..9: 6, 42, 42, 3630, 263640, 2620800, 906124242, 547003370634; entropy per spin 0.3337 at L = 9, toward Wannier's 0.3383",
    "level": "observed (exact counts)",
    "kind": "observed",
@@ -2009,12 +2123,13 @@
    "status": "candidate for an OEIS entry, not a breakthrough",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-physics-2"
+   "id": "2026-10-26-physics-2",
+   "plain": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. They cannot all get their wish. The lab counted the best possible arrangements for grids of size two to nine. At size nine there are about 547 billion. The small grids were checked by listing everything. The list may be new, but it is not a breakthrough."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Same ground states recounted a second way",
+   "title": "The magnet count matches when done a second way",
    "claim": "Same ground states recounted a second way (2-colourings of the triangular torus with no one-colour triangle, 0/1 row transfer), extended to n = 10: 44898196092066",
    "level": "observed (exact counts)",
    "kind": "observed",
@@ -2023,12 +2138,13 @@
    "status": "candidate (new OEIS sequence, draft in docs/oeis/triangular-antiferromagnet.md awaiting Joshua)",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-physics-3"
+   "id": "2026-10-26-physics-3",
+   "plain": "Picture tiny magnets on a grid of triangles. Each one wants to point the opposite way from its neighbours. The lab had counted the best arrangements for small grids. Here it counted them again in a different way, and the answers matched. It also reached one size further. At size ten there are about 45 trillion."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Triangular ground-state counts extended to n = 15 (8.79e31 at n = 15)",
+   "title": "A prime number pattern hiding in the magnet counts",
    "claim": "Triangular ground-state counts extended to n = 15 (8.79e31 at n = 15). Pattern: for odd n with 2n+1 prime (n = 3, 5, 9, 11, 15), (2n+1)^((n-1)/2) exactly divides a(n)",
    "level": "observed (exact counts; pattern on 5 cases)",
    "kind": "observed",
@@ -2037,12 +2153,13 @@
    "status": "candidate pattern, needs a product formula to test large n",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-physics-4"
+   "id": "2026-10-26-physics-4",
+   "plain": "Picture tiny magnets on a grid of triangles. The lab counted the best arrangements for grids up to size 15. It then spotted a pattern. For some odd sizes, double the size and add one, and you get a prime number. That prime then divides the count, often many times over. This was seen in five cases. Five cases is a clue, not a proof."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Closed form a(n) = ((-1)^n P(1,1) + 3 P(-1,1)) / 2 for triangular ground states",
+   "title": "A short formula that gives the magnet counts",
    "claim": "Closed form a(n) = ((-1)^n P(1,1) + 3 P(-1,1)) / 2 for triangular ground states (P = product of 1+a+b over n-th roots of s and t); and if p = 2n+1 is prime, p^(ceil(n/2)-1) divides a(n)",
    "level": "written argument for the bound, conditional on the closed form; closed form observed",
    "kind": "written",
@@ -2051,12 +2168,13 @@
    "status": "candidate (see physics/TRIANGULAR.md); breakthrough needs the closed form derived",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-physics-5"
+   "id": "2026-10-26-physics-5",
+   "plain": "Picture tiny magnets on a grid of triangles. The lab found a short formula for how many best arrangements there are. It gives the right count for every size from 2 to 15. The lab also showed that if the formula is right, a pattern it had spotted must be true. The formula itself was not yet proved here."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Closed form for the triangular ground states derived",
+   "title": "Why the magnet formula works",
    "claim": "Closed form for the triangular ground states derived: spins to honeycomb matchings with an n-parity crossing rule, then Kasteleyn's torus theorem and Fourier diagonalisation. The 2n+1 divisibility bound now has a full written argument",
    "level": "written (cites Kenyon's form of Kasteleyn's theorem)",
    "kind": "written",
@@ -2065,12 +2183,13 @@
    "status": "candidate, proof written; needs an outside check and a novelty check before \"breakthrough\"",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-physics-6"
+   "id": "2026-10-26-physics-6",
+   "plain": "Picture tiny magnets on a grid of triangles. The lab had a formula for how many best arrangements there are. Here it worked out why the formula is true. It turned the magnets into a puzzle about joining points in pairs, which others had already solved. So there is now a written argument. Someone outside the lab still needs to check it."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Finite automata reduction decider with stored, rechecked certificates cuts 4-state holdouts 41 to 27",
+   "title": "A new test settles 14 of the last 41 four-card machines",
    "claim": "Finite automata reduction decider with stored, rechecked certificates cuts 4-state holdouts 41 to 27 (20 counters, 5 square-root, 2 other)",
    "level": "machine-decided (sound, certificates rechecked)",
    "kind": "observed",
@@ -2079,12 +2198,13 @@
    "status": "reproduced, 27 to go",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-6"
+   "id": "2026-10-26-cs-6",
+   "plain": "Some tiny pretend computers never stop, but showing that is hard. With four rule cards, the lab had 41 puzzling machines left. A new kind of test settled 14 of them, leaving 27. Each answer comes with a certificate that can be checked again. This repeats known work."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "BB(4) = 107 steps and Sigma(4) = 13 ones, decided by this code",
+   "title": "The longest a four-card machine can run and still stop is 107 steps",
    "claim": "BB(4) = 107 steps and Sigma(4) = 13 ones, decided by this code: direct FAR (left DFA plus pushdown post*) certifies the last 27 four-state holdouts, 0 remain",
    "level": "machine-decided (41 stored certificates rechecked exactly each run and word by word)",
    "kind": "observed",
@@ -2093,12 +2213,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-7"
+   "id": "2026-10-26-cs-7",
+   "plain": "Picture a pretend computer so small that its rules fit on four cards. What is the longest it can run and still stop? The answer is 107 steps, and the most marks it can print is 13. The lab's program settled the last 27 puzzling machines, so none are left. Each comes with a certificate that can be checked again. The answer was already known."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "BB(2,3) = 38 steps and Sigma(2,3) = 9, decided by this code",
+   "title": "The longest a two-card, three-symbol machine can run and still stop is 38 steps",
    "claim": "BB(2,3) = 38 steps and Sigma(2,3) = 9, decided by this code: the tree enumerator and direct FAR generalized to 3 symbols leave 0 holdouts (330 FAR, 2 backward)",
    "level": "machine-decided (certificates checked exactly by far.holds and word by word to length 4)",
    "kind": "observed",
@@ -2107,12 +2228,13 @@
    "status": "reproduced",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-8"
+   "id": "2026-10-26-cs-8",
+   "plain": "Picture a pretend computer whose rules fit on two cards and which can write three symbols. What is the longest it can run and still stop? The answer is 38 steps. The most squares it can leave marked is 9. The lab's own program settled every machine. The answer was already known."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Direct FAR (left DFAs up to 5 states, both orientations) on the 623 BB(6) holdouts of 24 Oct 2026 settles 0",
+   "title": "Our best test settles none of 623 six-card puzzle machines",
    "claim": "Direct FAR (left DFAs up to 5 states, both orientations) on the 623 BB(6) holdouts of 24 Oct 2026 settles 0",
    "level": "observed",
    "kind": "observed",
@@ -2121,12 +2243,13 @@
    "status": "null result",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-cs-9"
+   "id": "2026-10-26-cs-9",
+   "plain": "For some tiny pretend computers, nobody knows whether they ever stop. One public list has 623 of them, with six rule cards each. The lab tried its best test on all of them. The same test had settled every leftover case among two smaller kinds. Here it settled none. That suggests bigger machines need better ideas."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "17 of 1,256 fraction-percentage pairs in 18,000 randomized-trial abstracts",
+   "title": "17 of 1,256 percentages in study summaries don't match their counts",
    "claim": "17 of 1,256 fraction-percentage pairs in 18,000 randomized-trial abstracts (PubMed, 2022 to 2024) disagree under every rounding; 16 abstracts, each listed with its PMID",
    "level": "observed (each flag read by hand; 6 more ambiguous)",
    "kind": "observed",
@@ -2135,12 +2258,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-1.md",
-   "id": "2026-10-26-medicine-2"
+   "id": "2026-10-26-medicine-2",
+   "plain": "If a study says 24 out of 73 people, it can also give that as a percent. The two should match. The lab checked 1,256 of these pairs in summaries of medical studies. In 17 of them, the numbers do not match, however you round them. Each one was read by hand. Six more were too unclear to call."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "In 235,860 randomized-trial abstracts (2015 to 2024), 1,895 plain 2x2 comparisons print counts and a P",
+   "title": "14 study summaries got \"real or just luck\" wrong",
    "claim": "In 235,860 randomized-trial abstracts (2015 to 2024), 1,895 plain 2x2 comparisons print counts and a P; 26 put the P on the other side of 0.05 from every standard test, and 14 of those (13 abstracts) stay clear mismatches after a hand read",
    "level": "observed (each gross flag read by hand; 364 smaller mismatches not read)",
    "kind": "observed",
@@ -2149,12 +2273,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-3"
+   "id": "2026-10-26-medicine-3",
+   "plain": "Medical studies print a number called P. If it is under 0.05, people usually treat the result as real. The lab worked P out again for 1,895 simple comparisons. In 26, the printed P fell on the wrong side of that line. After reading each one, 14 were clear mistakes. Smaller differences were not read."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Fraction-percentage check over all 235,860 trial abstracts",
+   "title": "About 330 percentages in ten years of study summaries are probably wrong",
    "claim": "Fraction-percentage check over all 235,860 trial abstracts: 387 of 15,347 pairs fail (283 abstracts); a random hand-read 40 gives 33 clear, so about 330 clear mismatches (95% range 270 to 360)",
    "level": "observed (sample estimate)",
    "kind": "observed",
@@ -2163,12 +2288,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-4"
+   "id": "2026-10-26-medicine-4",
+   "plain": "Studies often give a count and a percent for the same thing. The two should match. The lab checked 15,347 of these pairs in summaries of medical studies, and 387 did not. It read 40 of those, picked at random, and 33 were clear mistakes. So there are probably about 330 in all. That is an estimate, because not every one was read."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Ratio, 95% CI and P check over 235,860 trial abstracts",
+   "title": "About 90 study results don't fit the range printed beside them",
    "claim": "Ratio, 95% CI and P check over 235,860 trial abstracts: of 31,021 ratios with an interval, 68 lie outside it and 64 contradict their P; a random hand-read 40 of the 132 gives 28 clear, so about 90 clear mismatches",
    "level": "observed (sample estimate)",
    "kind": "observed",
@@ -2177,12 +2303,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-5"
+   "id": "2026-10-26-medicine-5",
+   "plain": "Medical studies often print a result, a range around it, and a number for how surprising it is. All three should agree. The lab checked 31,021 results and found 132 that did not. It read 40 of those, picked at random, and 28 were clear mistakes. So there are probably about 90 in all. That is an estimate."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Abstracts flagged by the percentage, P or ratio checks are not retracted more often",
+   "title": "Studies with number slips aren't taken back more often",
    "claim": "Abstracts flagged by the percentage, P or ratio checks are not retracted more often: 1 of 428 (0.23%) vs 685 of 235,860 overall (0.29%), one-sided Fisher P = 0.65",
    "level": "observed",
    "kind": "observed",
@@ -2191,12 +2318,13 @@
    "status": "null result",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-6"
+   "id": "2026-10-26-medicine-6",
+   "plain": "Sometimes a study is so flawed that the journal takes it back. The lab had found studies with number mistakes in their summaries. Are those taken back more often? No. It happened to about 2 in 1,000 of them, and about 3 in 1,000 of all studies. So these slips are not a warning sign of a bad study, as far as this test can tell."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Medians outside their own IQR and values outside their own range",
+   "title": "15 study summaries give a middle value or range that can't be right",
    "claim": "Medians outside their own IQR and values outside their own range: 6,638 pairs in 235,860 trial abstracts, 27 flagged, 15 clear mismatches in 13 abstracts after reading all 27",
    "level": "observed (every flag read)",
    "kind": "observed",
@@ -2205,12 +2333,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-7"
+   "id": "2026-10-26-medicine-7",
+   "plain": "The middle value of a group must lie inside the range of that group. The lab checked 6,638 of these in summaries of medical studies. The computer flagged 27, and the lab read every one. In 15 the numbers could not be right. The others had simple reasons."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Sex splits against their totals in 235,860 trial abstracts",
+   "title": "In 4 study summaries, the men and women add up to more than everyone",
    "claim": "Sex splits against their totals in 235,860 trial abstracts: of 997 checkable splits, 4 sum past the total (impossible) and 8 fall short with no other group named",
    "level": "observed (every flag read)",
    "kind": "observed",
@@ -2219,12 +2348,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-8"
+   "id": "2026-10-26-medicine-8",
+   "plain": "If a study has 100 people, the men and women should not add up to more than 100. The lab checked 997 summaries of medical studies. In 4 of them, the men and women came to more than everyone. In 8 more they came to fewer, with no reason given. Every one of these was read by hand."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Proof completed: the Kasteleyn signs for this torus follow from a cycle argument",
+   "title": "The magnet formula now has a full written proof",
    "claim": "Proof completed: the Kasteleyn signs for this torus follow from a cycle argument (k parallel cycles of class (u, v) have sign (-1)^(k(n(u+v)-1))), so the closed form and the bound p^(ceil(n/2)-1) dividing a(n) for prime p = 2n+1 hold for every n",
    "level": "written proof (physics/TRIANGULAR.md)",
    "kind": "written",
@@ -2233,12 +2363,13 @@
    "status": "candidate with proof; needs an outside reader and a real novelty search to become a breakthrough",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-physics-7"
+   "id": "2026-10-26-physics-7",
+   "plain": "Picture tiny magnets on a grid of triangles. The lab has a formula for how many best arrangements there are. One gap was left in the proof, and here the lab filled it. So the formula now has a written proof for every size. So does the pattern the lab had spotted. Someone outside the lab still needs to read it."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Literature: Krawczyk (arXiv:1004.1070, 2010) gives 3630 and 263640 ground states for the periodic 5x5 and 6x6 triangular lattices",
+   "title": "A 2010 paper already had two of our magnet counts",
    "claim": "Literature: Krawczyk (arXiv:1004.1070, 2010) gives 3630 and 263640 ground states for the periodic 5x5 and 6x6 triangular lattices, matching a(5), a(6)",
    "level": "literature",
    "kind": "literature",
@@ -2247,12 +2378,13 @@
    "status": "counts known in part; closed form and 2n+1 bound still candidate",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-physics-8"
+   "id": "2026-10-26-physics-8",
+   "plain": "Picture tiny magnets on a grid of triangles. The lab had counted the best arrangements. It then found a paper from 2010 that gives the same counts for two sizes, 3,630 and 263,640. That is good news, because it shows the counting is right. It also means part of this was already known."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "The closed form's pieces are Wendt determinants",
+   "title": "The magnet formula is built from numbers in another part of maths",
    "claim": "The closed form's pieces are Wendt determinants: (-1)^n P(1,1) = A096964(n), and for odd n P(-1,1) = A048954(n). So for odd n the triangular ground-state count is (A096964(n) + 3 A048954(n)) / 2",
    "level": "observed identity (checked n = 3..13) on top of the written proof",
    "kind": "observed",
@@ -2272,12 +2404,13 @@
     }
    ],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-physics-9"
+   "id": "2026-10-26-physics-9",
+   "plain": "The lab has a formula that counts arrangements of tiny magnets on a grid of triangles. The pieces of that formula turned out to be numbers from a different part of maths. Both were already in a public library of number patterns. The link between them may be new. But one pattern the lab had spotted is probably already known."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Novelty pass on the Wendt bridge",
+   "title": "The link between magnets and those numbers may be new",
    "claim": "Novelty pass on the Wendt bridge: the honeycomb torus product formula is standard (Kasteleyn; Kenyon's lectures; Boutillier and de Tilière), and binomial circulant determinants are studied on their own, but no source found joins them",
    "level": "literature",
    "kind": "literature",
@@ -2297,12 +2430,13 @@
     }
    ],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-physics-10"
+   "id": "2026-10-26-physics-10",
+   "plain": "The lab had linked magnets on a triangle grid to some numbers from another part of maths. Had anyone seen it before? Each side is well known by itself. After two long searches, no source was found that joins them. So the link may be new, but it is small. A search can never be sure it has not missed something."
   },
   {
    "date": "2026-10-26",
    "lane": "physics",
-   "title": "Correction: the triangular ground-state entropy per spin converges to 0.32307 (0.32313 at n = 120)",
+   "title": "We fixed our own mistake: the old value we compared with was a misprint",
    "claim": "Correction: the triangular ground-state entropy per spin converges to 0.32307 (0.32313 at n = 120), the Mahler measure of 1+x+y, not 0.3383. Earlier rows quoting 0.3383 used the misprint in Wannier's 1950 paper, corrected in his 1973 erratum",
    "level": "exact (closed form to n = 120)",
    "kind": "observed",
@@ -2311,12 +2445,13 @@
    "status": "earlier rows corrected by this one",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-physics-11"
+   "id": "2026-10-26-physics-11",
+   "plain": "The lab corrected its own mistake. It had compared its magnet counts with a value of 0.3383 from a paper from 1950. That number was a misprint, and the author fixed it in 1973. The right value is about 0.3231. The lab's own formula gives that too. Earlier entries that use the old number are wrong on that point."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "P recomputed from each ratio's own 95% CI",
+   "title": "About 80 study results have a \"luck\" number more than ten times off",
    "claim": "P recomputed from each ratio's own 95% CI (Altman and Bland 2011: SE from the log bounds, z from the log estimate, every rounding tried): 114 of 31,021 printed P values sit more than 10x outside what their interval allows; a hand-read of 31 gives 21 clear, so about 80 more clear mismatches beyond the earlier 90",
    "level": "observed (sample estimate)",
    "kind": "observed",
@@ -2325,12 +2460,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-9"
+   "id": "2026-10-26-medicine-9",
+   "plain": "Medical studies print a range around a result, and a number called P for how surprising it is. You can work out P from the range. The lab did that for 31,021 results. In 114 the printed P was more than ten times off. It read 31 of those, and 21 were clear mistakes. So there are probably about 80 in all. That is an estimate."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Difference, 95% CI and P check over 235,860 trial abstracts",
+   "title": "About 90 differences between groups don't fit the range beside them",
    "claim": "Difference, 95% CI and P check over 235,860 trial abstracts: of 11,237 mean or risk differences with an interval, 50 lie outside it, 61 contradict their P and 16 print a P over 10x below what the interval allows; a hand-read of 39 gives 28 clear, so about 90 clear mismatches",
    "level": "observed (sample estimate)",
    "kind": "observed",
@@ -2339,12 +2475,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-10"
+   "id": "2026-10-26-medicine-10",
+   "plain": "Medical studies often print the difference between two groups. Beside it are a range and a number for how surprising it is. All three should agree. The lab checked 11,237 of these and flagged just over a hundred. It read 39, and 28 were clear mistakes. So there are probably about 90 in all. That is an estimate."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Arm sizes against the randomized total over 235,860 trial abstracts",
+   "title": "In 9 study summaries, the groups add up to more people than joined",
    "claim": "Arm sizes against the randomized total over 235,860 trial abstracts: of 2,099 sentences with a total and two or more arms, 13 overflow; all read by hand, 9 clear (for example 674 randomized into 337 and 377)",
    "level": "observed (all flags read)",
    "kind": "observed",
@@ -2353,12 +2490,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-11"
+   "id": "2026-10-26-medicine-11",
+   "plain": "A study splits its people into groups. The groups should not add up to more people than joined. The lab checked 2,099 sentences that give both numbers. In 13 the groups came to too many, and 9 of those were clear mistakes. One says 674 people were split into 337 and 377, which makes 714."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "SD against its own range (Bhatia-Davis bound, sample SD at most sqrt(2 (m-a)(b-m))) over 235,860 trial abstracts",
+   "title": "8 study summaries give a spread that is too big to be possible",
    "claim": "SD against its own range (Bhatia-Davis bound, sample SD at most sqrt(2 (m-a)(b-m))) over 235,860 trial abstracts: 533 mean, SD and range triples, 8 SDs in 4 abstracts impossible, all reading as a 95% CI labelled range",
    "level": "observed (all flags read)",
    "kind": "observed",
@@ -2367,12 +2505,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-2.md",
-   "id": "2026-10-26-medicine-12"
+   "id": "2026-10-26-medicine-12",
+   "plain": "If everyone in a group is between 20 and 30, their ages can only be spread out so much. The lab checked 533 cases like this in summaries of medical studies. In 8 the spread was too big to be possible. All of them seem to have one kind of range labelled as another."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Flagged abstracts show no clear excess of PubMed erratum links against matched abstracts",
+   "title": "Number slips don't predict later corrections",
    "claim": "Flagged abstracts carry PubMed erratum links at 4.6% (30 of 659) vs 2.3% of a random 3,000 (Fisher P = 0.002), but against 3,000 unflagged abstracts matched for length and a ratio with CI the rates are 6.2% (17 of 274) vs 5.5% (164 of 3,000), Fisher P = 0.58; the raw gap is a confound",
    "level": "observed",
    "kind": "observed",
@@ -2381,12 +2520,13 @@
    "status": "null result",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-26-medicine-13"
+   "id": "2026-10-26-medicine-13",
+   "plain": "Studies sometimes publish a correction later. The lab had flagged some studies for number mistakes. Those had corrections twice as often as other studies. But that was misleading. When it compared them with similar studies, the rates were almost the same, at about 6 in 100. So the flags do not predict corrections."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "The 41 FAR certificates that close BB(4) are Lean 4 checked",
+   "title": "The last 41 four-card machines never stop, now checked by a proof program",
    "claim": "The 41 FAR certificates that close BB(4) are Lean 4 checked: one soundness theorem (local checks imply the machine never reaches an undefined transition from blank, plus a mirror lemma), then `decide +kernel` on each certificate's data",
    "level": "machine-checked (Lean 4.35.0 kernel, axioms propext and Quot.sound only, no native_decide; covers the FAR-decided 41 only, not the simulator or other deciders)",
    "kind": "machine-checked",
@@ -2395,12 +2535,13 @@
    "status": "reproduced in a second proof assistant",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-26-cs-10"
+   "id": "2026-10-26-cs-10",
+   "plain": "Some tiny pretend computers with four rule cards never stop. For the last 41 of them, the lab had made certificates that show why. A proof-checking program called Lean has now confirmed all 41. It also rejects a certificate that has been spoiled on purpose. The answer was already known. This is a second, separate check."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Number needed to treat against its own risk difference",
+   "title": "7 \"how many people to treat\" numbers don't match their own study",
    "claim": "Number needed to treat against its own risk difference (NNT = 1 / ARR, any rounding forgiven) over 235,860 trial abstracts: 518 NNTs and 104 relative risk reductions checked, 23 flags all read by hand, 7 clear NNT mismatches in 6 abstracts (39628282 twice, 29506674, 31448789, 31799993, 32791894, 35263859), 0 clear RRR mismatches",
    "level": "observed (every flag read by hand)",
    "kind": "observed",
@@ -2409,12 +2550,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-26-medicine-14"
+   "id": "2026-10-26-medicine-14",
+   "plain": "Some studies say how many people must be treated for one to be helped. That number can be worked out from other numbers in the same summary. The lab checked 518 of them. The computer flagged 23 across this and a similar check, and every one was read. Seven were clear mistakes, in six summaries."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Cycle decider Lean 4 checked",
+   "title": "532 small machines go around forever, now checked by a proof program",
    "claim": "Cycle decider Lean 4 checked: one theorem (same configuration at steps i and i + p, p > 0, from blank means never halts), then `decide +kernel` on the 532 machines busy.py proves cyclic at 2 and 3 states; Lean build added to CI",
    "level": "machine-checked (Lean 4.35.0 kernel, propext and Quot.sound only; covers those 532 cycles, not translated cyclers or 4-state cycles)",
    "kind": "machine-checked",
@@ -2423,12 +2565,13 @@
    "status": "reproduced in a second proof assistant",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-26-cs-11"
+   "id": "2026-10-26-cs-11",
+   "plain": "If a tiny pretend computer ever gets back to exactly where it was before, it will go around forever. The lab used that to show that 532 small machines never stop. A proof-checking program called Lean has now confirmed the idea and all 532 cases. It covers only those machines. This is a second, separate check of known work."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Test statistics against their own P (statcheck's check) over 235,860 trial abstracts",
+   "title": "41 test results in study summaries landed on the wrong side of the line",
    "claim": "Test statistics against their own P (statcheck's check) over 235,860 trial abstracts: 4,243 t, z, chi-square and F statistics checked, 433 inconsistent, 55 gross (P on the other side of 0.05 under every rounding, one-sided t or z allowed, df-free bounds when no df), all 55 read by hand: 41 clear in 37 abstracts, 33 of them printed significant",
    "level": "observed (every gross flag read by hand)",
    "kind": "observed",
@@ -2437,12 +2580,13 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-26-medicine-15"
+   "id": "2026-10-26-medicine-15",
+   "plain": "Medical studies print the result of a test, and a number called P that comes from it. If P is under 0.05, people usually treat the result as real. The lab worked out 4,243 of these again. In 55 the printed P fell on the wrong side of that line. After reading them all, 41 were clear mistakes. Most of those had been printed as real results."
   },
   {
    "date": "2026-10-26",
    "lane": "cs",
-   "title": "Translated-cycler decider Lean 4 checked",
+   "title": "3,063 sliding machines never stop, now checked by a proof program",
    "claim": "Translated-cycler decider Lean 4 checked: one theorem (from a right-edge configuration, p > 0 steps that stay within the nearest d left cells and return to the same state, symbol and d cells on the right edge repeat forever), a mirror lemma, then `decide +kernel` on all 3,063 translated cyclers at 2 and 3 states (1,573 mirrored)",
    "level": "machine-checked (Lean 4.35.0 kernel, propext and Quot.sound only; 2 and 3 states only)",
    "kind": "machine-checked",
@@ -2451,12 +2595,13 @@
    "status": "reproduced in a second proof assistant",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-26-cs-12"
+   "id": "2026-10-26-cs-12",
+   "plain": "Some tiny pretend computers never stop, because they repeat the same moves while sliding along. A proof-checking program called Lean has now confirmed that idea. It then confirmed it for all 3,063 machines of this kind with two or three rule cards. This is a second, separate check of known work."
   },
   {
    "date": "2026-10-26",
    "lane": "medicine",
-   "title": "Printed risk and odds ratios against the crude ratio from the \"A% vs B%\" pair right before them",
+   "title": "3 study comparisons clearly don't match their own percentages",
    "claim": "Printed risk and odds ratios against the crude ratio from the \"A% vs B%\" pair right before them, over 235,860 trial abstracts: 747 compared (every rounding, both orders, RR complement; adjusted, cluster and rate ratios skipped by wording), 17 more than 1.5x from every crude value, all read by hand: 3 clear in 2 abstracts (one says univariate; one has a P that fits the crude OR, not the printed one), 6 open, 7 explained by a named design, 1 misread",
    "level": "observed (every flag read by hand)",
    "kind": "observed",
@@ -2465,15 +2610,16 @@
    "status": "new observations, small",
    "ids": [],
    "file": "ledger/part-3.md",
-   "id": "2026-10-26-medicine-16"
+   "id": "2026-10-26-medicine-16",
+   "plain": "Studies often give a percent for each of two groups, and a number comparing them. The lab checked whether these fit together in 747 summaries. In 17 they were far apart, and the lab read every one. Three were clear mistakes. Seven had a good reason, six could not be settled, and one was the computer misreading it."
   }
  ],
  "proofs": [
   {
    "group": "Proved",
-   "level": "Written proof · candidate",
+   "level": "Proof on paper · may be new",
    "title": "Frustrated magnets, counted exactly",
-   "text": "Put magnets on a triangle grid that wraps around like a donut, each wanting to point opposite its neighbours. No arrangement can please every triangle, so there are huge numbers of equally good ones. An exact formula gives how many, for any grid size. We proved it on our own, then found Jiang and Hou had published it in November 2026. It runs in milliseconds where counting by hand takes hours. Its pieces turn out to be Wendt's determinant, a number studied for over a century in work on Fermat's Last Theorem. That link is the candidate: we have not found it anywhere else.",
+   "text": "Put tiny magnets on a grid of triangles, each wanting to point opposite its neighbours. They can't all get their wish, so a huge number of arrangements tie for best. An exact formula says how many, for a grid of any size. We proved it on our own, then found that Jiang and Hou had published it in November 2026. Its pieces are numbers people have studied for over a century in work on Fermat's Last Theorem. We have not found that link anywhere else, so it may be new.",
    "links": [
     {
      "name": "Proof and checks",
@@ -2487,9 +2633,9 @@
   },
   {
    "group": "Proved",
-   "level": "Written proof · likely known",
-   "title": "A prime hidden in the count",
-   "text": "When 2n+1 is a prime number, that prime divides the n by n magnet count again and again, at least ceil(n/2) - 1 times. Checked for every case up to n = 120 and proved for all n. It probably follows from classical results about Wendt's determinant, so we treat it as a corollary, not a discovery.",
+   "level": "Proof on paper · likely known",
+   "title": "A prime number hidden in the count",
+   "text": "Double the size of the magnet grid and add one. If you get a prime number, that prime divides the count of best arrangements, usually many times over. We checked every size up to 120 and proved it for all of them. It probably follows from older results, so we don't call it a discovery.",
    "links": [
     {
      "name": "The argument",
@@ -2500,8 +2646,8 @@
   {
    "group": "Proved",
    "level": "Decided by code · reproduces 1965 and 1983",
-   "title": "The 3- and 4-state Busy Beavers are 21 and 107 steps",
-   "text": "Among all tiny computers with three states, the longest-running one that still stops runs 21 steps and writes 6 ones. Our program settles every machine: each one either stops within 21 steps or is proved to run forever by a decider that cannot be fooled. This matches Lin and Rado's 1965 result. Four states works the same way: the record is 107 steps and 13 ones, matching Brady's 1983 result. The last 27 four-state machines fell to small automata that describe every tape the machine can ever reach.",
+   "title": "How long can a tiny computer run and still stop?",
+   "text": "Picture a pretend computer whose rules fit on three cards. The longest any of them runs before stopping is 21 steps. With four cards it is 107. Our program settles every single one: it either stops by then, or is shown to run forever. This matches results from 1965 and 1983.",
    "links": [
     {
      "name": "Code and tests",
@@ -2511,9 +2657,9 @@
   },
   {
    "group": "Proved",
-   "level": "Machine-checked in Lean",
-   "title": "Some Collatz starts always drop",
-   "text": "Collatz: halve even numbers, triple odd ones and add one. For every start above 1 of the form 4k+1, and every start of the form 32k+11 or 32k+23, the sequence falls below where it began. Lean, a proof checker, verified all three for every k, with no assumptions beyond the standard ones. This says nothing about the full Collatz problem, which stays open.",
+   "level": "Computer-checked proof",
+   "title": "Some numbers always drop in the halve-or-triple puzzle",
+   "text": "Pick a number. If it is even, halve it. If it is odd, triple it and add one. A famous puzzle asks whether you always reach 1. For three endless families of starting numbers, we proved you always fall below where you began, and a proof-checking program confirmed it. The big puzzle is still open.",
    "links": [
     {
      "name": "Lean file",
@@ -2525,7 +2671,7 @@
    "group": "Checked against known results",
    "level": "Exact counts",
    "title": "Magnets on a square grid",
-   "text": "Every arrangement of grids up to 10 by 10 counted exactly, matching Kaufman's 1949 formula to 16 digits.",
+   "text": "We counted every arrangement of tiny magnets on grids up to 10 by 10. The counts match a formula published in 1949.",
    "links": [
     {
      "name": "Physics lane",
@@ -2536,8 +2682,8 @@
   {
    "group": "Checked against known results",
    "level": "Exact counts",
-   "title": "Molecules from carbon",
-   "text": "How many alkanes you can build from 1 to 100 carbon atoms, two ways, matching the published list exactly.",
+   "title": "How many ways can carbon atoms join up?",
+   "text": "Alkanes are simple fuels made of carbon and hydrogen. We counted every one you can build from 1 to 100 carbon atoms, in two different ways. Both match the published list.",
    "links": [
     {
      "name": "Chemistry lane",
@@ -2548,8 +2694,8 @@
   {
    "group": "Checked against known results",
    "level": "Exact counts",
-   "title": "The Collatz residue tree",
-   "text": "Which starting remainders are still unsettled after m doubling steps, to m = 24, matching two published sequences.",
+   "title": "Which numbers are still unsettled in the halve-or-triple puzzle?",
+   "text": "We sorted all numbers into groups and kept splitting the groups in two, 24 times. Each time we counted the groups not yet known to drop. The counts match two published lists.",
    "links": [
     {
      "name": "Math lane",
@@ -2561,7 +2707,7 @@
    "group": "Checked against known results",
    "level": "Recomputed",
    "title": "Aspirin after a heart attack",
-   "text": "The ISIS-2 trial's headline numbers redone from its own raw counts. They match, apart from one uncertainty figure the paper's own range does not support.",
+   "text": "We redid the main sums of a famous aspirin study from its own patient counts. They match, apart from one margin of error that the paper's own numbers do not support.",
    "links": [
     {
      "name": "Medicine lane",

@@ -14,6 +14,7 @@ import XCTest
     static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     var window: Panel!
     let caught = Caught()
+    let account = Account(vault: Vault(read: { nil }, write: { _ in }))  // never the reader's own Keychain
     var tour: Tour?
 
     override func setUp() async throws {
@@ -35,7 +36,7 @@ import XCTest
     func show(_ view: some View, _ w: CGFloat = 1120, _ h: CGFloat = 740) async {
         _ = NSApplication.shared
         let caught = caught
-        let root = view.environment(\.openURL, OpenURLAction { caught.urls.append($0); return .handled })
+        let root = view.environmentObject(account).environment(\.openURL, OpenURLAction { caught.urls.append($0); return .handled })
         window = Panel(contentRect: tour?.frame ?? NSRect(x: -6000, y: 0, width: w, height: h), styleMask: [.borderless], backing: .buffered, defer: false)
         if tour != nil { window.level = .floating; window.hasShadow = true }
         window.isReleasedWhenClosed = false
@@ -60,6 +61,12 @@ import XCTest
     func sees(_ s: String, file: StaticString = #filePath, line: UInt = #line) {
         let all = nodes().map(\.says)
         XCTAssertTrue(all.contains { $0.contains(s) }, "\"\(s)\" is not on show. On show: \(all.filter { !$0.isEmpty }.map { $0.prefix(60) })", file: file, line: line)
+    }
+    /// A picture of the window, or of its open sheet, as it really draws. TEST_RUNNER_PICS is a folder.
+    func snap(_ name: String) {
+        guard let dir = ProcessInfo.processInfo.environment["PICS"], let v = (window.attachedSheet ?? window).contentView, let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return }
+        v.cacheDisplay(in: v.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: dir + "/" + name + ".png"))
     }
     func wait(for s: String, _ seconds: Double, file: StaticString = #filePath, line: UInt = #line) async {
         let end = Date().addingTimeInterval(seconds)
@@ -99,7 +106,7 @@ import XCTest
     /// Types into the text field that says `s`, replacing what is there.
     func type(_ text: String, into s: String, file: StaticString = #filePath, line: UInt = #line) async {
         func fields(_ v: NSView) -> [NSTextField] { ((v as? NSTextField).map { [$0] } ?? []) + v.subviews.flatMap(fields) }
-        guard let f = fields(window.contentView!).first(where: { $0.isEditable && ($0.placeholderString ?? "").contains(s) }) else { return XCTFail("no field \"\(s)\"", file: file, line: line) }
+        guard let f = fields(window.contentView!).first(where: { $0.isEditable && ($0.placeholderString ?? $0.placeholderAttributedString?.string ?? "").contains(s) }) else { return XCTFail("no field \"\(s)\"", file: file, line: line) }
         window.makeFirstResponder(f)
         f.currentEditor()?.selectAll(nil)
         for c in tour == nil ? [text] : text.map(String.init) {
@@ -125,9 +132,9 @@ import XCTest
 
     func testSidebarAndSort() async throws {
         let s = try store()
-        await show(ContentView().environmentObject(s))
-        sees("Explain it simply")
-        for (name, proof) in [("Reported", "Read the work"), ("OEIS", "Reply on OEIS"), ("Proofs", "A proof covers every case"), ("Candidates", "Open in the ledger"), ("Try it", "Will you always reach 1"), ("Medicine", "Open in the ledger"), ("Everything", "Open in the ledger")] {
+        await show(ContentView().environmentObject(s), 1120, 860)
+        sees("Change reading age"); sees("146 results")
+        for (name, proof) in [("Messages", "Reply on OEIS"), ("Reported", "Read the work"), ("OEIS", "Open profile"), ("Proofs", "A proof covers every case"), ("May be new", "Open in the ledger"), ("Try it", "Will you always reach 1"), ("Medicine", "Open in the ledger"), ("Everything", "Open in the ledger")] {
             await click(name); sees(proof)
         }
         await click("All fields"); sees("Show fewer")
@@ -140,6 +147,8 @@ import XCTest
         let s = try store(), f = s.list(.all, query: "", newest: false)[1]
         await show(ContentView().environmentObject(s))
         await click(String(f.title.prefix(30)))
+        await click("Change reading age"); sees("For age 12"); await click("Close the explanation")
+        await click("The exact claim"); await click("The exact claim")
         await click("How it was checked"); sees("How strong it is")
         await click("How it was checked")
         await click(f.ids.count == 1 ? "1 source" : "\(f.ids.count) sources")
@@ -149,6 +158,47 @@ import XCTest
         await click("Open \(r.id) on"); XCTAssertEqual(caught.urls.last, r.page)
         await click(f.ids.count == 1 ? "1 source" : "\(f.ids.count) sources")
         await click("Open in the ledger"); XCTAssertEqual(caught.urls.last, f.source)
+    }
+
+    func testMessages() async throws {
+        let saved = UserDefaults.standard.dictionary(forKey: "talkMarks")
+        defer { UserDefaults.standard.set(saved, forKey: "talkMarks"); UserDefaults.standard.removeObject(forKey: "marksChanged") }
+        let s = try store(); s.marks = [:]; s.checked = Date()
+        let asked = Note(date: Date(timeIntervalSinceReferenceDate: 100), user: "An Editor", text: "Why this one?")
+        for (d, w) in s.discoveries.flatMap({ d in d.watch.indices.map { (d, $0) } }) { s.status["\(d.id)/\(w)"] = .accepted }
+        s.seed(); XCTAssertEqual(s.unread, 0)
+        await show(ContentView(scope: .messages).environmentObject(s)); sees("all caught up")
+        s.status["pp/0"] = .review; s.notes["A399346"] = [asked]; s.marks["in/A332718"] = nil
+        await settle(); sees("Needs a reply"); sees("New"); sees("Why this one?"); sees("In review \u{00B7} An Editor"); XCTAssertEqual(s.unread, 2); await settle(0.5); snap("messages-live")
+        await click("Mark all read"); XCTAssertEqual(s.unread, 1)  // read, but an editor still waits
+        await click("Mark answered"); XCTAssertEqual(s.unread, 0); sees("all caught up")
+        // a narrow window has no sidebar, so the count sits by the title and nothing spills
+        s.marks["in/A332718"] = nil
+        await show(ContentView(scope: .lane("cs")).environmentObject(s), 700, 640); snap("narrow-live")
+        let left = try XCTUnwrap(nodes().first { $0.says.hasPrefix("51 results") }); XCTAssertEqual(window.convertFromScreen(left.frame).minX, 24, accuracy: 1)  // the count must not push the header sideways
+        await click("Messages, 1 new"); sees("Mark all read")
+    }
+
+    /// The list header at its narrowest, with the longest field name: every label keeps to one line, inside the column.
+    func testHeaderFits() async throws {
+        await show(ContentView(scope: .lane("cs")).environmentObject(try store()), 690, 640)
+        let left = try XCTUnwrap(nodes().first { $0.says.hasPrefix("51 results") }); XCTAssertEqual(window.convertFromScreen(left.frame).minX, 24, accuracy: 1)
+        for label in ["Top", "Computer science"] {
+            let n = try XCTUnwrap(nodes().first { $0.says.hasPrefix(label) }, label), f = window.convertFromScreen(n.frame)
+            XCTAssertLessThan(f.height, 34, label); XCTAssertLessThanOrEqual(f.maxX, 280, label)
+        }
+    }
+
+    func testAccountForm() async throws {
+        await show(ContentView().environmentObject(try store()))
+        await click("Sign in"); sees("You don\u{2019}t need an account to read")
+        func press(_ s: String) async throws {  // the sheet has its own "Sign in", behind it the sidebar's
+            await click(s); await settle(0.3)
+        }
+        try await press("Sign in"); sees("Enter your email address."); snap("account-error")
+        try await press("Create an account"); sees("I have an account"); window.appearance = NSAppearance(named: .darkAqua); await settle(); snap("account-new-dark"); window.appearance = nil
+        try await press("I have an account"); sees("Forgot password?")
+        try await press("Close"); XCTAssertNil(window.attachedSheet)
     }
 
     func testReportAndProofLinks() async throws {
@@ -178,7 +228,7 @@ import XCTest
 
     func testSearch() async throws {
         await show(ContentView().environmentObject(try store()))
-        await type("platypus", into: "Search"); sees("latypus")
+        await type("platypus", into: "Search"); sees("prints")
         await type("zzzz", into: "Search"); sees("Nothing matches")
         await click("Clear the search"); sees("Open in the ledger")
     }
@@ -186,7 +236,7 @@ import XCTest
     func testNarrowWindow() async throws {
         let s = try store(), f = s.list(.all, query: "", newest: false)[1]
         await show(ContentView().environmentObject(s), 430, 700)
-        await click(String(f.title.prefix(30))); sees("Explain it simply")
+        await click(String(f.title.prefix(30))); sees("Change reading age")
         await click("Back"); sees("Top")
     }
 
@@ -206,13 +256,13 @@ import XCTest
         guard ProcessInfo.processInfo.environment["LIVEOEIS"] != nil else { throw XCTSkip("set TEST_RUNNER_LIVEOEIS=1") }
         let s = try store()
         await show(ContentView(scope: .oeis).environmentObject(s), 1120, 1000)
-        for (from, open) in [(nil, "Reply on OEIS"), ("Joshua Trommel", "Sign in to OEIS"), (nil, "Open profile"), ("More on OEIS", "Send in a sequence"), (nil, "Index")] as [(String?, String)] {
+        for (from, open) in [("Joshua Trommel", "Sign in to OEIS"), (nil, "Open profile"), ("More on OEIS", "Send in a sequence"), (nil, "Index")] as [(String?, String)] {
             if let from { await click(from) }
             await click(open)
             XCTAssertNotNil(window.attachedSheet, "\(open) shows no page")
             await click("Open in browser"); XCTAssertEqual(caught.urls.last?.host, "oeis.org")
-            await click("Done"); await settle(0.6)
-            XCTAssertNil(window.attachedSheet, "Done leaves \(open) up")
+            await click("Close"); await settle(0.6)
+            XCTAssertNil(window.attachedSheet, "Close leaves \(open) up")
         }
         await type("A000108", into: "Search"); await wait(for: "Copy terms", 25)
         let got = await copied { await self.click("Copy terms") }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ergot Account</title>
+<meta name="description" content="Where the links in Ergot's account emails land.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css?v=12">
+<style>.acct { max-width: 440px; min-height: 100svh; margin: 0 auto; padding: var(--sp-8) var(--sp-5); display: grid; align-content: center; gap: var(--sp-4); }
+.acct h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.02em; }
+.acct p { color: var(--sub); line-height: 1.6; }
+.acct form { display: grid; gap: var(--sp-3); }
+.acct [hidden] { display: none; }
+.acct label { font-size: 14px; color: var(--sub); }
+.acct input { height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.acct .btn { justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
+.acct .btn:disabled { opacity: .5; }
+.acct input:focus-visible, .acct .btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }</style>
+</head>
+<body>
+<main class="acct">
+  <a href="../" aria-label="Ergot home"><picture><source srcset="../logo-on-navy.svg" media="(prefers-color-scheme: dark)"><img src="../logo.svg" alt="" width="44" height="44"></picture></a>
+  <h1 id="title">Your Ergot account</h1>
+  <p id="say" role="status">You sign in inside the Ergot app. The links in our emails open here.</p>
+  <form id="reset" hidden>
+    <label for="pw">New password</label>
+    <input id="pw" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+    <button class="btn btn-solid" type="submit">Save password</button>
+  </form>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), token = q.get('recovery_token');
+  var title = document.getElementById('title'), say = document.getElementById('say'), form = document.getElementById('reset'), button = form.querySelector('button');
+  if (location.search) history.replaceState(null, '', location.pathname); // the link works once; keep it out of the address bar
+  if (q.has('confirmed')) { title.textContent = 'Email confirmed'; say.textContent = 'Go back to Ergot and sign in.'; }
+  if (!token) return;
+  title.textContent = 'Choose a new password'; say.textContent = 'This signs you out everywhere else.'; form.hidden = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); button.disabled = true; say.textContent = 'Saving';
+    fetch('https://api.jaybulb.com/auth/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token, password: form.pw.value }) })
+      .then(function (r) {
+        if (r.ok) { form.hidden = true; title.textContent = 'Password saved'; say.textContent = 'Go back to Ergot and sign in with it.'; return; }
+        button.disabled = false;
+        say.textContent = r.status === 429 ? 'Too many tries. Wait a minute, then try again.' : 'That link has expired or was already used. Ask for a new one in the app.';
+      })
+      .catch(function () { button.disabled = false; say.textContent = 'That didn\u2019t send. Check your connection and try again.'; });
+  });
+})();
+</script>
+</body>
+</html>

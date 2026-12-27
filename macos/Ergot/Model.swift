@@ -43,6 +43,7 @@ struct Fieldbook: Decodable { let fields: [Field] }
 struct Finding: Decodable, Identifiable, Hashable {
     let id, date, lane, title, claim, level, kind, check, literature, status, file: String
     let ids: [Ref]
+    var plain: String?   // the result in everyday words, from ../ledger/simple.json
 
     /// The six claim classes, strongest first; `kind` is one of them.
     static let kinds = ["machine-checked", "written", "candidate", "literature", "observed", "note"]
@@ -51,7 +52,7 @@ struct Finding: Decodable, Identifiable, Hashable {
     var day: Date? { Days.iso.date(from: date) }
 
     func matches(_ q: String) -> Bool {
-        q.isEmpty || [title, claim, lane, level, check, literature, status].contains { $0.localizedCaseInsensitiveContains(q) }
+        q.isEmpty || [title, plain ?? "", claim, lane, level, check, literature, status].contains { $0.localizedCaseInsensitiveContains(q) }
             || ids.contains { $0.id.localizedCaseInsensitiveContains(q) }
     }
 }
@@ -74,7 +75,7 @@ enum Rank {
     static func score(_ f: Finding, reported: Set<String>, now: Date = Date()) -> Double {
         let age = f.day.map { max(0, now.timeIntervalSince($0) / 86_400) } ?? 365
         let out = f.ids.contains { reported.contains($0.id) } ? 1.5 : 0
-        let chore = f.title.range(of: #"\b(chunks?|report (sent|drafted|readied)|re-?run)\b"#, options: [.regularExpression, .caseInsensitive]) != nil ? 3.0 : 0
+        let chore = f.claim.prefix(140).range(of: #"\b(chunks?|report (sent|drafted|readied)|re-?run)\b"#, options: [.regularExpression, .caseInsensitive]) != nil ? 3.0 : 0
         return (weight[f.kind] ?? 1) + out + 2 * exp(-age / 45) - chore
     }
 
@@ -84,7 +85,7 @@ enum Rank {
         for w in query.lowercased().split(separator: " ").map(String.init) {
             if f.ids.contains(where: { $0.id.lowercased() == w }) { total += 12 }
             else if f.title.lowercased().contains(w) { total += 6 }
-            else if f.claim.lowercased().contains(w) { total += 2 }
+            else if f.claim.lowercased().contains(w) || f.plain?.lowercased().contains(w) == true { total += 2 }
             else if f.matches(w) || Theme.laneName(f.lane).lowercased().contains(w) { total += 1 }
             else { return nil }
         }
@@ -118,6 +119,7 @@ struct Watch: Decodable, Hashable {
     let kind: String          // "oeis" or "ctgov"
     var seq: String?          // OEIS A-number
     var sent: String?         // what the OEIS edit adds
+    var title: String?        // set when one result went out as two sequences, so their messages can be told apart
     var nct: String?          // ClinicalTrials.gov study
     var outcomes: [Int]?      // outcome measures, numbered from 1 in posted order
     var key: String?          // the field that is wrong
@@ -139,10 +141,10 @@ struct Watch: Decodable, Hashable {
     /// One line on what was sent or what is wrong, in plain words.
     var what: String {
         if kind == "oeis" { return "Sent: \(sent ?? "an edit")" }
-        let list = (outcomes ?? []).map(String.init).joined(separator: ", ")
-        let label = (outcomes ?? []).count == 1 ? "Outcome" : "Outcomes"
-        if let fix { return "\(label) \(list): \(key ?? "") reads \(bad ?? ""), should be \(fix)" }
-        return "\(label) \(list): labelled \(bad ?? "")"
+        let n = (outcomes ?? []).map(String.init), one = n.count == 1
+        let list = (one ? "Result " : "Results ") + (one ? n[0] : n.dropLast().joined(separator: ", ") + " and " + (n.last ?? ""))
+        if let fix { return "\(list): the \(key == "ciLowerLimit" ? "bottom" : "top") of the range says \(bad ?? ""), should be \(fix)" }
+        return "\(list) \(one ? "is" : "are") labelled \u{201C}\(bad ?? "")\u{201D}"
     }
 }
 
@@ -218,6 +220,7 @@ final class Store: ObservableObject {
     @Published var profile: Profile?
     @Published var marks = UserDefaults.standard.dictionary(forKey: "talkMarks") as? [String: Double] ?? [:]  // comments read or addressed
     @Published var proofs: [Proof] = []
+    @Published var changed = 0  // counts marks made here, so the account can be told
     var gene = Gene.bundled
     private var busy = false
     private var listKey = "", listed: [Finding] = []
@@ -295,6 +298,7 @@ final class Store: ObservableObject {
             if let data = try? await Self.get(OEIS.history(seq)) { notes[seq] = OEIS.notes(String(decoding: data, as: UTF8.self)) }
         }
         if let data = try? await Self.get(OEIS.profile) { profile = Profile(name: OEIS.author, bio: OEIS.bio(String(decoding: data, as: UTF8.self))) }
+        seed()
         let through = got.isEmpty || got.values.contains { $0 != .offline }
         if through { checked = Date() }
         return through
