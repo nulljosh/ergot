@@ -5,7 +5,7 @@
 ## Next steps, in order
 
 1. **OEIS: all three approved** (A399346 on 2026-12-14, A332717 and A400776 on 2026-12-20). Three slots are free. Next submission candidates: the 4-input circuit counts (`math/circuits.py`), then the 3x3 and 4x4 Ising rows.
-2. **Send the 15 trial notes.** ClinicalTrials.gov said to write to each trial's own contact. Draft them from `medicine/docs/SDSE-NOTE.md`; Joshua sends.
+2. **Wait for the 15 trial teams.** Each got its own email on 2026-12-27. Check the inbox for replies and bounces (the Takeda 2012 and Bone Therapeutics addresses are old), and re-read the 15 records for corrected labels in January.
 3. **Write one result up for outside readers.** The best candidate is the 5-state running times (A402754), as a short arXiv note with the code and both counts.
 4. **Get the app to TestFlight** under the new name and icon.
 5. **Fold Evidna into Ergot.** The biology page still has its own name, fonts and logo. Put it and the math page on the shared design system.
@@ -77,7 +77,6 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 
 ## Ingested 2026-10-30
 - [ ] Was the ClinicalTrials.gov lost-minus-sign note dealt with? Not yet: the PRS Results Team replied (case CAS-1718369, tracking 019948000036024) that it is under review and they will get back. Wait for their answer. (screenshot: notes/attachments/2026-10-30/ergot-2.png)
-- [ ] ClinicalTrials.gov replied on the SD/SE note (CAS-1718303-N5C1S2, "posted results label standard errors as Standard Deviation, 15 trials"): they say accuracy concerns go to the responsible parties, so contact each trial's Results Point of Contact. Draft per-trial notes from medicine/docs/SDSE-NOTE.md for Joshua to send. Screenshot: ~/Documents/Code/notes/attachments/2026-10-30/new-note-1.png
 
 ## Ingested 2026-11-13
 

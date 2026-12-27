@@ -1,6 +1,6 @@
 # Per-trial notes: standard errors labelled Standard Deviation
 
-ClinicalTrials.gov (case CAS-1718303-N5C1S2) said accuracy concerns go to each trial's responsible parties, so each trial's Results Point of Contact should get its own note. The general finding and method are in `SDSE-NOTE.md`. These drafts are not sent. Joshua sends them.
+ClinicalTrials.gov (case CAS-1718303-N5C1S2) said accuracy concerns go to each trial's responsible parties, so each trial's Results Point of Contact should get its own note. The general finding and method are in `SDSE-NOTE.md`. Joshua wrote to all 15 contacts on 2026-12-27, with fuller emails than the drafts below. Rechecking first showed that some papers print only part of what is listed here: NCT00427193 outcome 7 only (outcome 6 posts 12-month values as 24-month ones), NCT01289990 the four drug-naive groups, NCT01875003 outcomes 5 to 7, NCT02346136 outcome 7, NCT02720744 outcome 1 (one arm), NCT02740231 outcomes 2, 4 and 5, NCT03163264 outcomes 1, 2, 6 and 7. Every listed outcome's interval still fits standard errors. NCT03163264 also posts its p-values (0.05 and 0.069) as the group differences.
 
 ## Before sending
 
