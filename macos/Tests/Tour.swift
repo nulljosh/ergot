@@ -7,10 +7,12 @@ extension ClickTests {
         guard let pace = ProcessInfo.processInfo.environment["TOUR"].flatMap(Double.init) else { throw XCTSkip("set TEST_RUNNER_TOUR") }
         _ = NSApplication.shared
         let t = Tour(pace: pace); tour = t
+        var step = 0
+        t.leaving = { [unowned self] in if window != nil { step += 1; snap(String(format: "tour-%02d", step)) } }  // with TEST_RUNNER_PICS, a picture of each screen as the tour leaves it
         let s = try store()
         t.say("Opening. The splash, then the welcome")
         Task { await s.refresh() }
-        await show(Entrance { ContentView() }.environmentObject(s))
+        await show(Entrance { ContentView() }.environmentObject(s).frame(minWidth: 420, minHeight: 560))  // the app sets the same smallest size
         await wait(for: "Every claim", 8); await settle(0.6)
         await click("Continue"); sees("See how sure we are")
         await click("Continue"); sees("Follow what we report")
@@ -41,7 +43,7 @@ extension ClickTests {
         await click("292 study results"); sees("ClinicalTrials.gov")
 
         t.say("Messages: what editors said, live")
-        await click("Messages"); await wait(for: "You", 60); sees("on OEIS")
+        await click("Messages"); await wait(for: "Open on OEIS", 60); sees("on OEIS")
         await click("How a simple on-off")
         await click("Open on OEIS"); await settle(pace * 3); XCTAssertNotNil(window.attachedSheet)
         await click("Close"); await settle(0.6)
@@ -76,13 +78,13 @@ extension ClickTests {
         t.say("Fields")
         await click("All fields"); sees("Show fewer"); await click("Medicine"); sees("Open in the ledger"); await click("Show fewer")
         t.say("Dark and light")
-        for look in [NSAppearance.Name.darkAqua, .aqua] { window.appearance = NSAppearance(named: look); await settle(pace * 2) }
+        for look in [NSAppearance.Name.darkAqua, .aqua] { window.appearance = NSAppearance(named: look); await settle(max(0.5, pace * 2)); t.leaving() }
         t.say("A narrow window becomes one column")
         let full = window.frame
         for i in 0...20 { window.setFrame(NSRect(x: full.minX, y: full.minY, width: full.width - (full.width - 430) * CGFloat(i) / 20, height: full.height), display: true); await settle(0.02) }
         await settle(pace)
         let m = s.list(.lane("medicine"), query: "", newest: false)[1]
-        await click(String(m.title.prefix(30))); sees("Change reading age"); await click("Back"); sees("Top")
+        await click(String(m.title.prefix(30))); sees("Change reading age"); t.leaving(); await click("Back"); sees("Top")
         window.setFrame(full, display: true)
         t.say("Done: \(testRun?.failureCount ?? 0) problems found"); await settle(pace * 4)
     }
@@ -115,7 +117,8 @@ extension ClickTests {
         caption.contentView!.addSubview(text)
         if pace > 0 { caption.orderFrontRegardless(); ring.orderFrontRegardless() }
     }
-    func say(_ s: String) { text.stringValue = s; print("TOUR", s) }
+    var leaving: () -> Void = {}
+    func say(_ s: String) { leaving(); text.stringValue = s; print("TOUR", s) }
     func point(at p: NSPoint) async {
         let from = ring.frame.origin, to = NSPoint(x: p.x - 17, y: p.y - 17), steps = pace > 0 ? 30 : 1
         for i in 1...steps {
