@@ -3,7 +3,7 @@ The two symmetry weights are sound. The counting tree may try only right moves f
 every move of a table (`mir` on each choice) keeps whether and when it halts, so both halves of the sum over
 completions are equal. It may also try one unused state and count it once for each: swapping two states other than
 the start state (`renT`) keeps whether and when a table halts. `first_rule4` uses both at the root of the 4-state
-tree: of the 20 first rules, only 2 are left to search. No tree here is replayed with either weight yet.
+tree: of the 20 first rules, only 2 are left to search. CountSym.lean has the tree that uses the weights below them.
 -/
 import FarCerts.CountSum
 

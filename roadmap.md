@@ -67,7 +67,7 @@ Each tick adds the sharpest next question its result raised. Prune anything that
 
 - [ ] **Math:** binary patterns in the longest-surviving residues mod 2^20.
 - [ ] **CS:** PP(182) and on: the first open n, with 221, 222, 227, 228, 231, 232 and 246 to 251 behind it. Known through 181, with 188 closed. The straddle search (witnesses come in adjacent pairs, so run `nbhd.c` depth 2 from the machines printing the two counts either side of a hole) closed 177, 178 and 188, but it closes no remaining hole below 260, so 182 needs a different lever. A lower bound of 7 needs the 6-state halters, out of reach.
-- [ ] **CS:** machine-check R(4) = 79 and A004147(4) in Lean. BB(4) = 107 is not yet proved in Lean here, and the 4-state tree is far larger. The symmetry weights are written in `cs/proofs/FarCerts/Symmetry.lean`, and `first_rule4` there cuts the count to two first rules. Still open: a tree that uses the weights below the first rule, BB(4) as its step bound, and the replay in pieces.
+- [ ] **CS:** machine-check R(4) = 79 and A004147(4) in Lean. BB(4) = 107 is not yet proved in Lean here, and the 4-state tree is far larger. The symmetry weights are written in `cs/proofs/FarCerts/Symmetry.lean`, and `first_rule4` there cuts the count to two first rules. `tree4` in `cs/proofs/FarCerts/CountSym.lean` uses the weights below the first rule. Still open: BB(4) as its step bound, and the replay in pieces.
 - [ ] **Biology:** after the held-out benchmark, predict the effect class of every HBB substitution and score it only against held-out ClinVar records.
 - [ ] **Physics (Joshua or a browser):** read Wei, Lu and Ke, J. Math. 2022, DOI 10.1155/2022/4120166 (hexagon torus matchings by Pfaffians), the 2006 CPC triangular enumeration paper, and Fee and Granville 1991 / Ford and Jha 1993 on Wendt. All block scripts. They decide whether the triangular formula and the 2n+1 bound are new (the OEIS and arXiv pass of 2026-10-27 found neither). Also read Jiang and Hou, arXiv:2611.00154, Eqs. (8)-(10) and Prop. 2, which the 2026-12-10 row of `ledger/ledger.md` cites for the formula. Both questions stay open here until Joshua has read them.
 
@@ -88,7 +88,7 @@ No attempt at a proof of the Riemann hypothesis: the Riemann track (`math/roadma
 - **Apps:** `macos/` builds Mac and iPhone targets at 2.0.0 (build 4). There is no App Store record or TestFlight build.
 - [ ] **App:** "Explain it simply" is still too technical for a 12-year-old. Rewrite it in plain words.
 - [ ] **App:** run it on a real iPhone; so far it has only run in the simulator.
-- [ ] **App:** the app is ad-hoc signed and not on the App Store; sign it properly and submit.
+- [ ] **App:** the app is ad-hoc signed and not on the App Store; sign it properly and submit. The 2.3.0 listing text is ready in `macos/store/metadata/`. Joshua said not to submit yet. Still needed: store screenshots, the signing certificate and the App Store Connect entry.
 
 ## UI gaps (mobbin pass 2026-11-24)
 
