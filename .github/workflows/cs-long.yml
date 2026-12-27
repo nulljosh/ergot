@@ -1,0 +1,19 @@
+# The full second count of the 5-state halters (cs/longcheck.py 47176870). It takes hours, so it only runs when the
+# counting code changes, or by hand.
+name: ergot cs long count
+on:
+  push:
+    paths: [cs/longwalk.c, cs/longcheck.py, cs/halters-5.json, .github/workflows/cs-long.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cs-long-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: time python3 cs/longcheck.py 47176870

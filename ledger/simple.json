@@ -578,5 +578,9 @@
  "2026-12-23-medicine-1": {
   "len": 690,
   "text": "Papers often print a count next to a percentage, like 21 of 29, then 72 in 100. In about 3 or 4 pairs out of 100, the two do not agree. Many people now ask an AI to tidy up their writing. We wanted to know if that changed how often this goes wrong. We checked 8 million short summaries. The ones that sound like an AI helped had as many slips as the rest. The slips may be going down a little each year, but the numbers are too close to call. We wrote the rules down first, so this one stays a guess."
+ },
+ "2026-12-26-cs-1": {
+  "len": 383,
+  "text": "Picture a tiny machine that follows a short list of rules and either stops or runs for ever. With five rules' worth of memory there are trillions of these machines. The lab had counted how many stop and added up all their steps. But one program can be wrong in a way nobody notices. So a second program, written separately, did the whole count again. It took over four hours. Both got the same answer at every step, so the count is much harder to doubt. It still rests on a fact other people proved: which machine runs the longest before it stops."
  }
 }
