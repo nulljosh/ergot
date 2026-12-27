@@ -88,9 +88,9 @@ struct LabDetail: View {
     var gene: Gene? = Gene.bundled
     var body: some View {
         DetailFrame {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(lab.note).font(.system(size: pt(13))).foregroundStyle(Theme.sub)
-                Text(lab.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true)
+                Text(lab.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             }
             switch lab {
             case .collatz: CollatzLab()
@@ -115,7 +115,7 @@ struct Prose: View {
 struct Figures: View {
     let items: [(String, String)]
     var body: some View {
-        HStack(alignment: .top, spacing: 28) {
+        HStack(alignment: .top, spacing: 24) {
             ForEach(items, id: \.1) { v, label in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(v).font(.system(size: pt(22), weight: .bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.5)
@@ -160,8 +160,8 @@ struct NumberField: View {
             }
             .font(.system(size: pt(16), weight: .semibold).monospacedDigit())
         }
-        .padding(.horizontal, 14).frame(height: 40).background(Theme.surface, in: RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.line))
+        .padding(.horizontal, 16).frame(height: 40).background(Theme.surface, in: RoundedRectangle(cornerRadius: 8))
+        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.line))
     }
 }
 
@@ -295,7 +295,7 @@ struct Proof: Decodable, Hashable, Identifiable {
     let group, level, title, text: String
     let links: [Source]
     var id: String { "proof/" + title }
-    var color: Color { level.hasPrefix("Written") || level.hasPrefix("Machine") ? Theme.green : Theme.link }
+    var color: Color { level.contains("roof") ? Theme.green : Theme.link }
 }
 
 struct ProofDetail: View {
@@ -303,10 +303,10 @@ struct ProofDetail: View {
     let p: Proof
     var body: some View {
         DetailFrame {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(p.group).font(.system(size: pt(13))).foregroundStyle(Theme.sub)
-                Text(p.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
-                HStack(spacing: 6) {
+                Text(p.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled).accessibilityAddTraits(.isHeader)
+                HStack(spacing: 8) {
                     Circle().fill(p.color).frame(width: 8, height: 8)
                     Text(p.level).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(p.color)
                 }

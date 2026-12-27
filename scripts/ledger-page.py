@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / 'landing/ledger/index.html'
 LANES = {'math': 'Math', 'cs': 'Computer science', 'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology', 'medicine': 'Medicine',
          'statistics': 'Statistics', 'astronomy': 'Astronomy', 'earth': 'Earth', 'information': 'Information', 'ai': 'AI', 'philosophy': 'Philosophy'}
-KINDS = {'machine-checked': 'Machine-checked', 'written': 'Written proof', 'candidate': 'Candidate', 'literature': 'Reproduced', 'observed': 'Observed', 'note': 'Note'}
+KINDS = {'machine-checked': 'Computer-checked proof', 'written': 'Proof on paper', 'candidate': 'May be new', 'literature': 'Matches known work', 'observed': 'Seen in our checks', 'note': 'Note'}
 
 
 def rich(text):
@@ -25,7 +25,7 @@ def rich(text):
 
 def row(r):
     """One result. data-id and data-len are what the explain service needs to find the same row."""
-    parts = [('Claim', r['claim']), ('Evidence', r['level']), ('How it was checked', r['check']), ('Literature', r['literature']), ('Status', r['status'])]
+    parts = [('In plain words', r.get('plain', '')), ('Exact claim', r['claim']), ('Evidence', r['level']), ('How it was checked', r['check']), ('Literature', r['literature']), ('Status', r['status'])]
     body = ''.join('<dt>%s</dt><dd>%s</dd>' % (k, rich(v)) for k, v in parts if v)
     links = ''.join('<a href="%s">%s</a>' % (html.escape(i['url']), html.escape(i['id'])) for i in r['ids'])
     return ('<details class="row" data-lane="%s" data-kind="%s" data-id="%s" data-len="%d"><summary><i class="lg" style="--g: url(../brand/glyphs/%s.svg)" aria-hidden="true"></i>'

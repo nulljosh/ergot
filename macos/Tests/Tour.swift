@@ -14,38 +14,38 @@ extension ClickTests {
         await wait(for: "Every claim", 8); await settle(0.6)
         await click("Continue"); sees("See how sure we are")
         await click("Continue"); sees("Follow what we report")
-        await click("Open the ledger"); await wait(for: "Explain it simply", 5)
+        await click("Open the ledger"); await wait(for: "Change reading age", 5)
 
-        t.say("Everything: 139 results, strongest first")
+        t.say("Everything: 146 results, strongest first")
         await click("Top"); sees("Newest"); await click("Newest"); sees("Top")
         let f = s.list(.all, query: "", newest: false)[1]
         await click(String(f.title.prefix(30)))
         t.say("How it was checked, and its sources")
-        await click("How it was checked"); sees("Evidence"); await click("How it was checked")
+        await click("How it was checked"); sees("How strong it is"); await click("How it was checked")
         let sources = f.ids.count == 1 ? "1 source" : "\(f.ids.count) sources", r = try XCTUnwrap(f.ids.first { $0.page != nil })
         await click(sources)
         let got = await copied { await self.click("Copy \(r.id)") }; XCTAssertEqual(got, r.id)
         await click(sources)
         if pace > 0 {
-            t.say("Explain it simply: AI rewrites it for any age")
-            await click("Explain it simply"); await wait(for: "Written by AI", 120); await settle(pace * 4)
+            t.say("Every result in plain words, rewritten for any age")
+            await click("Change reading age"); await wait(for: "Written by AI", 120); await settle(pace * 4)
             await click("Close the explanation")
         }
         t.say("Search")
-        await type("platypus", into: "Search"); sees("latypus")
+        await type("platypus", into: "Search"); sees("prints")
         await type("zzzz", into: "Search"); sees("Nothing matches")
         await click("Clear the search")
 
         t.say("Reported: what we sent, checked live")
         await click("Reported"); sees("Read the work")
-        await click("Standard errors labelled"); sees("ClinicalTrials.gov")
+        await click("292 study results"); sees("ClinicalTrials.gov")
 
-        t.say("OEIS: drafts and editor comments, live")
-        await click("OEIS"); await wait(for: "You", 60); sees("Reply on OEIS")
-        await click("Rule 110 on a ring")
-        await click("Reply on OEIS"); await settle(pace * 3); XCTAssertNotNil(window.attachedSheet)
-        await click("Done"); await settle(0.6)
-        await click("Joshua Trommel"); sees("Open profile")
+        t.say("Messages: what editors said, live")
+        await click("Messages"); await wait(for: "You", 60); sees("on OEIS")
+        await click("How a simple on-off")
+        await click("Open on OEIS"); await settle(pace * 3); XCTAssertNotNil(window.attachedSheet)
+        await click("Close"); await settle(0.6)
+        await click("OEIS"); await click("Joshua Trommel"); sees("Open profile")
         await click("More on OEIS"); sees("Send in a sequence")
         t.say("Search all of OEIS: the Catalan numbers")
         await type("A000108", into: "Search"); await wait(for: "Copy terms", 25); await settle(pace)
@@ -60,8 +60,8 @@ extension ClickTests {
         await click("Proofs"); sees("A proof covers every case")
         let proof = s.proofs[1].title   // read first: Swift 5.9 won't pass actor state into an async call
         await click(proof); sees(proof)
-        t.say("Candidates: results that look new")
-        await click("Candidates"); sees("Candidate")
+        t.say("May be new: results with no match in print")
+        await click("May be new"); sees("Open in the ledger")
 
         t.say("Try it: Collatz")
         await click("Try it"); await click("6,171"); sees("261")
@@ -82,7 +82,7 @@ extension ClickTests {
         for i in 0...20 { window.setFrame(NSRect(x: full.minX, y: full.minY, width: full.width - (full.width - 430) * CGFloat(i) / 20, height: full.height), display: true); await settle(0.02) }
         await settle(pace)
         let m = s.list(.lane("medicine"), query: "", newest: false)[1]
-        await click(String(m.title.prefix(30))); sees("Explain it simply"); await click("Back"); sees("Top")
+        await click(String(m.title.prefix(30))); sees("Change reading age"); await click("Back"); sees("Top")
         window.setFrame(full, display: true)
         t.say("Done: \(testRun?.failureCount ?? 0) problems found"); await settle(pace * 4)
     }

@@ -53,7 +53,7 @@ final class Tour: XCTestCase {
             row.tap(); pause(2); shot("result")
             if tap("How it was checked", wait: 3) { pause(1); shot("how-checked") }
             app.swipeUp(); pause(1); shot("result-lower")
-            if tap("Explain it simply", wait: 3) { pause(4); shot("explained") }
+            if tap("Change reading age", wait: 3) { pause(4); shot("explained") }
             if tap("Back", wait: 2) { pause(1) }
         }
         shot("list-again")

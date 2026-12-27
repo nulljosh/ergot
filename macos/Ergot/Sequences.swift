@@ -150,7 +150,7 @@ struct SequenceDetail: View {
     }
 
     var head: some View {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 12) {
                     if !finder.trail.isEmpty {
                         Button { finder.trail.removeLast() } label: { Label("Back", systemImage: "chevron.left").font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.link).contentShape(Rectangle()) }.buttonStyle(.plain)
@@ -179,7 +179,7 @@ struct SequenceDetail: View {
     @ViewBuilder var links: some View {
                 if let links = s.link, !links.isEmpty {
                     Fold("Links, \(links.count)", key: "seq.links") {
-                        LazyVStack(alignment: .leading, spacing: 10) {
+                        LazyVStack(alignment: .leading, spacing: 8) {
                             ForEach(links.indices, id: \.self) { i in
                                 let (text, url) = OEIS.link(links[i])
                                 if let url {
@@ -194,7 +194,7 @@ struct SequenceDetail: View {
     @ViewBuilder var related: some View {
                 if !s.related.isEmpty {
                     Fold("Related sequences, \(s.related.count)", key: "seq.related") {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 88), alignment: .leading)], alignment: .leading, spacing: 10) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 88), alignment: .leading)], alignment: .leading, spacing: 8) {
                             ForEach(s.related, id: \.self) { r in
                                 Button { Task { await finder.open(r) } } label: { Text(r).font(.system(size: pt(14), design: .monospaced)).foregroundStyle(Theme.link).contentShape(Rectangle()) }.buttonStyle(.plain)
                             }
@@ -224,7 +224,7 @@ struct TermChart: View {
         let big = (values.map(abs).max() ?? 0) > 1000
         let ys = values.map { big ? ($0 < 0 ? -1 : 1) * log10(abs($0) + 1) : $0 }
         let low = min(0, ys.min() ?? 0), high = max(low + 1, ys.max() ?? 1)
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             GeometryReader { g in
                 let zero = g.size.height * CGFloat(high / (high - low))
                 Path { $0.move(to: CGPoint(x: 0, y: zero)); $0.addLine(to: CGPoint(x: g.size.width, y: zero)) }.stroke(Theme.line, lineWidth: 1)
@@ -246,16 +246,20 @@ struct ToolsDetail: View {
     @State private var sheet: WebPage?
     var body: some View {
         DetailFrame {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("OEIS").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
-                Text("More on OEIS").font(.system(size: pt(26), weight: .bold)).tracking(-0.4)
+                Text("More on OEIS").font(.system(size: pt(26), weight: .bold)).tracking(-0.4).accessibilityAddTraits(.isHeader)
             }
             Prose("These open here, on OEIS\u{2019}s own pages.")
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12)], spacing: 12) {
                 ForEach(OEIS.tools, id: \.2) { name, icon, path in
                     Button { sheet = WebPage(url: URL(string: "https://oeis.org/" + path)!) } label: {
-                        Label(name, systemImage: icon).font(.system(size: pt(14), weight: .medium)).foregroundStyle(Theme.text).lineLimit(1)
-                            .padding(.horizontal, 14).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        HStack(spacing: 8) {
+                            Image(systemName: icon).frame(width: pt(24)).accessibilityHidden(true)  // one width, so the names line up
+                            Text(name).lineLimit(1)
+                        }
+                            .font(.system(size: pt(14), weight: .medium)).foregroundStyle(Theme.text)
+                            .padding(.horizontal, 16).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.line)).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)

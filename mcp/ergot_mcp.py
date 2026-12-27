@@ -22,7 +22,7 @@ def load(name, key):
 
 
 def sequences():
-    return {w['seq']: d['title'] for d in load('discoveries.json', 'discoveries') for w in d['watch'] if w['kind'] == 'oeis'}
+    return {w['seq']: w.get('title', d['title']) for d in load('discoveries.json', 'discoveries') for w in d['watch'] if w['kind'] == 'oeis'}
 
 
 def fetch(path):

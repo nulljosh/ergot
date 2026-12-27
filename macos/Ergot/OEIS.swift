@@ -78,6 +78,7 @@ struct Talk: Identifiable {
     let seq, title: String
     let notes: [Note]
     let status: Status
+    var seen = true  // its approval has been read
     var readAt: Double = 0, doneAt: Double = 0  // the time of the latest comment when it was marked, so a newer one reopens the thread
     var id: String { "oeis/" + seq }
     var waiting: Bool { status != .accepted && !addressed && OEIS.waiting(notes) }  // once accepted, nobody is waiting
@@ -85,7 +86,7 @@ struct Talk: Identifiable {
     var latest: Double { last?.date.timeIntervalSinceReferenceDate ?? 0 }
     var theirs: Bool { last.map { $0.user != OEIS.author } ?? false }  // the last word is someone else's, so there is something to mark
     var addressed: Bool { theirs && doneAt >= latest }
-    var unread: Bool { theirs && max(readAt, doneAt) < latest }
+    var unread: Bool { theirs && max(readAt, doneAt) < latest || status == .accepted && !seen }
 }
 
 extension Store {
@@ -94,22 +95,58 @@ extension Store {
         discoveries.flatMap { d in
             d.watch.enumerated().compactMap { i, w in
                 guard w.kind == "oeis", let seq = w.seq, OEIS.valid(seq) else { return nil }
-                return Talk(seq: seq, title: d.title, notes: notes[seq] ?? [], status: status["\(d.id)/\(i)"] ?? .checking,
-                            readAt: marks["read/" + seq] ?? 0, doneAt: marks["done/" + seq] ?? 0)
+                return Talk(seq: seq, title: w.title ?? d.title, notes: notes[seq] ?? [], status: status["\(d.id)/\(i)"] ?? .checking,
+                            seen: marks["in/" + seq] != nil, readAt: marks["read/" + seq] ?? 0, doneAt: marks["done/" + seq] ?? 0)
             }
         }
         .sorted { a, b in
             if a.waiting != b.waiting { return a.waiting }
+            if a.unread != b.unread { return a.unread }
             return (a.last?.date ?? .distantPast) > (b.last?.date ?? .distantPast)
         }
     }
 
-    /// Marks stay on this device; OEIS is never told.
-    func mark(_ t: Talk, read: Bool) { keep("read/" + t.seq, read ? t.latest : nil) }
-    func mark(_ t: Talk, addressed: Bool) { keep("done/" + t.seq, addressed ? t.latest : nil) }
-    private func keep(_ key: String, _ value: Double?) {
-        marks[key] = value
+    /// Messages that want a look: an editor waiting on us, a comment not read yet, or an edit that just went in.
+    var unread: Int { talks.filter { $0.waiting || $0.unread }.count }
+
+    /// Marks stay on this device, or with your account if you signed in; OEIS is never told.
+    func mark(_ t: Talk, read: Bool) { keep(["read/" + t.seq: read ? t.latest : nil, "in/" + t.seq: read && t.status == .accepted ? 1 : nil]) }
+    func mark(_ t: Talk, addressed: Bool) { keep(["done/" + t.seq: addressed ? t.latest : nil]) }
+    func markAllRead() {
+        keep(talks.filter(\.unread).reduce(into: [:]) { out, t in
+            out["read/" + t.seq] = .some(t.latest)
+            if t.status == .accepted { out["in/" + t.seq] = .some(1) }
+        })
+    }
+    private func keep(_ new: [String: Double?]) {
+        for (k, v) in new { marks[k] = v }
         UserDefaults.standard.set(marks, forKey: "talkMarks")
+        UserDefaults.standard.set(true, forKey: "marksChanged")  // until the account has them
+        changed += 1
+    }
+
+    /// The first time, everything already accepted is old news. After that an acceptance is a new message.
+    func seed() {
+        guard marks["seeded"] == nil, !status.isEmpty else { return }
+        for t in talks where t.status == .accepted { marks["in/" + t.seq] = 1 }
+        marks["seeded"] = 1
+        UserDefaults.standard.set(marks, forKey: "talkMarks")
+    }
+
+    /// Bring this device and the account together: a change made here goes up, otherwise what the account holds comes down.
+    /// ponytail: the last device to change a mark wins; merge per mark if two devices ever get used at once.
+    func sync(_ account: Account) async {
+        guard account.signedIn else { UserDefaults.standard.removeObject(forKey: "marksOwner"); return }
+        do {
+            let theirs = try await account.marks() ?? [:], mine = UserDefaults.standard.string(forKey: "marksOwner") == account.email
+            let dirty = UserDefaults.standard.bool(forKey: "marksChanged")
+            let next = !mine ? marks.merging(theirs, uniquingKeysWith: max) : dirty ? marks : theirs  // a first sign-in keeps both sides
+            if next != theirs { try await account.save(marks: next) }
+            guard account.signedIn else { return }
+            if next != marks { marks = next; UserDefaults.standard.set(marks, forKey: "talkMarks") }
+            UserDefaults.standard.set(false, forKey: "marksChanged")
+            UserDefaults.standard.set(account.email, forKey: "marksOwner")
+        } catch {}  // tried again after the next check or change
     }
 }
 
@@ -117,9 +154,9 @@ struct TalkRow: View {
     let t: Talk
     let on: Bool
     var body: some View {
-        let last = t.last.map { "\($0.user), \($0.date.formatted(.dateTime.month(.abbreviated).day()))" } ?? t.status.label
-        let state = (t.unread ? "Unread \u{00B7} " : "") + (t.waiting ? "Needs a reply \u{00B7} " : t.addressed ? "Addressed \u{00B7} " : "")
-        Row(title: t.title, note: t.seq + " \u{00B7} " + state + last, color: t.waiting ? Theme.orange : Theme.color(t.status), on: on)
+        let last = t.last.map { "\($0.user), \($0.date.formatted(.dateTime.month(.abbreviated).day()))" } ?? t.seq
+        // The heading above already says new or needs a reply, so the row says what happened and who spoke last.
+        Row(title: t.title, note: t.status.label + " \u{00B7} " + last, color: t.waiting ? Theme.orange : t.unread ? Theme.link : Theme.color(t.status), on: on)
     }
 }
 
@@ -131,26 +168,21 @@ struct TalkDetail: View {
     var body: some View {
         let people = Array(t.notes.filter { $0.user != OEIS.robot }.reversed())  // newest first
         DetailFrame {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("OEIS \(t.seq)").font(.system(size: pt(13))).foregroundStyle(Theme.sub).textSelection(.enabled)
-                Text(t.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 6) {
+                Text(t.title).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                HStack(spacing: 8) {
                     Circle().fill(t.waiting ? Theme.orange : Theme.color(t.status)).frame(width: 8, height: 8)
-                    Text(t.waiting ? "Needs a reply" : t.addressed ? "Addressed" : t.status.label).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(t.waiting ? Theme.orange : Theme.color(t.status))
+                    Text(t.waiting ? "Needs a reply" : t.addressed ? "Answered" : t.status.label).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(t.waiting ? Theme.orange : Theme.color(t.status))
                 }
             }
-            SoftButton(title: t.status == .accepted ? "Open on OEIS" : "Reply on OEIS", icon: "arrowshape.turn.up.left") { sheet = WebPage(url: OEIS.draft(t.seq)) }
-            if t.theirs {
-                HStack(spacing: 12) {
-                    if !t.addressed {
-                        SoftButton(title: t.unread ? "Mark read" : "Mark unread", icon: t.unread ? "envelope.open" : "envelope.badge") { store.mark(t, read: t.unread) }
-                    }
-                    SoftButton(title: t.addressed ? "Reopen" : "Mark addressed", icon: t.addressed ? "arrow.uturn.backward" : "checkmark") { store.mark(t, addressed: !t.addressed) }
-                }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { actions }
+                VStack(alignment: .leading, spacing: 8) { actions }
             }
             if people.isEmpty { Text("No comments on this one.").font(.system(size: pt(16))).foregroundStyle(Theme.sub) }
             ForEach(people, id: \.self) { n in
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(n.user == OEIS.author ? "You" : n.user).font(.system(size: pt(14), weight: .semibold))
                         Text(n.date.formatted(.dateTime.month(.abbreviated).day().year().hour().minute())).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
@@ -163,13 +195,21 @@ struct TalkDetail: View {
                     }
                     Text(n.text).font(.system(size: pt(15))).lineSpacing(5).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
                 }
-                .padding(.horizontal, 16).padding(.vertical, 14).frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16).padding(.vertical, 12).frame(maxWidth: .infinity, alignment: .leading)
                 .background(n.user == OEIS.author ? Theme.raised.opacity(0.6) : Theme.surface, in: RoundedRectangle(cornerRadius: 12))
             }
             let reminders = t.notes.count - people.count
             if reminders > 0 { Text("\(reminders) automatic \(reminders == 1 ? "reminder" : "reminders") hidden").font(.system(size: pt(12))).foregroundStyle(Theme.sub) }
         }
         .sheet(item: $sheet) { WebSheet(page: $0) }
+    }
+
+    @ViewBuilder private var actions: some View {
+        SoftButton(title: t.status == .accepted ? "Open on OEIS" : "Reply on OEIS", icon: "arrowshape.turn.up.left") { sheet = WebPage(url: OEIS.draft(t.seq)) }
+        if !t.addressed, t.theirs || t.unread {
+            SoftButton(title: t.unread ? "Mark read" : "Mark unread", icon: t.unread ? "envelope.open" : "envelope.badge") { store.mark(t, read: t.unread) }
+        }
+        if t.theirs { SoftButton(title: t.addressed ? "Not answered yet" : "Mark answered", icon: t.addressed ? "arrow.uturn.backward" : "checkmark") { store.mark(t, addressed: !t.addressed) } }
     }
 }
 
@@ -180,9 +220,9 @@ struct ProfileDetail: View {
 
     var body: some View {
         DetailFrame {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("OEIS profile").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
-                Text(OEIS.author).font(.system(size: pt(26), weight: .bold)).tracking(-0.4)
+                Text(OEIS.author).font(.system(size: pt(26), weight: .bold)).tracking(-0.4).accessibilityAddTraits(.isHeader)
                 if let bio = store.profile?.bio, !bio.isEmpty { Text(bio).font(.system(size: pt(16))).lineSpacing(6).fixedSize(horizontal: false, vertical: true) }
             }
             HStack(spacing: 12) {
@@ -204,7 +244,7 @@ struct SoftButton: View {
     var body: some View {
         Button(action: action) {
             Label(title, systemImage: icon).font(.system(size: pt(14), weight: .semibold)).foregroundStyle(Theme.link)
-                .padding(.horizontal, 14).frame(minHeight: hit(36)).background(Theme.raised, in: Capsule()).contentShape(Capsule())
+                .padding(.horizontal, 16).frame(minHeight: hit(36)).background(Theme.raised, in: Capsule()).contentShape(Capsule())
         }
         .buttonStyle(.plain)
     }
@@ -233,10 +273,11 @@ struct WebSheet: View {
             HStack(spacing: 12) {
                 Label(host, systemImage: "lock.fill").font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.sub)
                 Spacer()
-                Button("Open in browser") { open(page.url) }
-                Button("Done") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button { open(page.url) } label: { Text("Open in browser").frame(minHeight: hit(0)).contentShape(Rectangle()) }
+                Button { dismiss() } label: { Text("Close").frame(minHeight: hit(0)).contentShape(Rectangle()) }.keyboardShortcut(.cancelAction)
             }
-            .padding(.horizontal, 16).frame(height: 48)
+            .buttonStyle(.plain).font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.link)
+            .padding(.horizontal, 16).frame(minHeight: 48)
             Theme.line.frame(height: 1)
             Web(url: page.url, host: $host, away: { open($0) })
         }

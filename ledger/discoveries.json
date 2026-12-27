@@ -4,8 +4,8 @@
   {
    "id": "pp",
    "lane": "cs",
-   "title": "Placid Platypus known to n = 181",
-   "plain": "The fewest states a Turing machine needs to print exactly n ones and stop. OEIS knew it for n up to 37; every n up to 181 is now settled, each with a machine that reruns from a blank tape.",
+   "title": "The smallest machine that prints each number of marks, up to 181",
+   "plain": "Picture a pretend computer whose rules fit on a few cards. How many cards does it need to print an exact number of marks and then stop? The public list had the answer up to 37. We now have it for every number up to 181, and each machine was run again from the start to check.",
    "level": "candidate",
    "date": "2026-10-28",
    "source": "cs/platypus-5.json",
@@ -13,15 +13,15 @@
     {
      "kind": "oeis",
      "seq": "A399346",
-     "sent": "181-term b-file"
+     "sent": "the answers for 1 to 181 marks"
     }
    ]
   },
   {
    "id": "a386859",
    "lane": "cs",
-   "title": "Total running time of every 5-state halter",
-   "plain": "Add up how long every halting 5-state Turing machine runs: 64,068,865,333,248 steps. Two programs that share no code agree.",
+   "title": "Every step the five-card machines take before stopping, added up",
+   "plain": "Picture every pretend computer whose rules fit on five cards. Nearly 27 trillion of them stop. Together they take 64,068,865,333,248 steps. Two programs that share no code got the same total.",
    "level": "candidate",
    "date": "2026-10-27",
    "source": "docs/oeis/A386859.md",
@@ -29,15 +29,15 @@
     {
      "kind": "oeis",
      "seq": "A386859",
-     "sent": "a(5) = 64068865333248"
+     "sent": "the total for five cards"
     }
    ]
   },
   {
    "id": "a394183",
    "lane": "cs",
-   "title": "Circular-tape machines extended to 27 terms",
-   "plain": "A count of 2-state machines on a loop of tape, which OEIS had to 19 terms, pushed to 27.",
+   "title": "How long a two-card machine can run on a ring of squares",
+   "plain": "Picture a pretend computer walking around a ring of squares. Its rules fit on two cards. The public list gave its longest run for rings of up to 19 squares. We took it to 27.",
    "level": "candidate",
    "date": "2026-10-28",
    "source": "cs/circular.c",
@@ -45,15 +45,15 @@
     {
      "kind": "oeis",
      "seq": "A394183",
-     "sent": "a(20) to a(27)"
+     "sent": "eight more ring sizes, 20 to 27"
     }
    ]
   },
   {
    "id": "runtimes",
    "lane": "cs",
-   "title": "How many different running times halters have",
-   "plain": "Machines with 1 to 5 states stop after 1, 6, 21, 79 and 1,207 distinct step counts. It was not in OEIS; it is now A402754, published 2026-12-08.",
+   "title": "How many different stopping times tiny machines have",
+   "plain": "Some tiny pretend computers stop, and they can stop at different times. With one to five rule cards there are 1, 6, 21, 79 and 1,207 different stopping times. Nobody had listed these numbers before. They were published in the public library of number patterns on December 8, 2026.",
    "level": "candidate",
    "date": "2026-10-27",
    "source": "docs/oeis/A402754-runtime-spectrum.md",
@@ -61,15 +61,15 @@
     {
      "kind": "oeis",
      "seq": "A402754",
-     "sent": "new sequence, 5 terms"
+     "sent": "a new list of five numbers"
     }
    ]
   },
   {
    "id": "rule110",
    "lane": "cs",
-   "title": "Rule 110 on a ring, to 34 cells",
-   "plain": "Rule 110 on a ring of cells always ends up repeating. OEIS listed how many different repeat lengths are possible for rings up to 21 cells; this takes it to 34.",
+   "title": "How a simple on-off pattern repeats on a ring, up to 34 squares",
+   "plain": "Each square on a ring turns on or off by looking at its neighbours. Sooner or later the whole pattern repeats. The public list said how many different repeat lengths there are for rings of up to 21 squares. We took it to 34.",
    "level": "candidate",
    "date": "2026-10-28",
    "source": "cs/rule110.json",
@@ -77,20 +77,21 @@
     {
      "kind": "oeis",
      "seq": "A332718",
-     "sent": "34 terms"
+     "sent": "the counts for rings up to 34 squares"
     },
     {
      "kind": "oeis",
      "seq": "A332717",
-     "sent": "195-term b-file"
+     "sent": "every repeat length for rings up to 34 squares",
+     "title": "Every length that pattern can repeat at, ring by ring"
     }
    ]
   },
   {
    "id": "triangular",
    "lane": "physics",
-   "title": "Frustrated magnets on a donut, counted",
-   "plain": "How many ways magnets on a triangle grid that wraps around can settle when no arrangement pleases every triangle. The formula is Jiang and Hou’s, published first; the lab proved it on its own, counted the first 14 terms directly, and sent the numbers to OEIS.",
+   "title": "How many ways frustrated magnets can settle on a triangle grid",
+   "plain": "Put tiny magnets on a grid of triangles, each wanting to point opposite its neighbours. They can't all get their wish. This counts the best arrangements. Jiang and Hou published the formula first. We proved it on our own, counted the first 14 sizes directly, and sent in the numbers.",
    "level": "written",
    "date": "2026-12-13",
    "source": "physics/TRIANGULAR.md",
@@ -98,15 +99,15 @@
     {
      "kind": "oeis",
      "seq": "A400776",
-     "sent": "new sequence, 15 terms"
+     "sent": "a new list of 15 numbers"
     }
    ]
   },
   {
    "id": "sdse",
    "lane": "medicine",
-   "title": "Standard errors labelled as standard deviations",
-   "plain": "292 trial results on ClinicalTrials.gov say SD but are as narrow as a standard error, which makes the treatment look surer than it is. In 15 trials the paper confirms it. Reported to the NLM help desk.",
+   "title": "292 study results seem to have the wrong label",
+   "plain": "Medical studies post how much people differ, and how sure they are about the average. Those two are easy to mix up. 292 results look like they carry the wrong label, which makes a treatment look surer than it is. In 15 studies the paper itself confirms it. We told the people who run the website.",
    "level": "observed",
    "date": "2026-10-28",
    "source": "medicine/docs/SDSE-NOTE.md",
@@ -267,8 +268,8 @@
   {
    "id": "signs",
    "lane": "medicine",
-   "title": "Confidence limits missing a minus sign",
-   "plain": "61 intervals in 52 trials cross zero while their own p-value says they cannot. In two the paper prints the right sign. Reported to the NLM help desk.",
+   "title": "52 studies seem to have a plus or minus sign wrong",
+   "plain": "A study posts a result and a range around it. In 61 results from 52 studies, one end of the range only makes sense with the other sign. In two of them the paper prints the right sign. We told the people who run the website.",
    "level": "observed",
    "date": "2026-10-28",
    "source": "medicine/docs/SIGN-NOTE.md",
@@ -298,8 +299,8 @@
   {
    "id": "counts",
    "lane": "medicine",
-   "title": "Trial counts that break their own totals",
-   "plain": "Across all 80,750 trials with results: 274 outcome counts bigger than the group analysed, 28 serious adverse event totals bigger than their parts, 11 dropout tallies that do not add up. Not reported yet.",
+   "title": "Study counts that don't add up",
+   "plain": "We checked all 80,750 studies that have posted results. In 274 places a count is bigger than the group it came from. In 28, the total of serious problems is bigger than its parts. In 11, the numbers who dropped out don't add up. We have not reported these yet.",
    "level": "observed",
    "date": "2026-10-28",
    "source": "medicine/docs/REGISTRY.md",
@@ -308,8 +309,8 @@
   {
    "id": "k2-285",
    "lane": "astronomy",
-   "title": "One star, four densities",
-   "plain": "A 2019 paper on K2-285 fits four planets on circular orbits around one star, yet the outer three imply the star is 2 to 6 times denser than the paper says. Of 387 papers with two or more such planets in NASA's archive, this split is the widest, at 29.6 sigma.",
+   "title": "Four planets disagree about the star they share",
+   "plain": "Each planet's path tells you how tightly packed its star is. Four planets circle the star K2-285, so all four should agree. In a 2019 paper, three of them make the star 2 to 6 times denser than the paper says. Of the 387 papers we could test this way, this one is the furthest out.",
    "level": "observed",
    "date": "2026-10-28",
    "source": "astronomy/docs/KEPLER.md",
@@ -318,8 +319,8 @@
   {
    "id": "oddo",
    "lane": "astronomy",
-   "title": "A paper whose orbits run long",
-   "plain": "Oddo et al. 2023 fit ten small planets. Eight of the orbit sizes sit past Kepler's law from the paper's own numbers, three by more than 4 sigma, and one looks like a typo.",
+   "title": "One paper puts most of its planets too far out",
+   "plain": "A 2023 paper by Oddo and others measures ten small planets. Eight of them sit farther from their star than Kepler's law says they should. Three are so far off that chance is unlikely, and one looks like a typing mistake.",
    "level": "observed",
    "date": "2026-10-28",
    "source": "astronomy/docs/KEPLER.md",
@@ -328,8 +329,8 @@
   {
    "id": "msini",
    "lane": "astronomy",
-   "title": "Minimum masses above true masses",
-   "plain": "A planet's minimum mass can never beat its real mass, but 99 of 440 rows in NASA's combined table do, because they pair numbers from different papers.",
+   "title": "Planets listed with a minimum weight above their real weight",
+   "plain": "One way of weighing a planet tells you only the least it could weigh. That can never be more than its real weight. But in 99 of 440 rows of NASA's combined list it is, because the two numbers came from different papers.",
    "level": "observed",
    "date": "2026-10-28",
    "source": "astronomy/docs/KEPLER.md",
@@ -338,8 +339,8 @@
   {
    "id": "hedges",
    "lane": "astronomy",
-   "title": "Three stars fit lighter than their own tables",
-   "plain": "Hedges et al. 2019 fit seven planets around three stars. Each system shares one star density, but it comes out 1.75 to 6.3 times lower than the star sizes and masses the same table quotes, and two planets miss the earlier papers it says it matches.",
+   "title": "Three stars that don't match their own size and weight",
+   "plain": "A 2019 paper by Hedges and others measures seven planets around three stars. It says how tightly packed each star is. The star sizes and weights in the same paper give an answer 1.75 to 6.3 times higher. Two of the planets also miss the earlier papers it says it matches.",
    "level": "observed",
    "date": "2026-10-28",
    "source": "astronomy/docs/KEPLER.md",
