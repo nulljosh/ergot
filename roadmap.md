@@ -5,7 +5,7 @@
 ## Next steps, in order
 
 1. **OEIS: all three approved** (A399346 on 2026-12-14, A332717 and A400776 on 2026-12-20). Three slots are free. Next submission candidates: the 4-input circuit counts (`math/circuits.py`), then the 3x3 and 4x4 Ising rows.
-2. **Wait for the 15 trial teams.** Each got its own email on 2026-12-27. Check the inbox for replies and bounces (the Takeda 2012 and Bone Therapeutics addresses are old), and re-read the 15 records for corrected labels in January.
+2. **Wait for the 15 trial teams.** Each got its own email on 2026-12-27. Check the inbox for replies and bounces (five bounced and were resent the same day to newer addresses), and re-read the 15 records for corrected labels in January.
 3. **Write one result up for outside readers.** The best candidate is the 5-state running times (A402754), as a short arXiv note with the code and both counts.
 4. **Get the app to TestFlight** under the new name and icon.
 5. **Fold Evidna into Ergot.** The biology page still has its own name, fonts and logo. Put it and the math page on the shared design system.
