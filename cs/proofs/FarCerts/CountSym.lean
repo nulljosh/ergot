@@ -167,5 +167,48 @@ example : tree 20 2 (fun _ => 1) 8 ((List.replicate 8 none).set 0 (some 10)) 0 b
 example : tree 20 2 (fun _ => 1) 8 ((List.replicate 8 none).set 0 (some 11)) 0 blank [] = some (409600000, []) := by
   decide +kernel
 
+/-- `chk` (CountTree.lean) for `tree4`. Entries (p, k, c, v1, v2): p has run k steps from blank to c, and its tree
+gives v1 under w1 and v2 under w2. Each list is one kernel check, so the 4-state tree can be checked in pieces. -/
+def chk4 (B f : Nat) (w1 w2 : Nat → Nat) (G : List (List (Option Nat) × Nat × Config × Nat × Nat)) : Bool :=
+  G.all fun g => decide (run (mach g.1) g.2.1 blank = some g.2.2.1) &&
+    decide (tree4 B w1 f g.1 g.2.1 g.2.2.1 [] = some (g.2.2.2.1, [])) &&
+    decide (tree4 B w2 f g.1 g.2.1 g.2.2.1 [] = some (g.2.2.2.2, []))
+
+theorem chk4_flatten (B f : Nat) (w1 w2 : Nat → Nat) (L : List (List (List (Option Nat) × Nat × Config × Nat × Nat)))
+    (h : ∀ G ∈ L, chk4 B f w1 w2 G = true) : chk4 B f w1 w2 L.flatten = true := by
+  unfold chk4; rw [List.all_eq_true]
+  intro g hg
+  obtain ⟨G, hG, hgG⟩ := List.mem_flatten.1 hg
+  exact List.all_eq_true.1 (h G hG) g hgG
+
+/-- Checked pieces are true subtree values, in the form `count4` takes for S and T. -/
+theorem chk4_ok (B f : Nat) (w1 w2 : Nat → Nat) (G : List (List (Option Nat) × Nat × Config × Nat × Nat))
+    (h : chk4 B f w1 w2 G = true) :
+    (∀ e ∈ G.map (fun g => (g.1, g.2.2.2.1)), Sm 20 (F B w1) e.1 = e.2) ∧
+    (∀ e ∈ G.map (fun g => (g.1, g.2.2.2.2)), Sm 20 (F B w2) e.1 = e.2) := by
+  constructor <;> intro e he <;> obtain ⟨g, hg, rfl⟩ := List.mem_map.1 he <;>
+    have hc := List.all_eq_true.1 h g hg <;> simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
+  · exact (tree4_sound B w1 f _ _ _ [] _ [] hc.1.1 (fun _ h => nomatch h) hc.1.2).1
+  · exact (tree4_sound B w2 f _ _ _ [] _ [] hc.1.1 (fun _ h => nomatch h) hc.2).1
+
+/-- Four pieces below first rule 10: the next rule goes to state 2, and the table halts on step 3 or runs on. -/
+def small10 : List (List (Option Nat) × Nat × Config × Nat × Nat) :=
+  [([some 10, none, some 12, none, none, none, none, none], 1, ⟨1, [0], 0, []⟩, 12800000, 38400000),
+   ([some 10, none, some 13, none, none, none, none, none], 1, ⟨1, [0], 0, []⟩, 12800000, 38400000),
+   ([some 10, none, some 14, none, none, none, none, none], 1, ⟨1, [0], 0, []⟩, 12800000, 38400000),
+   ([some 10, none, some 15, none, none, none, none, none], 1, ⟨1, [0], 0, []⟩, 12800000, 38400000)]
+
+theorem small10_ok : chk4 2 8 (fun _ => 1) id small10 = true := by decide +kernel
+
+/-- The halting steps of the tables in `halt_within3` add up to 15872000000. The replay from first rule 10 reads
+the stored pieces, a small run of the way the full tree has to be cut. -/
+theorem steps_within3 : Sm 20 (F 2 id) (List.replicate 8 none) = 15872000000 :=
+  (count4 2 8 id (small10.map fun g => (g.1, g.2.2.2.2)) [] (chk4_ok _ _ _ _ _ small10_ok).2 (fun _ h => nomatch h)
+    819200000 972800000 [] [] (by decide +kernel) (by decide +kernel)).trans (by decide +kernel)
+
+-- sabotage: a wrong stored value is caught
+example : chk4 2 8 (fun _ => 1) id (small10.map fun g => (g.1, g.2.1, g.2.2.1, g.2.2.2.1, g.2.2.2.2 + 1)) = false := by
+  decide +kernel
+
 end Count
 end FAR
