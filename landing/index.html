@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Laid out like Joshua Tree's and Plank's landings (2026-12-21): a floating pill, one painted hero card (Ergot navy, a rye field cut from an
-     1813 plate of ergot), results, three numbers, the field atlas, specs you can open, a directory footer. Light and dark from the system. Art: see NOTICE, cut into dot masks by scripts/rye-art.py. Tokens: brand/tokens.css. -->
+<!-- Laid out like Joshua Tree's and Plank's landings (2026-12-21): a menu bar, a full-width hero (Ergot navy, a rye field cut from an
+     1813 plate of ergot, the app's own film), results, three numbers, the field atlas, specs you can open, a directory footer. Light and dark from the system. Art: see NOTICE, cut into dot masks by scripts/rye-art.py. Tokens: brand/tokens.css. -->
 <link rel="preload" href="/fonts/TreeSansDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/TreeSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="hero.css?v=10">
-<script src="hero.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="hero.css?v=11">
+<script src="hero.js?v=7" defer></script>
 <script src="viz.js?v=1" defer></script>
 <script src="footer-band.js?v=4" defer></script>
 </head>
@@ -28,6 +28,7 @@
     <a class="brand" href="#top" aria-label="Ergot, top of the page"><picture><source srcset="logo-on-navy.svg" media="(prefers-color-scheme: dark)"><img src="logo.svg" alt="" width="24" height="24"></picture><span>Ergot</span></a>
     <a class="link" href="#found">Found</a><a class="link" href="#fields">Fields</a><a class="link" href="proofs/">Proofs</a><a class="link" href="ledger/">Ledger</a><a class="link" href="#specs">Specs</a>
     <a class="get" href="#app">Get the app</a>
+    <time id="bar-clock" aria-hidden="true"></time>
   </div>
 </nav>
 
@@ -40,12 +41,12 @@
       <p class="lead">One lab for every field of science. One rule: show your work.</p>
       <div class="cta">
         <a class="btn btn-solid" href="#found">See what we found</a>
-        <a class="btn btn-ghost" href="#fields">Pick a field</a>
+        <a class="btn btn-ghost" href="https://github.com/nulljosh/ergot/releases/latest">Download for Mac</a>
       </div>
-      <a class="prompt-pill" href="ledger/"><span>ergot %</span><i>Exactly 7,571,840 three-card machines stop</i></a>
-      <p class="def"><b>ergot</b> <i>(noun, from Old French argot, a cock's spur)</i>: the dark spur a fungus leaves where a grain of rye should be. Miss it and the bread makes you sick. Find it and it makes medicine.</p>
+      <a class="prompt-pill" href="ledger/"><span>ergot %</span><i id="prompt-line">Exactly 7,571,840 three-card machines stop</i></a>
     </div>
-    <div class="nwall" id="nwall" aria-live="off"></div>
+    <div class="hero-shot"><video id="hero-film" src="app.mp4" poster="app.webp" width="1680" height="1110" muted loop playsinline preload="none" aria-label="A film of the Ergot app: the ledger, medicine results, the OEIS page, a search, puzzles to try, proofs, and the window changing size"></video></div>
+    <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause the film" hidden><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg></button>
   </div>
 </header>
 
@@ -74,7 +75,7 @@
   </div>
 </section>
 
-<section class="say own" aria-label="The ledger in numbers">
+<section class="own" aria-label="The ledger in numbers">
   <h2>Nothing counts until it is checked twice.</h2>
   <p>Two methods that share no code have to agree. Then one row goes in the ledger, with how strong the evidence is. A check over some cases is never called a proof.</p>
   <dl class="facts"><!-- facts --><div><dt>results in the ledger</dt><dd>146</dd></div><div><dt>checked by a proof assistant</dt><dd>10</dd></div><div><dt>fields started</dt><dd>30<small>of 92</small></dd></div><!-- /facts --></dl>
@@ -106,11 +107,14 @@
 
 <section class="sec" id="app">
   <h2>The whole ledger, on your Mac.</h2>
-  <p class="sub">Search every result, strongest first. Press Explain it simply and pick any age from 5 to 80.</p>
-  <div class="wrap center">
-    <div class="cta" style="margin-top:0"><a class="btn btn-solid" href="https://github.com/nulljosh/ergot/releases/latest">Download for Mac</a></div>
-    <video class="film" src="app.mp4" poster="app.webp" width="1120" height="740" controls muted playsinline preload="none" aria-label="A 35 second tour of the Ergot app: the ledger, an explanation at two ages, OEIS comments, and the window resizing"></video>
-    <p class="vcap">Free. macOS 13 or later, Intel and Apple silicon.</p>
+  <p class="sub">Every result in plain English, strongest first.</p>
+  <div class="wrap">
+    <div class="tiles">
+      <div class="tile"><img src="app-medicine.webp" width="1680" height="1110" loading="lazy" alt="The medicine results, one open with its plain-English explanation"><p><strong>Plain English.</strong> Read what was found, then open the exact claim and how it was checked.</p></div>
+      <div class="tile"><img src="app-try.webp" width="1680" height="1110" loading="lazy" alt="The Try it tab, drawing the path of a number puzzle that starts at 27"><p><strong>Try it.</strong> Run the puzzles yourself, with your own numbers.</p></div>
+    </div>
+    <div class="cta"><a class="btn btn-solid" href="https://github.com/nulljosh/ergot/releases/latest">Download for Mac</a></div>
+    <p class="vcap center">Free. macOS 13 or later, Intel and Apple silicon.</p>
   </div>
 </section>
 
@@ -157,7 +161,8 @@
 <footer class="foot">
   <div class="story"><picture><source srcset="logo-on-navy.svg" media="(prefers-color-scheme: dark)"><img src="logo.svg" alt="" width="96" height="96" loading="lazy"></picture>
     <div><h2>Small claims.<br>Checked twice.</h2>
-    <p>Most of science is checking. Ergot asks one exact question at a time, checks the answer a second way, and writes down only what the evidence holds. Free and open source.</p></div>
+    <p>Most of science is checking. Ergot asks one exact question at a time, checks the answer a second way, and writes down only what the evidence holds. Free and open source.</p>
+    <p class="def"><b>ergot</b> <i>(noun, from Old French argot, a cock's spur)</i>: the dark spur a fungus leaves where a grain of rye should be. Miss it and the bread makes you sick. Find it and it makes medicine.</p></div>
   </div>
   <nav class="dir" aria-label="Footer">
     <div><h3>Lab</h3><ul><li><a href="proofs/">Proofs</a></li><li><a href="ledger/">Ledger</a></li><li><a href="#fields">All fields</a></li></ul></div>

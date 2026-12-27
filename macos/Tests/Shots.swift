@@ -66,31 +66,24 @@ extension ErgotTests {
         }
         UserDefaults.standard.removeObject(forKey: "fold.checked")
 
-        // Frames for the demo film: FILM is a folder; each name is "<order>-<milliseconds>".
-        guard let film = env["FILM"], let texts = env["TEXTS"], let said = try? JSONDecoder().decode([String: String].self, from: Data(contentsOf: URL(fileURLWithPath: texts))) else { return }
-        let ages = rows.first { $0.title.hasPrefix("Odd ages") }!.id
+        // Frames for the demo film: FILM is a folder; each name is "<order>-<milliseconds>". scripts/film.sh joins them.
+        guard let film = env["FILM"] else { return }
         var n = 0
         func frame(_ ms: Int, _ dark: Bool, _ view: some View, w: CGFloat = 1120) throws {
             n += 1
             try save("../" + (film as NSString).lastPathComponent + "/" + String(format: "%03d-%d", n, ms), w, 740, dark, AnyView(view))
         }
-        for i in 0..<5 { try frame(450, true, Splash(step: i)) }
-        try frame(900, true, Splash(step: 5))
-        for i in 0..<3 { try frame(1500, true, Welcome(page: i) {}) }
-        try frame(2200, false, ContentView())
-        try frame(1800, false, ContentView(scope: .lane("medicine"), picked: ages))
-        for a in [10, 40] {
-            UserDefaults.standard.set(Double(a), forKey: "age")
-            try frame(4200, false, ContentView(scope: .lane("medicine"), picked: ages, sample: said["\(a)"]))
-        }
-        UserDefaults.standard.removeObject(forKey: "age")
-        try frame(2000, false, ContentView(query: "platypus"))
-        try frame(3000, false, ContentView(scope: .oeis))
-        try frame(1800, false, ContentView(scope: .reported))
+        try frame(2600, false, ContentView())
+        try frame(2400, false, ContentView(scope: .lane("medicine")))
+        try frame(2600, false, ContentView(scope: .oeis))
+        try frame(2400, false, ContentView(query: "magnets"))
+        try frame(2800, false, ContentView(scope: .lab))
+        try frame(2400, false, ContentView(scope: .proved))
         for w in stride(from: CGFloat(1120), through: 430, by: -30) { try frame(60, false, ContentView(), w: w) }
         try frame(900, false, ContentView(), w: 430)
         for w in stride(from: CGFloat(430), through: 1120, by: 30) { try frame(60, true, ContentView(), w: w) }
         try frame(2200, true, ContentView())
-        try frame(1400, true, Splash(step: 5))
+        for i in 0..<5 { try frame(300, true, Splash(step: i)) }
+        try frame(1200, true, Splash(step: 5))
     }
 }

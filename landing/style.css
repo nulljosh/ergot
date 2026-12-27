@@ -31,23 +31,24 @@ h3 { font-weight: 600; font-size: var(--t22); line-height: var(--lh22); letter-s
 .btn:hover { opacity: .88; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: var(--sp-6); }
 
-/* the pill: Joshua Tree's and Plank's floating bar */
+/* the menu bar: Joshua Tree's, one thin strip across the top with a clock at its end (hero.js) */
 .skip { position: absolute; left: 12px; top: -56px; z-index: 50; background: var(--bg); color: var(--text); padding: 12px 16px; border-radius: 8px; text-decoration: none; }
 .skip:focus { top: 12px; }
-.localnav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; justify-content: center; padding: 14px 16px 0; pointer-events: none; }
-.pill { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 82%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); box-shadow: 0 8px 28px -12px rgba(0, 15, 30, .4); }
-.pill a { text-decoration: none; white-space: nowrap; }
-.brand { display: flex; align-items: center; gap: 8px; margin-right: 10px; color: var(--text); font-weight: 600; font-size: var(--t17); letter-spacing: -.01em; }
-.brand img { display: block; width: 24px; height: 24px; }
-.link { color: var(--sub); font-size: var(--t13); line-height: var(--lh13); padding: 8px 10px; border-radius: 999px; }
-.link:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
-.get { margin-left: 6px; background: var(--blue); color: #fff; font-size: var(--t13); line-height: var(--lh13); font-weight: 600; padding: 8px 16px; border-radius: 999px; }
+:root { --bar: 36px; }
+.localnav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--bar); background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.8) blur(24px); backdrop-filter: saturate(1.8) blur(24px); border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
+.pill { height: 100%; padding: 0 14px; display: flex; align-items: center; font-size: var(--t15); line-height: var(--lh15); }
+.pill a { text-decoration: none; white-space: nowrap; color: var(--text); }
+.brand, .link { height: 26px; padding: 0 10px; border-radius: 6px; display: flex; align-items: center; }
+.brand { gap: 8px; font-weight: 700; }
+.brand img { display: block; width: 18px; height: 18px; }
+.brand:hover, .link:hover { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.pill .get { margin-left: auto; padding: 0 12px; border-radius: 999px; background: #0062cc; color: #fff; font-size: var(--t13); line-height: 24px; font-weight: 600; }
 .get:hover { opacity: .92; }
-@media (prefers-color-scheme: dark) { .get { color: #04192e; } }
-@media (max-width: 720px) { .link { display: none; } .get { padding: 12px 18px; } .brand { min-height: 44px; } }
-@media (pointer: coarse) { .link, .get { min-height: 44px; padding-top: 12px; padding-bottom: 12px; } .brand { min-height: 44px; } }
-html { scroll-padding-top: 76px; }
+.pill time { margin-left: 14px; padding-right: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 720px) { :root { --bar: 44px; } .pill { padding: 0 8px; } .link, .pill time .day { display: none; } }
+@media (pointer: coarse) { .pill a { position: relative; } .pill a::after { content: ""; position: absolute; inset: -10px 0; } }
+html { scroll-padding-top: calc(var(--bar) + 16px); }
 
 /* the hero card: Ergot's navy over the rye field, the line in its sky (see hero.css) */
 .hero { padding: 12px 12px 0; }
@@ -140,10 +141,23 @@ html { scroll-padding-top: 76px; }
 @media (pointer: coarse) { .foot-cols a { display: inline-flex; align-items: center; min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .cell { transition: none; } }
 
-.film { display: block; width: 100%; max-width: 1120px; height: auto; margin: var(--sp-5, 40px) auto var(--sp-3); border: 1px solid var(--line); border-radius: 16px; background: #000f1e; }
+/* two app pictures side by side, Joshua Tree's tiles */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
+.tile img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.tile p { padding: var(--sp-4) var(--sp-4) 20px; color: var(--sub); }
+.tile strong { color: var(--text); }
+.tiles ~ .vcap { margin-top: var(--sp-3); }
+@media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } }
+
+/* the one dark card on the page: the rule, and three numbers */
+.own { --text: #fff; --sub: rgba(255, 255, 255, .74); --blue: var(--aqua); --link: var(--aqua); width: calc(100% - 24px); max-width: 1416px; margin: var(--sp-9) auto 0; padding: var(--sp-9) 20px;
+  border-radius: var(--r-hero); background: radial-gradient(ellipse 70% 80% at 50% 0, var(--navy-2), var(--navy)); color: var(--text); text-align: center; }
+.own p { color: var(--sub); max-width: 58ch; margin: 12px auto 0; font-size: var(--t17); line-height: var(--lh17); }
+.own .facts { max-width: 880px; margin: var(--sp-7) auto 0; }
 
 /* landing sections, in Plank's order: a centred line and a quiet line under it */
-.sec > h2, .say h2, .specs > h2 { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.022em; text-align: center; padding: 0 20px; }
+.sec > h2, .say h2, .own h2, .specs > h2 { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.022em; text-align: center; padding: 0 20px; }
 .sub { color: var(--sub); text-align: center; max-width: 560px; margin: 12px auto 40px; padding: 0 20px; font-size: var(--t17); line-height: var(--lh17); }
 .sec > .wrap > .cells { margin-top: 0; }
 .say { max-width: 720px; margin: 0 auto; padding: var(--sp-9) 20px 0; text-align: center; }
@@ -188,7 +202,8 @@ a.st.on:hover { background: color-mix(in srgb, var(--blue) 20%, transparent); }
 .story { display: grid; grid-template-columns: 96px 1fr; gap: 48px; align-items: start; max-width: var(--wrap); margin: 0 auto; padding: 0 8px 72px; }
 .story img { display: block; width: 96px; height: 96px; }
 .story h2 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.08; letter-spacing: -.04em; font-weight: 700; }
-.story p { margin-top: 24px; max-width: 60ch; font-size: var(--t17); line-height: var(--lh17); }
+.story .def { color: var(--sub); }
+.story p { margin: 24px 0 0; max-width: 60ch; font-size: var(--t17); line-height: var(--lh17); }
 .dir { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 24px; max-width: var(--wrap); margin: 0 auto; padding: 0 8px 48px; }
 .dir h3 { font: 600 13px/20px var(--font); letter-spacing: 0; margin-bottom: 4px; }
 .dir ul { list-style: none; margin: 0; padding: 0; }
@@ -198,7 +213,7 @@ a.st.on:hover { background: color-mix(in srgb, var(--blue) 20%, transparent); }
 .fine + .word-band { margin-top: var(--sp-6); }
 .foot:has(.story) { border-top: 0; padding-bottom: 0; }
 @media (max-width: 700px) {
-  .sec > h2, .say h2, .specs > h2 { font-size: 30px; line-height: 36px; }
+  .sec > h2, .say h2, .own h2, .specs > h2 { font-size: 30px; line-height: 36px; }
   .facts { gap: 12px; } .facts dd { font-size: 40px; line-height: 44px; } .facts dt { font-size: var(--t13); line-height: 18px; }
   .spec dl > div { grid-template-columns: 1fr; }
   .qs li { grid-template-columns: 1fr; } .st { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }

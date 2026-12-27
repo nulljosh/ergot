@@ -17,3 +17,6 @@ SwiftUI, macOS 13+ and iOS 17+, xcodegen. The app lists the lab's discoveries fr
 - 2.4 on is signed with the Developer ID and notarized, from the Mac Mini: build Release with `CODE_SIGN_IDENTITY="Developer ID Application: Joshua Trommel (QMM486NPYC)" OTHER_CODE_SIGN_FLAGS=--timestamp`, zip with `ditto -c -k --keepParent`, `asc notarization submit --file Ergot.zip --wait`, `xcrun stapler staple`, zip again.
 - Real iPhone: `IPHONE-CHECKLIST.md` is the test list to run on a phone. Results go in the issue.
 - iPhone pictures: the simulators on the iMac are broken, so `gh workflow run app.yml` walks the app on a GitHub Mac (`UITests/Tour.swift`) and uploads `ios-shots`. The dark shot still comes out light: setting the appearance from the test did not take.
+
+## The film
+`scripts/film.sh <work folder>` reshoots the landing page film and pictures from the real views, with live statuses. Run it when a screen changes.

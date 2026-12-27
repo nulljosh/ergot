@@ -1,60 +1,51 @@
-/* Hero, after Joshua Tree's painted card: Ergot's navy over a rye field cut from an 1813
-   plate of ergot (scripts/rye-art.py), the line in its sky with one aqua phrase, pill buttons, a terminal pill with the latest ledger row, and
-   the live ledger card (hero.js) floating on frosted glass. Navy in both schemes, as Joshua Tree's dusk is. */
-.hero-card { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-hero); min-height: min(92svh, 880px);
-  display: flex; flex-direction: column; align-items: center; padding: clamp(96px, 16vh, 168px) var(--sp-5) var(--sp-8);
-  background: radial-gradient(ellipse 70% 55% at 50% 30%, var(--navy-2), var(--navy) 75%); color: #fff; text-align: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
-/* Scroll parallax (hero.js sets --p, 0 at the top to 1 when the card has left): the engraving hangs back and
-   swells, the copy trails and fades, the ledger card keeps the page's own speed. Transforms only. */
+/* Hero, after Joshua Tree's: full width under the menu bar, the line on the left with one aqua phrase, pill buttons and a
+   terminal pill that types the lab's results, and the app's own film on the right. Behind it, Ergot's navy over a rye field cut
+   from an 1813 plate of ergot (scripts/rye-art.py). Navy in both schemes, as Joshua Tree's dusk is. */
+.hero:has(.hero-card) { padding: 0; }
+.hero-card { position: relative; isolation: isolate; overflow: hidden; min-height: max(560px, min(100svh, 960px)); padding: calc(var(--bar) + 48px) 3% 48px 4%;
+  display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center; gap: 4%; color: #fff;
+  background: radial-gradient(ellipse 70% 70% at 70% 40%, var(--navy-2), var(--navy) 80%); }
+.hero-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(0, 15, 30, .86) 20%, rgba(0, 15, 30, .3) 60%, transparent); }
+/* Scroll parallax (hero.js sets --p, 0 at the top to 1 when the hero has left): the engraving hangs back, the copy trails and fades. */
 .rye { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
 .rye i { position: absolute; bottom: -1%; background-position: 50% 100%; background-size: contain; background-repeat: no-repeat; transform-origin: 50% 100%; }
 .rye .rye-far { left: -3%; right: -3%; height: 74%; background-image: url(art/rye-far.webp); background-size: cover; transform: translate3d(0, calc(var(--p, 0) * 30vh), 0); }
 .rye-l, .rye-r { height: 96%; aspect-ratio: 760 / 1300; }
-.rye-l { left: -4%; background-image: url(art/rye-left.webp); transform: translate3d(calc(var(--p, 0) * -5vw), calc(var(--p, 0) * 9vh), 0); animation: sway 11s ease-in-out infinite alternate; }
+.rye-l { left: 22%; background-image: url(art/rye-left.webp); transform: translate3d(0, calc(var(--p, 0) * 9vh), 0); animation: sway 11s ease-in-out infinite alternate; }
 .rye-r { right: -3%; background-image: url(art/rye-right.webp); transform: translate3d(calc(var(--p, 0) * 5vw), calc(var(--p, 0) * 9vh), 0); animation: sway 13s -4s ease-in-out infinite alternate; }
 @keyframes sway { from { rotate: -.5deg; } to { rotate: .6deg; } }
-.hero-copy { transform: translate3d(0, calc(var(--p, 0) * 10vh), 0); opacity: calc(1 - var(--p, 0) * 1.5); }
+.hero-copy { min-width: 0; transform: translate3d(0, calc(var(--p, 0) * 10vh), 0); opacity: calc(1 - var(--p, 0) * 1.5); }
 .moving .rye i, .moving .hero-copy { will-change: transform; }
-.hero-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 52% at 50% 46%, rgba(0, 15, 30, .74) 24%, rgba(0, 15, 30, 0)); }
-.hero-copy { position: relative; max-width: 860px; }
-.hero-mark { display: block; width: 72px; height: 72px; margin: 0 auto var(--sp-5); }
-.hero-card h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; color: #fff; text-wrap: balance; }
-.hero-card h1 em { font-style: normal; color: var(--aqua); }
-.hero-card .def { color: rgba(255, 255, 255, .86); }
-.hero-card .lead { color: rgba(255, 255, 255, .86); max-width: 46ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; margin-top: 18px; }
-.hero-card .cta { margin-top: 30px; }
+.hero-card h1 { font-family: var(--display); font-size: clamp(40px, 6.1vw, 92px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+.hero-card h1 em { display: block; font-style: normal; color: var(--aqua); }
+.hero-card .lead { color: rgba(255, 255, 255, .86); max-width: 34ch; margin: 18px 0 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; letter-spacing: 0; }
+.hero-card .cta { margin-top: 28px; justify-content: flex-start; }
 .hero-card .btn-solid { background: #fff; color: var(--navy); }
 .hero-card .btn-ghost { color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.prompt-pill { display: inline-flex; align-items: center; gap: 10px; max-width: min(calc(100vw - 80px), 660px); height: 34px; margin: 26px auto 0; padding: 0 14px 0 6px;
-  border-radius: 999px; background: rgba(0, 15, 30, .45); border: 1px solid rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  color: rgba(255, 255, 255, .9); font: 500 14px/34px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
+.prompt-pill { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; height: 34px; margin: 24px 0 0; padding: 0 14px 0 6px; border-radius: 999px;
+  background: rgba(0, 15, 30, .45); border: 1px solid rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, .9); font: 500 14px/34px var(--font); white-space: nowrap; overflow: hidden; text-decoration: none; }
 .prompt-pill span { flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(127, 219, 255, .18); color: var(--aqua); font: 600 13px/20px var(--font); }
 .prompt-pill i { font-style: normal; overflow: hidden; text-overflow: ellipsis; }
-
-/* the live ledger card, on frosted glass inside the hero */
-.nwall { width: min(620px, 100%); margin: var(--sp-7) auto 0; text-align: left; }
-.nc { background: rgba(4, 25, 46, .55); border: 1px solid rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border-radius: var(--r-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
-.nc-hd { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
-.nc-hd .lv { font-style: normal; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); color: var(--aqua); letter-spacing: .1em; }
-.nc b { font-family: var(--display); font-size: 18px; line-height: 24px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
-.nc p { font-size: 13px; line-height: 19px; color: rgba(255, 255, 255, .7); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.nc-ck { margin-top: 4px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255, 255, 255, .7); }
-.nc-ck em { font-style: normal; font-weight: 600; white-space: nowrap; }
-.nc-ck.ok em { color: var(--aqua); }
-.nc-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; }
-.nc-bar i { display: block; height: 100%; width: 0; background: var(--aqua); transition: width 1.6s ease; }
-@media (max-width: 600px) {
-  .hero { padding: 8px 8px 0; }
-  .hero-card { border-radius: 22px; min-height: 0; padding: 104px var(--sp-4) var(--sp-6); }  /* clears the floating pill */
-  .prompt-pill { font-size: 12px; }
-  .nwall { margin-top: var(--sp-6); }
+.prompt-pill i::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.15em; background: var(--aqua); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+/* the app's window */
+.hero-shot { border-radius: 14px; overflow: hidden; background: var(--navy-2); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 40px 90px -30px rgba(0, 0, 0, .8); }
+.hero-shot video { display: block; width: 100%; height: auto; }
+.hero-pause { position: absolute; left: 18px; bottom: 18px; width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
+  background: rgba(0, 15, 30, .5); border: 1px solid rgba(255, 255, 255, .28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hero-pause:focus-visible, .hero-card a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.hero-pause[hidden], .hero-pause .i-play, .hero-pause.paused .i-pause { display: none; }
+.hero-pause.paused .i-play { display: block; }
+@media (max-width: 900px) {
+  .hero-card { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: calc(var(--bar) + 48px) 12px 12px; text-align: center; }
+  .hero-card::after { background: linear-gradient(rgba(0, 15, 30, .8) 50%, transparent); }
+  .rye-l { left: -12%; }
+  .hero-card h1 { font-size: clamp(42px, 12vw, 72px); }
+  .hero-card .lead { margin-inline: auto; }
+  .hero-card .cta { justify-content: center; }
+  .hero-card .btn { min-width: 240px; justify-content: center; height: 46px; }
+  .hero-pause { left: auto; right: 24px; bottom: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-card { --p: 0 !important; } .nc-bar i { transition: none; } }
-/* phones: the ears stand lower, below the words, and lean in from the edges */
-@media (max-width: 900px) { .rye-l, .rye-r { height: 38%; } .rye-l { left: -24%; } .rye-r { right: -20%; } .rye .rye-far { height: 50%; } }
-@media (prefers-reduced-motion: reduce) { .rye i { animation: none; } }
-/* between phone and full width the ears step outward, so the spur clears the headline */
-@media (min-width: 901px) and (max-width: 1360px) { .rye-l { left: -9%; } .rye-r { right: -10%; } }
-@media (max-width: 600px) { .prompt-pill span { display: none; } .prompt-pill i { padding-left: 12px; } }
 @media (pointer: coarse) { .prompt-pill { height: 44px; line-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .rye i, .prompt-pill i::after { animation: none; } }
