@@ -105,6 +105,13 @@ class PageTests(unittest.TestCase):
             for behind in (colours['paper'], '#e4e7eb'):
                 self.assertGreaterEqual(contrast(colours[name], behind), 4.5, (name, behind))
 
+    def test_menu_edge_stands_out(self):
+        edge = re.search(r'[{}]select\{[^}]*border:1px solid (#[0-9a-f]{6})', self.css)[1]
+        # The menu is white on the #f0f2f4 side panel. 3 is the WCAG AA minimum for the edge of a control.
+        self.assertIn('.workbench aside{background:#f0f2f4', self.css)
+        for beside in ('#ffffff', '#f0f2f4'):
+            self.assertGreaterEqual(contrast(edge, beside), 3, beside)
+
 
 if __name__ == '__main__':
     unittest.main()
