@@ -210,5 +210,27 @@ theorem steps_within3 : Sm 20 (F 2 id) (List.replicate 8 none) = 15872000000 :=
 example : chk4 2 8 (fun _ => 1) id (small10.map fun g => (g.1, g.2.1, g.2.2.1, g.2.2.2.1, g.2.2.2.2 + 1)) = false := by
   decide +kernel
 
+/-- BB(4) ≥ 107: the known champion, 1RB1LB_1LA0LC_---1LD_1RD0RA, takes 106 steps and halts on its 107th. So the
+full count cannot use a smaller step bound than F 106. -/
+theorem champion4 : haltsAt (mach ([11, 9, 5, 12, 0, 17, 19, 6].map some)) 106 = true := by decide +kernel
+
+/-- If table t cannot halt after step 107, it halts exactly when F 106 (fun _ => 1) counts it. The hypothesis is the
+upper half of BB(4) = 107, which is not proved here. -/
+theorem halts_iff4 {t : List (Option Nat)} (hbb : ∀ k, haltsAt (mach t) k = true → k ≤ 106) :
+    (∃ k, haltsAt (mach t) k = true) ↔ F 106 (fun _ => 1) t = 1 := by
+  constructor
+  · rintro ⟨k, hk⟩
+    exact F_halt hk (hbb k hk)
+  · intro h
+    cases ha : (List.range 107).any (haltsAt (mach t)) with
+    | true =>
+      obtain ⟨j, _, hj⟩ := List.any_eq_true.1 ha
+      exact ⟨j, hj⟩
+    | false =>
+      rw [F_zero (fun j hj => by
+        have := List.any_eq_false.1 ha j (List.mem_range.2 (by omega))
+        simpa using this)] at h
+      cases h
+
 end Count
 end FAR
