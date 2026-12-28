@@ -17,7 +17,11 @@ extension ErgotTests {
             }
         }
         store.checked = Date()
-        if env["FILM"] != nil { _ = await store.refresh() }  // the film shows live statuses and comments, never made-up ones
+        if env["STORE"] != nil { store.status = [:] }  // a status that can't be read must not fall back to the made-up one
+        if env["FILM"] != nil || env["STORE"] != nil {  // the film and the store show live statuses and comments, never made-up ones
+            let live = await store.refresh()
+            if env["STORE"] != nil { XCTAssertTrue(live, "store pictures need the network") }
+        }
         if let saved = env["OEIS"], let html = try? String(contentsOfFile: saved) { store.notes["A399346"] = OEIS.notes(html) }
         store.profile = Profile(name: OEIS.author, bio: "Independent developer in Vancouver running a small open math and physics lab that checks results by computation")
         store.gene = Gene(try? Data(contentsOf: Self.root.appendingPathComponent("biology/landing/results.json")), try? Data(contentsOf: Self.root.appendingPathComponent("biology/landing/study.json")))
@@ -50,9 +54,10 @@ extension ErgotTests {
             ("welcome0", 960, 640, true, AnyView(Welcome(page: 0) {})),
             ("welcome1", 420, 560, true, AnyView(Welcome(page: 1) {})),
         ]
-        func save(_ name: String, _ w: CGFloat, _ h: CGFloat, _ dark: Bool, _ view: AnyView) throws {
+        func save(_ name: String, _ w: CGFloat, _ h: CGFloat, _ dark: Bool, _ view: AnyView, scale: CGFloat = 1.5, opaque: Bool = false) throws {
             let r = ImageRenderer(content: view.environmentObject(store).environmentObject(account).environment(\.colorScheme, dark ? .dark : .light).frame(width: w, height: h))
-            r.scale = 1.5
+            r.scale = scale
+            r.isOpaque = opaque
             var image: CGImage?
             NSAppearance(named: dark ? .darkAqua : .aqua)!.performAsCurrentDrawingAppearance { image = r.cgImage }
             let rep = NSBitmapImageRep(cgImage: try XCTUnwrap(image))
@@ -65,6 +70,18 @@ extension ErgotTests {
             try save(dark ? "checked-dark" : "checked", 680, 1180, dark, AnyView(FindingDetail(f: rows[0]).background(Theme.bg).foregroundStyle(Theme.text)))
         }
         UserDefaults.standard.removeObject(forKey: "fold.checked")
+
+        // Mac App Store pictures, with TEST_RUNNER_STORE=1: 2560 x 1600 and no transparency, as the store asks.
+        if env["STORE"] != nil {
+            let pages: [(String, Bool, ContentView)] = [
+                ("store-1-ledger", false, ContentView()),
+                ("store-2-reported", false, ContentView(scope: .reported)),
+                ("store-3-messages", false, ContentView(scope: .messages)),
+                ("store-4-try", false, ContentView(scope: .lab)),
+                ("store-5-proved", true, ContentView(scope: .proved)),
+            ]
+            for (name, dark, page) in pages { try save(name, 1280, 800, dark, AnyView(page), scale: 2, opaque: true) }
+        }
 
         // Frames for the demo film: FILM is a folder; each name is "<order>-<milliseconds>". scripts/film.sh joins them.
         guard let film = env["FILM"] else { return }
