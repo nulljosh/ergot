@@ -42,7 +42,7 @@ Restart prompt:
 /loop Ergot: refresh the landing page to match Joshua Tree and Plank, work towards the next major semver, and keep going until we have a breakthrough theory, incorporating all fields of study from Fieldbook
 ```
 
-Outside the lab (2026-12-27): All 15 trial teams were written to on 2026-12-27 about a Standard Deviation label that should read Standard Error, as ClinicalTrials.gov advised on 2026-10-30. Rechecking against each paper first changed several drafts. Five bounced and were resent the same day to newer addresses; two out-of-office replies are due back in early January. No real reply yet; next, look for replies and re-read the 15 records in January for corrected labels. The landing was rebuilt to Joshua Tree's layout with a film of the 2.4 app (9b2615f).
+Outside the lab (2026-12-27): All 15 trial teams were written to on 2026-12-27 about a Standard Deviation label that should read Standard Error, as ClinicalTrials.gov advised on 2026-10-30. Rechecking against each paper first changed several drafts. Five bounced and were resent the same day to newer addresses; two out-of-office replies are due back in early January. Replies by 2026-12-28: NCT05998616 confirmed by the team, label being changed; NCT04016779 revised by the sponsor, waiting on PRS review; NCT02346136 passed on to colleagues. Next, look for replies and re-read the 15 records in January for corrected labels. The landing was rebuilt to Joshua Tree's layout with a film of the 2.4 app (9b2615f).
 
 ## App loop (2026-12-14, stopped)
 
