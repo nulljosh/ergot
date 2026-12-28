@@ -29,3 +29,5 @@ Free.
 Links:
 Web: https://ergot.jaybulb.com
 GitHub: https://github.com/nulljosh/ergot
+
+Post: https://www.producthunt.com/posts/ergot
