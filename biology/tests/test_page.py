@@ -89,6 +89,24 @@ class PageTests(unittest.TestCase):
             element = next(e for e in self.page.elements if e['attrs'].get('id') == name)
             self.assertTrue(any(p['attrs'].get('aria-live') == 'polite' for p in element['parents']), name)
 
+    def test_screen_reader_skips_only_decoration(self):
+        for control in self.page.all('a', 'button', 'select'):
+            for element in (control, *control['parents']):
+                self.assertNotEqual(element['attrs'].get('aria-hidden'), 'true', control['attrs'])
+            # An arrow left in a link's name is read aloud as part of it.
+            self.assertNotRegex(control['text'], '[↗→↓]')
+
+    def test_controls_are_big_enough_to_tap(self):
+        # 44px is Apple's minimum touch target. Links inside a sentence are not counted.
+        for selector in ('.brand', 'nav a', '.button', '.text-link', 'aside>a', 'select', '.download',
+                         'footer>div a', '.findings-footer a'):
+            height = re.search(r'[{}\n]' + re.escape(selector) + r'\{[^}]*min-height:(\d+)px', self.css)
+            self.assertIsNotNone(height, selector)
+            self.assertGreaterEqual(int(height[1]), 44, selector)
+
+    def test_safari_has_time_to_start_a_download(self):
+        self.assertRegex(self.script, r'setTimeout\(\(\) => URL\.revokeObjectURL\(url\), \d{4,}\)')
+
     def test_zoom_on_phones(self):
         viewport = next(e['attrs']['content'] for e in self.page.all('meta') if e['attrs'].get('name') == 'viewport')
         self.assertIn('width=device-width', viewport)
