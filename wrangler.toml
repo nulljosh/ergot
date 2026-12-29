@@ -4,8 +4,6 @@ compatibility_date = "2026-10-13"
 workers_dev = true
 routes = [
   { pattern = "ergot.jaybulb.com", custom_domain = true },
-  { pattern = "noema.jaybulb.com", custom_domain = true },
-  { pattern = "evidna.jaybulb.com", custom_domain = true },
 ]
 
 [assets]
