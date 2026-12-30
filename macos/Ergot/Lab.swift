@@ -136,7 +136,7 @@ struct Choices: View {
             ForEach(names.indices, id: \.self) { i in
                 Button { pick(i) } label: {
                     Text(names[i]).font(.system(size: pt(13), weight: .medium).monospacedDigit()).foregroundStyle(i == on ? Color.white : Theme.link).lineLimit(1)
-                        .padding(.horizontal, 12).frame(minWidth: hit(0), minHeight: hit(32)).background(i == on ? Theme.blue : Theme.raised, in: Capsule()).contentShape(Capsule())
+                        .padding(.horizontal, 12).frame(minWidth: hit(0), minHeight: hit(32)).background(i == on ? Theme.accent : Theme.raised, in: Capsule()).contentShape(Capsule())
                 }
                 .buttonStyle(.plain).accessibilityAddTraits(i == on ? .isSelected : [])
             }
@@ -198,8 +198,8 @@ struct LogChart: View {
                 Path { $0.move(to: CGPoint(x: 64, y: y)); $0.addLine(to: CGPoint(x: 64 + w, y: y)) }.stroke(Theme.line, lineWidth: 1)
                 Text(Double(pow(10, Double(t))).formatted(.number.notation(.compactName))).font(.system(size: pt(11)).monospacedDigit()).foregroundStyle(Theme.sub).frame(width: 52, alignment: .trailing).position(x: 28, y: y)
             }
-            Path { p in for i in values.indices { i == 0 ? p.move(to: at(i)) : p.addLine(to: at(i)) } }.stroke(Theme.blue, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
-            if !values.isEmpty { Circle().fill(Theme.blue).frame(width: 8, height: 8).position(at(values.count - 1)) }
+            Path { p in for i in values.indices { i == 0 ? p.move(to: at(i)) : p.addLine(to: at(i)) } }.stroke(Theme.accent, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+            if !values.isEmpty { Circle().fill(Theme.accent).frame(width: 8, height: 8).position(at(values.count - 1)) }
         }
         .accessibilityElement().accessibilityLabel("Path from \(values.first ?? 0), \(values.count - 1) steps, highest \(values.max() ?? 0), on a log scale")
     }
@@ -295,7 +295,7 @@ struct Proof: Decodable, Hashable, Identifiable {
     let group, level, title, text: String
     let links: [Source]
     var id: String { "proof/" + title }
-    var color: Color { level.contains("roof") ? Theme.green : Theme.link }
+    var color: Color { level.contains("roof") ? Theme.green : Theme.sky }
 }
 
 struct ProofDetail: View {

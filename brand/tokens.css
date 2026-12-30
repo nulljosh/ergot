@@ -1,6 +1,7 @@
 /* Ergot design tokens, after Joshua Tree's landing (2026-12-10): one type family, a 4px grid, hairline rules, pill
-   buttons and one painted hero card. Light and dark follow the system. White and cool greys, never warm paper; one
-   accent, Ergot blue. The navy lives on in the hero card. */
+   buttons and one painted hero card. Light and dark follow the system. Silver and white
+   grounds, one press colour (field green), and a hero that is a rye field in daylight: sky, gold and one coral spur.
+   In the dark the field turns green. Never dark blue. */
 @font-face { font-family: "Tree Sans"; src: url("/fonts/TreeSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url("/fonts/TreeSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url("/fonts/TreeSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -12,10 +13,11 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #f5f7fa; --surface: #ffffff; --line: #dde2e8; --text: #12161c; --sub: #5a6470;
-  --blue: #0062cc; --blue-hover: #0a72e6; --link: #0062cc; --ring: rgba(0, 98, 204, .45);
-  /* the hero card keeps Ergot's navy in both schemes */
-  --navy: #000f1e; --navy-2: #04192e; --dots: #3d9ae8; --aqua: #7fdbff;
+  --bg: #f5f5f7; --surface: #ffffff; --line: #d2d2d7; --text: #1d1d1f; --sub: #636366;
+  --accent: #0f7a4f; --accent-hover: #12935f; --link: #0f7a4f; --ring: rgba(15, 122, 79, .45);
+  --press: #0f7a4f; --field: #0f7a4f; --gold: #ffd75e; --coral: #c23b1e; --sky: #0b6e99;
+  /* the hero: daylight over the rye */
+  --hero-top: #9fdcf7; --hero-low: #fff3c4; --hero-ink: #1d1d1f; --hero-em: #0f7a4f; --veil: 255, 252, 238; --glass: rgba(255, 255, 255, .72); --dots: #3db583;
   --font: "Tree Sans", "Ergot Greek", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display: "Tree Sans Display", var(--font);
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -25,9 +27,10 @@
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
   --wrap: 1120px; --col: 640px; --r-card: 14px; --r-hero: 28px; --motion: .2s ease;
   /* ordered dither: a 4x4 Bayer dot screen for any surface that wants the print look */
-  --dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cg fill='%233d9ae8'%3E%3Crect width='1.6' height='1.6'/%3E%3Crect x='4' y='4' width='1.6' height='1.6'/%3E%3Crect x='4' width='1.6' height='1.6' opacity='.5'/%3E%3Crect y='4' width='1.6' height='1.6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cg fill='%233db583'%3E%3Crect width='1.6' height='1.6'/%3E%3Crect x='4' y='4' width='1.6' height='1.6'/%3E%3Crect x='4' width='1.6' height='1.6' opacity='.5'/%3E%3Crect y='4' width='1.6' height='1.6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0b0f14; --surface: #131920; --line: #262e38; --text: #eef2f6; --sub: #98a3af;
-    --blue: #4da3ff; --blue-hover: #6cb4ff; --link: #4da3ff; --ring: rgba(77, 163, 255, .5); }
+  :root { --bg: #161618; --surface: #1c1c1e; --line: #3a3a3c; --text: #f5f5f7; --sub: #aeaeb2;
+    --accent: #5fd49a; --accent-hover: #7fe0b0; --link: #5fd49a; --ring: rgba(95, 212, 154, .5); --coral: #ff9a7a; --sky: #7fd6f7;
+    --hero-top: #12875a; --hero-low: #0a4a32; --hero-ink: #ffffff; --hero-em: #ffd75e; --veil: 11, 78, 53; --glass: rgba(255, 255, 255, .16); }
 }

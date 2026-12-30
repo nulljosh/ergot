@@ -3,15 +3,15 @@ architecture diagram, from one place. scripts/brand-png.py then renders the PNG 
 
     python3 scripts/brand.py
 
-Colours and type come from brand/tokens.css; keep the two in step. Diagrams use the hub's look: a navy page, a blue
-band dithered with an ordered (Bayer) pattern, sentence-case titles, soft boxes, blue wires.
+Colours and type come from brand/tokens.css; keep the two in step. Diagrams use the hub's look: a silver page, a green
+band dithered with an ordered (Bayer) pattern, sentence-case titles, soft boxes, green wires.
 """
 import os
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BG, SURFACE, LINE, TEXT, SUB = '#000f1e', '#04192e', '#12304d', '#f2f6fa', '#9db0c4'
-BLUE, BAND, ART, LINK = '#0074D9', '#0059a8', '#3d9ae8', '#7FDBFF'  # clrs.cc blue and aqua
+BG, SURFACE, LINE, TEXT, SUB = '#f5f5f7', '#ffffff', '#d2d2d7', '#1d1d1f', '#636366'
+ACCENT, BAND, ART, LINK = '#0f7a4f', '#0f7a4f', '#2b9a69', '#0f7a4f'
 FONT = "'Tree Sans', -apple-system, 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 # 48-unit glyphs, drawn with one stroke weight; each is one picture of what the lane studies
@@ -31,8 +31,8 @@ GLYPHS = {
 }
 
 
-NAVY, AQUA = '#04264a', '#7FDBFF'
-INK = '#12161c'
+GOLD = '#ffd75e'
+INK = '#1d1d1f'
 
 
 def grain(x, y, angle, length=21, w=6.2):
@@ -61,28 +61,10 @@ def svg(box, body, extra=''):
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s"%s>%s</svg>\n' % (box, extra, body)
 
 
-def tile(radius, inset=0):
-    """The app icon: the mark on navy, with the landing's blue dots rising from the bottom edge."""
-    n, size = 1024 - 2 * inset, 1024 - 2 * inset
-    order = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-    rows, cell, dots = 26, size / 64, []
-    for r in range(rows):
-        level = (1 - r / rows) ** 1.5 * 13
-        for c in range(64):
-            if order[(r % 4) * 4 + c % 4] < level:
-                dots.append('M%g %gh%gv%gh-%gz' % (round(inset + c * cell, 2), round(inset + size - (r + 1) * cell, 2), round(cell * .62, 2), round(cell * .62, 2), round(cell * .62, 2)))
-    k = size / 64 * .70
-    return svg('0 0 1024 1024',
-               '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#063463"/><stop offset="1" stop-color="#001426"/></linearGradient>'
-               '<linearGradient id="t" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3d9ae8"/><stop offset=".55" stop-color="#7FDBFF"/></linearGradient>'
-               '<clipPath id="c"><rect x="%g" y="%g" width="%g" height="%g" rx="%g"/></clipPath></defs>'
-               '<g clip-path="url(#c)"><rect width="1024" height="1024" fill="url(#g)"/><path d="%s" fill="#1d7fd6" opacity=".55"/></g>'
-               '<g transform="translate(512 512) scale(%g) translate(-34 -32)">%s</g>' % (inset, inset, size, size, radius, ''.join(dots), k, mark('#ffffff', AQUA)))
-
-
-def small_tile():
-    """The same tile for 16 to 32 px: no dots, a bigger mark."""
-    return svg('0 0 64 64', '<rect width="64" height="64" rx="14" fill="%s"/><g transform="translate(32 32) scale(.84) translate(-34 -32)">%s</g>' % (NAVY, mark('#ffffff', AQUA)))
+def icon(corner=224, extra=''):
+    """The app icon, a smiling flask on gold. brand/icon.svg is drawn by hand; every other copy comes from it here."""
+    art = open(os.path.join(ROOT, 'brand/icon.svg')).read()
+    return art.replace('rx="224"', 'rx="%g"' % corner, 1).replace('<svg ', '<svg %s' % extra, 1)
 
 
 def wordmark(ear, tick, ink):
@@ -97,19 +79,21 @@ def write(path, text):
 
 
 def marks():
-    light, dark = mark(INK, '#0062cc'), mark('#ffffff', AQUA)
+    light, dark = mark(INK, ACCENT), mark('#ffffff', GOLD)
     box = '0 0 64 64'
     write('brand/mark.svg', svg(box, light)); write('brand/mark-on-navy.svg', svg(box, dark))
     write('brand/mark-mono.svg', svg(box, mark('currentColor', 'currentColor')))
-    write('brand/wordmark.svg', wordmark(INK, '#0062cc', INK)); write('brand/wordmark-on-navy.svg', wordmark('#ffffff', AQUA, '#ffffff'))
-    write('brand/icon.svg', tile(228)); write('brand/icon-small.svg', small_tile())
-    # the landing's mark follows the page's light or dark scheme; the hero card is always navy
-    css = '<style>.e{fill:%s;color:%s}.t{fill:#0062cc}@media(prefers-color-scheme:dark){.e{fill:#fff;color:#fff}.t{fill:%s}}</style>' % (INK, INK, AQUA)
+    write('brand/wordmark.svg', wordmark(INK, ACCENT, INK)); write('brand/wordmark-on-navy.svg', wordmark('#ffffff', GOLD, '#ffffff'))
+    write('brand/icon-small.svg', icon()); write('landing/favicon.svg', icon())
+    for lab in ('math', 'biology'):
+        write(lab + '/landing/favicon.svg', icon(extra='width="64" height="64" '))
+    # the landing's mark follows the page's light or dark scheme; the hero card is always daylight
+    css = '<style>.e{fill:%s;color:%s}.t{fill:#0f7a4f}@media(prefers-color-scheme:dark){.e{fill:#fff;color:#fff}.t{fill:%s}}</style>' % (INK, INK, GOLD)
     adaptive = svg(box, css + '<g class="e">%s</g><g class="t">%s</g>' % (EAR, TICK))
-    for path in ('landing/logo.svg', 'math/landing/logo.svg'):
-        write(path, adaptive)
-    write('landing/logo-on-navy.svg', svg(box, dark)); write('landing/favicon.svg', small_tile())
-    write('macos/icon.svg', tile(185, 100)); write('macos/icon-ios.svg', tile(0))
+    write('landing/logo.svg', adaptive); write('math/landing/logo.svg', svg(box, light))  # the math page is always light
+    write('landing/logo-on-navy.svg', svg(box, dark))
+    write('macos/icon.svg', icon()); write('macos/icon-ios.svg', icon(0))  # iOS rounds the corners itself
+    write('macos/Ergot/Assets.xcassets/MarkDark.imageset/logo.svg', svg(box, dark)); write('macos/Ergot/Assets.xcassets/MarkLight.imageset/logo.svg', svg(box, light))
     write('macos/Ergot/Assets.xcassets/Mark.imageset/logo.svg', svg(box, mark('#000000', '#000000')))
 
 
@@ -149,7 +133,7 @@ def diagram(path, lane, title, rows, label, lanes=False):
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, H, escape(label)),
            bayer_defs(), '<rect width="%d" height="%d" fill="%s"/>' % (W, H, BG), band(0, 0, W, 96),
            glyph(lane, X0, 24, 48, '#ffffff', 2.5), text(X0 + 64, 60, title, 34, '#ffffff', 700, spacing=-1),
-           text(W - X0, 64, 'Ergot', 11, '#cfe6ff', 600, 'end', True, 1.5)]
+           text(W - X0, 64, 'Ergot', 11, '#ffffff', 600, 'end', True, 1.5)]
     n = 0
     for r, (name, boxes) in enumerate(rows):
         y = 140 + r * 124
@@ -158,8 +142,8 @@ def diagram(path, lane, title, rows, label, lanes=False):
             n += 1
             x = X0 + i * (BW + G)
             if i:
-                out.append('<path d="M%d %dh%d" stroke="%s" stroke-width="2"/>' % (x - G, y + BH // 2, G, BLUE))
-                out.append('<rect x="%d" y="%d" width="6" height="6" fill="%s"/>' % (x - 3, y + BH // 2 - 3, BLUE))
+                out.append('<path d="M%d %dh%d" stroke="%s" stroke-width="2"/>' % (x - G, y + BH // 2, G, ACCENT))
+                out.append('<rect x="%d" y="%d" width="6" height="6" fill="%s"/>' % (x - 3, y + BH // 2 - 3, ACCENT))
             out.append('<rect x="%d" y="%d" width="%d" height="%d" rx="8" fill="%s" stroke="%s"/>' % (x, y, BW, BH, SURFACE, LINE))
             out.append(text(x + 12, y + 18, '%02d' % n, 10, LINK, 600, spacing=1))
             lines = b.split('|')
@@ -223,25 +207,24 @@ def sheet():
         return '<rect x="%g" y="%g" width="%g" height="%g" rx="%g" fill="%s" stroke="%s"/>' % (x, y, w, h, r, fill, line)
     def put(x, y, size, body, unit=64):
         return '<g transform="translate(%g %g) scale(%g)">%s</g>' % (x, y, size / unit, body)
-    white, light = mark('#ffffff', AQUA), mark(INK, '#0062cc')
-    icon = lambda x, y, s: ('<g transform="translate(%g %g) scale(%g)">' % (x, y, s / 64)
-                            + '<rect width="64" height="64" rx="14" fill="%s"/><g transform="translate(32 32) scale(.8) translate(-34 -32)">%s</g></g>' % (NAVY, white))
+    white, light = mark('#ffffff', GOLD), mark(INK, ACCENT)
+    flask = lambda x, y, s: icon(extra='x="%g" y="%g" width="%g" height="%g" ' % (x, y, s, s)).strip()
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="Ergot brand kit: the mark, icon, wordmark, colours, type, spacing and lane glyphs">' % (W, H),
            bayer_defs(), '<rect width="%d" height="%d" fill="%s"/>' % (W, H, BG), band(0, 0, W, 220),
            put(40, 62, 96, white), text(156, 112, 'Every claim, checked.', 52, '#ffffff', 700, spacing=-1.8),
-           text(158, 146, 'The Ergot brand kit', 17, '#dcecff', 500)]
-    out += [cap(40, 268, 'The mark'), rect(40, 284, 280, 280, SURFACE), put(84, 328, 192, white)]
+           text(158, 146, 'The Ergot brand kit', 17, '#ffffff', 500)]
+    out += [cap(40, 268, 'The mark'), rect(40, 284, 280, 280, SURFACE), put(84, 328, 192, light)]
     for a in (84, 276):  # the 64 grid's edges
         out.append('<path d="M%d 284v280M40 %dh280" stroke="%s" stroke-dasharray="2 4"/>' % (a, a + 244, LINE))
     out += [rect(340, 284, 280, 132, '#ffffff'), put(380, 318, 64, light), put(456, 318, 64, '<path transform="translate(0 46)" fill="%s" d="%s"/>' % (INK, WORD)),
-            rect(340, 432, 280, 132, SURFACE), put(380, 466, 64, white), put(456, 466, 64, '<path transform="translate(0 46)" fill="#ffffff" d="%s"/>' % WORD)]
-    out += [cap(340, 268, 'Wordmark'), cap(640, 268, 'Icon, at every size'), rect(640, 284, 280, 280, SURFACE), icon(668, 312, 128)]
+            rect(340, 432, 280, 132, ACCENT), put(380, 466, 64, white), put(456, 466, 64, '<path transform="translate(0 46)" fill="#ffffff" d="%s"/>' % WORD)]
+    out += [cap(340, 268, 'Wordmark'), cap(640, 268, 'Icon, at every size'), rect(640, 284, 280, 280, SURFACE), flask(668, 312, 128)]
     for x, y, s in ((820, 312, 64), (820, 392, 32), (868, 392, 24), (820, 440, 16)):
-        out.append(icon(x, y, s))
-    out += [text(668, 500, 'An ear of rye. One grain has', 13, SUB), text(668, 518, 'grown into an ergot spur, and', 13, SUB), text(668, 536, 'with its neighbour it is a tick.', 13, SUB)]
+        out.append(flask(x, y, s))
+    out += [text(668, 500, 'The icon is a happy flask. The', 13, SUB), text(668, 518, 'mark is an ear of rye: one grain', 13, SUB), text(668, 536, 'is an ergot spur, and it ticks.', 13, SUB)]
     out.append(cap(40, 612, 'Colour'))
-    for i, (c, n, use) in enumerate(((BG, 'Navy', 'hero, diagrams'), (NAVY, 'Tile', 'the icon'), ('#0062cc', 'Blue', 'links, the tick'), (ART, 'Dots', 'engraving'), (AQUA, 'Aqua', 'the tick on navy'),
-                                      ('#12161c', 'Ink', 'text'), ('#f5f7fa', 'Page', 'light ground'), ('#ffffff', 'Card', 'surfaces'))):
+    for i, (c, n, use) in enumerate((('#0f7a4f', 'Field', 'buttons, links'), ('#ffd75e', 'Gold', 'rye, on green'), ('#9fdcf7', 'Sky', 'the hero'), ('#e4572e', 'Coral', 'the spur'),
+                                      ('#0b6e99', 'Deep sky', 'only seen'), ('#1d1d1f', 'Ink', 'text'), ('#f5f5f7', 'Silver', 'the page'), ('#ffffff', 'Card', 'surfaces'))):
         x = 40 + i * 111
         out += [rect(x, 628, 103, 72, c, 10), text(x, 722, n, 14, TEXT, 600), text(x, 740, c, 12, SUB), text(x, 757, use, 11, SUB)]
     out += [cap(40, 806, 'Type'), text(40, 862, 'Show your work.', 48, TEXT, 700, spacing=-1.4), text(40, 892, 'Tree Sans Display, 700, -3% tracking, sentence case.', 13, SUB),
@@ -249,7 +232,7 @@ def sheet():
             cap(560, 806, 'Space, a 4 point grid')]
     x = 560
     for s in (4, 8, 12, 16, 24, 32, 48, 64):
-        out += ['<rect x="%d" y="%d" width="%d" height="%d" rx="2" fill="%s"/>' % (x, 890 - s, s, s, BLUE), text(x + s / 2, 910, str(s), 11, SUB, 400, 'middle')]
+        out += ['<rect x="%d" y="%d" width="%d" height="%d" rx="2" fill="%s"/>' % (x, 890 - s, s, s, ACCENT), text(x + s / 2, 910, str(s), 11, SUB, 400, 'middle')]
         x += s + 16
     out.append(cap(40, 1004, 'Lane glyphs'))
     for i, name in enumerate(GLYPHS):

@@ -117,7 +117,7 @@ extension OEIS {
 struct SequenceRow: View {
     let s: Entry
     let on: Bool
-    var body: some View { Row(title: s.name, note: "\(s.seq) \u{00B7} " + s.terms.prefix(8).joined(separator: ", "), color: Theme.link, on: on) }
+    var body: some View { Row(title: s.name, note: "\(s.seq) \u{00B7} " + s.terms.prefix(8).joined(separator: ", "), color: Theme.sky, on: on) }
 }
 
 struct SequenceDetail: View {
@@ -233,7 +233,7 @@ struct TermChart: View {
                         let x = 3 + (g.size.width - 6) * CGFloat(i) / CGFloat(max(1, ys.count - 1)), v = g.size.height * CGFloat((high - y) / (high - low))
                         p.addEllipse(in: CGRect(x: x - 2.5, y: v - 2.5, width: 5, height: 5))
                     }
-                }.fill(Theme.blue)
+                }.fill(Theme.accent)
             }
             Text("n = \(first) to \(first + max(0, values.count - 1))" + (big ? ", log scale" : "")).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
         }

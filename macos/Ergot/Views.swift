@@ -5,7 +5,7 @@ import AppKit
 import UIKit
 #endif
 
-/// Colours from brand/tokens.css. Dark is the navy page; light is white with cool greys.
+/// Colours from brand/tokens.css. Apple's greys behind, field green to press. Sky is for what was only seen or is in review, so it never looks proved.
 /// Text and icon sizes. On iPhone and iPad they follow the reader's text size; the Mac has no such setting.
 func pt(_ n: CGFloat) -> CGFloat {
     #if os(iOS)
@@ -25,9 +25,9 @@ func hit(_ n: CGFloat) -> CGFloat {
 }
 
 enum Theme {
-    static let bg = dyn(0xFFFFFF, 0x000F1E), surface = dyn(0xF4F7FA, 0x04192E), raised = dyn(0xE6EEF6, 0x0A2440)
-    static let line = dyn(0xDCE4EC, 0x12304D), text = dyn(0x0A1A2A, 0xF2F6FA), sub = dyn(0x56677A, 0x9DB0C4)
-    static let blue = Color(hex: 0x0074D9), link = dyn(0x0062B8, 0x7FDBFF)
+    static let bg = dyn(0xFFFFFF, 0x1C1C1E), surface = dyn(0xF5F5F7, 0x2C2C2E), raised = dyn(0xE8E8ED, 0x3A3A3C)
+    static let line = dyn(0xD2D2D7, 0x48484A), text = dyn(0x1D1D1F, 0xF5F5F7), sub = dyn(0x636366, 0xAEAEB2)
+    static let accent = Color(hex: 0x0F7A4F), link = dyn(0x0F7A4F, 0x5FD49A), sky = dyn(0x0B6E99, 0x7FD6F7)
     static let green = dyn(0x177A2A, 0x2ECC40), orange = dyn(0xAD4E00, 0xFF851B), yellow = dyn(0x816600, 0xFFDC00)
     static let red = dyn(0xC62F2F, 0xFF7A70)
     static let purple = dyn(0x8E0AA1, 0xF07FFF)
@@ -60,7 +60,7 @@ enum Theme {
         switch s {
         case .wrong: return orange
         case .fixed, .accepted: return green
-        case .review: return link
+        case .review: return sky
         case .pending: return yellow
         case .checking, .offline: return sub
         }
@@ -73,7 +73,7 @@ enum Theme {
         case "written": return ("Proof on paper", green)
         case "candidate": return ("May be new", orange)
         case "literature": return ("Matches known work", purple)
-        case "observed": return ("Seen in our checks", link)
+        case "observed": return ("Seen in our checks", sky)
         default: return ("Note", sub)
         }
     }
@@ -353,7 +353,7 @@ struct ContentView: View {
 
     @ViewBuilder var labRows: some View {
         ForEach(labs) { l in
-            Row(title: l.title, note: l.note, color: l.open ? Theme.orange : Theme.link, on: l == lab).tag(l.id).press { picked = l.id; reading = true }
+            Row(title: l.title, note: l.note, color: l.open ? Theme.orange : Theme.sky, on: l == lab).tag(l.id).press { picked = l.id; reading = true }
         }
     }
 
@@ -362,7 +362,7 @@ struct ContentView: View {
         ForEach(fieldDomains, id: \.self) { dom in
             heading(dom, top: dom == fieldDomains.first ? 0 : 24)
             ForEach(fields.filter { $0.domain == dom }) { f in
-                Row(title: f.question, note: f.name, color: f.lane == nil ? Theme.sub : Theme.link, on: f.id == field?.id)
+                Row(title: f.question, note: f.name, color: f.lane == nil ? Theme.sub : Theme.sky, on: f.id == field?.id)
                     .tag(f.id).press { picked = f.id; reading = true }
             }
         }
@@ -395,9 +395,9 @@ struct ContentView: View {
     }
 
     @ViewBuilder var mineRows: some View {
-        Row(title: OEIS.author, note: "Your profile", color: Theme.link, on: picked == "oeis/profile" || picked == nil)
+        Row(title: OEIS.author, note: "Your profile", color: Theme.sky, on: picked == "oeis/profile" || picked == nil)
             .tag("oeis/profile").press { finder.leave(); picked = "oeis/profile"; reading = true }
-        Row(title: "More on OEIS", note: "Send one in, plots, music, index", color: Theme.link, on: picked == "oeis/more")
+        Row(title: "More on OEIS", note: "Send one in, plots, music, index", color: Theme.sky, on: picked == "oeis/more")
             .tag("oeis/more").press { finder.leave(); picked = "oeis/more"; reading = true }
         if !finder.recent.isEmpty {
             heading("New on OEIS")
@@ -654,7 +654,7 @@ struct Badge: View {
     let n: Int
     var body: some View {
         Text("\(n)").font(.system(size: pt(12), weight: .semibold).monospacedDigit()).foregroundStyle(.white)
-            .padding(.horizontal, 4).frame(minWidth: pt(20), minHeight: pt(20)).background(Theme.blue, in: Capsule()).fixedSize()
+            .padding(.horizontal, 4).frame(minWidth: pt(20), minHeight: pt(20)).background(Theme.accent, in: Capsule()).fixedSize()
     }
 }
 

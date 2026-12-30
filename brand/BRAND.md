@@ -11,31 +11,33 @@ An ear of rye. One grain has grown into an ergot spur, the odd one out, and with
 | File | Use |
 |---|---|
 | `mark.svg` | light grounds |
-| `mark-on-navy.svg` | navy and dark grounds |
+| `mark-on-navy.svg` | green and dark grounds |
 | `mark-mono.svg` | one colour, takes `currentColor` |
 | `wordmark.svg`, `wordmark-on-navy.svg` | the name, outlined, so it needs no font |
-| `icon.svg`, `icon-1024.png` | the app icon and README |
+| `icon.svg`, `icon-1024.png` | the app icon and README: a smiling flask on gold. Drawn by hand, every other copy is made from it |
 | `icon-small.svg` | 32 px and under, and the favicon |
 
 - Drawn on a 64 grid. Keep 8 units clear on every side.
 - The ear and the tick are two colours, or the whole mark is one. Never colour a single grain.
-- 16 px is the floor. At 32 px and under use `icon-small.svg`, which drops the dots and enlarges the mark.
+- 16 px is the floor. At 32 px and under use `icon-small.svg`, the same flask.
 - No tilt, stretch, outline or shadow.
 
 ## Colour
 
 | Role | Hex | Where |
 |---|---|---|
-| Navy | `#000f1e` | the hero card and every diagram, in both schemes |
-| Tile | `#04264a` | behind the mark in the small icon |
-| Blue | `#0062cc` light, `#4da3ff` dark | links, charts, the tick |
-| Dots | `#3d9ae8` | the engraving |
-| Aqua | `#7fdbff` | the tick and one phrase on navy, never on white |
-| Ink | `#12161c` | text, solid buttons |
-| Grey | `#5a6470` | secondary text |
-| Line, page, card | `#dde2e8`, `#f5f7fa`, `#ffffff` | cool greys, never warm paper |
+| Field | `#0f7a4f` light, `#5fd49a` dark | buttons, links, charts, the tick |
+| Gold | `#ffd75e` | the rye, and the tick or one phrase on green |
+| Sky | `#9fdcf7` into `#fff3c4` | the hero, daylight over the rye. In the dark the hero is green |
+| Coral | `#e4572e`, `#c23b1e` for text | the ergot spur, and every second lane card |
+| Deep sky | `#0b6e99` light, `#7fd6f7` dark | what was only seen in our checks, and every third lane card |
+| Tile | `#ffe06a` to `#ff9f2e` | behind the flask in the icon |
+| Ink, grey | `#1d1d1f`, `#636366` | text |
+| Line, page, card | `#d2d2d7`, `#f5f5f7`, `#ffffff` | silver, the quiet part |
 
-Dark mode swaps the neutrals for `#0b0f14`, `#131920` and `#262e38`. Text meets 4.5 to 1 on its ground in both schemes.
+Never dark blue: it was hard to read and sad. Never all grey either. Green on a claim means proved, so a claim that was only seen is deep sky, not green.
+
+Dark mode swaps the neutrals for `#161618`, `#1c1c1e` and `#3a3a3c`. Text meets 4.5 to 1 on its ground in both schemes.
 
 ## Type
 
@@ -51,7 +53,7 @@ One per lane on a 48 grid, one 2.5 stroke, round ends. Each is a picture of what
 
 ## Engraving and dots
 
-The hero art is a rye field cut from the plate in Oliver Prescott's 1813 dissertation on ergot (scan: Wellcome Collection, CC BY 4.0) by `../scripts/rye-art.py`. One spur is aqua; nothing else is. The icon and the diagrams use a 4 by 4 ordered dot screen, so the diagrams still look printed.
+The hero art is a rye field cut from the plate in Oliver Prescott's 1813 dissertation on ergot (scan: Wellcome Collection, CC BY 4.0) by `../scripts/rye-art.py`. One spur is coral; nothing else is. The diagrams use a 4 by 4 ordered dot screen, so the diagrams still look printed.
 
 ## Voice
 

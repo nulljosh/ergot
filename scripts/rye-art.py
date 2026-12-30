@@ -5,7 +5,7 @@
 Plate: O. Prescott, A Dissertation on the Natural History and Medicinal Effects of the Secale Cornutum, or Ergot
 (1813), figures 1 to 4. Scan: Wellcome Collection L0029722, CC BY 4.0, 1278 x 1648. Changes: ears cut out, recoloured and
 repeated; stems and blades below the ears are drawn here. Figure 3's spur is redrawn as the mark's,
-and it is the only thing in aqua.
+and it is the only thing in coral.
 """
 import math
 import random
@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
-NAVY, AQUA = (0, 15, 30), (127, 219, 255)
+SHADE, CORAL = (107, 67, 0), (228, 87, 46)
 SS = 2  # drawn at twice the size, then reduced
 
 # Outlines in a 960 px wide preview of the plate, and the point where each ear meets its stem.
@@ -125,7 +125,7 @@ def ribbon(canvas, pts, widths, tone, veins):
         ImageDraw.Draw(v).line([tuple(p) for p in pts + normal * half * f], fill=255, width=max(1, round(t)), joint='curve')
     m, v = np.asarray(m, float) / 255, np.asarray(v, float) / 255
     over(canvas, tone, m)
-    over(canvas, NAVY, m * v * .85)
+    over(canvas, SHADE, m * v * .85)
 
 
 def bezier(a, b, c, n=60):
@@ -162,10 +162,10 @@ def plant(canvas, ears, n, x, y, scale, lean, tone, flip=False, blades=(), rng=r
     m = (c, s, cx + c * (x0 - x) + s * (y0 - y), -s, c, cy - s * (x0 - x) + c * (y0 - y))
     ink, body, spur = (np.asarray(p.transform((x1 - x0, y1 - y0), Image.AFFINE, m, Image.BICUBIC), float) / 255 for p in (ink, body, spur))
     canvas = canvas[y0:y1, x0:x1]
-    tones = np.array(tone, float) * (1 - spur[..., None]) + np.array(AQUA, float) * spur[..., None]
+    tones = np.array(tone, float) * (1 - spur[..., None]) + np.array(CORAL, float) * spur[..., None]
     over(canvas, tones, ink * (1 - body))          # the awns, as light lines
     over(canvas, tones, body)                      # the body, lit
-    over(canvas, NAVY, body * np.clip(ink * 1.05, 0, 1) * (1 - .25 * spur))  # and its shading, cut in navy
+    over(canvas, SHADE, body * np.clip(ink * 1.05, 0, 1) * (1 - .25 * spur))  # and its shading, cut in brown
 
 
 def save(canvas, path, quality=74):
@@ -194,14 +194,14 @@ if __name__ == '__main__':
     ink, k = plate(sys.argv[1])
     ears = {n: cut(ink, k, n) for n in EARS}
     out = sys.argv[2]
-    save(field(ears, (2000, 900), [(34, .20, .46, .20, (17, 50, 86)), (22, .30, .60, .24, (27, 76, 126))], 7), out + '/rye-far.webp', 50)
+    save(field(ears, (2000, 900), [(34, .20, .46, .20, (139, 88, 6)), (22, .30, .60, .24, (170, 112, 8))], 7), out + '/rye-far.webp', 50)
     left = np.zeros((1300 * SS, 760 * SS, 4))
-    plant(left, ears, 2, 90 * SS, 1010 * SS, .66 * SS, -5, (44, 108, 170), blades=[(.15, 1, 260 * SS)])
-    plant(left, ears, 1, 470 * SS, 1130 * SS, .66 * SS, 9, (44, 108, 170), True, [(.2, 1, 230 * SS)])
-    plant(left, ears, 4, 270 * SS, 1060 * SS, .98 * SS, 3, (74, 148, 214), blades=[(.12, -1, 300 * SS), (.4, 1, 330 * SS)])
+    plant(left, ears, 2, 90 * SS, 1010 * SS, .66 * SS, -5, (184, 124, 8), blades=[(.15, 1, 260 * SS)])
+    plant(left, ears, 1, 470 * SS, 1130 * SS, .66 * SS, 9, (184, 124, 8), True, [(.2, 1, 230 * SS)])
+    plant(left, ears, 4, 270 * SS, 1060 * SS, .98 * SS, 3, (214, 156, 32), blades=[(.12, -1, 300 * SS), (.4, 1, 330 * SS)])
     save(left, out + '/rye-left.webp')
     right = np.zeros((1300 * SS, 760 * SS, 4))
-    plant(right, ears, 1, 660 * SS, 1030 * SS, .68 * SS, 7, (44, 108, 170), blades=[(.15, -1, 250 * SS)])
-    plant(right, ears, 2, 250 * SS, 1150 * SS, .62 * SS, -12, (44, 108, 170), True, [(.1, -1, 220 * SS)])
-    plant(right, ears, 3, 440 * SS, 1120 * SS, .98 * SS, -2, (74, 148, 214), blades=[(.1, 1, 320 * SS), (.35, -1, 340 * SS)])
+    plant(right, ears, 1, 660 * SS, 1030 * SS, .68 * SS, 7, (184, 124, 8), blades=[(.15, -1, 250 * SS)])
+    plant(right, ears, 2, 250 * SS, 1150 * SS, .62 * SS, -12, (184, 124, 8), True, [(.1, -1, 220 * SS)])
+    plant(right, ears, 3, 440 * SS, 1120 * SS, .98 * SS, -2, (214, 156, 32), blades=[(.1, 1, 320 * SS), (.35, -1, 340 * SS)])
     save(right, out + '/rye-right.webp')

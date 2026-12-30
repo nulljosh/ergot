@@ -231,7 +231,7 @@ struct AccountSheet: View {
                 if account.busy { ProgressView().controlSize(.small) }
             }
             .font(.system(size: pt(15), weight: .semibold)).foregroundStyle(.white)
-            .frame(maxWidth: .infinity, minHeight: hit(40)).background(Theme.blue, in: RoundedRectangle(cornerRadius: 8)).contentShape(Rectangle())
+            .frame(maxWidth: .infinity, minHeight: hit(40)).background(Theme.accent, in: RoundedRectangle(cornerRadius: 8)).contentShape(Rectangle())
         }
         .buttonStyle(.plain).disabled(account.busy).accessibilityLabel(new ? "Create account" : "Sign in")
         HStack {

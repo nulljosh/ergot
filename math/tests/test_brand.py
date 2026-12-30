@@ -15,8 +15,8 @@ def luminance(hex_color):
 class BrandTests(unittest.TestCase):
     def test_text_contrast(self):
         c = json.loads((ROOT/'design/tokens.json').read_text())['colors']
-        for foreground,background in [('navy','white'),('blue','white'),('white','blue'),
-                                     ('white','navy'),('navy','aqua'),('silver','navy'),('maroon','white')]:
+        for foreground,background in [('graphite','white'),('green','white'),('white','green'),
+                                     ('white','graphite'),('graphite','gold'),('silver','graphite'),('maroon','white')]:
             a,b = sorted([luminance(c[foreground]),luminance(c[background])])
             with self.subTest(pair=(foreground,background)):
                 self.assertGreaterEqual((b+.05)/(a+.05), 4.5)

@@ -1,4 +1,4 @@
-<img src="brand/icon.svg" width="96" alt="Ergot icon: an ear of rye whose odd grain makes a check mark">
+<img src="brand/icon.svg" width="96" alt="Ergot icon: a smiling flask">
 
 # Ergot
 

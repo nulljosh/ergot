@@ -50,7 +50,7 @@ def page():
     foot = rest.split('</main>')[1]
     head = head.replace('<title>Ergot Proofs</title>', '<title>Ergot Ledger</title>').replace('href="./">Proofs', 'href="../proofs/">Proofs').replace('href="../ledger/"', 'href="./"')
     head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>Every claim the lab has made, with its evidence, its check and its status.', head)
-    head = head.replace('</head>', '<link rel="stylesheet" href="ledger.css?v=2">\n<script src="ledger.js?v=2" defer></script>\n</head>')
+    head = head.replace('</head>', '<link rel="stylesheet" href="ledger.css?v=3">\n<script src="ledger.js?v=2" defer></script>\n</head>')
     foot = foot.replace('href="./">Proofs', 'href="../proofs/">Proofs').replace('href="../ledger/"', 'href="./"')
     main = '''<main id="top">
 <section class="hero"><div class="wrap center">

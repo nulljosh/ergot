@@ -99,10 +99,10 @@ class PageTests(unittest.TestCase):
 
     def test_text_stands_out_from_the_page(self):
         colours = dict(re.findall(r'--(paper|ink|muted|accent):(#[0-9a-f]{6})', self.css))
-        # #e4e7eb is the darkest of the light panels that hold text. 4.5 is the WCAG AA minimum.
-        self.assertIn('background:#e4e7eb', self.css)
+        # #e7e7e9 is the darkest of the light panels that hold text. 4.5 is the WCAG AA minimum.
+        self.assertIn('background:#e7e7e9', self.css)
         for name in ('ink', 'muted', 'accent'):
-            for behind in (colours['paper'], '#e4e7eb'):
+            for behind in (colours['paper'], '#e7e7e9'):
                 self.assertGreaterEqual(contrast(colours[name], behind), 4.5, (name, behind))
 
     def test_menu_edge_stands_out(self):

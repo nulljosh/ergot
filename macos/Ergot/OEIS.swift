@@ -156,7 +156,7 @@ struct TalkRow: View {
     var body: some View {
         let last = t.last.map { "\($0.user), \($0.date.formatted(.dateTime.month(.abbreviated).day()))" } ?? t.seq
         // The heading above already says new or needs a reply, so the row says what happened and who spoke last.
-        Row(title: t.title, note: t.status.label + " \u{00B7} " + last, color: t.waiting ? Theme.orange : t.unread ? Theme.link : Theme.color(t.status), on: on)
+        Row(title: t.title, note: t.status.label + " \u{00B7} " + last, color: t.waiting ? Theme.orange : t.unread ? Theme.sky : Theme.color(t.status), on: on)
     }
 }
 

@@ -1,7 +1,7 @@
 // One small chart per field on the landing, drawn from numbers the lane's own ledger rows state. The caption under
 // each chart (in index.html) says which. Placeholders: <div class="viz" data-viz="key">.
 (function () {
-  var W = 240, H = 48, B = 'var(--blue)', L = 'var(--link)', G = 'var(--line)';
+  var W = 240, H = 48, B = 'var(--accent)', L = 'var(--link)', G = 'var(--line)';
   var r = function (x, y, w, h, c) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(w, 1).toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="1.5" fill="' + (c || B) + '"/>'; };
   var t = function (x, y, s, a, c, z) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (a || 'middle') + '" fill="' + (c || 'var(--sub)') + '" font-size="' + (z || 10) + '" font-family="inherit">' + s + '</text>'; };
   var poly = function (p, c) { return '<polyline points="' + p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" fill="none" stroke="' + c + '" stroke-width="2"/>'; };
