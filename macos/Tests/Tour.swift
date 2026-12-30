@@ -44,7 +44,7 @@ extension ClickTests {
 
         t.say("Messages: what editors said, live")
         await click("Messages"); await wait(for: "Open on OEIS", 60); sees("on OEIS")
-        await click("How a simple on-off")
+        await click("How long before a simple on-off")
         await click("Open on OEIS"); await settle(pace * 3); XCTAssertNotNil(window.attachedSheet)
         await click("Close"); await settle(0.6)
         await click("OEIS"); await click("Joshua Trommel"); sees("Open profile")

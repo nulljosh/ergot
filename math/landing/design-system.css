@@ -1,10 +1,10 @@
 /* Ergot 1.0. Base palette from https://clrs.cc. Tints use alpha, never new hues. */
 :root{
- --color-graphite:#1f1f21;--color-green:#0f7a4f;--color-gold:#ffd75e;
+ --color-graphite:#1f1f21;--color-blue:#0071e3;--color-gold:#ffd60a;
  --color-black:#111111;--color-gray:#AAAAAA;--color-silver:#DDDDDD;--color-white:#FFFFFF;
  --color-maroon:#85144B;--color-olive:#3D9970;
- --paper:var(--color-white);--ink:var(--color-graphite);--accent:var(--color-green);
- --muted:rgba(31, 31, 33,.72);--line:var(--color-silver);--wash:rgba(15, 122, 79,.07);--white:var(--color-white);
+ --paper:var(--color-white);--ink:var(--color-graphite);--accent:var(--color-blue);
+ --muted:rgba(31, 31, 33,.72);--line:var(--color-silver);--wash:rgba(0, 113, 227,.07);--white:var(--color-white);
  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
  --font-display:Georgia,'Times New Roman',serif;--serif:var(--font-display);
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;

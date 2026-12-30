@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "2.4.0"
-    CURRENT_PROJECT_VERSION: "8"
+    MARKETING_VERSION: "2.5.0"
+    CURRENT_PROJECT_VERSION: "10"
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
 targets:
@@ -83,6 +83,7 @@ targets:
       - path: Ergot/Views.swift
       - path: Ergot/Welcome.swift
       - path: Ergot/OEIS.swift
+      - path: Ergot/Reply.swift
       - path: Ergot/Account.swift
       - path: Ergot/Lab.swift
       - path: Ergot/Sequences.swift

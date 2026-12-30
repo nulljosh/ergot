@@ -1,6 +1,6 @@
 /* Hero, after Joshua Tree's: full width under the menu bar, the line on the left with one coloured phrase, pill buttons and a
    terminal pill that types the lab's results, and the app's own film on the right. Behind it, a golden rye field cut
-   from an 1813 plate of ergot (scripts/rye-art.py). Daylight in the light scheme, a green field in the dark one. */
+   from an 1813 plate of ergot (scripts/rye-art.py). Daylight in the light scheme, graphite in the dark one. */
 .hero:has(.hero-card) { padding: 0; }
 .hero-card { position: relative; isolation: isolate; overflow: hidden; min-height: max(560px, min(100svh, 960px)); padding: calc(var(--bar) + 48px) 3% 48px 4%;
   display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center; gap: 4%; color: var(--hero-ink);

@@ -134,7 +134,7 @@ import XCTest
         let s = try store()
         await show(ContentView().environmentObject(s), 1120, 860)
         sees("Change reading age"); sees("146 results")
-        for (name, proof) in [("Messages", "Reply on OEIS"), ("Reported", "Read the work"), ("OEIS", "Open profile"), ("Proofs", "A proof covers every case"), ("May be new", "Open in the ledger"), ("Try it", "Will you always reach 1"), ("Medicine", "Open in the ledger"), ("Everything", "Open in the ledger")] {
+        for (name, proof) in [("Messages", "Open on OEIS"), ("Reported", "Read the work"), ("OEIS", "Open profile"), ("Proofs", "A proof covers every case"), ("May be new", "Open in the ledger"), ("Try it", "Will you always reach 1"), ("Medicine", "Open in the ledger"), ("Everything", "Open in the ledger")] {
             await click(name); sees(proof)
         }
         await click("All fields"); sees("Show fewer")
@@ -179,6 +179,25 @@ import XCTest
         await click("Messages, 1 new"); sees("Mark all read")
     }
 
+    /// A reply is written in the app; signed out, sending it asks for a sign-in first and the draft is kept.
+    func testReply() async throws {
+        let d = UserDefaults.standard, marks = d.dictionary(forKey: "talkMarks")
+        defer { d.set(marks, forKey: "talkMarks"); for k in ["oeisSignedIn", "oeisEmail", "draft/A399346"] { d.removeObject(forKey: k) } }
+        d.set(false, forKey: "oeisSignedIn"); d.set("", forKey: "oeisEmail"); d.set("", forKey: "draft/A399346")
+        let s = try store(); s.checked = Date(); s.status["pp/0"] = .review
+        s.notes["A399346"] = [Note(date: Date(timeIntervalSinceReferenceDate: 100), user: "An Editor", text: "Why this one?"), Note(date: Date(timeIntervalSinceReferenceDate: 50), user: OEIS.author, text: "Here is the draft.")]
+        await show(ContentView(scope: .messages, picked: "talk/A399346").environmentObject(s)); await settle(0.5)
+        sees("Why this one?"); sees("Here is the draft."); sees("You press Save"); snap("reply")
+        await type("Because it is new.", into: "Write a reply"); snap("reply-typed")
+        await click("Send reply"); await settle(0.6); XCTAssertNotNil(window.attachedSheet); sees("Sign in to OEIS"); snap("sign-in")
+        XCTAssertEqual(d.string(forKey: "draft/A399346"), "Because it is new.")
+        await click("Close"); await settle(0.6)
+        await click("You tab"); sees("Sign in to OEIS"); sees("Sign in to sync"); snap("you")
+        await click("Sign in to OEIS"); await settle(0.6); sees("Email me a link"); await click("Close"); await settle(0.6)
+        await click("Sign in to sync"); await settle(0.6); sees("Forgot password?"); await click("Close"); await settle(0.6)
+        await click("Results tab"); sees("146 results")
+    }
+
     /// The list header at its narrowest, with the longest field name: every label keeps to one line, inside the column.
     func testHeaderFits() async throws {
         await show(ContentView(scope: .lane("cs")).environmentObject(try store()), 690, 640)
@@ -191,7 +210,7 @@ import XCTest
 
     func testAccountForm() async throws {
         await show(ContentView().environmentObject(try store()))
-        await click("Sign in"); sees("You don\u{2019}t need an account to read")
+        await click("You tab"); await click("Sign in to sync"); await settle(0.6); sees("You don\u{2019}t need an account to read")
         func press(_ s: String) async throws {  // the sheet has its own "Sign in", behind it the sidebar's
             await click(s); await settle(0.3)
         }
@@ -255,8 +274,8 @@ import XCTest
     func testLiveOEIS() async throws {
         guard ProcessInfo.processInfo.environment["LIVEOEIS"] != nil else { throw XCTSkip("set TEST_RUNNER_LIVEOEIS=1") }
         let s = try store()
-        await show(ContentView(scope: .oeis).environmentObject(s), 1120, 1000)
-        for (from, open) in [("Joshua Trommel", "Sign in to OEIS"), (nil, "Open profile"), ("More on OEIS", "Send in a sequence"), (nil, "Index")] as [(String?, String)] {
+        await show(ContentView(scope: .oeis).environmentObject(s), 1120, 1100)
+        for (from, open) in [("Joshua Trommel", "Open profile"), ("More on OEIS", "Send in a sequence"), (nil, "Index")] as [(String?, String)] {
             if let from { await click(from) }
             await click(open)
             XCTAssertNotNil(window.attachedSheet, "\(open) shows no page")

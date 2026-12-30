@@ -1,4 +1,5 @@
 import SwiftUI
+import WebKit
 import XCTest
 
 final class ErgotTests: XCTestCase {
@@ -59,7 +60,7 @@ final class ErgotTests: XCTestCase {
     @MainActor func testLiveExplain() async throws {
         let env = ProcessInfo.processInfo.environment
         guard env["LIVE"] != nil else { throw XCTSkip("set TEST_RUNNER_LIVE") }
-        let f = try JSONDecoder().decode(Ledger.self, from: Data(contentsOf: URL(fileURLWithPath: env["LEDGER"]!))).rows.first { $0.title.hasPrefix("Odd ages") }!
+        let f = try JSONDecoder().decode(Ledger.self, from: Data(contentsOf: URL(fileURLWithPath: env["LEDGER"]!))).rows.first { $0.title.hasPrefix("Impossible ages") }!
         let text = try await Store.explain(f, age: 10)
         XCTAssertGreaterThan(text.count, 100)
         do { _ = try await Store.explain(f, age: 3); XCTFail("age 3 was accepted") } catch let e as Store.Refusal { XCTAssertTrue(e.message.contains("5 to 99"), e.message) }
@@ -99,6 +100,40 @@ final class ErgotTests: XCTestCase {
         XCTAssertTrue(t().unread); XCTAssertTrue(t().waiting); XCTAssertFalse(t().addressed)
         XCTAssertEqual(OEIS.message("Sean A. Irvine").absoluteString, "https://oeis.org/wiki/User_talk:Sean_A._Irvine")
         XCTAssertTrue(WebSheet.allowed(OEIS.message("Zo\u{00E9} ?#")))
+        // the first look is silent, then only a newer word from someone else is told
+        store.marks = [:]
+        XCTAssertEqual(Alerts.fresh([t()], told: nil).count, 0); XCTAssertEqual(Alerts.fresh([t()], told: ["A000001": 100]).count, 1); XCTAssertEqual(Alerts.fresh([t()], told: ["A000001": 200]).count, 0)
+        XCTAssertEqual(OEIS.newMessage("Sean A. Irvine").absoluteString, "https://oeis.org/wiki/User_talk:Sean_A._Irvine?action=edit&section=new")
+        XCTAssertNotNil(OEIS.link(pasted: " https://oeis.org/auth?token=1 \n"))
+        for bad in ["http://oeis.org/auth", "https://oeis.org.evil.com/auth", "javascript:alert(1)", ""] { XCTAssertNil(OEIS.link(pasted: bad), bad) }
+    }
+
+    /// The reply goes in the discussion box and never in a box that edits the sequence; the email goes in the sign-in form.
+    @MainActor func testScriptsFillOnlyTheRightBox() async throws {
+        let v = WKWebView()
+        func run(_ html: String, _ script: String, _ args: [String: String], _ read: String) async throws -> (Bool, String) {
+            v.loadHTMLString(html, baseURL: nil)
+            repeat { try await Task.sleep(nanoseconds: 50_000_000) } while v.isLoading
+            let ok = try await v.callAsyncJavaScript(script, arguments: args, in: nil, contentWorld: .defaultClient) as? Bool
+            return (ok ?? false, try await v.evaluateJavaScript(read) as? String ?? "")
+        }
+        let say = ["text": "Fixed, \"thanks\" </textarea>", "subject": "A000001"], all = "[...document.querySelectorAll('textarea')].map(t => t.value).join('|')"
+        let edit = "<table><tr><td>COMMENTS</td><td><textarea name=Comments></textarea></td></tr><tr><td>DATA</td><td><textarea name=Data></textarea></td></tr>"
+        var r = try await run(edit + "<tr><td>Discussion</td><td><textarea name=x></textarea></td></tr></table>", OEIS.fill, say, all)
+        XCTAssertTrue(r.0); XCTAssertEqual(r.1, "||" + say["text"]!)
+        r = try await run(edit + "</table>", OEIS.fill, say, all); XCTAssertFalse(r.0); XCTAssertEqual(r.1, "|")
+        r = try await run("<input id=wpSummary><textarea id=wpTextbox1></textarea>", OEIS.fill, say, all + " + document.getElementById('wpSummary').value"); XCTAssertTrue(r.0); XCTAssertEqual(r.1, say["text"]! + "A000001")
+        r = try await run("<textarea name=discussion>half written</textarea>", OEIS.fill, say, all); XCTAssertFalse(r.0); XCTAssertEqual(r.1, "half written")
+        r = try await run("<form onsubmit='document.title = document.getElementById(\"signin-email\").value; return false'><input type=email id=signin-email></form>", OEIS.mail, ["email": "a@b.co"], "document.title")
+        XCTAssertTrue(r.0); XCTAssertEqual(r.1, "a@b.co")
+    }
+
+    /// Off by default: asks this device's own model. TEST_RUNNER_LIVEPLAIN=1.
+    func testLivePlainWords() async throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["LIVEPLAIN"] != nil)
+        for s in ["https://github.com/nulljosh/labs/blob/main/noema/cs/halters.c goes to a 404 page", "I don't think this is notable enough on its own; consider merging it as a comment in A004147 and recycling this draft.", "Please add a b-file and change the offset to 1,2."] {
+            let said = await PlainWords.explain(s); print("PLAIN", said ?? "nil"); XCTAssertNotNil(said)
+        }
     }
 
     func testAccountWords() {

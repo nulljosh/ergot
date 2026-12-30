@@ -1,4 +1,4 @@
-@import url("brand/tokens.css?v=2");
+@import url("brand/tokens.css?v=3");
 /* Ergot hub, proofs and privacy. Dressed after Joshua Tree's landing: a painted hero card, pill buttons, tracked-caps
    labels over hairline rules, sentence-case display type, cards with a 14px radius. Tokens: brand/tokens.css. */
 * { box-sizing: border-box; margin: 0; }
@@ -64,8 +64,8 @@ html { scroll-padding-top: calc(var(--bar) + 16px); }
 .cell { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card);
   padding: var(--sp-5) var(--sp-5) var(--sp-5); transition: border-color var(--motion), transform var(--motion); }
 .cell:has(.stretch:hover) { border-color: var(--accent); }
-.cell:nth-child(3n + 2) { --accent: var(--coral); --link: var(--coral); }
-.cell:nth-child(3n) { --accent: var(--sky); --link: var(--sky); }
+.cell:nth-child(3n + 2) { --accent: var(--orange); --link: var(--orange); }
+.cell:nth-child(3n) { --accent: var(--purple); --link: var(--purple); }
 .cell h3 a { color: inherit; text-decoration: none; }
 .stretch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .lg { display: block; width: 28px; height: 28px; margin-bottom: var(--sp-4); background: var(--accent); -webkit-mask: var(--g) center / contain no-repeat; mask: var(--g) center / contain no-repeat; }
@@ -151,7 +151,7 @@ html { scroll-padding-top: calc(var(--bar) + 16px); }
 .tiles ~ .vcap { margin-top: var(--sp-3); }
 @media (max-width: 760px) { .tiles { grid-template-columns: 1fr; } }
 
-/* the one green card on the page: the rule, and three numbers */
+/* the one dark card on the page: the rule, and three numbers */
 .own { --text: #fff; --sub: rgba(255, 255, 255, .92); --accent: var(--gold); --link: var(--gold); width: calc(100% - 24px); max-width: 1416px; margin: var(--sp-9) auto 0; padding: var(--sp-9) 20px;
   border-radius: var(--r-hero); background: var(--field); color: var(--text); text-align: center; }
 .own p { color: var(--sub); max-width: 58ch; margin: 12px auto 0; font-size: var(--t17); line-height: var(--lh17); }

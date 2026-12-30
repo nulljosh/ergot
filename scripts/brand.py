@@ -3,15 +3,16 @@ architecture diagram, from one place. scripts/brand-png.py then renders the PNG 
 
     python3 scripts/brand.py
 
-Colours and type come from brand/tokens.css; keep the two in step. Diagrams use the hub's look: a silver page, a green
-band dithered with an ordered (Bayer) pattern, sentence-case titles, soft boxes, green wires.
+Colours and type come from brand/tokens.css; keep the two in step. Diagrams use the hub's look: a silver page, a blue
+band dithered with an ordered (Bayer) pattern, sentence-case titles, soft boxes, blue wires.
 """
+import math
 import os
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BG, SURFACE, LINE, TEXT, SUB = '#f5f5f7', '#ffffff', '#d2d2d7', '#1d1d1f', '#636366'
-ACCENT, BAND, ART, LINK = '#0f7a4f', '#0f7a4f', '#2b9a69', '#0f7a4f'
+ACCENT, BAND, ART, LINK = '#0071e3', '#0071e3', '#409cff', '#0066cc'
 FONT = "'Tree Sans', -apple-system, 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 # 48-unit glyphs, drawn with one stroke weight; each is one picture of what the lane studies
@@ -31,7 +32,7 @@ GLYPHS = {
 }
 
 
-GOLD = '#ffd75e'
+GOLD = '#ffd60a'
 INK = '#1d1d1f'
 
 
@@ -61,14 +62,96 @@ def svg(box, body, extra=''):
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s"%s>%s</svg>\n' % (box, extra, body)
 
 
-def icon(corner=224, extra=''):
-    """The app icon, a smiling flask on gold. brand/icon.svg is drawn by hand; every other copy comes from it here."""
-    art = open(os.path.join(ROOT, 'brand/icon.svg')).read()
-    return art.replace('rx="224"', 'rx="%g"' % corner, 1).replace('<svg ', '<svg %s' % extra, 1)
+# The logo: a little ergot, the dark horn-shaped spur that takes a grain's place on an ear of rye. 1024 grid.
+SPINE = ((436, 868), (372, 620), (500, 350), (748, 150))  # foot to tip
 
 
-def wordmark(ear, tick, ink):
-    return svg('0 0 178 64', '<g transform="translate(0 0)">%s</g><path transform="translate(70 46)" fill="%s" d="%s"/>' % (mark(ear, tick), ink, WORD),
+def along(t, off=0):
+    """The point at t on the spine, pushed `off` to one side."""
+    u = 1 - t
+    x, y = (u ** 3 * SPINE[0][i] + 3 * u * u * t * SPINE[1][i] + 3 * u * t * t * SPINE[2][i] + t ** 3 * SPINE[3][i] for i in (0, 1))
+    dx, dy = (3 * u * u * (SPINE[1][i] - SPINE[0][i]) + 6 * u * t * (SPINE[2][i] - SPINE[1][i]) + 3 * t * t * (SPINE[3][i] - SPINE[2][i]) for i in (0, 1))
+    n = math.hypot(dx, dy)
+    return x - dy / n * off, y + dx / n * off
+
+
+def girth(t):
+    """Half the width: round at the foot, tapering to a point that the outline's round join blunts."""
+    if t < .3:
+        return 196 * math.sqrt(max(0, 1 - (1 - t / .3) ** 2))
+    s = (t - .3) / .7
+    return 196 * (1 - s ** 1.55)
+
+
+def path(points):
+    return 'M' + ' '.join('%.0f %.0f' % p for p in points)
+
+
+def groove(t0, t1, k, color, width, opacity):
+    ts = [t0 + (t1 - t0) * i / 30 for i in range(31)]
+    return ('<path d="%s" fill="none" stroke="%s" stroke-width="%d" stroke-linecap="round" stroke-linejoin="round" opacity="%s"/>'
+            % (path([along(t, k * girth(t)) for t in ts]), color, width, opacity))
+
+
+def body_points():
+    ts = [(i / 90) ** 1.8 for i in range(91)]  # close together at the foot, where the curve turns fastest
+    return [along(t, girth(t)) for t in ts] + [along(t, -girth(t)) for t in reversed(ts)]
+
+
+def mascot():
+    arm = lambda t, off, d: '<path d="M%.0f %.0f%s"/>' % (along(t, off * girth(t)) + (d,))
+    eye = lambda x: ('<ellipse cx="%d" cy="0" rx="42" ry="55" fill="#1d1d1f"/><circle cx="%d" cy="-20" r="18" fill="#fff"/>'
+                     '<circle cx="%d" cy="21" r="8" fill="#fff" opacity=".8"/>') % (x, x + 13, x - 13)
+    (x, y), (nx, ny) = along(.34), along(.35)
+    face = ('<g transform="translate(%.0f %.0f) rotate(%.1f)">' % (x, y, math.degrees(math.atan2(nx - x, y - ny)) * .6) + eye(-78) + eye(78)
+            + '<ellipse cx="-130" cy="70" rx="34" ry="20" fill="#ff6482"/><ellipse cx="130" cy="70" rx="34" ry="20" fill="#ff6482"/>'
+            + '<path d="M-30 66Q0 102 30 66" fill="none" stroke="#1d1d1f" stroke-width="20" stroke-linecap="round"/></g>')
+    return ('<defs><linearGradient id="mq" x1=".8" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#d27cf7"/>'
+            '<stop offset=".55" stop-color="#8d3fbe"/><stop offset="1" stop-color="#4a1a6b"/></linearGradient></defs>'
+            '<g fill="none" stroke="#2c0f45" stroke-width="42" stroke-linecap="round">' + arm(.27, .92, 'q70 6 96 -62') + arm(.33, -.92, 'q-72 6 -96 66') + '</g>'
+            '<path d="%sZ" fill="url(#mq)" stroke="#2c0f45" stroke-width="18" stroke-linejoin="round"/>' % path(body_points())
+            + groove(.52, .9, -.34, '#2c0f45', 15, .42) + groove(.56, .84, .12, '#2c0f45', 13, .3) + groove(.5, .86, .6, '#ffffff', 34, .38) + face)
+
+
+def ear():
+    """The ear of rye behind it."""
+    out = '<path d="M300 1060C290 880 262 700 232 520" fill="none" stroke="#d99400" stroke-width="22" stroke-linecap="round"/>'
+    for x, y, a in ((270, 800, -40), (282, 790, 34), (248, 640, -34), (258, 628, 28), (232, 520, -6)):
+        out += ('<g transform="translate(%d %d) rotate(%d)"><path d="M0 -180Q8 -244 38 -301" fill="none" stroke="#d99400" stroke-width="11" stroke-linecap="round"/>'
+                '<path d="M0 0C29 -14 48 -45 42 -98C36 -143 13 -177 0 -188C-13 -177 -36 -143 -42 -98C-48 -45 -29 -14 0 0Z" fill="#ffd60a"/>'
+                '<path d="M0 -18Q9 -94 0 -158" fill="none" stroke="#d99400" stroke-width="9" stroke-linecap="round" opacity=".75"/></g>') % (x, y, a)
+    return out
+
+
+def logo_box():
+    """A square just round the mascot, arms and all."""
+    xs, ys = zip(*(body_points() + [along(.27, .92 * girth(.27)), along(.33, -.92 * girth(.33))]))
+    x0, x1 = min(xs) - 100, max(xs) + 100  # the arms reach about this far past the body
+    y0, y1 = min(ys) - 30, max(ys) + 30
+    side = max(x1 - x0, y1 - y0)
+    return (x0 + x1 - side) / 2, (y0 + y1 - side) / 2, side
+
+
+def logo():
+    x, y, side = logo_box()
+    return svg('%.0f %.0f %.0f %.0f' % (x, y, side, side), mascot())
+
+
+def logo64():
+    x, y, side = logo_box()
+    return '<g transform="scale(%.5f) translate(%.0f %.0f)">%s</g>' % (64 / side, -x, -y, mascot())
+
+
+def icon(corner=224, extra='', rye=True):
+    """The app icon: the mascot by an ear of rye under a blue sky. The small one drops the ear and grows the mascot."""
+    art = ear() + mascot() if rye else '<g transform="translate(512 512) scale(1.14) translate(-506 -512)">%s</g>' % mascot()
+    return ('<svg %sxmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><clipPath id="tile"><rect width="1024" height="1024" rx="%g"/></clipPath>'
+            '<g clip-path="url(#tile)"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe3ff"/>'
+            '<stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#mg)"/>%s</g></svg>\n') % (extra, corner, art)
+
+
+def wordmark(ink):
+    return svg('0 0 178 64', '%s<path transform="translate(70 46)" fill="%s" d="%s"/>' % (logo64(), ink, WORD),
                ' role="img" aria-label="ergot"')
 
 
@@ -79,23 +162,19 @@ def write(path, text):
 
 
 def marks():
-    light, dark = mark(INK, ACCENT), mark('#ffffff', GOLD)
     box = '0 0 64 64'
-    write('brand/mark.svg', svg(box, light)); write('brand/mark-on-navy.svg', svg(box, dark))
+    for f in ('brand/mark.svg', 'brand/mark-on-navy.svg', 'landing/logo.svg', 'landing/logo-on-navy.svg', 'math/landing/logo.svg',
+              'biology/landing/logo.svg', 'macos/Ergot/Assets.xcassets/MarkDark.imageset/logo.svg', 'macos/Ergot/Assets.xcassets/MarkLight.imageset/logo.svg'):
+        write(f, logo())
+    # the flat ear of rye stays for the places that can only take one colour
     write('brand/mark-mono.svg', svg(box, mark('currentColor', 'currentColor')))
-    write('brand/wordmark.svg', wordmark(INK, ACCENT, INK)); write('brand/wordmark-on-navy.svg', wordmark('#ffffff', GOLD, '#ffffff'))
-    write('brand/icon-small.svg', icon()); write('landing/favicon.svg', icon())
-    for lab in ('math', 'biology'):
-        write(lab + '/landing/favicon.svg', icon(extra='width="64" height="64" '))
-    # the landing's mark follows the page's light or dark scheme; the hero card is always daylight
-    css = '<style>.e{fill:%s;color:%s}.t{fill:#0f7a4f}@media(prefers-color-scheme:dark){.e{fill:#fff;color:#fff}.t{fill:%s}}</style>' % (INK, INK, GOLD)
-    adaptive = svg(box, css + '<g class="e">%s</g><g class="t">%s</g>' % (EAR, TICK))
-    write('landing/logo.svg', adaptive); write('math/landing/logo.svg', svg(box, light))  # the math page is always light
-    write('landing/logo-on-navy.svg', svg(box, dark))
-    write('macos/icon.svg', icon()); write('macos/icon-ios.svg', icon(0))  # iOS rounds the corners itself
-    write('macos/Ergot/Assets.xcassets/MarkDark.imageset/logo.svg', svg(box, dark)); write('macos/Ergot/Assets.xcassets/MarkLight.imageset/logo.svg', svg(box, light))
     write('macos/Ergot/Assets.xcassets/Mark.imageset/logo.svg', svg(box, mark('#000000', '#000000')))
-
+    write('brand/wordmark.svg', wordmark(INK)); write('brand/wordmark-on-navy.svg', wordmark('#ffffff'))
+    write('brand/icon.svg', icon()); write('brand/icon-small.svg', icon(rye=False)); write('landing/favicon.svg', icon(rye=False))
+    for lab in ('math', 'biology'):
+        write(lab + '/landing/favicon.svg', icon(extra='width="64" height="64" ', rye=False))
+    write('biology/landing/icon.svg', icon())
+    write('macos/icon.svg', icon()); write('macos/icon-ios.svg', icon(0))  # iOS rounds the corners itself
 
 
 def glyph(name, x=0, y=0, size=48, color='currentColor', width=2.5):
@@ -207,7 +286,7 @@ def sheet():
         return '<rect x="%g" y="%g" width="%g" height="%g" rx="%g" fill="%s" stroke="%s"/>' % (x, y, w, h, r, fill, line)
     def put(x, y, size, body, unit=64):
         return '<g transform="translate(%g %g) scale(%g)">%s</g>' % (x, y, size / unit, body)
-    white, light = mark('#ffffff', GOLD), mark(INK, ACCENT)
+    white = light = logo64()
     flask = lambda x, y, s: icon(extra='x="%g" y="%g" width="%g" height="%g" ' % (x, y, s, s)).strip()
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="Ergot brand kit: the mark, icon, wordmark, colours, type, spacing and lane glyphs">' % (W, H),
            bayer_defs(), '<rect width="%d" height="%d" fill="%s"/>' % (W, H, BG), band(0, 0, W, 220),
@@ -221,10 +300,10 @@ def sheet():
     out += [cap(340, 268, 'Wordmark'), cap(640, 268, 'Icon, at every size'), rect(640, 284, 280, 280, SURFACE), flask(668, 312, 128)]
     for x, y, s in ((820, 312, 64), (820, 392, 32), (868, 392, 24), (820, 440, 16)):
         out.append(flask(x, y, s))
-    out += [text(668, 500, 'The icon is a happy flask. The', 13, SUB), text(668, 518, 'mark is an ear of rye: one grain', 13, SUB), text(668, 536, 'is an ergot spur, and it ticks.', 13, SUB)]
+    out += [text(668, 500, 'The logo is a little ergot: the', 13, SUB), text(668, 518, 'dark spur that grows where a', 13, SUB), text(668, 536, 'grain of rye should be.', 13, SUB)]
     out.append(cap(40, 612, 'Colour'))
-    for i, (c, n, use) in enumerate((('#0f7a4f', 'Field', 'buttons, links'), ('#ffd75e', 'Gold', 'rye, on green'), ('#9fdcf7', 'Sky', 'the hero'), ('#e4572e', 'Coral', 'the spur'),
-                                      ('#0b6e99', 'Deep sky', 'only seen'), ('#1d1d1f', 'Ink', 'text'), ('#f5f5f7', 'Silver', 'the page'), ('#ffffff', 'Card', 'surfaces'))):
+    for i, (c, n, use) in enumerate((('#0071e3', 'Blue', 'buttons, links'), ('#ffd60a', 'Yellow', 'on dark and blue'), ('#a6dcff', 'Sky', 'the hero'), ('#c93400', 'Orange', 'needs a look'),
+                                      ('#8944ab', 'Purple', 'known work'), ('#1d1d1f', 'Ink', 'text'), ('#f5f5f7', 'Silver', 'the page'), ('#ffffff', 'Card', 'surfaces'))):
         x = 40 + i * 111
         out += [rect(x, 628, 103, 72, c, 10), text(x, 722, n, 14, TEXT, 600), text(x, 740, c, 12, SUB), text(x, 757, use, 11, SUB)]
     out += [cap(40, 806, 'Type'), text(40, 862, 'Show your work.', 48, TEXT, 700, spacing=-1.4), text(40, 892, 'Tree Sans Display, 700, -3% tracking, sentence case.', 13, SUB),

@@ -19,8 +19,8 @@ function chart(id, values) {
   const y = n => bottom - Math.log10(n) / maxLog * (bottom - top);
   const rows = [1, 10, 100, 1000, 10000].filter(n => n <= Math.max(10, peak));
   svg.innerHTML = rows.map(n => `<line x1="${left}" x2="${right}" y1="${y(n)}" y2="${y(n)}" stroke="${hero ? '#DDDDDD' : '#DDDDDD'}"/><text x="${left-9}" y="${y(n)+3}" text-anchor="end" fill="#1f1f21" font-size="9">${fmt(n)}</text>`).join('')
-    + `<path d="${values.map((n,i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)},${y(n).toFixed(2)}`).join(' ')}" fill="none" stroke="#0f7a4f" stroke-width="${hero ? 2 : 2.3}" stroke-linejoin="round" stroke-linecap="round"/>`
-    + `<circle cx="${x(values.length-1)}" cy="${y(values.at(-1))}" r="4" fill="#0f7a4f"/><text x="${left}" y="${height-8}" fill="#1f1f21" font-size="9">STEP 0</text><text x="${right}" y="${height-8}" text-anchor="end" fill="#1f1f21" font-size="9">STEP ${values.length-1}</text>`;
+    + `<path d="${values.map((n,i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)},${y(n).toFixed(2)}`).join(' ')}" fill="none" stroke="#0071e3" stroke-width="${hero ? 2 : 2.3}" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<circle cx="${x(values.length-1)}" cy="${y(values.at(-1))}" r="4" fill="#0071e3"/><text x="${left}" y="${height-8}" fill="#1f1f21" font-size="9">STEP 0</text><text x="${right}" y="${height-8}" text-anchor="end" fill="#1f1f21" font-size="9">STEP ${values.length-1}</text>`;
   svg.setAttribute('aria-label', `Collatz trajectory from ${values[0]}, ${values.length-1} steps, peak ${peak}, logarithmic scale`);
 }
 function showOrbit() {

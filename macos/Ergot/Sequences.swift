@@ -164,11 +164,7 @@ struct SequenceDetail: View {
     var buttons: some View {
             HStack(spacing: 12) {
                 SoftButton(title: copied ? "Copied" : "Copy terms", icon: copied ? "checkmark" : "doc.on.doc") {
-                    #if os(macOS)
-                    NSPasteboard.general.clearContents(); NSPasteboard.general.setString(s.data, forType: .string)
-                    #else
-                    UIPasteboard.general.string = s.data
-                    #endif
+                    copy(s.data)
                     copied = true
                     Task { try? await Task.sleep(nanoseconds: 1_400_000_000); copied = false }
                 }

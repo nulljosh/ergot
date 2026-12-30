@@ -4,38 +4,40 @@ Every claim, checked. Everything here comes from `tokens.css` and `../scripts/br
 
 ![Brand sheet](sheet.svg)
 
-## The mark
+## The logo
 
-An ear of rye. One grain has grown into an ergot spur, the odd one out, and with the grain beside it the pair makes a tick. Find the odd grain, check it: that is the whole lab.
+A little ergot with a face: the dark, horn-shaped spur that takes a grain's place on an ear of rye. The odd one out, which is what the lab looks for.
 
 | File | Use |
 |---|---|
-| `mark.svg` | light grounds |
-| `mark-on-navy.svg` | green and dark grounds |
-| `mark-mono.svg` | one colour, takes `currentColor` |
-| `wordmark.svg`, `wordmark-on-navy.svg` | the name, outlined, so it needs no font |
-| `icon.svg`, `icon-1024.png` | the app icon and README: a smiling flask on gold. Drawn by hand, every other copy is made from it |
-| `icon-small.svg` | 32 px and under, and the favicon |
+| `mark.svg`, `mark-on-navy.svg` | the mascot alone, on any ground |
+| `wordmark.svg`, `wordmark-on-navy.svg` | the mascot and the name, outlined, so it needs no font |
+| `icon.svg`, `icon-1024.png` | the app icon and README: the mascot by an ear of rye under a blue sky |
+| `icon-small.svg` | 32 px and under, and the favicon: no ear, a bigger mascot |
+| `mark-mono.svg` | one colour, takes `currentColor`: the flat ear of rye |
 
-- Drawn on a 64 grid. Keep 8 units clear on every side.
-- The ear and the tick are two colours, or the whole mark is one. Never colour a single grain.
-- 16 px is the floor. At 32 px and under use `icon-small.svg`, the same flask.
-- No tilt, stretch, outline or shadow.
+- `scripts/brand.py` draws all of them. Change the mascot there.
+- Its purple is its own. It is not a claim colour or a button colour.
+- Keep an eighth of its width clear on every side. No tilt, stretch or added shadow.
 
 ## Colour
 
+Apple's own colours, the ones macOS uses. Light text shades are Apple's higher-contrast versions.
+
 | Role | Hex | Where |
 |---|---|---|
-| Field | `#0f7a4f` light, `#5fd49a` dark | buttons, links, charts, the tick |
-| Gold | `#ffd75e` | the rye, and the tick or one phrase on green |
-| Sky | `#9fdcf7` into `#fff3c4` | the hero, daylight over the rye. In the dark the hero is green |
-| Coral | `#e4572e`, `#c23b1e` for text | the ergot spur, and every second lane card |
-| Deep sky | `#0b6e99` light, `#7fd6f7` dark | what was only seen in our checks, and every third lane card |
-| Tile | `#ffe06a` to `#ff9f2e` | behind the flask in the icon |
+| Blue | `#0071e3` buttons, `#0066cc` links, `#2997ff` dark | anything you press, charts, the tick |
+| Yellow | `#ffd60a` | the tick or one phrase on blue and dark grounds |
+| Orange | `#c93400` light, `#ff9f0a` dark | needs a look, and every second lane card |
+| Purple | `#8944ab` light, `#da8fff` dark | matches known work, and every third lane card |
+| Green | `#177a2a` light, `#30d158` dark | proved, fixed or accepted, nothing else |
+| Teal | `#0071a4` light, `#70d7ff` dark | what was only seen in our checks |
+| Sky | `#a6dcff` into `#f5faff` | the hero, daylight over the rye. In the dark the hero is graphite |
+| Tile | `#9fe3ff` to `#0a84ff` | behind the mascot in the icon |
 | Ink, grey | `#1d1d1f`, `#636366` | text |
 | Line, page, card | `#d2d2d7`, `#f5f5f7`, `#ffffff` | silver, the quiet part |
 
-Never dark blue: it was hard to read and sad. Never all grey either. Green on a claim means proved, so a claim that was only seen is deep sky, not green.
+Never dark blue: it was hard to read and sad. Never all grey either. Green only ever means a claim is settled, so it is never a button.
 
 Dark mode swaps the neutrals for `#161618`, `#1c1c1e` and `#3a3a3c`. Text meets 4.5 to 1 on its ground in both schemes.
 

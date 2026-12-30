@@ -163,10 +163,12 @@ struct TalkRow: View {
 struct TalkDetail: View {
     let t: Talk
     @EnvironmentObject var store: Store
+    @AppStorage("oeisSignedIn") private var signedIn = false
     @State private var sheet: WebPage?
+    @State private var signing = false
 
     var body: some View {
-        let people = Array(t.notes.filter { $0.user != OEIS.robot }.reversed())  // newest first
+        let people = t.notes.filter { $0.user != OEIS.robot }
         DetailFrame {
             VStack(alignment: .leading, spacing: 8) {
                 Text("OEIS \(t.seq)").font(.system(size: pt(13))).foregroundStyle(Theme.sub).textSelection(.enabled)
@@ -181,31 +183,27 @@ struct TalkDetail: View {
                 VStack(alignment: .leading, spacing: 8) { actions }
             }
             if people.isEmpty { Text("No comments on this one.").font(.system(size: pt(16))).foregroundStyle(Theme.sub) }
-            ForEach(people, id: \.self) { n in
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(n.user == OEIS.author ? "You" : n.user).font(.system(size: pt(14), weight: .semibold))
-                        Text(n.date.formatted(.dateTime.month(.abbreviated).day().year().hour().minute())).font(.system(size: pt(12))).foregroundStyle(Theme.sub)
-                        if n.user != OEIS.author {
-                            Spacer(minLength: 8)
-                            Button("Message") { sheet = WebPage(url: OEIS.message(n.user)) }
-                                .buttonStyle(.plain).font(.system(size: pt(13), weight: .semibold)).foregroundStyle(Theme.link)
-                                .accessibilityLabel("Message \(n.user)")
-                        }
-                    }
-                    Text(n.text).font(.system(size: pt(15))).lineSpacing(5).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
-                }
-                .padding(.horizontal, 16).padding(.vertical, 12).frame(maxWidth: .infinity, alignment: .leading)
-                .background(n.user == OEIS.author ? Theme.raised.opacity(0.6) : Theme.surface, in: RoundedRectangle(cornerRadius: 12))
-            }
+            ForEach(people, id: \.self) { n in Bubble(n: n) { sheet = WebPage(url: OEIS.newMessage(n.user)) } }
             let reminders = t.notes.count - people.count
             if reminders > 0 { Text("\(reminders) automatic \(reminders == 1 ? "reminder" : "reminders") hidden").font(.system(size: pt(12))).foregroundStyle(Theme.sub) }
+            if !finished || editor != nil { Composer(t: t, send: send) }
         }
-        .sheet(item: $sheet) { WebSheet(page: $0) }
+        .sheet(item: $sheet, onDismiss: { Task { await store.reload(t.seq) } }) { WebSheet(page: $0) }
+        .sheet(isPresented: $signing) { SignIn() }
+    }
+
+    private var finished: Bool { t.status == .accepted }
+    private var editor: String? { t.notes.last { $0.user != OEIS.author && $0.user != OEIS.robot }?.user }
+
+    /// An accepted sequence has no discussion left, and opening its edit page would start a new change. So it goes to the person.
+    private func send(_ text: String) {
+        guard signedIn else { signing = true; return }
+        let url = finished ? editor.map(OEIS.newMessage) ?? OEIS.draft(t.seq) : OEIS.draft(t.seq)
+        sheet = WebPage(url: url, script: OEIS.fill, values: ["text": text, "subject": t.seq])
     }
 
     @ViewBuilder private var actions: some View {
-        SoftButton(title: t.status == .accepted ? "Open on OEIS" : "Reply on OEIS", icon: "arrowshape.turn.up.left") { sheet = WebPage(url: OEIS.draft(t.seq)) }
+        SoftButton(title: "Open on OEIS", icon: "arrow.up.right") { sheet = WebPage(url: OEIS.draft(t.seq)) }
         if !t.addressed, t.theirs || t.unread {
             SoftButton(title: t.unread ? "Mark read" : "Mark unread", icon: t.unread ? "envelope.open" : "envelope.badge") { store.mark(t, read: t.unread) }
         }
@@ -217,6 +215,7 @@ struct ProfileDetail: View {
     @EnvironmentObject var store: Store
     @AppStorage("oeisSignedIn") private var signedIn = false
     @State private var sheet: WebPage?
+    @State private var signing = false
 
     var body: some View {
         DetailFrame {
@@ -227,14 +226,15 @@ struct ProfileDetail: View {
             }
             HStack(spacing: 12) {
                 SoftButton(title: signedIn ? "Sign out" : "Sign in to OEIS", icon: signedIn ? "rectangle.portrait.and.arrow.right" : "person.crop.circle") {
-                    if signedIn { WebSheet.forget { signedIn = false } } else { sheet = WebPage(url: OEIS.login) }
+                    if signedIn { WebSheet.forget { signedIn = false } } else { signing = true }
                 }
                 SoftButton(title: "Open profile", icon: "arrow.up.right") { sheet = WebPage(url: OEIS.profile) }
             }
-            Text("Reading needs no account. Sign in to reply to editors. You sign in on OEIS\u{2019}s own page, and Ergot never sees your password. GitHub or an emailed link work best here.")
+            Text("Reading needs no account. Sign in to reply to editors. OEIS emails you a link instead of asking for a password.")
                 .font(.system(size: pt(14))).lineSpacing(4).foregroundStyle(Theme.sub).fixedSize(horizontal: false, vertical: true)
         }
         .sheet(item: $sheet) { WebSheet(page: $0) }
+        .sheet(isPresented: $signing) { SignIn() }
     }
 }
 
@@ -250,7 +250,13 @@ struct SoftButton: View {
     }
 }
 
-struct WebPage: Identifiable { let url: URL; var id: String { url.absoluteString } }
+/// A page to show, and what to type into it once it loads.
+struct WebPage: Identifiable {
+    let url: URL
+    var script: String?
+    var values: [String: String] = [:]
+    var id: String { url.absoluteString + (script ?? "") }
+}
 
 /// OEIS inside the app. It only ever shows the sites its sign-in needs; any other link opens in the browser.
 struct WebSheet: View {
@@ -258,6 +264,7 @@ struct WebSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var open
     @State private var host = "oeis.org"
+    @State private var filled = false
 
     static func allowed(_ url: URL) -> Bool {
         guard url.scheme == "https", let h = url.host?.lowercased() else { return false }
@@ -279,7 +286,16 @@ struct WebSheet: View {
             .buttonStyle(.plain).font(.system(size: pt(13), weight: .medium)).foregroundStyle(Theme.link)
             .padding(.horizontal, 16).frame(minHeight: 48)
             Theme.line.frame(height: 1)
-            Web(url: page.url, host: $host, away: { open($0) })
+            if let text = page.values["text"] {
+                HStack(spacing: 12) {
+                    Text(filled ? "Your reply is in the box. Read it, then save it on this page." : "Your reply isn\u{2019}t on this page yet. Open the discussion box, then paste it in.")
+                        .font(.system(size: pt(13))).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    if !filled { SoftButton(title: "Copy reply", icon: "doc.on.doc") { copy(text) } }
+                }
+                .padding(.horizontal, 16).padding(.vertical, 8).background(Theme.surface)
+            }
+            Web(page: page, host: $host, away: { open($0) }, done: { filled = true })
         }
         #if os(macOS)
         .frame(minWidth: 400, idealWidth: 860, minHeight: 480, idealHeight: 640)
@@ -288,20 +304,22 @@ struct WebSheet: View {
 }
 
 struct Web {
-    let url: URL
+    let page: WebPage
     @Binding var host: String
     let away: (URL) -> Void
+    var done: () -> Void = {}
 
     func make(_ c: Coordinator) -> WKWebView {
         let v = WKWebView()
         v.navigationDelegate = c
-        v.load(URLRequest(url: url))
+        v.load(URLRequest(url: page.url))
         return v
     }
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         let web: Web
+        private var ran = false
         init(_ web: Web) { self.web = web }
 
         func webView(_ v: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
@@ -316,6 +334,10 @@ struct Web {
             guard v.url?.host == "oeis.org" else { return }
             v.evaluateJavaScript("!!document.querySelector('.loginbar') && !document.querySelector('.loginbar a[href^=\"/login\"]')") { r, _ in
                 if let yes = r as? Bool { UserDefaults.standard.set(yes, forKey: "oeisSignedIn") }
+            }
+            guard let script = web.page.script, !ran else { return }  // tried on each page until it finds its box, then never again
+            v.callAsyncJavaScript(script, arguments: web.page.values, in: nil, in: .defaultClient) { [weak self] r in
+                if case .success(let ok) = r, ok as? Bool == true { self?.ran = true; self?.web.done() }
             }
         }
     }

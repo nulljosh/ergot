@@ -1,4 +1,4 @@
-<img src="brand/icon.svg" width="96" alt="Ergot icon: a smiling flask">
+<img src="brand/icon.svg" width="96" alt="Ergot icon: a little ergot mascot">
 
 # Ergot
 

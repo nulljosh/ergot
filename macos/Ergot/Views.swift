@@ -5,7 +5,7 @@ import AppKit
 import UIKit
 #endif
 
-/// Colours from brand/tokens.css. Apple's greys behind, field green to press. Sky is for what was only seen or is in review, so it never looks proved.
+/// Colours from brand/tokens.css. Apple's greys behind, system blue to press. Sky is for what was only seen or is in review, so it never looks proved.
 /// Text and icon sizes. On iPhone and iPad they follow the reader's text size; the Mac has no such setting.
 func pt(_ n: CGFloat) -> CGFloat {
     #if os(iOS)
@@ -27,10 +27,10 @@ func hit(_ n: CGFloat) -> CGFloat {
 enum Theme {
     static let bg = dyn(0xFFFFFF, 0x1C1C1E), surface = dyn(0xF5F5F7, 0x2C2C2E), raised = dyn(0xE8E8ED, 0x3A3A3C)
     static let line = dyn(0xD2D2D7, 0x48484A), text = dyn(0x1D1D1F, 0xF5F5F7), sub = dyn(0x636366, 0xAEAEB2)
-    static let accent = Color(hex: 0x0F7A4F), link = dyn(0x0F7A4F, 0x5FD49A), sky = dyn(0x0B6E99, 0x7FD6F7)
-    static let green = dyn(0x177A2A, 0x2ECC40), orange = dyn(0xAD4E00, 0xFF851B), yellow = dyn(0x816600, 0xFFDC00)
-    static let red = dyn(0xC62F2F, 0xFF7A70)
-    static let purple = dyn(0x8E0AA1, 0xF07FFF)
+    static let accent = Color(hex: 0x0071E3), link = dyn(0x0066CC, 0x2997FF), sky = dyn(0x0071A4, 0x70D7FF)
+    static let green = dyn(0x177A2A, 0x30D158), orange = dyn(0xC93400, 0xFF9F0A), yellow = dyn(0x816600, 0xFFD60A)
+    static let red = dyn(0xD70015, 0xFF6961)
+    static let purple = dyn(0x8944AB, 0xDA8FFF)
 
     static func dyn(_ light: UInt32, _ dark: UInt32) -> Color {
         #if os(macOS)
@@ -112,7 +112,7 @@ extension Color {
 
 /// What the middle column lists.
 enum Scope: Hashable {
-    case all, messages, reported, oeis, proved, candidates, lab, fields, lane(String)
+    case all, messages, reported, oeis, proved, candidates, lab, fields, you, lane(String)
 
     var title: String {
         switch self {
@@ -124,6 +124,7 @@ enum Scope: Hashable {
         case .candidates: return "May be new"
         case .lab: return "Try it"
         case .fields: return "Fieldbook"
+        case .you: return "You"
         case let .lane(l): return Theme.laneName(l)
         }
     }
@@ -131,7 +132,7 @@ enum Scope: Hashable {
     func holds(_ f: Finding) -> Bool {
         switch self {
         case .all, .reported, .oeis: return true
-        case .messages, .lab, .fields: return false
+        case .messages, .lab, .fields, .you: return false
         case .proved: return f.kind == "machine-checked" || f.kind == "written"
         case .candidates: return f.kind == "candidate"
         case let .lane(l): return f.lane == l
@@ -176,6 +177,7 @@ struct ContentView: View {
 
     var body: some View {
         #if os(macOS)
+        VStack(spacing: 0) {
         GeometryReader { g in
             let w = g.size.width, side = w >= 1000, two = w >= 680
             HStack(spacing: 0) {
@@ -183,13 +185,15 @@ struct ContentView: View {
                     Sidebar(scope: $scope).frame(width: 232)
                     Theme.line.frame(width: 1)
                 }
-                if two || !reading {
+                if scope == .you {
+                    YouPage()
+                } else if two || !reading {
                     listColumn(menu: !side)
                         .frame(width: two ? min(max(w * 0.3, 280), 380) : w)
                         .background(Theme.surface)
                 }
-                if two { Theme.line.frame(width: 1) }
-                if two || reading {
+                if scope != .you, two { Theme.line.frame(width: 1) }
+                if scope != .you, two || reading {
                     detailColumn.environment(\.narrow, !two)
                         .overlay(alignment: .topLeading) {
                             if !two {
@@ -204,11 +208,18 @@ struct ContentView: View {
             }
             .frame(width: w, height: g.size.height)
         }
+        Theme.line.frame(height: 1)
+        TabBar(scope: $scope)
+        }
         .background(Theme.bg)
         .foregroundStyle(Theme.text)
         .ignoresSafeArea()
         .onChange(of: scope) { _ in picked = nil; reading = false }
         #else
+        VStack(spacing: 0) {
+        if scope == .you {
+            YouPage()
+        } else {
         NavigationSplitView(preferredCompactColumn: $column) {
             // Every tap moves on, even on the section already open: a phone that went back to the menu must get in again.
             Sidebar(scope: Binding(get: { scope }, set: { scope = $0; column = .content }))
@@ -217,6 +228,10 @@ struct ContentView: View {
                 .background(Theme.surface)
         } detail: {
             detailColumn.background(Theme.bg)
+        }
+        }
+        Theme.line.frame(height: 1)
+        TabBar(scope: Binding(get: { scope }, set: { scope = $0; column = .content }))
         }
         .background(Theme.bg)
         .foregroundStyle(Theme.text)
@@ -477,6 +492,7 @@ extension Scope {
         case .candidates: return "sparkles"
         case .lab: return "slider.horizontal.3"
         case .fields: return "square.grid.3x3"
+        case .you: return "person.crop.circle"
         case let .lane(l): return Theme.glyph(l)
         }
     }
@@ -492,8 +508,6 @@ struct ListHeader: View {
     var prompt = "Search"
     var readAll = false          // offer to mark every message read
     @EnvironmentObject var store: Store
-    @EnvironmentObject var account: Account
-    @State private var signing = false
     @FocusState private var typing: Bool
 
     var body: some View {
@@ -504,8 +518,6 @@ struct ListHeader: View {
                         ForEach(Scope.library, id: \.self) { s in Button(s.title) { scope.wrappedValue = s } }
                         Divider()
                         ForEach(store.lanes, id: \.self) { l in Button(Theme.laneName(l)) { scope.wrappedValue = .lane(l) } }
-                        Divider()
-                        Button(account.email ?? "Sign in") { signing = true }
                     } label: { Text(title).font(.system(size: pt(20), weight: .bold)).accessibilityAddTraits(.isHeader) }
                         #if os(macOS)
                         .menuStyle(.borderlessButton).padding(.leading, -2)  // the system insets it by 2
@@ -516,10 +528,6 @@ struct ListHeader: View {
                     if scope != nil { Image(systemName: "chevron.down").font(.system(size: pt(11), weight: .semibold)).foregroundStyle(Theme.sub) }
                 }
                 Spacer(minLength: 0)
-                if let scope, store.unread > 0, scope.wrappedValue != .messages {  // no sidebar here to show the count
-                    Button { scope.wrappedValue = .messages } label: { Badge(n: store.unread).frame(minWidth: hit(0), minHeight: hit(0), alignment: .trailing).contentShape(Rectangle()) }
-                        .buttonStyle(.plain).help("Open your messages").accessibilityLabel("Messages, \(store.unread) new")
-                }
             }
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
@@ -556,7 +564,6 @@ struct ListHeader: View {
             }
             .lineLimit(1).frame(minHeight: hit(20))
         }
-        .sheet(isPresented: $signing) { AccountSheet() }
         .padding(.horizontal, 24).padding(.bottom, 12)
         #if os(macOS)
         .padding(.top, 48)
@@ -570,9 +577,7 @@ struct ListHeader: View {
 struct Sidebar: View {
     @EnvironmentObject var store: Store
     @Binding var scope: Scope
-    @EnvironmentObject var account: Account
     @AppStorage("allFields") private var all = false
-    @State private var signing = false
 
     /// The five busiest fields, plus the open one; the rest wait behind "All fields".
     var lanes: [String] {
@@ -584,16 +589,11 @@ struct Sidebar: View {
 
     var body: some View {
         #if os(macOS)
-        VStack(spacing: 0) {
-            Scroll { items.padding(.horizontal, 12).padding(.top, 52).padding(.bottom, 24) }
-            Theme.line.frame(height: 1)
-            accountRow.padding(.horizontal, 12).padding(.vertical, 8)
-        }
+        Scroll { items.padding(.horizontal, 12).padding(.top, 52).padding(.bottom, 24) }
         #else
         let current = $scope
         let selection = Binding<Scope?>(get: { current.wrappedValue }, set: { if let s = $0 { current.wrappedValue = s } })
         List(selection: selection) { items.listRowBackground(Theme.surface) }.listStyle(.sidebar).scrollContentBackground(.hidden).background(Theme.bg)
-            .safeAreaInset(edge: .bottom, spacing: 0) { accountRow.padding(.horizontal, 24).padding(.vertical, 4).background(Theme.bg) }
         #endif
     }
 
@@ -617,20 +617,6 @@ struct Sidebar: View {
         }
     }
 
-    /// Always at the foot of the sidebar, however long the list above gets.
-    var accountRow: some View {
-        Button { signing = true } label: {
-            HStack(spacing: 8) {
-                Image(systemName: account.signedIn ? "person.crop.circle.fill" : "person.crop.circle").font(.system(size: pt(14))).frame(width: pt(20)).foregroundStyle(Theme.sub).accessibilityHidden(true)
-                Text(account.email ?? "Sign in").font(.system(size: pt(14))).lineLimit(1).truncationMode(.middle)
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 12).frame(minHeight: hit(32)).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain).help(account.signedIn ? "Your account" : "Sign in or create an account")
-        .sheet(isPresented: $signing) { AccountSheet() }
-    }
-
     func item(_ s: Scope, _ name: String, _ icon: String, _ n: Int?, new: Int = 0) -> some View {
         let on = scope == s
         return HStack(spacing: 8) {
@@ -646,6 +632,63 @@ struct Sidebar: View {
         .press { scope = s }
         .accessibilityElement(children: .combine).accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
         .tag(s)
+    }
+}
+
+/// The bar along the bottom: the results, what editors said, and your sign-ins.
+struct TabBar: View {
+    @Binding var scope: Scope
+    @EnvironmentObject var store: Store
+
+    var body: some View {
+        HStack(spacing: 0) {
+            tab(.all, "Results", "tray.full", on: scope != .messages && scope != .you)
+            tab(.messages, "Messages", "bubble.left.and.bubble.right", on: scope == .messages, new: store.unread)
+            tab(.you, "You", "person.crop.circle", on: scope == .you)
+        }
+        .frame(maxWidth: 420).frame(maxWidth: .infinity)
+        .background(Theme.surface)
+    }
+
+    private func tab(_ s: Scope, _ name: String, _ icon: String, on: Bool, new: Int = 0) -> some View {
+        Button { scope = s } label: {
+            VStack(spacing: 2) {
+                Image(systemName: icon).font(.system(size: pt(18))).frame(height: pt(22))
+                    .overlay(alignment: .topTrailing) { if new > 0 { Badge(n: new).offset(x: 14, y: -4) } }
+                Text(name).font(.system(size: pt(11), weight: .medium))
+            }
+            .foregroundStyle(on ? Theme.link : Theme.sub)
+            .frame(maxWidth: .infinity, minHeight: hit(48)).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(new > 0 ? "\(name), \(new) new" : name == "Results" ? "Results tab" : name + " tab")
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+/// The two sign-ins and who you are on OEIS. Both are optional: reading needs neither.
+struct YouPage: View {
+    @EnvironmentObject var account: Account
+    @State private var signing = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ProfileDetail()
+            Theme.line.frame(height: 1)
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Ergot account").font(.system(size: pt(14), weight: .semibold))
+                    Text(account.email ?? "Keeps what you\u{2019}ve read in step across devices.").font(.system(size: pt(13))).foregroundStyle(Theme.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                SoftButton(title: account.signedIn ? "Manage" : "Sign in to sync", icon: "arrow.triangle.2.circlepath") { signing = true }
+            }
+            .frame(maxWidth: 620).padding(24)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.bg)
+        .sheet(isPresented: $signing) { AccountSheet() }
     }
 }
 
@@ -802,12 +845,7 @@ struct RefRow: View {
             }
             Spacer(minLength: 12)
             Button {
-                #if os(macOS)
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(id, forType: .string)
-                #else
-                UIPasteboard.general.string = id
-                #endif
+                copy(id)
                 copied = true
                 Task { try? await Task.sleep(nanoseconds: 1_400_000_000); copied = false }
             } label: {

@@ -4,7 +4,7 @@
   {
    "id": "pp",
    "lane": "cs",
-   "title": "The smallest machine that prints each number of marks, up to 181",
+   "title": "The smallest tiny computer for every number of marks up to 181",
    "plain": "Picture a pretend computer whose rules fit on a few cards. How many cards does it need to print an exact number of marks and then stop? The public list had the answer up to 37. We now have it for every number up to 181, and each machine was run again from the start to check.",
    "level": "candidate",
    "date": "2026-10-28",
@@ -20,7 +20,7 @@
   {
    "id": "a386859",
    "lane": "cs",
-   "title": "Every step the five-card machines take before stopping, added up",
+   "title": "Every step taken by tiny computers with five rule cards, added up",
    "plain": "Picture every pretend computer whose rules fit on five cards. Nearly 27 trillion of them stop. Together they take 64,068,865,333,248 steps. Two programs that share no code got the same total.",
    "level": "candidate",
    "date": "2026-10-27",
@@ -36,7 +36,7 @@
   {
    "id": "a394183",
    "lane": "cs",
-   "title": "How long a two-card machine can run on a ring of squares",
+   "title": "How long can a tiny computer walk around a ring before it stops?",
    "plain": "Picture a pretend computer walking around a ring of squares. Its rules fit on two cards. The public list gave its longest run for rings of up to 19 squares. We took it to 27.",
    "level": "candidate",
    "date": "2026-10-28",
@@ -52,7 +52,7 @@
   {
    "id": "runtimes",
    "lane": "cs",
-   "title": "How many different stopping times tiny machines have",
+   "title": "At how many different times can tiny computers stop?",
    "plain": "Some tiny pretend computers stop, and they can stop at different times. With one to five rule cards there are 1, 6, 21, 79 and 1,207 different stopping times. Nobody had listed these numbers before. They were published in the public library of number patterns on December 8, 2026.",
    "level": "candidate",
    "date": "2026-10-27",
@@ -68,7 +68,7 @@
   {
    "id": "rule110",
    "lane": "cs",
-   "title": "How a simple on-off pattern repeats on a ring, up to 34 squares",
+   "title": "How long before a simple on-off pattern repeats?",
    "plain": "Each square on a ring turns on or off by looking at its neighbours. Sooner or later the whole pattern repeats. The public list said how many different repeat lengths there are for rings of up to 21 squares. We took it to 34.",
    "level": "candidate",
    "date": "2026-10-28",
@@ -90,7 +90,7 @@
   {
    "id": "triangular",
    "lane": "physics",
-   "title": "How many ways frustrated magnets can settle on a triangle grid",
+   "title": "How many ways can magnets settle when they can't all agree?",
    "plain": "Put tiny magnets on a grid of triangles, each wanting to point opposite its neighbours. They can't all get their wish. This counts the best arrangements. Jiang and Hou published the formula first. We proved it on our own, counted the first 14 sizes directly, and sent in the numbers.",
    "level": "written",
    "date": "2026-12-13",
@@ -319,7 +319,7 @@
   {
    "id": "oddo",
    "lane": "astronomy",
-   "title": "One paper puts most of its planets too far out",
+   "title": "One paper puts most of its planets too far from their stars",
    "plain": "A 2023 paper by Oddo and others measures ten small planets. Eight of them sit farther from their star than Kepler's law says they should. Three are so far off that chance is unlikely, and one looks like a typing mistake.",
    "level": "observed",
    "date": "2026-10-28",
@@ -329,7 +329,7 @@
   {
    "id": "msini",
    "lane": "astronomy",
-   "title": "Planets listed with a minimum weight above their real weight",
+   "title": "99 planets are listed with a \"minimum\" weight above their real weight",
    "plain": "One way of weighing a planet tells you only the least it could weigh. That can never be more than its real weight. But in 99 of 440 rows of NASA's combined list it is, because the two numbers came from different papers.",
    "level": "observed",
    "date": "2026-10-28",
@@ -339,7 +339,7 @@
   {
    "id": "hedges",
    "lane": "astronomy",
-   "title": "Three stars that don't match their own size and weight",
+   "title": "One paper's facts about three stars don't fit together",
    "plain": "A 2019 paper by Hedges and others measures seven planets around three stars. It says how tightly packed each star is. The star sizes and weights in the same paper give an answer 1.75 to 6.3 times higher. Two of the planets also miss the earlier papers it says it matches.",
    "level": "observed",
    "date": "2026-10-28",

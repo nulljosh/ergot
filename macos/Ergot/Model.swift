@@ -268,6 +268,11 @@ final class Store: ObservableObject {
     func statuses(_ d: Discovery) -> [Status] { d.watch.indices.map { status["\(d.id)/\($0)"] ?? .checking } }
     func summary(_ d: Discovery) -> Status? { Check.summary(d.watch, statuses(d)) }
 
+    /// One thread again, after a reply went out.
+    func reload(_ seq: String) async {
+        if let data = try? await Self.get(OEIS.history(seq)) { notes[seq] = OEIS.notes(String(decoding: data, as: UTF8.self)) }
+    }
+
     /// Pull the newest list from GitHub, then check every watch and read the OEIS comments. Anything that fails keeps
     /// what was there before. Returns false when nothing at all got through, so the caller can try again soon.
     @discardableResult func refresh() async -> Bool {
@@ -299,6 +304,7 @@ final class Store: ObservableObject {
         }
         if let data = try? await Self.get(OEIS.profile) { profile = Profile(name: OEIS.author, bio: OEIS.bio(String(decoding: data, as: UTF8.self))) }
         seed()
+        await Alerts.tell(talks, unread: unread)
         let through = got.isEmpty || got.values.contains { $0 != .offline }
         if through { checked = Date() }
         return through

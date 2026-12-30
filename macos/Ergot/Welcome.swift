@@ -7,7 +7,7 @@ struct RyeField: View {
         GeometryReader { g in
             let h = min(g.size.height * 0.96, g.size.width * 0.9)
             ZStack(alignment: .bottom) {
-                LinearGradient(colors: [Color(hex: 0x9FDCF7), Color(hex: 0xFFF3C4)], startPoint: .top, endPoint: .init(x: 0.5, y: 0.82))
+                LinearGradient(colors: [Color(hex: 0xA6DCFF), Color(hex: 0xF5FAFF)], startPoint: .top, endPoint: .init(x: 0.5, y: 0.82))
                 HStack(alignment: .bottom) {
                     ear("RyeLeft", h, sway).offset(x: -h * 0.12)
                     Spacer(minLength: 0)
@@ -70,7 +70,7 @@ struct Splash: View {
             Theme.accent
             if step < Self.flashes.count && !still {
                 Image(Self.flashes[step], bundle: Bundle(for: Store.self)).renderingMode(.template).interpolation(.none).resizable()
-                    .frame(width: 288, height: 288).foregroundStyle(step % 2 == 0 ? Color.white : Color(hex: 0xFFD75E))
+                    .frame(width: 288, height: 288).foregroundStyle(step % 2 == 0 ? Color.white : Color(hex: 0xFFD60A))
             } else {
                 VStack(spacing: 16) {
                     MarkView(size: 96)
@@ -106,7 +106,7 @@ struct Welcome: View {
     var body: some View {
         ZStack {
             RyeField(sway: Double(page) * 1.4)
-            RadialGradient(colors: [Color(hex: 0xFFFCEE).opacity(0.92), .clear], center: .center, startRadius: 160, endRadius: 560)
+            RadialGradient(colors: [Color(hex: 0xF8FCFF).opacity(0.92), .clear], center: .center, startRadius: 160, endRadius: 560)
             VStack(spacing: 0) {
                 Spacer(minLength: 24)
                 Group {
@@ -150,9 +150,9 @@ struct Welcome: View {
             heading("See how sure we are")
             VStack(alignment: .leading, spacing: 16) {
                 kind("Proved", Color(hex: 0x177A2A), "It covers every case. A computer checked it, or it is written out in full.")
-                kind("May be new", Color(hex: 0xAD4E00), "We found no match in print. Nobody outside the lab has confirmed it yet.")
-                kind("Matches known work", Color(hex: 0x8E0AA1), "Someone published it first, and we got the same answer.")
-                kind("Seen in our checks", Color(hex: 0x0B6E99), "It held in the cases we ran, and only those.")
+                kind("May be new", Color(hex: 0xC93400), "We found no match in print. Nobody outside the lab has confirmed it yet.")
+                kind("Matches known work", Color(hex: 0x8944AB), "Someone published it first, and we got the same answer.")
+                kind("Seen in our checks", Color(hex: 0x0071A4), "It held in the cases we ran, and only those.")
             }
             .frame(maxWidth: 440)
         }

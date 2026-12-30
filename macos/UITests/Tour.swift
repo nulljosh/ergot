@@ -61,6 +61,20 @@ final class Tour: XCTestCase {
             pause(1); shot("menu-" + menu.lowercased()); break
         }
 
+        // the bar along the bottom
+        if !tap("Messages tab", wait: 3) { app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Messages,'")).firstMatch.tap() }
+        pause(4); shot("messages")
+        if let thread = app.buttons.allElementsBoundByIndex.first(where: { $0.label.count > 40 && $0.isHittable }) {
+            thread.tap(); pause(2); shot("thread")
+            if tap("Back", wait: 2) { pause(1) }
+        }
+        if tap("You tab") {
+            pause(1); shot("you")
+            if tap("Sign in to OEIS") { pause(2); shot("oeis-sign-in"); tap("Close"); pause(1) }
+            if tap("Sign in to sync") { pause(2); shot("account-sign-in"); tap("Close"); pause(1) }
+        }
+        tap("Results tab"); pause(1); shot("results-again")
+
         // the same list after dark
         app.terminate()
         XCUIDevice.shared.appearance = .dark
