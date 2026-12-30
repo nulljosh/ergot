@@ -106,11 +106,11 @@ def mascot():
     face = ('<g transform="translate(%.0f %.0f) rotate(%.1f)">' % (x, y, math.degrees(math.atan2(nx - x, y - ny)) * .6) + eye(-78) + eye(78)
             + '<ellipse cx="-130" cy="70" rx="34" ry="20" fill="#ff6482"/><ellipse cx="130" cy="70" rx="34" ry="20" fill="#ff6482"/>'
             + '<path d="M-30 66Q0 102 30 66" fill="none" stroke="#1d1d1f" stroke-width="20" stroke-linecap="round"/></g>')
-    return ('<defs><linearGradient id="mq" x1=".8" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#d27cf7"/>'
-            '<stop offset=".55" stop-color="#8d3fbe"/><stop offset="1" stop-color="#4a1a6b"/></linearGradient></defs>'
-            '<g fill="none" stroke="#2c0f45" stroke-width="42" stroke-linecap="round">' + arm(.27, .92, 'q70 6 96 -62') + arm(.33, -.92, 'q-72 6 -96 66') + '</g>'
-            '<path d="%sZ" fill="url(#mq)" stroke="#2c0f45" stroke-width="18" stroke-linejoin="round"/>' % path(body_points())
-            + groove(.52, .9, -.34, '#2c0f45', 15, .42) + groove(.56, .84, .12, '#2c0f45', 13, .3) + groove(.5, .86, .6, '#ffffff', 34, .38) + face)
+    return ('<defs><linearGradient id="mq" x1=".8" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#7fd0ff"/>'
+            '<stop offset=".55" stop-color="#2d95ff"/><stop offset="1" stop-color="#0062d6"/></linearGradient></defs>'
+            '<g fill="none" stroke="#123a6b" stroke-width="42" stroke-linecap="round">' + arm(.27, .92, 'q70 6 96 -62') + arm(.33, -.92, 'q-72 6 -96 66') + '</g>'
+            '<path d="%sZ" fill="url(#mq)" stroke="#123a6b" stroke-width="18" stroke-linejoin="round"/>' % path(body_points())
+            + groove(.52, .9, -.34, '#123a6b', 15, .42) + groove(.56, .84, .12, '#123a6b', 13, .3) + groove(.5, .86, .6, '#ffffff', 34, .38) + face)
 
 
 def ear():
@@ -143,11 +143,11 @@ def logo64():
 
 
 def icon(corner=224, extra='', rye=True):
-    """The app icon: the mascot by an ear of rye under a blue sky. The small one drops the ear and grows the mascot."""
+    """The app icon: the mascot by an ear of rye on silver. The small one drops the ear and grows the mascot."""
     art = ear() + mascot() if rye else '<g transform="translate(512 512) scale(1.14) translate(-506 -512)">%s</g>' % mascot()
     return ('<svg %sxmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><clipPath id="tile"><rect width="1024" height="1024" rx="%g"/></clipPath>'
-            '<g clip-path="url(#tile)"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe3ff"/>'
-            '<stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#mg)"/>%s</g></svg>\n') % (extra, corner, art)
+            '<g clip-path="url(#tile)"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+            '<stop offset="1" stop-color="#dcdce1"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#mg)"/>%s</g></svg>\n') % (extra, corner, art)
 
 
 def wordmark(ink):

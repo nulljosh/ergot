@@ -12,12 +12,12 @@ A little ergot with a face: the dark, horn-shaped spur that takes a grain's plac
 |---|---|
 | `mark.svg`, `mark-on-navy.svg` | the mascot alone, on any ground |
 | `wordmark.svg`, `wordmark-on-navy.svg` | the mascot and the name, outlined, so it needs no font |
-| `icon.svg`, `icon-1024.png` | the app icon and README: the mascot by an ear of rye under a blue sky |
+| `icon.svg`, `icon-1024.png` | the app icon and README: the mascot by an ear of rye on silver |
 | `icon-small.svg` | 32 px and under, and the favicon: no ear, a bigger mascot |
 | `mark-mono.svg` | one colour, takes `currentColor`: the flat ear of rye |
 
 - `scripts/brand.py` draws all of them. Change the mascot there.
-- Its purple is its own. It is not a claim colour or a button colour.
+- Its blue is the app's blue, lit from above.
 - Keep an eighth of its width clear on every side. No tilt, stretch or added shadow.
 
 ## Colour
@@ -33,7 +33,7 @@ Apple's own colours, the ones macOS uses. Light text shades are Apple's higher-c
 | Green | `#177a2a` light, `#30d158` dark | proved, fixed or accepted, nothing else |
 | Teal | `#0071a4` light, `#70d7ff` dark | what was only seen in our checks |
 | Sky | `#a6dcff` into `#f5faff` | the hero, daylight over the rye. In the dark the hero is graphite |
-| Tile | `#9fe3ff` to `#0a84ff` | behind the mascot in the icon |
+| Tile | `#ffffff` to `#dcdce1` | behind the mascot in the icon |
 | Ink, grey | `#1d1d1f`, `#636366` | text |
 | Line, page, card | `#d2d2d7`, `#f5f5f7`, `#ffffff` | silver, the quiet part |
 
