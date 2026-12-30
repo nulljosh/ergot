@@ -22,7 +22,9 @@ That observation is what closed 178, and it is the one worth keeping. A 178-prin
 
 The step cap is worth raising too, but less than either of those. It found 256, 257 and the counts near 410, which need 59,257 and 192,000 steps, and then stopped paying: at a million steps it returns nothing a 200,000 cap had not already found.
 
-182 is the first n left open, with 221, 222, 227, 228, 231, 232 and 246 to 251 behind it. A gap may still be real: a 6-state machine printing exactly that many ones could simply not exist, and settling that needs a proof about all 6-state machines, which is BB(6)-hard. A search can only ever find witnesses.
+The searches above always start a machine in its first state. Starting the same table in another state gives a different machine, and once that state is renamed to A it can differ in all 12 transitions, too far for a two-change search to reach. `nbhd.c` takes a fifth argument for this: `./nbhd 200000 182 182 1 6 < platypus-walk.txt` looks one change out from every known witness begun in each of its six states, asking for 182 alone. This search has not been run yet.
+
+182 is the first n left open, with 221, 222, 227, 228, 231, 232, 246 to 248 and 251 behind it. A gap may still be real: a 6-state machine printing exactly that many ones could simply not exist, and settling that needs a proof about all 6-state machines, which is BB(6)-hard. A search can only ever find witnesses.
 
 The OEIS edit, submitted 2026-10-28 and waiting on an editor, is written up in `docs/oeis/A399346.md`.
 
