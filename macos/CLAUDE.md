@@ -4,7 +4,7 @@ SwiftUI, macOS 13+ and iOS 17+, xcodegen. The app lists the lab's discoveries fr
 
 - Build and test: `xcodegen generate && xcodebuild -project Ergot.xcodeproj -scheme Ergot -derivedDataPath build test`. The xcodeproj is generated, never committed.
 - Screenshots without launching: `TEST_RUNNER_SHOT=<folder> TEST_RUNNER_CATALOG=$PWD/../ledger/discoveries.json TEST_RUNNER_LEDGER=$PWD/../ledger/ledger.json` on the same test command renders every screen at several window sizes.
-- App Store listing: the text is in `store/metadata/`, one folder per version. Add `TEST_RUNNER_STORE=1` to the screenshot command for the five Mac pictures (`store-*.png`, 2560 x 1600, live statuses, so it needs the network). Joshua said not to submit yet.
+- App Store listing: the text is in `store/metadata/`, one folder per version. Add `TEST_RUNNER_STORE=1` to the screenshot command for the five Mac pictures (`store-*.png`, 2560 x 1600, live statuses, so it needs the network). iPhone and iPad pictures: `sh scripts/store-pictures.sh <folder>` from the repo root, on a Mac with working simulators. Joshua said not to submit yet.
 - `Tests/ClickTests.swift` presses the real buttons in an off-screen window, so it needs no Accessibility permission. Make a pressable row with `.press`, not `.onTapGesture`: on the Mac a tap gesture can't be pressed by VoiceOver.
 - "Fieldbook" lists the 92 fields and their questions from `../ledger/fields.json` (bundled, not refreshed).
 - A new discovery is a new row in `../ledger/discoveries.json`; its `level` uses the ledger's words. Checks run on launch and every half hour while the app is open (Joshua asked for this on 2026-12-13).
