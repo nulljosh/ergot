@@ -17,9 +17,9 @@ class NbhdTests(unittest.TestCase):
         cls.exe = os.path.join(tempfile.mkdtemp(), 'nbhd')
         subprocess.run(['cc', '-O2', '-o', cls.exe, os.path.join(HERE, 'nbhd.c')], check=True)
 
-    def run_nbhd(self, lo, hi, depth):
-        out = subprocess.run([self.exe, '50000', str(lo), str(hi), str(depth)],
-                             input='177 %s\n' % PP177, capture_output=True, text=True, check=True).stdout
+    def run_nbhd(self, lo, hi, depth, starts=1, seed=PP177, cap=50000):
+        out = subprocess.run([self.exe, str(cap),str(lo), str(hi), str(depth), str(starts)],
+                             input='177 %s\n' % seed,capture_output=True, text=True, check=True).stdout
         return [l.split() for l in out.splitlines()]
 
     def test_depth_0_is_the_seed_alone(self):
@@ -35,6 +35,18 @@ class NbhdTests(unittest.TestCase):
         for ones, machine in self.run_nbhd(170, 200, 1):
             states, _, got = platypus.sim(machine, 50000)
             self.assertEqual((states, got), (6, int(ones)), machine)
+
+    def test_other_start_states_are_searched(self):
+        # PP177 with states A and C trading names, so it is PP177 again only when begun in C
+        swapped = '1LD0RF_1RA1RB_0RB0LB_1LB1LD_1LZ1RC_0LC1RE'
+        self.assertNotIn(['177', PP177], self.run_nbhd(177, 177, 0, 1, swapped))
+        self.assertIn(['177', PP177], self.run_nbhd(177, 177, 0, 6, swapped))
+
+    def test_a_seed_that_halts_on_an_undefined_transition(self):
+        with open(os.path.join(HERE, 'platypus-walk.txt')) as f:
+            seed = dict(l.split() for l in f)['198']
+        self.assertIn('---', seed)
+        self.assertEqual(self.run_nbhd(198, 198, 0, 1, seed, 10 ** 6),[['198', seed]])
 
 
 if __name__ == '__main__':
